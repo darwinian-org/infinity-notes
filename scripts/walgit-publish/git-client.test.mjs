@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
 import {
   chmodSync,
   existsSync,
@@ -24,6 +25,27 @@ import {
 } from "./git-client.mjs";
 
 const SHA256 = "a".repeat(64);
+
+function packetDigest(root) {
+  const files = [];
+  const walk = (directory, prefix = "") => {
+    for (const entry of readdirSync(directory, {withFileTypes: true})) {
+      const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+      const absolute = join(directory, entry.name);
+      if (entry.isDirectory()) walk(absolute, path);
+      else if (entry.isFile()) files.push({bytes: readFileSync(absolute), path});
+    }
+  };
+  walk(root);
+  const hash = createHash("sha256");
+  for (const file of files.sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0)) {
+    hash.update(file.path);
+    hash.update("\0");
+    hash.update(file.bytes);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
 
 function git(args, {cwd, input} = {}) {
   const result = spawnSync("git", args, {
@@ -322,7 +344,7 @@ test("pushPacketToWalgit fast-forwards changed trees and no-ops identical trees"
     baseUrl: fixture.baseUrl,
     now: () => new Date("2026-08-31T00:00:00Z"),
     packetRoot,
-    packetSha256: SHA256,
+    packetSha256: packetDigest(packetRoot),
     slug: fixture.slug,
     tokenSource: () => "push-token-do-not-leak",
   };
@@ -336,10 +358,30 @@ test("pushPacketToWalgit fast-forwards changed trees and no-ops identical trees"
     assert.deepEqual(second, {...first, status: "existing"});
 
     writeFileSync(join(packetRoot, "notes", "About.md"), "# About\n");
-    const third = await pushPacketToWalgit({...options, packetSha256: "b".repeat(64)});
+    const third = await pushPacketToWalgit({...options, packetSha256: packetDigest(packetRoot)});
     assert.equal(third.status, "pushed");
     assert.notEqual(third.sha, first.sha);
     assert.equal(git(["rev-parse", "refs/heads/main"], {cwd: fixture.remote}), third.sha);
+  } finally {
+    rmSync(fixture.root, {recursive: true, force: true});
+  }
+});
+
+test("pushPacketToWalgit rejects a caller packet digest that does not match local bytes", async () => {
+  const fixture = makeRemote();
+  const packetRoot = join(fixture.root, "outbound-packet");
+  let tokenReads = 0;
+  mkdirSync(packetRoot);
+  writeFileSync(join(packetRoot, "meta.json"), "{}\n");
+  try {
+    await assert.rejects(() => pushPacketToWalgit({
+      baseUrl: fixture.baseUrl,
+      packetRoot,
+      packetSha256: SHA256,
+      slug: fixture.slug,
+      tokenSource: () => { tokenReads += 1; return "unused"; },
+    }), /packet digest.*local bytes/i);
+    assert.equal(tokenReads, 0);
   } finally {
     rmSync(fixture.root, {recursive: true, force: true});
   }
@@ -357,7 +399,7 @@ test("pushPacketToWalgit keeps the token out of process observations and results
       baseUrl: fixture.baseUrl,
       onSpawn: (observation) => observations.push(observation),
       packetRoot,
-      packetSha256: SHA256,
+      packetSha256: packetDigest(packetRoot),
       slug: fixture.slug,
       tokenSource: () => token,
     });

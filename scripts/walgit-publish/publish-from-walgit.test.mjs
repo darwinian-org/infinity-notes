@@ -1,10 +1,14 @@
 import assert from "node:assert/strict";
+import {createHash} from "node:crypto";
+import {spawnSync} from "node:child_process";
 import {
   cpSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
   realpathSync,
+  readdirSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -19,9 +23,32 @@ import {
   runPublishJob,
   tokenSourceFromEnvironment,
 } from "./publish-from-walgit.mjs";
+import * as contributorProof from "./contributor-proof.mjs";
 import {seedSourceCacheFromOperator} from "./source-cache.mjs";
 
 const FIXTURE = fileURLToPath(new URL("./fixtures/onboard-dry-run", import.meta.url));
+const CONTRIBUTOR_PROOF_CLI = fileURLToPath(new URL("./contributor-proof.mjs", import.meta.url));
+
+function canonicalPacketDigest(root) {
+  const files = [];
+  const walk = (directory, prefix = "") => {
+    for (const entry of readdirSync(directory, {withFileTypes: true})) {
+      const path = prefix ? `${prefix}/${entry.name}` : entry.name;
+      const absolute = join(directory, entry.name);
+      if (entry.isDirectory()) walk(absolute, path);
+      else if (entry.isFile()) files.push({bytes: readFileSync(absolute), path});
+    }
+  };
+  walk(root);
+  const hash = createHash("sha256");
+  for (const file of files.sort((left, right) => left.path < right.path ? -1 : left.path > right.path ? 1 : 0)) {
+    hash.update(file.path);
+    hash.update("\0");
+    hash.update(file.bytes);
+    hash.update("\0");
+  }
+  return hash.digest("hex");
+}
 
 function successEffects(calls, overrides = {}) {
   const effect = (name, value) => async () => {
@@ -76,6 +103,35 @@ test("runPublishJob executes the canonical gate sequence before the release seam
   ]);
 });
 
+test("contributor mode deterministically records owner-evidence-missing before source binding", async () => {
+  const calls = [];
+  const result = await runPublishJob(input({
+    apply: true,
+    packetMode: "contributor",
+    principalClass: "contributor",
+  }), successEffects(calls, {
+    bindSource: async () => {
+      calls.push("unexpected-source-bind");
+      return {corpusSha256: "c".repeat(64)};
+    },
+    deriveMilestone: async () => {
+      calls.push("unexpected-eligible");
+      return {firstBlocker: null, milestone: "release-eligible"};
+    },
+  }));
+  assert.equal(result.status, "refused");
+  assert.equal(result.gate, "owner-evidence-missing");
+  assert.deepEqual(result.errors, [
+    "contributor packet requires private owner evidence before source binding",
+  ]);
+  assert.deepEqual(calls, [
+    "fetch-inspect",
+    "packet-lint",
+    "owner-authority",
+    "record-refusal",
+  ]);
+});
+
 test("the default fetch effect passes captured CLI input to the secure transport", async () => {
   const observed = [];
   const effects = createDefaultEffects(input({
@@ -100,7 +156,7 @@ test("the default fetch effect passes captured CLI input to the secure transport
   }
 });
 
-test("the default stack crosses a real temporary checkout into source binding", async () => {
+test("the default contributor stack crosses a real temporary checkout before owner refusal", async () => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), "walgit-default-stack-")));
   const cacheRoot = join(root, "source-cache");
   const sourceManifest = JSON.parse(readFileSync(join(FIXTURE, "book-build", "source-manifest.json"), "utf8"));
@@ -146,11 +202,11 @@ test("the default stack crosses a real temporary checkout into source binding", 
   try {
     const result = await runPublishJob(jobInput, effects);
     assert.equal(result.status, "refused");
-    assert.equal(result.gate, "gap-accepted");
+    assert.equal(result.gate, "owner-evidence-missing");
     assert.deepEqual(result.errors, [
-      "coverage-ledger.json: unit-1 review_status must be independently_reviewed",
+      "contributor packet requires private owner evidence before source binding",
     ]);
-    assert.equal(result.errors.some((error) => /canonical directory|source-bind/iu.test(error)), false);
+    assert.equal(result.errors.some((error) => /canonical directory|source cache/iu.test(error)), false);
   } finally {
     rmSync(root, {recursive: true, force: true});
   }
@@ -264,6 +320,117 @@ test("lintPacketForPrincipal rejects contributor packets with approved owner-onl
       () => lintPacketForPrincipal({packetRoot: packet, packetMode: "contributor", slug: "onboard-dry-run"}),
       /contributor.*approved.*human review/i,
     );
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test("contributor proof preflight emits only a path-free digest for a new non-catalog slug", () => {
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "walgit-contributor-proof-")));
+  const packet = join(root, "packet");
+  const catalog = join(root, "catalog.json");
+  const inventory = join(root, "inventory.json");
+  cpSync(FIXTURE, packet, {recursive: true});
+  rmSync(join(packet, "book-build", "source-private"), {recursive: true, force: true});
+  rmSync(join(packet, "book-build", "handoff.json"), {force: true});
+  rmSync(join(packet, "book-build", "image-manifest.json"), {force: true});
+  rmSync(join(packet, "image-manifest.json"), {force: true});
+  const meta = JSON.parse(readFileSync(join(packet, "meta.json"), "utf8"));
+  meta.id = "proof-book";
+  writeJson(join(packet, "meta.json"), meta);
+  const manifest = JSON.parse(readFileSync(join(packet, "book-build", "source-manifest.json"), "utf8"));
+  manifest.presentation_id = "proof-book";
+  delete manifest.source_root;
+  manifest.candidates[0].path = "source-v1.md";
+  for (const scope of Object.values(manifest.candidates[0].authorization_scopes)) {
+    if (scope && typeof scope === "object") scope.candidate_path = "source-v1.md";
+  }
+  writeJson(join(packet, "book-build", "source-manifest.json"), manifest);
+  writeJson(join(packet, "rights", "grants.json"), {
+    book_id: "proof-book",
+    grants: [{
+      basis: null,
+      grant_id: "proof-private-processing",
+      granted_at: null,
+      scope: "private_processing",
+      source_candidate_id: manifest.candidates[0].id,
+      status: "pending",
+    }],
+    kind: "rights/grants",
+    schema_version: 1,
+  });
+  writeJson(catalog, {catalog_ids: ["live-book"]});
+  writeJson(inventory, {entries: [{class: "already-staged", id: "live-book"}]});
+  try {
+    const result = spawnSync(process.execPath, [
+      CONTRIBUTOR_PROOF_CLI,
+      "--packet", packet,
+      "--slug", "proof-book",
+      "--catalog", catalog,
+      "--inventory", inventory,
+    ], {encoding: "utf8"});
+    assert.equal(result.status, 0, result.stderr);
+    const output = JSON.parse(result.stdout);
+    assert.deepEqual(Object.keys(output), ["file_count", "packet_sha256", "slug", "status", "total_bytes"]);
+    assert.equal(output.slug, "proof-book");
+    assert.equal(output.status, "ready-for-owner-approved-push");
+    assert.match(output.packet_sha256, /^[a-f0-9]{64}$/u);
+    assert.equal(JSON.stringify(output).includes(root), false);
+
+    meta.id = "live-book";
+    writeJson(join(packet, "meta.json"), meta);
+    const denied = spawnSync(process.execPath, [
+      CONTRIBUTOR_PROOF_CLI,
+      "--packet", packet,
+      "--slug", "live-book",
+      "--catalog", catalog,
+      "--inventory", inventory,
+    ], {encoding: "utf8"});
+    assert.notEqual(denied.status, 0);
+    assert.match(denied.stderr, /live catalog|already staged/iu);
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test("creates an assetless proof packet without mutating the canonical workspace", () => {
+  assert.equal(typeof contributorProof.createContributorPacket, "function");
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "walgit-contributor-packet-")));
+  const workspace = join(root, "workspace");
+  const output = join(root, "packet");
+  cpSync(FIXTURE, workspace, {recursive: true});
+  const meta = JSON.parse(readFileSync(join(workspace, "meta.json"), "utf8"));
+  meta.id = "proof-book";
+  writeJson(join(workspace, "meta.json"), meta);
+  const manifestPath = join(workspace, "book-build", "source-manifest.json");
+  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+  manifest.presentation_id = "proof-book";
+  writeJson(manifestPath, manifest);
+  const before = readFileSync(manifestPath);
+  try {
+    const result = contributorProof.createContributorPacket({
+      apply: true,
+      out: output,
+      slug: "proof-book",
+      workspace,
+    });
+    assert.equal(result.status, "written");
+    assert.match(result.packet_sha256, /^[a-f0-9]{64}$/u);
+    assert.equal(result.packet_sha256, canonicalPacketDigest(output));
+    assert.equal(readFileSync(manifestPath).equals(before), true);
+    assert.equal(existsSync(join(output, "book-build", "source-private")), false);
+    assert.equal(existsSync(join(output, "assets")), false);
+    assert.equal(existsSync(join(output, "book-build", "handoff.json")), false);
+    assert.equal(JSON.stringify(JSON.parse(readFileSync(
+      join(output, "book-build", "source-manifest.json"), "utf8",
+    ))).includes(root), false);
+    const local = contributorProof.inspectContributorProof({
+      catalog: {catalog_ids: []},
+      inventory: {entries: []},
+      packet: output,
+      slug: "proof-book",
+    });
+    assert.equal(local.packet_sha256, result.packet_sha256);
   } finally {
     rmSync(root, {recursive: true, force: true});
   }

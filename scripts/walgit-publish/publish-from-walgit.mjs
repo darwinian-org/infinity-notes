@@ -257,6 +257,11 @@ export async function runPublishJob(input, providedEffects = null) {
         const value = await effects[effectName]({input, ledger, packet});
         if (effectName === "fetchAndInspect") packet = value;
         if (effectName === "validateLedgers") ledger = value;
+        if (effectName === "verifyOwnerAuthority" && input.principalClass === "contributor") {
+          return await refuse("owner-evidence-missing", [
+            "contributor packet requires private owner evidence before source binding",
+          ]);
+        }
         if (effectName === "deriveMilestone") {
           const milestone = value;
           if (milestone?.firstBlocker) {

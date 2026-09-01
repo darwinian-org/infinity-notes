@@ -16,6 +16,11 @@ import {dirname, join, relative, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 
 import {canonicalJson, listBookOpsEvents} from "./bookops-events.mjs";
+import {
+  formatUndispositionedEntry,
+  readDispositionRegistry,
+  undispositionedEntries,
+} from "./migration-dispositions.mjs";
 import {stageOperatorPacket} from "./stage-packet.mjs";
 
 const SHA1 = /^[a-f0-9]{40}$/u;
@@ -340,6 +345,95 @@ function readObjectJson(path, invalidEvidence) {
   }
 }
 
+export function currentFinalizedManifestError(manifest, id) {
+  if (
+    manifest?.schema_version !== 2
+    || manifest.stage !== "finalized"
+    || manifest.presentation_id !== id
+    || !SHA256.test(manifest.corpus_sha256 ?? "")
+    || !Number.isSafeInteger(manifest.file_count)
+    || manifest.file_count < 1
+    || !Array.isArray(manifest.candidates)
+    || manifest.candidates.length === 0
+    || !Array.isArray(manifest.files)
+    || manifest.files.length !== manifest.file_count
+  ) return "source manifest is not finalized schema v2 with matching identity, corpus, candidates, and file count";
+
+  const candidates = new Map();
+  for (const candidate of manifest.candidates) {
+    if (
+      !candidate || typeof candidate !== "object" || Array.isArray(candidate)
+      || typeof candidate.id !== "string" || !candidate.id.trim()
+      || !Number.isSafeInteger(candidate.order) || candidate.order < 1
+      || typeof candidate.volume !== "string" || !candidate.volume.trim()
+      || typeof candidate.path !== "string" || !candidate.path.trim()
+      || !Number.isSafeInteger(candidate.bytes) || candidate.bytes < 0
+      || !SHA256.test(candidate.sha256 ?? "")
+      || !candidate.authorization_scopes || typeof candidate.authorization_scopes !== "object"
+    ) return "source manifest candidates lack current identity, byte fingerprint, or authorization evidence";
+    if (candidates.has(candidate.id)) return `source manifest has duplicate candidate ${candidate.id}`;
+    candidates.set(candidate.id, candidate);
+  }
+
+  const normalized = manifest.extraction?.normalized_source;
+  if (
+    manifest.extraction?.status !== "validated"
+    || !normalized || typeof normalized !== "object" || Array.isArray(normalized)
+    || !SHA256.test(normalized.corpus_sha256 ?? "")
+    || normalized.file_count !== manifest.file_count
+    || !Array.isArray(normalized.candidates)
+    || normalized.candidates.length !== manifest.candidates.length
+    || !Array.isArray(normalized.units)
+    || normalized.units.length !== manifest.file_count
+  ) return "source manifest lacks current validated extraction and normalized-source bindings";
+
+  for (const [index, binding] of normalized.candidates.entries()) {
+    const candidate = manifest.candidates[index];
+    if (!binding || ["id", "order", "volume", "path", "bytes", "sha256"]
+      .some((field) => binding[field] !== candidate[field])) {
+      return "source manifest normalized candidate fingerprints do not match the ordered candidates";
+    }
+  }
+
+  const units = new Map();
+  const unitPaths = new Set();
+  for (const [index, unit] of normalized.units.entries()) {
+    if (
+      !unit || typeof unit !== "object" || Array.isArray(unit)
+      || typeof unit.source_unit_id !== "string" || !unit.source_unit_id.trim()
+      || unit.order !== index + 1
+      || typeof unit.path !== "string" || !unit.path.trim()
+      || !Number.isSafeInteger(unit.bytes) || unit.bytes < 0
+      || !SHA256.test(unit.sha256 ?? "")
+      || !candidates.has(unit.candidate_id)
+      || typeof unit.volume !== "string" || !unit.volume.trim()
+      || typeof unit.classification !== "string" || !unit.classification.trim()
+    ) return "source manifest normalized units lack current path, byte, order, or candidate bindings";
+    if (units.has(unit.source_unit_id) || unitPaths.has(unit.path)) {
+      return "source manifest normalized units contain duplicate identity or path";
+    }
+    units.set(unit.source_unit_id, unit);
+    unitPaths.add(unit.path);
+  }
+
+  const fileUnits = new Set();
+  for (const file of manifest.files) {
+    const unit = units.get(file?.source_unit_id);
+    if (
+      !file || typeof file !== "object" || Array.isArray(file)
+      || typeof file.path !== "string" || !file.path.trim()
+      || !Number.isSafeInteger(file.bytes) || file.bytes < 0
+      || !Number.isSafeInteger(file.words) || file.words < 0
+      || !SHA256.test(file.sha256 ?? "")
+      || !unit || fileUnits.has(file.source_unit_id)
+      || file.candidate_id !== unit.candidate_id || file.volume !== unit.volume
+      || file.classification !== unit.classification
+    ) return "source manifest finalized files lack exact current normalized-unit fingerprints";
+    fileUnits.add(file.source_unit_id);
+  }
+  return null;
+}
+
 export function inspectCanonicalWorkspace({projectRoot, workspacesRoot, id}) {
   const absoluteWorkspace = join(workspacesRoot, id);
   const workspacePath = relativeEvidence(projectRoot, absoluteWorkspace);
@@ -393,19 +487,11 @@ export function inspectCanonicalWorkspace({projectRoot, workspacesRoot, id}) {
     invalidEvidence.push({path: relativeEvidence(projectRoot, metaPath), reason: `meta.id is ${String(meta.id)}, expected ${id}`});
   }
   const corpusSha256 = SHA256.test(manifest?.corpus_sha256 ?? "") ? manifest.corpus_sha256 : null;
-  if (manifest && (
-    manifest.schema_version !== 2
-    || manifest.stage !== "finalized"
-    || manifest.presentation_id !== id
-    || corpusSha256 === null
-    || !Array.isArray(manifest.candidates)
-    || manifest.candidates.length === 0
-    || !Array.isArray(manifest.files)
-    || manifest.files.length === 0
-  )) {
+  const manifestError = manifest ? currentFinalizedManifestError(manifest, id) : null;
+  if (manifestError) {
     invalidEvidence.push({
       path: relativeEvidence(projectRoot, manifestPath),
-      reason: "source manifest is not finalized schema v2 with matching identity, corpus, candidates, and files",
+      reason: manifestError,
     });
   }
 
@@ -514,6 +600,11 @@ function parseArgs(argv) {
       options.command = "show-remediation";
       continue;
     }
+    if (argument === "--show-undispositioned") {
+      if (options.command) throw new Error("choose one inventory command");
+      options.command = "show-undispositioned";
+      continue;
+    }
     if (argument === "--refresh") {
       if (options.command) throw new Error("choose one inventory command");
       options.command = "refresh";
@@ -524,7 +615,7 @@ function parseArgs(argv) {
       options.apply = argument === "--apply";
       continue;
     }
-    if (["--api-url", "--output"].includes(argument)) {
+    if (["--api-url", "--dispositions", "--output"].includes(argument)) {
       const value = argv[index + 1];
       if (!value || value.startsWith("--")) throw new Error(`${argument} requires a value`);
       options[argument.slice(2).replace("-", "_")] = value;
@@ -534,9 +625,9 @@ function parseArgs(argv) {
     throw new Error(`unknown argument: ${argument}`);
   }
   if (!options.command || (options.command === "refresh" && options.apply === null)) {
-    throw new Error("usage: migration-inventory.mjs --refresh (--dry-run|--apply) [--api-url <url>] [--output <path>] | --show-unresolved [--output <path>] | --show-remediation [--output <path>]");
+    throw new Error("usage: migration-inventory.mjs --refresh (--dry-run|--apply) [--api-url <url>] [--output <path>] | --show-unresolved [--output <path>] | --show-remediation [--output <path>] | --show-undispositioned [--output <path>] [--dispositions <path>]");
   }
-  if (["show-unresolved", "show-remediation"].includes(options.command) && options.apply !== null) {
+  if (["show-unresolved", "show-remediation", "show-undispositioned"].includes(options.command) && options.apply !== null) {
     throw new Error(`--${options.command} does not accept an apply mode`);
   }
   return options;
@@ -585,6 +676,15 @@ export async function main(argv = process.argv.slice(2)) {
     });
     process.stdout.write(`${JSON.stringify(plan, null, 2)}\n`);
     return 0;
+  }
+  if (options.command === "show-undispositioned") {
+    const inventory = readInventory(output);
+    const dispositions = readDispositionRegistry(resolve(options.dispositions ?? join(
+      projectRoot, ".infinity-notes", "bookops", "walgit-migration", "dispositions.json",
+    )));
+    const entries = undispositionedEntries({inventory, registry: dispositions});
+    for (const entry of entries) process.stdout.write(`${formatUndispositionedEntry(entry)}\n`);
+    return entries.length === 0 ? 0 : 2;
   }
 
   const catalogPath = join(projectRoot, "packages", "frontend", "src", "data", "curation", "published-catalog.json");
