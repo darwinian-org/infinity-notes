@@ -1074,6 +1074,37 @@ test("visual coverage reconciles essentiality, assets, public rights scopes, and
       value.candidates[0].authorization_scopes.source_visual_publication.status = "pending";
       f.write("source-manifest.json", value);
     }, /source_visual_publication authorization is not approved/i],
+    ["unclassified cover-only asset", (f) => {
+      const visual = f.read("visual-inventory.json");
+      visual.candidates = [];
+      for (const unit of visual.units) {
+        unit.candidate_ids = [];
+        unit.visually_essential = false;
+        unit.rationale = "No inline source visual is selected; the cover is publication metadata.";
+      }
+      f.write("visual-inventory.json", visual);
+    }, /cover-only.*requires a valid publication_kind and matching authorization_scope/i],
+    ["cover-only source asset with public scope pending", (f) => {
+      const visual = f.read("visual-inventory.json");
+      visual.candidates = [];
+      for (const unit of visual.units) {
+        unit.candidate_ids = [];
+        unit.visually_essential = false;
+        unit.rationale = "No inline source visual is selected; the cover is publication metadata.";
+      }
+      f.write("visual-inventory.json", visual);
+
+      const image = JSON.parse(readFileSync(join(f.book, "image-manifest.json"), "utf8"));
+      image.files[0].publication_kind = "source_visual";
+      image.files[0].authorization_scope = "source_visual_publication";
+      image.files[0].source_candidate_id = "source-v1";
+      writeJson(join(f.book, "image-manifest.json"), image);
+      writeJson(join(f.build, "image-manifest.json"), image);
+
+      const source = f.read("source-manifest.json");
+      source.candidates[0].authorization_scopes.source_visual_publication.status = "pending";
+      f.write("source-manifest.json", source);
+    }, /cover-only.*source_visual_publication authorization is not approved/i],
     ["image manifest hash drift", (f) => {
       const value = f.read("visual-inventory.json");
       value.image_manifest_sha256 = "0".repeat(64);

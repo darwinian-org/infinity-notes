@@ -697,6 +697,24 @@ function validateVisuals({ visualInventory, sourceManifest, imageManifest, image
       }
     }
   }
+  const selectedAssets = new Set(candidates
+    .filter((candidate) => candidate.disposition === "selected" && meaningful(candidate.selected_asset))
+    .map((candidate) => candidate.selected_asset));
+  for (const image of imageManifest?.files ?? []) {
+    if (image?.publishable !== true || selectedAssets.has(image.path)) continue;
+    const label = image?.path || "unnamed asset";
+    const expectedScope = PUBLICATION_SCOPE[image?.publication_kind];
+    if (!expectedScope || image.authorization_scope !== expectedScope) {
+      errors.push(`image-manifest.json: cover-only/unselected publishable asset ${label} requires a valid publication_kind and matching authorization_scope`);
+      continue;
+    }
+    const sourceCandidate = sourceCandidateById.get(image.source_candidate_id);
+    if (!sourceCandidate) {
+      errors.push(`image-manifest.json: cover-only/unselected publishable asset ${label} references unknown source candidate ${String(image.source_candidate_id)}`);
+    } else if (release && sourceCandidate.authorization_scopes?.[expectedScope]?.status !== "approved") {
+      errors.push(`image-manifest.json: cover-only/unselected publishable asset ${label} ${expectedScope} authorization is not approved`);
+    }
+  }
   return { candidates, selected: candidates.filter((candidate) => candidate.disposition === "selected") };
 }
 

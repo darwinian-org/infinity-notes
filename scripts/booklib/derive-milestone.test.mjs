@@ -293,6 +293,9 @@ function buildMilestoneBook() {
       height: 1,
       provenance: "Created for this edition",
       rights: "Licensed for publication",
+      publication_kind: "derived_diagram",
+      authorization_scope: "derived_diagram_publication",
+      source_candidate_id: "source-v1",
     }],
   };
   const imageManifestBytes = Buffer.from(json(imageManifest));
