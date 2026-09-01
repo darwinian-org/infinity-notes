@@ -1412,11 +1412,37 @@ export function stageReleaseClosure(context) {
   const errors = [];
   const findings = [];
 
-  // quotation-publication: a release publishes quotations from the whole
-  // reviewed source, so every candidate must carry approved authority.
+  const quoteReviewPath = join(context.buildDirectory, "quote-review.json");
+  const expectedNotesHash = notesInventoryHash(context.bookDirectory);
+  let unusedQuotationAuthority = false;
+  if (existsSync(quoteReviewPath)) {
+    try {
+      const quoteReview = JSON.parse(readFileSync(quoteReviewPath, "utf8"));
+      const audit = quoteReview?.audit;
+      const policy = quoteReview?.public_quote_policy;
+      const reviewedAt = approvalTime(policy?.reviewed_at);
+      const auditedAt = approvalTime(audit?.audited_at);
+      unusedQuotationAuthority =
+        audit?.status === "passed" && audit?.release === true &&
+        audit?.notes_inventory_sha256 === expectedNotesHash && audit?.quote_count === 0 &&
+        audit?.hard_failures === 0 && audit?.unresolved_warnings === 0 &&
+        policy?.schema_version === 1 && policy?.mode === "paraphrase_only_no_source_quotations" &&
+        policy?.status === "approved" && meaningful(policy?.reviewer?.identity) &&
+        meaningful(policy?.reviewer?.role) && meaningful(policy?.rationale) &&
+        reviewedAt !== null && reviewedAt <= Date.now() && auditedAt !== null && reviewedAt >= auditedAt &&
+        policy?.notes_inventory_sha256 === expectedNotesHash && policy?.quote_count === 0 &&
+        policy?.inline_quoted_spans === 0 && policy?.unmarked_verbatim_runs === 0;
+    } catch {
+      unusedQuotationAuthority = false;
+    }
+  }
+
+  // quotation-publication: approved authority is required when source wording
+  // is public. A pending scope may remain unused only with a current, reviewed
+  // zero-quotation audit bound to the exact public notes inventory.
   for (const candidate of context.values.sourceManifest?.candidates ?? []) {
     const status = candidate?.authorization_scopes?.quotation_publication?.status;
-    if (status !== "approved") {
+    if (status !== "approved" && !(status === "pending" && unusedQuotationAuthority)) {
       const detail = `quotation-publication: candidate ${String(candidate?.id ?? "unknown")} authorization is ${String(status ?? "missing")}; approved is required for release`;
       errors.push(detail);
       findings.push(closureFinding("quotation-publication", candidate?.path ?? null, candidate?.sha256 ?? null, detail));
@@ -1424,8 +1450,6 @@ export function stageReleaseClosure(context) {
   }
 
   // quote-review: a current passed release audit bound to the exact notes tree.
-  const quoteReviewPath = join(context.buildDirectory, "quote-review.json");
-  const expectedNotesHash = notesInventoryHash(context.bookDirectory);
   if (!existsSync(quoteReviewPath)) {
     const detail = "quote-review.json: a passed release audit outcome is required";
     errors.push(detail);

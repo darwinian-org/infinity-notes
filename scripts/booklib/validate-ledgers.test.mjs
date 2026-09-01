@@ -686,6 +686,40 @@ test("release closure gates reject unauthorized, unevidenced, or misbound releas
   for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
 });
 
+test("paraphrase-only zero-quotation release may leave quotation authority pending", (t) => {
+  const f = fixture();
+  t.after(() => rmSync(f.root, { recursive: true, force: true }));
+  const manifest = f.read("source-manifest.json");
+  manifest.candidates[0].authorization_scopes.quotation_publication.status = "pending";
+  const manifestHash = f.write("source-manifest.json", manifest);
+  for (const name of [
+    "source-unit-map.json", "coverage-ledger.json", "claim-ledger.json",
+    "thread-skeleton.json", "visual-inventory.json", "book-profile.json",
+  ]) {
+    const artifact = f.read(name);
+    artifact.source_manifest_sha256 = manifestHash;
+    f.write(name, artifact);
+  }
+  f.refreshProfileBindings();
+  const review = f.read("quote-review.json");
+  review.public_quote_policy = {
+    schema_version: 1,
+    mode: "paraphrase_only_no_source_quotations",
+    status: "approved",
+    reviewer: {identity: "Independent Reviewer", role: "independent human quotation reviewer"},
+    reviewed_at: "2026-08-03T14:00:00.000Z",
+    rationale: "The exact public notes contain no source quotation, inline attributed source wording, or unmarked long verbatim run; pending quotation authority is therefore unused.",
+    notes_inventory_sha256: review.audit.notes_inventory_sha256,
+    quote_count: 0,
+    inline_quoted_spans: 0,
+    unmarked_verbatim_runs: 0,
+  };
+  f.write("quote-review.json", review);
+  f.refreshHandoffFingerprint();
+  const result = run(f.book);
+  assert.equal(result.status, 0, result.stderr);
+});
+
 test("books without chapter indexes need no chapter-map evidence", () => {
   const f = fixture();
   rmSync(join(f.build, "chapters.json"));
