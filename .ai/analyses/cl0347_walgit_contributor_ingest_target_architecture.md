@@ -1,6 +1,6 @@
 # Contributor book onboarding — target architecture
 
-**Status:** 2026-08-31 blocker-resolution amendment owner-approved; formal amended G1/G2 workflow synchronization pending
+**Status:** Amended G1 passed 2026-09-01; corrective implementation authorized
 **Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, and asset-proof amendments 2026-08-31
 **Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)

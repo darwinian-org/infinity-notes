@@ -8,7 +8,7 @@
 - **Companion architecture:** `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - **Companion task plan:** `.ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md`
 - **Evidence date:** 2026-08-31
-- **Status:** Owner approved for architecture/plan synchronization and TDD execution on 2026-08-31; destructive production actions retain their explicit action-time gates
+- **Status:** Amended G1/G2 passed 2026-09-01; TDD execution authorized; destructive production actions retain their explicit action-time gates
 
 ---
 

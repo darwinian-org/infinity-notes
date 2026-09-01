@@ -5,7 +5,7 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Execution in progress — 2026-08-31 blocker-resolution amendment owner-approved; formal amended G1/G2 workflow synchronization pending before corrective implementation
+**Status:** Execution in progress — amended G1/G2 passed 2026-09-01; corrective implementation authorized at Task 5.1a
 **Created:** 2026-08-30
 **Updated:** 2026-08-31 after production proof and blocker-resolution investigation selected trusted edge-hop forwarding, explicit recovery cohorts, and `why-we-sleep` as the asset proof
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
