@@ -4,7 +4,7 @@
 
 **Issue:** I348
 **Date:** 2026-08-30
-**Status:** In Review
+**Status:** Amended GATE 1 review candidate; Little-Prince-first execution approved by Owner 2026-09-01
 **Decision:** Acquire one exact English-language EPUB candidate for each of
 *The Doom Loop* and *The Little Prince* through a candidate-pinned PLibrary
 flow, retain every source-derived artifact privately, author paraphrase-first
@@ -65,6 +65,35 @@ The production sequence is serialized. The first book must close as
 production release lock. The private authoring phases may overlap only if a
 later approved execution plan explicitly authorizes safe disjoint work; this
 architecture does not depend on parallel execution.
+
+### 2026-09-01 execution amendment
+
+The Owner explicitly prioritized publication of `the-little-prince`. It is now
+the first production release; `the-doom-loop` remains truthfully at `mapped`
+and resumes only after the Little Prince release lock closes. This changes
+release order, not release isolation, source identity, quality gates, or the
+two-book I348 target end state.
+
+The exact Little Prince candidate is the already finalized Mammoth 1991 EPUB at
+SHA-256 `09e763cf6b2798df454f2f9ab9aa4b971147368403a97f39a70fb2725dba72c7`.
+The canonical workspace and presentation ID remain
+`examples/the-little-prince` / `the-little-prince`; no second intake or
+workspace may be created.
+
+JGB is the distinct human reviewer and controls GitHub account `aalps-dev`.
+GitHub may authenticate an optional tracked-code PR review, but it is not the
+editorial acceptance boundary because the source, mapping dossier, decoder
+scores, and approval records are private and ignored. A tested owner-side
+review workflow prepares an immutable request, validates a JGB-authored
+decision against the current hashes, and applies only the mechanical approval
+projection. Neither the Owner nor an agent may operate `aalps-dev` to simulate
+JGB's judgment.
+
+Walgit is now the only sanctioned normal write lane. After private authoring
+and audit pass, the Owner stages the complete public packet, fast-forwards the
+existing `books/the-little-prince` repository, and binds its exact main SHA and
+packet digest into the remote-aware release lock. The Worker continues to read
+only the `infinity-notes/` R2 content plane; it never reads Git objects.
 
 ## 1. SCQA and decision
 
@@ -245,11 +274,12 @@ flowchart TD
     F -- "No" --> X
     F -- "Yes" --> G["Private PLibrary normalization and extraction review"]
     G --> H["Finalize immutable source fingerprint"]
-    H --> I["Pass 1 whole-book map and gap acceptance"]
+    H --> I["Pass 1 map and JGB hash-bound gap acceptance"]
     I --> J["Pass 2 canonical decoder records"]
     J --> K["Deterministic render, audit, and semantic acceptance"]
     K --> L["Private curation readiness"]
-    L --> M["Remote-aware immutable release plan"]
+    L --> W["Owner stages exact public packet through Walgit"]
+    W --> M["Remote-aware immutable release plan bound to Walgit provenance"]
     M --> N["Single-book apply, parity, Pages, and live verification"]
     N --> O{"Release closure valid?"}
     O -- "No" --> P["Repair in scope or restore and verify rollback"]
@@ -362,6 +392,15 @@ The two books require different source-responsive shapes:
 These are planning hypotheses, not approved source claims. The finalized
 source and two-pass mapping own the actual graph.
 
+The independent review is a two-stage human boundary. Before authoring, JGB
+reviews the complete frozen mapping dossier and records unit coverage, claim
+distinctness, graph, short-book exception, and visual-treatment findings. After
+deterministic rendering, JGB reads every concept and thread decoder, records
+the required 0/1/2 dimensions against exact note hashes, and separately checks
+Welcome/About, paraphrase fidelity, privacy, and visual substitutes. Any score
+below 2 or unresolved material finding returns only the affected artifacts and
+their direct dependencies for repair.
+
 ### 5.5 Paraphrase-first public rendering
 
 Public concepts and threads use original editorial prose plus concise source-
@@ -395,13 +434,14 @@ Production promotion occurs separately per book:
 1. promote only the current book's reviewed curation and exact catalog ID;
 2. run focused and full frontend tests plus the production build;
 3. pass the canonical release ledger gate;
-4. prepare and review a remote-aware immutable release plan;
-5. acquire the one-book release lock and apply into a new inactive layer;
-6. prove exact target parity and activate the layer;
-7. deploy the matching reviewed Pages build;
-8. verify health, catalog, shelf, search, Welcome, representative deep notes,
+4. stage and verify the exact owner-authorized packet at one Walgit main SHA;
+5. prepare and review a remote-aware immutable release plan bound to that SHA;
+6. acquire the one-book release lock and apply into a new inactive layer;
+7. prove exact target parity and activate the layer;
+8. deploy the matching reviewed Pages build;
+9. verify health, catalog, shelf, search, Welcome, representative deep notes,
    graph, visuals, mobile, and a real book-specific chat response; and
-9. close the lock only as `live-verified` or after a complete verified rollback.
+10. close the lock only as `live-verified` or after a complete verified rollback.
 
 The second book remains in private curation readiness until the first release
 lock is closed.
@@ -535,9 +575,8 @@ I348 is complete only when all of the following are true:
 
 ## 11. Approved next step
 
-Create `.ai/tasks/cl0348_two_book_epub_bookops_task_plan.md` as the GATE 2
-artifact. It must inspect the current PLibrary and Infinity Notes CLIs and tests,
-name exact files and commands, preserve source authorization pauses, define
-per-book phase and release checkpoints, and use the repository's current test
-map. Implementation must not download either source until the selected
-candidate's authorization record and pre-extraction manifest are complete.
+Amend `.ai/tasks/cl0348_two_book_epub_bookops_task_plan.md` as the GATE 2
+artifact, prepare the exact private JGB gap-review request, and implement the
+review projection through RED/GREEN tests. Owner implementation may remain
+stacked while G1/G2 await JGB, but canonical decoder authoring cannot cross the
+independent gap boundary until JGB personally approves the current hashes.

@@ -25,11 +25,65 @@ BeautifulSoup, pytest), Node.js ESM, JSZip, JSON/Markdown BookOps ledgers,
 
 **Issue:** I348
 **Issue page:**
-`https://app.notion.com/p/3cdf1fbef8c281ccbdde0ef95ac91a079`
+`https://app.notion.com/p/I348-Two-book-EPUB-BookOps-The-Doom-Loop-and-The-Little-Prince-3cdf1fbef8c281ccbde0ef95ac91a079`
 **Architecture:**
 `.ai/analyses/cl0348_two_book_epub_bookops_target_architecture.md`
-**Status:** Planning; G1 is in review
-**Production order:** `the-doom-loop`, then `the-little-prince`
+**Status:** Building behind amended G1/G2 review; Little-Prince-first execution approved by Owner 2026-09-01
+**Production order:** `the-little-prince`, then `the-doom-loop`
+
+## 2026-09-01 authoritative execution amendment
+
+This section supersedes earlier sequencing, candidate-path, review-delivery,
+and direct-publication assumptions without weakening any quality or release
+gate.
+
+1. Publish `the-little-prince` first. Keep `the-doom-loop` at its truthful
+   `mapped` milestone until the Little Prince release closes `live-verified` or
+   `rollback-verified`.
+2. Reuse the finalized Mammoth 1991 Little Prince intake and canonical
+   workspace. The exact candidate SHA-256 is
+   `09e763cf6b2798df454f2f9ab9aa4b971147368403a97f39a70fb2725dba72c7`;
+   do not reread, replace, move, or duplicate the EPUB merely to match the old
+   planned filename.
+3. JGB is the distinct human reviewer and controls GitHub account
+   `aalps-dev`. The review substance is private and local. An optional GitHub
+   PR approval covers only tracked code/curation; it never substitutes for
+   source-grounded gap or decoder review.
+4. Add a tested `scripts/booklib/independent-review.mjs` workflow with
+   `prepare`, `validate`, and `apply` boundaries. `prepare` writes an immutable
+   current-hash request; JGB authors a separate closed-schema decision;
+   `validate` rejects identity, hash, coverage, finding, time, or decision
+   defects; and `apply` projects an approved decision without letting the
+   reviewer edit canonical ledgers directly.
+5. Keep quotation, source-visual, and derived-diagram publication pending.
+   Public output is original paraphrase plus source-unit references and
+   source-faithful textual substitutes for every argument-essential
+   illustration. Any verbatim Katherine Woods translation or source image is
+   a blocking defect.
+6. After audit and curation pass, stage the complete owner packet by
+   fast-forwarding the existing Walgit repository
+   `books/the-little-prince`. The remote-aware release plan and lock bind the
+   resulting full main SHA and canonical packet digest. Direct local-workspace
+   publication is retired.
+7. Work remains in the primary checkout on local branch
+   `codex/i348-little-prince-publication`. Do not create a separate worktree,
+   push the local Walgit overlay upstream, stage unrelated user files, or
+   delete any source, book, asset, Walgit repository, R2 object, release layer,
+   or private workspace.
+
+### Current evidence and remaining sequence
+
+- Finalized source: complete; 30 units, 27 substantive, corpus SHA-256
+  `fb9dd2686cdd2e071f886b89f2339869855b5432df1b1f20a262f05ff4df82ef`.
+- Pass 1: complete candidate dossier; 26 accepted claim candidates and 33
+  concepts; milestone remains `mapped` because all 30 unit reviews and all
+  independent claim/profile approvals are pending.
+- Public artifacts: no notes, curation, R2 release, Worker catalog entry, or
+  Pages activation exists.
+- Order: review workflow → JGB gap decision → apply/validate → canonical
+  sections → deterministic render → JGB decoder decision → release audit →
+  curation TDD → Walgit staging → remote plan/lock → immutable apply/parity →
+  activation → Pages → live matrix → closure.
 
 ## 1. Governing constraints
 
@@ -80,9 +134,9 @@ BeautifulSoup, pytest), Node.js ESM, JSZip, JSON/Markdown BookOps ledgers,
 | Book root | `examples/the-doom-loop` | `examples/the-little-prince` |
 | Requested author | `Eswar S. Prasad` | `Antoine de Saint-Exupéry` |
 | Requested language | `en` | `en` |
-| Resolution record | `examples/the-doom-loop/book-build/plibrary-resolution.json` | `examples/the-little-prince/book-build/plibrary-resolution.json` |
-| Planned EPUB path | `/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/prasad-the-doom-loop.epub` | `/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/saint-exupery-the-little-prince.epub` |
-| PLibrary normalized root | `/Users/pureicis/dev/plibrary/books/prasad-the-doom-loop/content` | `/Users/pureicis/dev/plibrary/books/saint-exupery-the-little-prince/content` |
+| Resolution record | `examples/the-doom-loop/book-build/plibrary-resolution.json` | `examples/the-little-prince/book-build/plibrary-resolution-mammoth-1991.json` |
+| Planned EPUB path | `/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/prasad-the-doom-loop.epub` | `/Users/pureicis/Library/Mobile Documents/com~apple~CloudDocs/epub_books/saint-exupery-the-little-prince-mammoth-1991.epub` |
+| PLibrary normalized root | `/Users/pureicis/dev/plibrary/books/prasad-the-doom-loop/content` | `/Users/pureicis/dev/plibrary/books/saint-exupery-the-little-prince/content/chapters` |
 | Canonical normalized root | `examples/the-doom-loop/book-build/source-normalized` | `examples/the-little-prince/book-build/source-normalized` |
 | Canonical private source | `examples/the-doom-loop/book-build/source-private` | `examples/the-little-prince/book-build/source-private` |
 
@@ -756,6 +810,90 @@ node scripts/booklib/derive-milestone.mjs examples/the-little-prince --json
 
 Expected: exact mapping/gap/graph boundary supported by real review evidence.
 
+### Task 7A: Build and execute the JGB gap-review boundary
+
+**Files:**
+
+- Create: `scripts/booklib/independent-review.mjs`
+- Create: `scripts/booklib/independent-review.test.mjs`
+- Private/ignored create:
+  `examples/the-little-prince/book-build/reviews/jgb-gap-review-request.json`
+- JGB-authored private/ignored input:
+  `examples/the-little-prince/book-build/reviews/jgb-gap-review-decision.json`
+- Private/ignored create after approval:
+  `examples/the-little-prince/book-build/reviews/jgb-gap-review-application.json`
+
+#### Step 1: RED — closed request and decision schemas
+
+Write one behavior test at a time proving that `prepare` emits the exact current
+artifact hashes and complete unit/claim/concept/thread/visual identities, and
+that `validate` rejects unknown fields, wrong book/stage/reviewer/account,
+same-person identity, missing review items, stale hashes, future timestamps,
+empty rationales, unrecognized contract IDs, and `approved` decisions with an
+open material finding.
+
+Run:
+
+```bash
+node --test scripts/booklib/independent-review.test.mjs
+```
+
+Expected RED: the requested behavior is absent, not a fixture or syntax error.
+
+#### Step 2: GREEN — prepare and validate without canonical mutation
+
+Implement only deterministic request preparation and decision validation.
+Reviewer identity is the real human `JGB`; `aalps-dev` is an authentication
+account, not a substitute identity. The request contains hashes and private
+relative paths but no source text, EPUB bytes, provider URLs, secrets, or
+public review record.
+
+#### Step 3: RED/GREEN — exact approval projection
+
+Add tests proving `apply` refuses before a genuine approved decision, performs
+no partial write on failure, changes only the allowed review/approval fields,
+records before/after hashes and mutation paths, and is idempotent on exact
+reapply. It must never reuse the campaign scripts that hard-code Remy as the
+independent reviewer.
+
+#### Step 4: Prepare the exact JGB request
+
+```bash
+node scripts/booklib/independent-review.mjs prepare \
+  --book examples/the-little-prince \
+  --stage gap \
+  --reviewer-name JGB \
+  --reviewer-account aalps-dev \
+  --output examples/the-little-prince/book-build/reviews/jgb-gap-review-request.json
+```
+
+Expected: a mode-0600 request bound to the current dossier. Re-running against
+unchanged inputs is byte-identical.
+
+#### Step 5: JGB personally reviews and authors the decision
+
+JGB reads the private source and every mapping artifact named by the request,
+then writes the separate decision file. A GitHub PR click, Git author name, AI
+review, Owner instruction, or operating the `aalps-dev` account on JGB's behalf
+is not this step.
+
+#### Step 6: Validate and apply only an approved decision
+
+```bash
+node scripts/booklib/independent-review.mjs validate \
+  --request examples/the-little-prince/book-build/reviews/jgb-gap-review-request.json \
+  --decision examples/the-little-prince/book-build/reviews/jgb-gap-review-decision.json
+
+node scripts/booklib/independent-review.mjs apply \
+  --request examples/the-little-prince/book-build/reviews/jgb-gap-review-request.json \
+  --decision examples/the-little-prince/book-build/reviews/jgb-gap-review-decision.json
+```
+
+Expected: `changes_requested` stops without canonical writes. `approved` with
+no open material finding applies the exact review projection, records a
+mode-0600 application receipt, and makes normal ledger validation advance to
+the next truthful gate.
+
 ### Task 8: Author, render, and audit The Little Prince
 
 **Files:** Same canonical section, config, review, manifest, validation, notes,
@@ -798,7 +936,7 @@ node scripts/booklib/validate-ledgers.mjs --book examples/the-little-prince --re
 node scripts/booklib/derive-milestone.mjs --release examples/the-little-prince --json
 ```
 
-### Task 9: Back up and prepare curation for both books
+### Task 9: Back up both workspaces and prepare Little Prince curation
 
 **Files:**
 
@@ -820,17 +958,21 @@ Expected: both workspaces have recoverable `book-build` backups with retained
 hash evidence. If the configured backup bucket is unavailable, stop before any
 worktree cleanup or release and establish a safe private backup explicitly.
 
-#### Step 2: Author curation-readiness records
+#### Step 2: Author the Little Prince curation-readiness record
 
-For each book, propose year, essence, synthesis, exactly one primary shelf,
-kindred candidates, and presentation grouping. Base proposals on the accepted
-graph, not external marketing copy.
+Propose year, essence, synthesis, exactly one primary shelf, kindred candidates,
+and any justified presentation grouping for `the-little-prince`. Base the
+proposal on the accepted graph, not external marketing copy. Leave Doom Loop
+curation pending.
 
 #### Step 3: Keep both IDs out of the live catalog
 
 Do not add either to `PUBLISHED_CATALOG_IDS` until its individual release task.
 
-### Task 10: Curate and release The Doom Loop
+### Task 10: Defer The Doom Loop until Little Prince closure
+
+**Execution status:** Deferred. The detailed steps below are retained for the
+later I348 continuation and must not run during the Little-Prince-first release.
 
 **Files:**
 
@@ -915,15 +1057,20 @@ Close `live-verified` only after all evidence passes. On failure, restore the
 recorded pointer and Pages deployment, verify rollback parity/live state, and
 close `rollback-verified` before Task 11.
 
-### Task 11: Curate and release The Little Prince
+The Doom Loop remains at `mapped`. Do not author, curate, stage, plan, lock, or
+release it while the Owner-selected Little Prince priority is active.
+
+### Task 11: Curate and release The Little Prince first
 
 **Files:** Same curation/test/release family for `the-little-prince`.
 
-**Gate:** Begin only after Task 10's remote release lock is closed.
+**Gate:** Begin only after JGB gap and decoder review, release-form ledger
+validation, full book audit, curation readiness, and confirmation that no other
+rolling release lock is open.
 
 #### Step 1: Write failing curation and homepage/search tests
 
-Assert the second new catalog ID, approved shelf, translation-aware metadata,
+Assert the one new catalog ID, approved shelf, translation-aware metadata,
 kindred validity, and exact total inventory.
 
 #### Step 2: Add and test only the reviewed Little Prince activation
@@ -931,7 +1078,7 @@ kindred validity, and exact total inventory.
 Run focused frontend tests, full frontend suite, production build, and
 `pnpm verify`.
 
-#### Step 3: Commit the second curation activation
+#### Step 3: Commit the Little Prince curation activation
 
 ```bash
 git commit -m "[curation] add The Little Prince to the published catalog"
@@ -943,15 +1090,15 @@ Use a new release ID, new inactive prefix, new remote-aware plan, new lock, new
 rollback snapshot, exact target parity, activation, matching Pages deployment,
 and Little-Prince-specific live matrix and chat.
 
-#### Step 5: Close the second lock
+#### Step 5: Close the Little Prince lock
 
 Use only `live-verified` or fully proven `rollback-verified`.
 
-### Task 12: Run final verification and close I348
+### Task 12: Run Little Prince final verification and record the I348 checkpoint
 
 **Files:**
 
-- Create: `.ai/tasks/cl0348_two_book_epub_bookops_completion.md`
+- Create/update: `.ai/tasks/cl0348_two_book_epub_bookops_completion.md`
 - Update: Notion I348 property/table/thread transaction
 - Update knowledge docs only if reusable platform behavior changed
 
@@ -965,11 +1112,12 @@ cd /Users/pureicis/dev/plibrary && uv run pytest -q
 cd /Users/pureicis/dev/infinity-notes && pnpm verify
 ```
 
-#### Step 2: Re-prove both books
+#### Step 2: Re-prove the Little Prince release and Doom Loop deferral
 
-Run release ledger, deterministic inventory, exact public parity, and live
-matrix checks from fresh requests. Confirm both release locks are closed with
-matching verified dispositions.
+Run the Little Prince release ledger, deterministic inventory, exact public
+parity, and live matrix checks from fresh requests. Confirm its release lock is
+closed with a matching verified disposition. Re-run the Doom Loop milestone and
+prove it remains `mapped`, uncatalogued, and outside every active release.
 
 #### Step 3: Audit Git and private boundaries
 
@@ -989,12 +1137,14 @@ Record exact commits, source/release milestones without private payloads,
 commands/results, public URLs, parity hashes, Pages deployment IDs, live matrix,
 incidents/rollbacks, residual risks, and backup evidence.
 
-#### Step 5: Submit G3 and close workflow only after review
+#### Step 5: Record the reviewed checkpoint without falsely closing I348
 
 Update Owner/Reviewer Status, Issue Status table, and newest-first Issue Thread
 atomically. Cross-person entries mention actual Owner and Reviewer users.
-Complete G3 review, merge/knowledge capture, and the final Notion state without
-using legacy Turn/Handoff semantics.
+Record the Little Prince release evidence and the remaining Doom Loop scope.
+I348 reaches final G3/merge/knowledge-captured closure only after the deferred
+Doom Loop release also closes; do not represent the first book as completion of
+the two-book issue.
 
 ## 5. Execution checkpoints
 
@@ -1013,13 +1163,13 @@ using legacy Turn/Handoff semantics.
 ## 6. Expected commit sequence
 
 1. `90231c5 [docs:bookops] define I348 two-book EPUB release architecture`
-2. `[docs:bookops] plan I348 two-book EPUB execution`
-3. `[bookops] pin authorized PLibrary acquisition candidates`
-4. `[curation] add The Doom Loop to the published catalog`
-5. `[docs:bookops] verify The Doom Loop production release`
-6. `[curation] add The Little Prince to the published catalog`
-7. `[docs:bookops] verify The Little Prince production release`
-8. `[docs:bookops] complete I348 two-book EPUB BookOps`
+2. `[docs:bookops] prioritize the I348 Little Prince release`
+3. `[booklib] bind independent book review to exact evidence`
+4. `[curation] add The Little Prince to the published catalog`
+5. `[docs:bookops] verify The Little Prince production release`
+6. `[curation] add The Doom Loop to the published catalog` (later)
+7. `[docs:bookops] verify The Doom Loop production release` (later)
+8. `[docs:bookops] complete I348 two-book EPUB BookOps` (after both books)
 
 Private ignored book authoring artifacts do not move through Git. Every tracked
 commit stages only its exact files after focused and required verification.
