@@ -7,7 +7,7 @@
 
 **Owner and reviewer:** Remy
 
-**Status:** Approved for execution
+**Status:** Executed; both gates closed and GATE 3 passed 2026-09-01
 
 **Execution root:** `/Users/pureicis/dev/infinity-notes` primary worktree
 
@@ -30,6 +30,26 @@ The completed state has:
 2. one explicit, hash-bound owner disposition for every physically incomplete
    live book, while the physical `workspace-incomplete` classification remains
    truthful.
+
+## Execution outcome
+
+The owner-supplied EPUB was byte-identical to the already finalized I348
+Mammoth 1991 source for `the-little-prince`. The ceremony therefore reused the
+canonical non-catalog slug instead of creating a duplicate workspace, selected
+the lowest unused principal `rem-01`, and delivered an eight-file, assetless
+proof packet without source-private bytes or approval artifacts. Production
+accepted the exact scoped Git pushes, denied the hostile-path matrix, recorded
+one idempotent `owner-evidence-missing` refusal, performed zero release calls,
+and rejected non-main and forced-backward pushes. The delivered credential was
+then revoked and its exact local secret copies removed; the Walgit repository
+and all content assets remain intact.
+
+The disposition gate closed against the exact 145-book inventory: 60 physical
+`workspace-incomplete` rows remain visible, all 60 have current-inventory-bound
+owner dispositions assigned to I351, `--show-undispositioned` returns zero, and
+`--show-unresolved` still returns the same 60 physical gaps. The completion
+artifact contains the exact hashes, deployment IDs, refusal identities, test
+counts, safety evidence, and follow-up ownership.
 
 ## Frozen constraints
 
@@ -82,10 +102,13 @@ one idempotent refusal in apply mode, and performs no source-bind, quote, ledger
 handoff, release, R2, Worker, or Pages effect. Cache state and contributor-
 asserted approvals cannot change this outcome.
 
-The contributor uses a new slug absent from both the live catalog and Walgit.
-Their packet is assetless and based on a small original work they control. It
-contains all required source and mapping metadata but no manuscript bytes,
-handoff, owner approval, approved human review, or secret.
+The contributor uses a canonical slug absent from both the live catalog and
+Walgit. Before creating any workspace, the owner reconciles a supplied source
+against existing private source manifests. A byte-identical existing source
+reuses its canonical workspace and slug; only a genuinely new source may create
+a new workspace. The proof packet is assetless and contains the required public
+metadata and mappings but no manuscript bytes, handoff, owner approval,
+approved human review, or secret.
 
 The owner privately records the actual identity, bare principal, slug, consent,
 delivery channel, reviewed commit, current deployment IDs, policy digest,

@@ -1,6 +1,6 @@
 # Contributor book onboarding — target architecture
 
-**Status:** Completion-disposition amendment approved 2026-09-01; implementation authorized
+**Status:** Implemented; GATE 3 passed 2026-09-01; local branch retained for integration
 **Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, asset-proof, transport, reviewer-exception, and completion-disposition amendments 2026-08-31 through 2026-09-01
 **Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
@@ -8,6 +8,15 @@
 **Does not implement:** no product code, no publish job, no walgit policy, no Worker changes
 
 This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. The 2026-08-31 blocker-resolution amendment replaces duplicated contributor credentials with Walgit's reviewed trusted-forwarder contract, classifies the unresolved catalog into explicit remediation cohorts, and selects `why-we-sleep` as the evidence-minimizing asset proof. The first 2026-09-01 amendment replaces the causally implicated nginx receive-pack boundary with a bounded application edge and permits one explicit, hash-bound reviewer-separation exception for `why-we-sleep`, where Remy is both owner and reviewer. The completion-disposition amendment preserves physical workspace truth while allowing an explicitly approved `legacy-frozen-live` disposition to prohibit future writes without deleting current R2 output. It also makes the first real contributor stop deterministically at `owner-evidence-missing`. The amendments do not invent a second ingest path, a GitHub markdown PR flow, a reviewer alias, a writable legacy exception, or a Worker that reads walgit objects.
+
+Implementation evidence is recorded in
+`.ai/tasks/cl0347_walgit_contributor_ingest_completion.md`. The completed
+production proof matched this architecture: `rem-01` pushed only
+`books/the-little-prince`, the owner job stopped at the named refusal with zero
+release effects, the credential was revoked, and all 60 physically incomplete
+live books retained their physical classification while receiving an explicit
+current-inventory-bound freeze/recovery disposition. No target-architecture
+change was required after the proof.
 
 ---
 

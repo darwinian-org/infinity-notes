@@ -3,7 +3,7 @@
 
 # I347 Walgit contributor ingest completion
 
-**Status:** GATE 3 review candidate
+**Status:** Implementation complete; GATE 3 passed; local branch retained for integration
 
 **Date:** 2026-09-01
 
@@ -166,10 +166,33 @@ uv run --with pytest python -m pytest
 git diff --check                                               PASS
 ```
 
-The repository has no checked-in GitHub Actions workflow. No remote PR or push
-was created because the approved execution remains local-only; the canonical
-local verification command and retained production evidence are the CI
-substitute for this branch.
+`.github/workflows/bookops.yml` contains the blocking Node 20 Linux and macOS
+command map, including direct `pnpm walgit-publish:test`, BookOps,
+release-ops, Worker, root verification, and `git diff --check` coverage. No
+remote run, PR, or push was created because the approved execution remains
+local-only. The fresh local command results and retained production evidence
+are therefore the branch's executed verification record; this document does
+not imply that hosted CI ran.
+
+## GATE 3 workflow evidence
+
+I347 (`3ccf1fbe-f8c2-811c-bedc-dcdb9060fa4b`) passed GATE 3 on
+2026-09-01 through three separate workflow-v0.4 transitions:
+
+1. `🔍 Review requested` moved Reviewer Status to `G3 Review`.
+2. `✅ Passed` moved Reviewer Status to `G3 Passed` and Owner Status to
+   transient `Received`.
+3. `📥 Review received` acknowledged `Received` into Owner Status `In Review`.
+
+Each transition updated the Issue Tracker property, G3 Issue Status table row,
+and newest-first Issue Thread. The cross-role headers use Remy K's actual
+Notion user mention on both sides because Remy is truthfully both Owner and
+Reviewer. The final recorded state is `Owner Status = In Review` and
+`Reviewer Status = G3 Passed`.
+
+Per the owner's prior integration choice, the completed branch remains local in
+the primary worktree. No upstream push, PR, merge, branch deletion, or worktree
+cleanup was performed.
 
 ## Safety and preservation
 

@@ -5,7 +5,7 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Completion-disposition amendment approved 2026-09-01; G3 and direct-lane retirement withheld for the real-contributor proof and zero-undispositioned catalog proof
+**Status:** Implementation complete; GATE 3 passed 2026-09-01; local branch retained for integration without upstream push
 **Created:** 2026-08-30
 **Updated:** 2026-09-01 after production proof and completion-gate investigation selected deterministic contributor refusal plus explicit legacy-freeze dispositions
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
@@ -165,6 +165,7 @@ These observations were produced by the implemented lane against the configured 
 43. Exact owner processing of Walgit SHA `912048b3599ab270d305641bf6ae3ff273a4f12e` stopped deterministically at `owner-evidence-missing` before source binding. First apply recorded event `cac6b5be609d47524e47f2358e33e292ee94918c9aaaf433054f3b4aea70ea87` and blocker `blk-walgit-the-little-prince-owner-evidence-missing-cac6b5be609d4752`; exact second apply returned `existing`. There is one refusal event, one active refusal blocker, zero release calls, zero release journals, zero retained publish jobs, and no source or asset publication.
 44. Default post-proof revocation replaced both contributor slots at edge deployment `986c5498-38bd-4b02-8b62-85361d542eac` without redeploying Walgit. Retired active/next are 401; undelivered replacements are 200 only on the exact slug; owner is 200; prior containment remains 401; direct host remains 404; credential-log matches are zero. Four exact revoked/replacement local secret files and their two validated temporary directories were removed after proof. The 88-repository census contains exactly one `books/the-little-prince`; no repository, source, book, asset, R2 object, volume, or release layer was deleted.
 45. Generated Issue Tracker identity I352 (`3cef1fbe-f8c2-81c4-83b0-e72417ee1b47`) now owns production persistence, migration, replay, compatibility, rollback, observability, and testing for the six-record immutable release chain. Its page has the required motivation, objectives, target state, success criteria, Issue Status table, and newest-first thread. I347 continues using the already proven provenance-bound release adapter rather than silently debuting a second persistence model.
+46. GATE 3 passed through three distinct workflow-v0.4 transactions on 2026-09-01: Remy requested review as Owner, passed it as Reviewer, and acknowledged `Received` into `In Review` as Owner. The branch remains local in the primary worktree by prior owner instruction; no PR, upstream push, merge, branch deletion, or worktree cleanup was performed.
 
 **Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
 
@@ -204,7 +205,7 @@ The completed state is one provenance-bound publication lane with explicit human
 - [x] Every physically incomplete live ID has one current-inventory-bound owner disposition; `--show-undispositioned` returns zero without suppressing `--show-unresolved` physical evidence.
 - [x] One asset-bearing live book completes a provenance-bound replacement with exact asset bytes, MIME, rights, responsive/browser evidence, and closure.
 - [x] Only after both production proofs, containment, contributor proof, zero undispositioned inventory, and deployed provenance enforcement do the canonical publication skill/runbook retire direct publication. `legacy-frozen-live` books receive no writable manual exception.
-- [ ] `pnpm verify`, all focused tiers, projection checks, live checks, CI, `git diff --check`, and GATE 3 review pass with evidence in the completion artifact and PR.
+- [x] `pnpm verify`, all focused tiers, projection checks, live checks, and `git diff --check` pass; `.github/workflows/bookops.yml` contains the blocking Node 20 CI command map. GATE 3 passed with evidence in the completion artifact and Issue Tracker. A remote CI run and PR were intentionally not created because the approved execution is local-only with no upstream push.
 - [x] A separate tracked follow-up issue owns production wiring of the six-record immutable release chain.
 
 ---
@@ -231,12 +232,13 @@ The completed state is one provenance-bound publication lane with explicit human
 
 ### Decision C — catalog migration
 
-- **Situation:** The live catalog has 131 IDs, but the local filesystem cannot supply a canonical publishable packet and source cache for every ID.
+- **Situation:** The completion inventory has 145 live IDs; 60 are physically `workspace-incomplete`, and the local filesystem cannot supply a canonical publishable packet and current source proof for them.
 - **Complication:** The former "one eager bulk session" silently assumed inputs that do not exist.
 - **Question:** How can the write lane migrate without inventing provenance or silently skipping books?
-- **Answer 1 — inventory-first staged waves with a zero-unresolved cutover gate (selected):** Classify every live ID, stage only exact canonical workspaces in restartable waves, resolve missing-source dispositions explicitly, and forbid manual-path retirement until the inventory has zero unresolved IDs. *Pros:* truthful, resumable, no fabricated packets. *Cons:* cutover may wait for source recovery.
+- **Answer 1 — require zero physical gaps:** Classify every live ID, stage only exact canonical workspaces in restartable waves, and forbid manual-path retirement until every `workspace-incomplete` row is repaired. *Pros:* strongest literal recovery target. *Cons:* ties the infrastructure cutover indefinitely to missing external source inputs.
 - **Answer 2 — synthesize legacy snapshot packets from live output:** *Pros:* immediate walgit anchor. *Cons:* creates a second packet kind without authoring ledgers or source identity and cannot support a future release.
-- **Decision:** Use Answer 1. A missing source blocks cutover; it is never converted into a fake success.
+- **Answer 3 — preserve physical truth and require zero undispositioned IDs (selected amendment):** Keep every physical gap visible, bind each one to an explicit current-inventory owner disposition, freeze its current live bytes against future writes, and assign recovery/current-contract re-intake to I351. *Pros:* closes the manual write bypass without fabricating provenance or deleting readable output. *Cons:* source recovery remains a visible follow-up and frozen books cannot change until re-intake succeeds.
+- **Decision:** Use amended Answer 3. A missing source never becomes a fake packet or a physical success; it becomes an explicit `source-recovery-required` / `legacy-frozen-live` owner decision bound to the exact inventory.
 
 ### Decision D — owner evidence boundary
 
@@ -2190,15 +2192,24 @@ Expected: every command exits 0; no unexpected generated or private files are tr
 
 **Step 2: Re-run live, containment, and migration reconciliations.**
 
-Expected: dry-run refusal remains idempotent; text and asset releases are live-verified; old contributor test tokens are revoked; direct walgit bypass is unavailable; catalog/source inventory has zero unresolved IDs; every staged repo SHA resolves.
+Expected: dry-run refusal remains idempotent; text and asset releases are live-verified; old contributor test tokens are revoked; direct walgit bypass is unavailable; the catalog/source inventory has zero **undispositioned** IDs while every physical unresolved ID remains visible; every staged repo SHA resolves.
 
 **Step 3: Write the completion artifact.**
 
-Include exact commands, outputs/counts, CI runs, release IDs, walgit SHAs, packet digests, Worker closure evidence, Pages deployments, live verification hashes, containment results, catalog reconciliation, residual risks, rollback state, and the immutable-chain follow-up issue.
+Include exact commands, outputs/counts, CI workflow coverage and any remote-run
+status, release IDs, walgit SHAs, packet digests, Worker closure evidence, Pages
+deployments, live verification hashes, containment results, catalog
+reconciliation, residual risks, rollback state, and the immutable-chain
+follow-up issue. When execution is explicitly local-only, record that no remote
+CI run was created rather than fabricating or implying one.
 
 **Step 4: Submit GATE 3 review.**
 
-The PR description includes the mandatory `Testing & CI evidence` section. The issue transaction uses real Owner → Reviewer Notion mentions. Do not merge or claim completion before G3 passes.
+For an upstream PR, its description includes the mandatory `Testing & CI
+evidence` section. For the approved local-only execution, the completion
+artifact carries that same evidence and explicitly records the absence of a
+remote PR/CI run. The issue transactions use real Owner → Reviewer Notion
+mentions. Do not merge or claim completion before G3 passes.
 
 ---
 
@@ -2322,6 +2333,10 @@ CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on 
 
 ## Execution handoff
 
-This synchronized architecture and plan passed GATE 1 and GATE 2, and the primary checkout baseline is green. Execute from `/Users/pureicis/dev/infinity-notes` on `codex/i347-walgit-contributor-ingest` with the plan-execution workflow, in reviewed batches, stopping at every production approval checkpoint. Do not create or redirect execution to a separate I347 worktree.
+This synchronized architecture and plan passed GATE 1, GATE 2, and GATE 3.
+Execution completed from `/Users/pureicis/dev/infinity-notes` on
+`codex/i347-walgit-contributor-ingest` in the primary worktree. The branch is
+retained locally for integration; do not create or redirect it to a separate
+I347 worktree, push it upstream, or delete it without a new owner decision.
 
 Execution may not bypass Gate 0 or convert an unresolved production/source decision into an assumption. Unrelated user-owned untracked files in the primary checkout must remain untouched and must not be staged into I347 commits.
