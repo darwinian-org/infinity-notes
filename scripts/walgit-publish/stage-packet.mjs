@@ -395,18 +395,20 @@ function rebindStagedHashes(stage, sourceManifest, imageManifest) {
   const handoffPath = join(stage, "book-build", "handoff.json");
   if (!existsSync(handoffPath)) throw new Error("operator staging requires book-build/handoff.json");
   const handoff = readJson(handoffPath, "book-build/handoff.json");
-  const fingerprint = createHash("sha256");
   const handoffPaths = HANDOFF_BOUND_FILES
     .map((file) => `book-build/${file}`)
     .filter((file) => existsSync(join(stage, file)))
     .sort((left, right) => left < right ? -1 : left > right ? 1 : 0);
-  for (const file of handoffPaths) {
-    fingerprint.update(file);
-    fingerprint.update("\0");
-    fingerprint.update(sha256(readFileSync(join(stage, file))));
-    fingerprint.update("\0");
-  }
-  handoff.artifact_fingerprint = fingerprint.digest("hex");
+  const handoffFiles = handoffPaths.map((file) => {
+    const bytes = readFileSync(join(stage, file));
+    return {
+      path: file,
+      type: "file",
+      bytes: bytes.byteLength,
+      sha256: sha256(bytes),
+    };
+  });
+  handoff.artifact_fingerprint = sha256(canonicalJson(handoffFiles));
   writeJson(handoffPath, handoff);
   void imageManifest;
 }

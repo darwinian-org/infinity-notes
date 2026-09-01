@@ -323,9 +323,11 @@ test("a staged packet, rebound source, and regenerated quote audit preserve the 
     persistAuditOutcome({bookDir: f.out, release: true, report: audit});
     writeFileSync(manifestPath, packetManifestBytes);
     assert.equal(deriveMilestone({book: f.out, release: true}).milestone, sourceMilestone);
+    const releaseErrors = validateLedgers({book: f.out, release: true}).errors;
     assert.equal(
-      validateLedgers({book: f.out, release: true}).errors.some((error) => /handoff.*fingerprint.*stale/i.test(error)),
+      releaseErrors.some((error) => /handoff.*fingerprint.*stale/i.test(error)),
       false,
+      releaseErrors.join("\n"),
     );
   } finally {
     rmSync(f.root, {recursive: true, force: true});
