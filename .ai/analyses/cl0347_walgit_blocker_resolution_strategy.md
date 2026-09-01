@@ -8,7 +8,7 @@
 - **Companion architecture:** `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - **Companion task plan:** `.ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md`
 - **Evidence date:** 2026-08-31 through 2026-09-01
-- **Status:** Transport/reviewer amendment owner-approved 2026-09-01; amended G1/G2 record pending; no content-destructive action is authorized
+- **Status:** Transport/reviewer amendment G1/G2 passed 2026-09-01; TDD implementation authorized; no content-destructive action is authorized
 
 ---
 

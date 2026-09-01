@@ -1,6 +1,6 @@
 # Contributor book onboarding — target architecture
 
-**Status:** Transport/reviewer amendment owner-approved 2026-09-01; amended G1/G2 record pending
+**Status:** Transport/reviewer amendment G1/G2 passed 2026-09-01; implementation authorized
 **Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, asset-proof, transport, and reviewer-exception amendments 2026-08-31 through 2026-09-01
 **Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
