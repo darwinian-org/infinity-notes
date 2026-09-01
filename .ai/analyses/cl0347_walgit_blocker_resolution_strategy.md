@@ -8,7 +8,32 @@
 - **Companion architecture:** `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - **Companion task plan:** `.ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md`
 - **Evidence date:** 2026-08-31 through 2026-09-01
-- **Status:** Transport/reviewer amendment G1/G2 passed 2026-09-01; TDD implementation authorized; no content-destructive action is authorized
+- **Status:** Historical blocker analysis with approved completion-gates amendment; no content-destructive action is authorized
+
+## 2026-09-01 completion-gates amendment
+
+The detailed blocker sections below preserve the evidence available when they
+were written. They are superseded for the two remaining gates by
+`.ai/tasks/cl0347_walgit_completion_gates_strategy.md`.
+
+Production containment and the asset-bearing proof subsequently completed.
+Applied inventory now contains 84 `canonical-ready`, 60
+`workspace-incomplete`, and one `already-staged` ID. Deeper read-only recovery
+inspection also falsified the statement that no unresolved source candidate
+path exists: all fourteen legacy source roots are present and match their
+manifest-listed per-file byte counts and hashes; raw candidate collections are
+also present for `great-mental-models`, `nexus`, and
+`poor-charlies-almanack`. The first two old manifests are not current-contract
+exact-corpus evidence, so they require truthful re-intake rather than exact
+recovery.
+
+The approved completion contract preserves physical workspace classes and
+adds orthogonal, hash-bound owner dispositions. Cutover requires zero
+undispositioned live IDs. A `legacy-frozen-live` row keeps current immutable R2
+bytes readable while denying every future write until re-intake; it is not a
+manual publication exception. The real-contributor proof stops
+deterministically at `owner-evidence-missing` after packet lint and before
+source binding or release effects.
 
 ---
 

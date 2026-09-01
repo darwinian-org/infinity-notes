@@ -5,9 +5,9 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Core implementation/deployment proofs complete 2026-09-01; G3 and manual-lane retirement withheld for the owner-deferred real-contributor proof and 60 truthful source-recovery dispositions
+**Status:** Completion-disposition amendment approved 2026-09-01; G3 and direct-lane retirement withheld for the real-contributor proof and zero-undispositioned catalog proof
 **Created:** 2026-08-30
-**Updated:** 2026-08-31 after production proof and blocker-resolution investigation selected trusted edge-hop forwarding, explicit recovery cohorts, and `why-we-sleep` as the asset proof
+**Updated:** 2026-09-01 after production proof and completion-gate investigation selected deterministic contributor refusal plus explicit legacy-freeze dispositions
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
 **Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance. Contributor Bearers exist only at a bounded application edge; it fully spools each at-most-100-MiB request before connecting upstream, then authenticates to Walgit as non-admin `edge-hop` and sets `X-Walgit-Principal`, which Walgit accepts only from that trusted forwarder. Different editorial and independent humans remain the book-quality default; a closed, per-book, eight-hash-bound exception truthfully represents Remy as both roles for the `why-we-sleep` rights/hash-only rebind. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
 **Tech Stack:** Node 20-compatible ESM (`node --test`; local Node 26 is supported), pnpm 10.16, system Git >= 2.46, existing BookOps/booklib oracles, Hono Worker release routes, walgit pinned to a reviewed upstream commit, a dependency-free Node application edge tested against fake and real Walgit upstreams in Docker, Railway, Cloudflare Workers/Pages.
@@ -18,6 +18,7 @@
 
 - `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - `.ai/analyses/cl0347_walgit_blocker_resolution_strategy.md`
+- `.ai/tasks/cl0347_walgit_completion_gates_strategy.md`
 - `.ai/knowledges/walgit_contributor_onboarding.md`
 - `.ai/tasks/plib_canon_authoring_campaign.md`
 - `scripts/booklib/derive-milestone.mjs`
@@ -147,6 +148,23 @@ These observations were produced by the implemented lane against the configured 
 26. Production containment is live. Walgit deployment `9e06b689-d692-4e8a-985f-1cb18052fe30` runs the trusted-hop config; production edge service `da7a9ccf-b402-4237-a62b-045fdb45381c` serves `https://walgit-edge-production.up.railway.app`. Active/next, clone/push, hostile paths, direct 401, spoof normalization, attribution, and log-redaction tests passed; `contain-test` main is `c3d092429d18cbfa1b7d38bc20121d57a58fd9bb`. Exact approval removed only direct domain `4669c60b-c849-4940-a0a4-2e61349c6288`; its former hostname is 404 and Walgit has no service domain. Edge deployment `efd50475-16d3-441a-8fd3-7804dd4b9a58` revoked both containment tokens: retired active/next are 401, undelivered replacements are bounded 200, and owner remains 200. Bucket, prefix, volume, repositories, and Infinity Notes assets were not deleted.
 27. Catalog wave execution exposed a distinct large receive-pack blocker after production containment. Commit `f6aa8d6` adds idempotent owner PUT repository creation and 101 Walgit-publish tests pass. The first repository was created but remains unborn; no migration journal exists. The exact 376,282-byte Git request uploads completely to nginx in 44 ms, but every nginx streaming/request-buffered/response-buffered variant leaves Walgit waiting for missing body bytes and Git fails near 60 seconds with curl 18. The identical 1,045,322-byte packet pushes directly to staging Walgit in 3.5 seconds, proving Walgit, R2, Git, packet bytes, and Railway's outer proxy are sound. Local-only edge commits `722a1b5` and `e6d423b` retain the failed hypotheses as evidence; no further nginx tuning is authorized without an architecture amendment. Production was restored to proven dynamic-DNS baseline commit `9a1f6d1` at deployment `8f9100c8-b61f-4171-a8aa-5f6c61090e7c`; edge health, owner, and replacement contributor checks are 200. The 84-book catalog wave remains unapplied.
 28. Remy approved two evidence-driven corrections: replace the causally implicated nginx boundary with an application edge that fully spools each bounded request before upstream connection, and add one per-book, eight-hash-bound `reviewer_separation_exception` for truthful Remy owner/reviewer overlap on the `why-we-sleep` rights-and-hash-only rebind. Separate reviewers remain the default, no alias is invented, no quality gate is waived, and the current nginx production deployment remains the rollback target until the new edge passes local, real-Walgit, and production matrices.
+29. The completion-gate investigation and approved strategy are recorded in `.ai/tasks/cl0347_walgit_completion_gates_strategy.md`. It preserves the five physical inventory classes and changes the cutover oracle from false zero-workspace-incomplete to zero undispositioned IDs. `legacy-frozen-live` keeps current immutable R2 output readable and sets a deny-until-recovery write policy; it is not a source claim or writable manual exception.
+30. Manifest hardening now rejects schema-2-looking records without current candidate byte fingerprints, validated extraction/normalized-source bindings, and finalized per-file fingerprints. The hardened remediation result is one local repair, zero exact-corpus recoveries, sixteen legacy re-intakes, forty-three full reconstructions, and zero silent defaults; remediation SHA-256 is `c052882745f87f529f8cb260de5abeee78e4effc95c154c62dcaca31f1438661`. `great-mental-models` and `nexus` are correctly reclassified from exact recovery to legacy re-intake.
+31. Generated Issue Tracker identity I351 (`3cef1fbe-f8c2-8158-814f-c6eb4c4299fb`) owns deferred source recovery, current intake, decoder realization, rights, human acceptance, and Walgit replacement. Its page records motivation, objectives, target state, success criteria, workflow table/thread, and the non-destructive recovery contract. No issue number was guessed.
+32. Audit of `the-infinity-machine` proved its lossless array-to-envelope conversion was already complete and retained by checkpoint `2814299a56ba185d15ff27f7e9c2388a06f9b9a28492bfc86b7d2b4fbc3ebd4f`. Release validation still has 236 decoder, accepted-claim/concept, rights, human-acceptance, and handoff findings. Its bytes were not changed and its legacy completion script was not run because doing so would synthesize semantic and approval evidence. It is frozen under I347 and handed to I351 as `repair-now`.
+33. The current applied physical inventory has 85 `already-staged`, 60 `workspace-incomplete`, and zero other classes across all 145 live IDs; inventory SHA-256 is `ead7de5410c2f3ca4db622530b205e3f73ba15d7d368309cf924b0b6dcaf01bd`. The 85 staged rows reflect the completed 84-book waves plus the one pre-existing staged catalog repository; the 60 physical gaps remain visible.
+34. A read-only production capture retained detailed catalog, preview, hydrated-note, and reader-visible asset observations for all 60 incomplete books: 5,182 notes, 56 advertised/referenced assets, and 21 exact 404/410 asset-absence observations. The mode-0600 evidence report is 1,009,147 bytes and has SHA-256 identity `9f8e6758a33b4e2ae9f5217bc3cc3de46b2e43f6fbd6e49bfc2ede6c3b6a4df2`. It binds I351 and the exact current inventory; it does not promote public output into source provenance.
+35. Remy's private disposition registry contains 60 sorted `legacy-frozen-live` rows: 59 `source-recovery-required`, one `repair-now`, and no candidate claimed current without new authorization. Registry SHA-256 is `6d75d96cd9f385ed738244f959ab7a1513da7a0ffc8f65daf970801baf301fcf`; exact reapply is `unchanged`, `--show-undispositioned` prints zero rows and exits 0, while `--show-unresolved` truthfully retains 60 rows and exits 2.
+36. Fresh containment evidence binds local-only Walgit commit `20474c8`, Walgit deployment `78d258db-a535-42bd-aeff-8473eba3a986`, edge deployment `0765060a-697f-4696-ae80-4109b91c4bae`, no Walgit public domain, ready volume state, and current edge/owner/active/next/revoked results 200/200/200/200/401 with zero credential matches in retained logs. The new sanitized evidence file is mode 0600; no service, volume, repository, R2 object, book, or asset was deleted.
+37. Contributor-mode owner authority is now deterministic: after exact fetch and packet lint, every contributor packet records `owner-evidence-missing` before source binding, independent of source-cache or downstream eligibility. The local proof checker rejects live/staged slugs, private source, assets, secrets, local paths, handoffs, and approved human evidence and emits only path-free packet identity. Walgit-publish passes 115 tests.
+38. Canonical publication guidance now permits only Walgit provenance or a separately approved hash-bound platform incident. Frozen books have no writable manual exception. Local immutable Card `@darwinian-org/infinity-notes@0.1.7` validates at integrity `sha256-4c2e1224119b8d1b478bb4c5bc08b02dab1cb860c6671855da60f2215a11e3f4`, is pinned/projected without consent-surface change, and projection checks plus the full `pnpm verify` gate pass.
+39. At that checkpoint, the only remaining completion input was external and deliberately unfilled: no actual contributor identity, non-catalog slug, consent, or approved out-of-band delivery channel had been supplied. No person, consent, secret delivery, or production contributor mutation was invented; GATE 3 remained withheld pending the ceremony recorded below.
+40. The owner then supplied and approved `rem-<NN>` plus the exact Mammoth 1991 *Little Prince* EPUB. Identity reconciliation proved that this is not a new intake: it is already the finalized, privately authorized `the-little-prince` source under I348, at `mapped` with corpus `fb9dd2686cdd2e071f886b89f2339869855b5432df1b1f20a262f05ff4df82ef`. The ceremony reused that canonical identity, chose the lowest unused principal `rem-01`, and created only an eight-file, assetless contributor proof packet. It did not duplicate or overwrite the I348 workspace, read or copy the EPUB again, or claim that the book is authored or release-ready.
+41. Edge-only contributor deployment `a51f786c-02aa-4fb6-a16b-28d33e9d079e` retained image `sha256:fe53922119ea0cba92098659985c0ecae4211e48234af19396de54c346837da3` and mapped `rem-01` to only `the-little-prince`. The owner created one new repository without deleting any existing repository. Policy SHA-256 `8575e42bc5a47cbcdd842afc99159c9a8efdd1335058746a03a1015b2ed3493f` passed validate/dry-run, installed with 204, and round-tripped semantically. Active/next own-slug discovery was 200; cross-slug, spoofed principal, policy, delete, encoded alias, and extra query were 403; unknown and prior containment credentials were 401; the former direct host remained 404.
+42. `rem-01` created Walgit main `91e06d60cb3080f38a395cd76a925e934df280f2`, then fast-forwarded it to `912048b3599ab270d305641bf6ae3ff273a4f12e`. Clone and exact-main verification passed. Non-main and forced backward pushes both exited 1 and left remote main unchanged. Independent owner fetch computed canonical packet SHA-256 `6be73601c5de309045adb6b353efba15e3275129782dd6898f3540c736c70c51`. That exposed a local proof-oracle defect: contributor preflight used locale collation while the canonical owner packet inventory uses raw lexical path order. Public/remote bytes did not drift. RED/GREEN now makes both preflight and the push helper recompute raw-lexical local bytes and reject a caller digest mismatch before token or network access.
+43. Exact owner processing of Walgit SHA `912048b3599ab270d305641bf6ae3ff273a4f12e` stopped deterministically at `owner-evidence-missing` before source binding. First apply recorded event `cac6b5be609d47524e47f2358e33e292ee94918c9aaaf433054f3b4aea70ea87` and blocker `blk-walgit-the-little-prince-owner-evidence-missing-cac6b5be609d4752`; exact second apply returned `existing`. There is one refusal event, one active refusal blocker, zero release calls, zero release journals, zero retained publish jobs, and no source or asset publication.
+44. Default post-proof revocation replaced both contributor slots at edge deployment `986c5498-38bd-4b02-8b62-85361d542eac` without redeploying Walgit. Retired active/next are 401; undelivered replacements are 200 only on the exact slug; owner is 200; prior containment remains 401; direct host remains 404; credential-log matches are zero. Four exact revoked/replacement local secret files and their two validated temporary directories were removed after proof. The 88-repository census contains exactly one `books/the-little-prince`; no repository, source, book, asset, R2 object, volume, or release layer was deleted.
+45. Generated Issue Tracker identity I352 (`3cef1fbe-f8c2-81c4-83b0-e72417ee1b47`) now owns production persistence, migration, replay, compatibility, rollback, observability, and testing for the six-record immutable release chain. Its page has the required motivation, objectives, target state, success criteria, Issue Status table, and newest-first thread. I347 continues using the already proven provenance-bound release adapter rather than silently debuting a second persistence model.
 
 **Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
 
@@ -180,14 +198,14 @@ The completed state is one provenance-bound publication lane with explicit human
 - [x] `onboard-dry-run` at `9c9f5b3430e90b0426e92e9a0ddf85cffd1f068a` produces one idempotent `gap-accepted` refusal and zero release calls; its denylist prevents publication even with forged eligible inputs.
 - [x] Every release lock contains exact `{kind:"walgit", slug, sha, packet_sha256}` provenance or explicit evidenced break-glass provenance; production Worker version `bee9345c-ddd6-46fd-9622-6145fb459dd0` enforces the contract and safely supersedes only a valid released legacy lock.
 - [x] `politics-as-a-vocation` completed exact text-only replacement `i347-politics-038544d5-r2` through the walgit lane, Pages deployment `1ecaf7fa-a22b-4480-bb07-bfecb4dee736`, automated plus desktop/mobile live verification, hash-bound closure event `063ace0ca6e48a52dc6205003eec2ed29ff13b406136db5643f4e62630c3d222`, and same-input `already-live-verified` rerun.
-- [ ] The edge passes the complete live hostile-path matrix; walgit has no bypassable public domain; only `me` is admin; the throwaway token is revoked and proven unusable.
-- [ ] One owner-selected real contributor receives only their token and URL, can push/clone only their slug, and receives a durable owner-evidence refusal rather than publication authority.
-- [ ] Every live catalog ID appears exactly once in the migration inventory; every staged wave is verified and journaled; unresolved IDs cannot be hidden or skipped.
-- [ ] The migration inventory reaches zero unresolved IDs, or the manual publication lane remains visibly active and issue completion is withheld.
-- [ ] One asset-bearing live book completes a provenance-bound replacement with exact asset bytes, MIME, rights, responsive/browser evidence, and closure.
-- [ ] Only after both production proofs, containment, contributor proof, zero unresolved inventory, and deployed provenance enforcement do the canonical publication skill/runbook retire direct publication.
+- [x] The edge passes the complete live hostile-path matrix; walgit has no bypassable public domain; only `me` is admin; the throwaway token is revoked and proven unusable.
+- [x] One owner-selected real contributor receives only their token and URL, can push/clone only their slug, and receives a durable owner-evidence refusal rather than publication authority.
+- [x] Every live catalog ID appears exactly once in the migration inventory; every stageable wave is verified and journaled; physical workspace gaps cannot be hidden or skipped.
+- [x] Every physically incomplete live ID has one current-inventory-bound owner disposition; `--show-undispositioned` returns zero without suppressing `--show-unresolved` physical evidence.
+- [x] One asset-bearing live book completes a provenance-bound replacement with exact asset bytes, MIME, rights, responsive/browser evidence, and closure.
+- [x] Only after both production proofs, containment, contributor proof, zero undispositioned inventory, and deployed provenance enforcement do the canonical publication skill/runbook retire direct publication. `legacy-frozen-live` books receive no writable manual exception.
 - [ ] `pnpm verify`, all focused tiers, projection checks, live checks, CI, `git diff --check`, and GATE 3 review pass with evidence in the completion artifact and PR.
-- [ ] A separate tracked follow-up issue owns production wiring of the six-record immutable release chain.
+- [x] A separate tracked follow-up issue owns production wiring of the six-record immutable release chain.
 
 ---
 
@@ -1701,28 +1719,52 @@ git commit -m "[docs:onboarding] document scoped walgit token operations"
 
 **Files:**
 
+- Modify: `scripts/walgit-publish/publish-from-walgit.mjs`
+- Modify: `scripts/walgit-publish/publish-from-walgit.test.mjs`
+- Create: `scripts/walgit-publish/contributor-proof.mjs`
+- Create: `scripts/walgit-publish/contributor-proof.test.mjs`
 - External: Railway secret/config and exact edge ACL entry
 - Runtime only: contributor packet repo and BookOps refusal evidence
 
-**Step 1: Obtain owner input.**
+**Step 1: Write RED for deterministic owner-authority refusal.**
+
+Prove a contributor packet that passes fetch and lint always refuses at
+`owner-evidence-missing`, records once in apply mode, and never calls source
+binding or any later effect—even if the corpus is cached or later effects are
+forged eligible. Preserve the operator path unchanged.
+
+**Step 2: Implement the minimal boundary and local proof kit.**
+
+The proof kit validates a local assetless contributor packet before push and
+refuses private source, secrets, approved human evidence, handoff, identity
+mismatch, and an existing live/staged slug. It never creates owner evidence or
+contains a credential.
+
+**Step 3: Obtain owner input.**
 
 Required: real contributor identity, canonical slug, consent, and approved out-of-band delivery channel. Absence blocks this task; do not invent a person.
 
-**Step 2: Mint and deploy through the runbook.**
+Use a new non-catalog proof slug so the ceremony cannot change a migrated live
+book repository.
+
+**Step 4: Mint and deploy through the runbook.**
 
 Expected: the contributor token exists only at the edge; own-path push/clone succeeds; the same token returns 401 directly at Walgit; and all hostile-path checks remain denied.
 
-**Step 3: Install the main-branch ref policy as `me`.**
+**Step 5: Install the main-branch ref policy as `me`.**
 
 Expected: exact policy GET matches the reviewed JSON; contributor can update `main` but cannot mutate policy or other repos.
 
-**Step 4: Deliver only token plus URL.**
+**Step 6: Deliver only token plus URL.**
 
 Never deliver `me`, Railway, Worker, Wrangler, R2, Pages, or release credentials.
 
-**Step 5: Run their first packet through `publish-from-walgit`.**
+**Step 7: Run their first packet through `publish-from-walgit`.**
 
-Expected v1 outcome: a durable named refusal at the first unmet gate or `owner-evidence-missing`; zero release-side calls. A contributor packet that self-asserts approval is refused as untrusted authority.
+Expected v1 outcome: a durable named `owner-evidence-missing` refusal after
+fetch/lint and before source binding; zero release-side calls. A contributor
+packet that self-asserts approval is refused as untrusted authority during
+packet lint.
 
 ---
 
@@ -1835,8 +1877,11 @@ not by staging failure; Task 7.5 therefore remains blocked.
 
 **Files:**
 
-- Runtime only: migration inventory/journal
+- Runtime only: migration inventory/journal, private source-candidate registry,
+  private disposition registry, hash-named disposition checkpoints
 - Record: Issue page progress toggles and decisions
+- Test/modify: `scripts/walgit-publish/migration-inventory.test.mjs`
+- Modify: `scripts/walgit-publish/migration-inventory.mjs`
 
 **Step 1: Print the exact unresolved inventory.**
 
@@ -1846,19 +1891,52 @@ node scripts/walgit-publish/migration-inventory.mjs --show-unresolved
 
 Expected: every `packet-ready-source-missing`, `workspace-incomplete`, or `live-only` ID is listed with its missing evidence paths and no default recovery claim.
 
-**Step 1a: Generate the read-only remediation-lane plan.**
+**Step 1a: Strengthen manifest and recovery evidence before assigning lanes.**
 
-Preserve the five canonical inventory classes and assign each unresolved ID exactly one private remediation lane. Current evidence must reproduce: four `local-repair`, two `exact-corpus-recovery`, fourteen `legacy-reintake`, and forty-three `full-reconstruction` entries. Each row names exact missing/invalid paths, corpus hash when known, source/recovery presence, required owner input, next command, public-byte impact, and invalidated approvals. Unknown evidence becomes `owner-decision-required`, never a default success.
+Preserve the five canonical inventory classes. An exact-corpus recovery requires
+a genuinely current finalized manifest with the complete candidate/extraction
+contract and per-file path, byte-count, and SHA-256 bindings. The weak
+schema-2-looking `great-mental-models` and `nexus` manifests do not qualify.
+Consult an explicit private source-candidate registry rather than silently
+searching or trusting arbitrary historical paths.
 
-**Step 2: Resolve one ID at a time through owner evidence.**
+Current evidence must classify the sixty as one local semantic repair,
+fourteen present legacy roots, two rediscovered raw-source re-intakes, one
+rediscovered raw-source reconstruction, and forty-two source-recovery-required
+books. Each row names exact missing/invalid evidence, path-free candidate
+digest when known, required owner input, next command, public-byte impact, and
+invalidated approvals. Unknown evidence remains owner-decision-required.
+
+**Step 2: Write RED/GREEN for the orthogonal disposition contract.**
+
+Add closed states `repair-now`, `reintake-ready`,
+`source-recovery-required`, and `legacy-frozen-live`. Bind every record to the
+exact inventory SHA, slug, path-free evidence digests, current public snapshot,
+future-write policy, owner identity, decision time, and successor issue when
+deferred. Reject stale inventory, duplicate/missing IDs, unknown fields,
+write-authorizing freezes, private-path leakage, and silent defaults. Apply
+atomically as mode 0600 and make exact reruns byte-identical.
+
+**Step 3: Resolve or freeze one ID at a time through owner evidence.**
 
 For each ID, the owner supplies a canonical private workspace/source recovery location or records a new scope decision. Public R2 output is not sufficient evidence for authoring provenance.
 
-**Step 3: Revalidate recovered bytes before staging.**
+`legacy-frozen-live` preserves the current immutable public bytes and sets
+`future_writes=deny_until_reintake`; it is not a source claim or a manual
+publication exception.
+
+Audit evidence shows `the-infinity-machine` has already completed the lossless
+array-to-envelope conversion. Its remaining 236 release findings require
+source-grounded decoder realization, accepted-claim/concept reconciliation,
+rights, genuine human acceptance, and a current handoff. Do not run its legacy
+script to synthesize those records. Record `repair-now` plus
+`legacy-frozen-live` and hand the work to I351.
+
+**Step 4: Revalidate recovered bytes before staging.**
 
 Run the current source, ledger, render, packet, and staging dry-run contracts for the recovered workspace. Expected: all gates pass at the truthful current milestone; no tool promotes or fabricates missing evidence.
 
-**Step 4: Refresh and review the inventory after every recovery batch.**
+**Step 5: Refresh and review the inventory after every recovery batch.**
 
 ```bash
 node scripts/walgit-publish/migration-inventory.mjs --refresh --dry-run
@@ -1866,22 +1944,27 @@ node scripts/walgit-publish/migration-inventory.mjs --refresh --dry-run
 
 Expected: only reviewed recovered IDs change class. Apply the refreshed private inventory after owner review.
 
-**Step 5: Prove the cutover condition.**
+**Step 6: Prove both physical and cutover views.**
 
 ```bash
 node scripts/walgit-publish/migration-inventory.mjs --show-unresolved
+node scripts/walgit-publish/migration-inventory.mjs --show-undispositioned
 ```
 
-Expected completion: zero output IDs and exit 0. If any remain, this issue may continue staging and publishing through the walgit lane, but Task 7.5 remains blocked and the manual path is not retired.
+Expected completion: the unresolved view continues to list physically
+incomplete workspaces; the undispositioned view emits zero rows and exits 0.
+If any undispositioned ID remains, Task 7.5 is blocked. A frozen ID remains
+readable but cannot use direct publication.
 
-**Execution result — 2026-09-01:** Planner implementation and the locally
-determinable repairs are complete. The initial plan reproduced 4/2/14/43 with
-zero defaulted rows. Exact manifest restoration moved `why-we-sleep`,
-`thinking-in-systems`, and `total-freedom` to packet/source-ready without
-changing public bytes. Sixty entries remain: one local semantic reconciliation,
-two exact-corpus recoveries, fourteen legacy re-intakes, and forty-three full
-reconstructions. Their required private sources and human dispositions are not
-present, so zero-unresolved is not claimed and Task 7.5 remains blocked.
+**Execution result — 2026-09-01 before the completion-disposition amendment:**
+The initial planner reproduced 4/2/14/43 and three non-destructive repairs moved
+`why-we-sleep`, `thinking-in-systems`, and `total-freedom` to canonical-ready.
+The later completion-gate investigation found that the remaining two
+exact-recovery manifests are not current-contract evidence, all fourteen legacy
+source roots still exist, raw candidates exist for those two plus
+`poor-charlies-almanack`, and forty-two books have no evidenced local candidate.
+The approved amendment therefore requires the stronger evidence/disposition
+contract above; it does not rewrite this historical execution record.
 
 ### Task 7.4: Prove one asset-bearing replacement through the same lane
 
@@ -2026,12 +2109,16 @@ Preconditions:
 - Text replacement proof is live-verified.
 - Asset-bearing replacement proof is live-verified.
 - Edge containment and first-contributor refusal are evidenced.
-- Migration inventory has zero unresolved IDs and every catalog ID has a recorded walgit SHA/source disposition.
+- Every catalog ID has either a verified Walgit SHA/source disposition or a
+  current-inventory-bound `legacy-frozen-live` disposition;
+  `--show-undispositioned` returns zero. Physical unresolved rows remain visible.
 - Release provenance enforcement is deployed and verified.
 
 **Step 1: Write failing skill/runbook contract tests.**
 
-Require walgit as the only sanctioned source lane, explicit break-glass evidence, provenance-bound release locks, and no direct `examples/` publication instructions.
+Require Walgit as the only sanctioned future source lane, explicit platform
+break-glass evidence, provenance-bound release locks, no direct `examples/`
+publication instructions, and no writable exception for a frozen legacy slug.
 
 **Step 2: Run RED.**
 

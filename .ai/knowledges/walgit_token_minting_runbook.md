@@ -12,7 +12,7 @@ Pages, Worker release, owner, or edge-hop credentials.
 The contributor bearer is edge-only. The two authorization boundaries use
 different credentials and have different jobs:
 
-1. The nginx edge maps an active or next contributor bearer to one exact
+1. The bounded application edge maps an active or next contributor bearer to one exact
    principal and slug in the edge ACL. It permits only smart-HTTP discovery,
    upload-pack, and receive-pack for that exact `.git` path.
 2. The edge replaces contributor authorization before proxying. It authenticates
@@ -28,8 +28,15 @@ edge is the only contributor ingress. Repository policy limits the resulting
 principal to fast-forward creation and update of `refs/heads/main`; policy is
 defense in depth, not the repository boundary.
 
+For receive-pack, the edge fully spools the complete request body into a
+mode-0600 bounded temporary file before resolving or connecting to Walgit. It
+then forwards the measured body with `Content-Length` and
+`X-Walgit-Capabilities: request-buffered`. Aborted, oversized, incomplete, or
+locally failed bodies never reach Walgit, and the spool is removed after
+success or failure.
+
 Never place a token in argv or logs. Never print a raw Railway variable list,
-a rendered nginx configuration, or a credential file.
+a rendered application-edge configuration, or a credential file.
 
 ## Preconditions and approval dossier
 
@@ -125,10 +132,10 @@ railway variable set WALGIT_EDGE_CONTRIBUTOR_ACTIVE_TOKEN --stdin \
 unset for an initial onboarding; the edge generates an unguessable unused
 runtime value. Never copy either contributor slot into Walgit.
 
-The committed nginx template contains placeholders only. Startup validates all
-required values, rejects reserved principals and credential collisions, writes
-the rendered configuration mode 0600, runs `nginx -t`, and starts only after
-validation succeeds.
+The committed application-edge source contains variable names only. Startup
+validates all required values, rejects reserved principals and credential
+collisions, requires a bounded spool configuration, and starts the listener
+only after validation succeeds.
 
 ## 4. Deploy in the safe order
 
@@ -169,6 +176,9 @@ Required results:
   method, encoded-path alias, and extra-query probes return edge 403;
 - client-supplied `X-Walgit-Principal`, `X-Walgit-Capabilities`, and
   `X-Walgit-Authorization` do not cross the edge as trusted input;
+- receive-pack reaches Walgit only after the complete request body is present,
+  with exact measured bytes and the edge-authored `request-buffered`
+  capability;
 - both active and next slots work only during an approved rotation window;
 - the same contributor credential returns 401 at the direct Walgit host while
   that pre-removal proof endpoint exists;
@@ -267,4 +277,4 @@ Retain only non-secret evidence: principal, slug, local commit, deployment IDs,
 policy digest, status matrix, direct-401 observation when applicable, time,
 reviewer, delivery confirmation, and rotation or revocation disposition. Never
 retain the token, raw environment listings, credential files, private source
-paths, or rendered nginx configuration.
+paths, or rendered application-edge configuration.

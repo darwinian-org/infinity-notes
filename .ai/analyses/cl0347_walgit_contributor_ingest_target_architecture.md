@@ -1,13 +1,13 @@
 # Contributor book onboarding — target architecture
 
-**Status:** Transport/reviewer amendment G1/G2 passed 2026-09-01; implementation authorized
-**Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, asset-proof, transport, and reviewer-exception amendments 2026-08-31 through 2026-09-01
+**Status:** Completion-disposition amendment approved 2026-09-01; implementation authorized
+**Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, asset-proof, transport, reviewer-exception, and completion-disposition amendments 2026-08-31 through 2026-09-01
 **Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
 **Audience:** Operator, stewards, independent reviewers
 **Does not implement:** no product code, no publish job, no walgit policy, no Worker changes
 
-This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. The 2026-08-31 blocker-resolution amendment replaces duplicated contributor credentials with Walgit's reviewed trusted-forwarder contract, classifies the unresolved catalog into explicit remediation cohorts, and selects `why-we-sleep` as the evidence-minimizing asset proof. The 2026-09-01 amendment replaces the causally implicated nginx receive-pack boundary with a bounded application edge and permits one explicit, hash-bound reviewer-separation exception for `why-we-sleep`, where Remy is both owner and reviewer. The amendments do not invent a second ingest path, a GitHub markdown PR flow, a reviewer alias, or a Worker that reads walgit objects.
+This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. The 2026-08-31 blocker-resolution amendment replaces duplicated contributor credentials with Walgit's reviewed trusted-forwarder contract, classifies the unresolved catalog into explicit remediation cohorts, and selects `why-we-sleep` as the evidence-minimizing asset proof. The first 2026-09-01 amendment replaces the causally implicated nginx receive-pack boundary with a bounded application edge and permits one explicit, hash-bound reviewer-separation exception for `why-we-sleep`, where Remy is both owner and reviewer. The completion-disposition amendment preserves physical workspace truth while allowing an explicitly approved `legacy-frozen-live` disposition to prohibit future writes without deleting current R2 output. It also makes the first real contributor stop deterministically at `owner-evidence-missing`. The amendments do not invent a second ingest path, a GitHub markdown PR flow, a reviewer alias, a writable legacy exception, or a Worker that reads walgit objects.
 
 ---
 
@@ -713,7 +713,7 @@ Goal of the first run: prove inbound Git plus a durable gate refusal, then prove
 1. First slug and principal are operator-held `onboard-dry-run`. Do not mint a second principal until this dry-run has failed loudly at a BookOps gate. Optional agent principal waits.
 2. Operator configures the dry-run principal through the token runbook. Operator keeps `me` unused for this push.
 3. Contributor (or operator acting as them for the dry-run) pushes a **minimal viable packet** (section 4.4).
-4. Owner job clones at that SHA, binds a matching source-private drop if one exists, runs derive-milestone.mjs. Expect a loud stop at the first missing milestone. That is success for step 4.
+4. Owner job clones at that SHA and applies the contributor authority boundary. A real contributor stops deterministically at `owner-evidence-missing` after fetch and packet lint, before source binding or any release-side effect. That named, durable refusal is success for step 4; the earlier operator-held dry run already proves the deeper source, quote, ledger, and milestone path.
 5. Do not promote the contributor packet in v1. Keep owner approvals private and treat its refusal as the contributor proof.
 6. Stage the current canonical `politics-as-a-vocation` workspace as an operator packet and push it as `me`. This replacement is a deliberate lowest-variance parity proof: 13 eligible unpublished campaign books now exist, but an addition would combine the first ingest/release exercise with reader-visible catalog activation.
 7. Rebuild exact inputs from its walgit SHA and prove release inventory parity with the canonical workspace.
@@ -729,9 +729,9 @@ Migration is inventory-first and restartable, not one optimistic bulk session:
 1. Compare the live Worker catalog to committed curation; refuse set drift.
 2. Classify every live ID exactly once as canonical-ready, packet-ready/source-missing, workspace-incomplete, live-only, or already-staged.
 3. Stage canonical-ready books in owner-approved waves of at most ten, journaling workspace, packet/corpus digests, walgit SHA, and verification. Implementation runs in the primary checkout at `/Users/pureicis/dev/infinity-notes`, alongside the ignored private workspaces at their canonical `examples/` paths; do not create an auxiliary I347 worktree or move private source to satisfy checkout topology.
-4. Recover private sources/workspaces for every unresolved ID through owner evidence. Public R2 output does not prove authoring provenance.
-5. Preserve the five canonical classes and assign each unresolved entry one explicit private remediation lane: `local-repair`, `exact-corpus-recovery`, `legacy-reintake`, `full-reconstruction`, or `owner-decision-required`. Current evidence yields four local repairs, two exact-corpus recoveries, fourteen legacy re-intakes, and forty-three full reconstructions.
-6. Zero unresolved IDs is a hard cutover gate. Missing inputs never become fabricated legacy packets or silent skips. If the owner changes this completion model, amend G1/G2 explicitly and retain the manual lane for every listed legacy exception.
+4. Recover private sources/workspaces through owner evidence. Public R2 output does not prove authoring provenance. When no recoverable source is evidenced, preserve the public state as a path-free hash-bound snapshot and require an explicit owner disposition.
+5. Preserve the five canonical physical classes. Record remediation and disposition as orthogonal private facts; neither may silently default. Current evidence yields one local semantic repair, fourteen present legacy source roots, two rediscovered raw-source re-intakes whose old alleged finalized manifests are not current-contract evidence, one additional rediscovered raw-source reconstruction, and forty-two source-recovery-required books.
+6. Zero **undispositioned** IDs is the hard cutover gate. `workspace-incomplete` remains visible as a physical evidence fact. A current-inventory-bound `legacy-frozen-live` disposition keeps existing immutable R2 bytes readable but sets `future_writes=deny_until_reintake`; it grants no manual publication exception. Missing inputs never become fabricated packets or silent skips.
 7. Use `why-we-sleep` as the preferred asset replacement candidate because its current Remy decoder acceptance is hash-bound and only six release-ledger errors remain. Restore its exact root image manifest from the BookOps checkpoint, close the cover-rights validator gap, reconcile the authoritative cover-only source-visual grant, rebind hashes without semantic drift, renew only invalidated approvals, then prove the same asset lane.
 8. Only then update the canonical publication skill/runbook and require walgit or evidenced break-glass provenance for every release.
 
@@ -776,9 +776,9 @@ The original target was agreed 2026-08-29. Remy ratified the execution-readiness
 
 8. **Release seam.** Use the proven release wave behind a resumable adapter. Every lock carries walgit provenance or explicit evidenced break-glass provenance. The six-record immutable-chain wiring is a follow-up issue.
 
-9. **Migration.** Inventory all live IDs, stage canonical inputs in bounded waves, and block manual-lane retirement until zero unresolved IDs and both text/asset replacement proofs.
+9. **Migration.** Inventory all live IDs, stage canonical inputs in bounded waves, preserve physical incomplete classifications, and block direct-lane retirement until every live ID has either a verified Walgit source disposition or a current-inventory-bound `legacy-frozen-live` disposition. Cutover requires zero undispositioned IDs and both text/asset replacement proofs; it does not claim that frozen books have recoverable authoring workspaces.
 
-10. **Contributor outcome.** The first real contributor proves scoped push plus durable refusal. Promoting a contributor packet through human approval to publication is explicitly follow-up work.
+10. **Contributor outcome.** The first real contributor proves scoped push plus a deterministic, durable `owner-evidence-missing` refusal after packet lint and before source binding or release effects. Promoting a contributor packet through human approval to publication is explicitly follow-up work.
 
 11. **Containment hop.** Supersede the duplicated contributor-token implementation with edge-only contributor bearers and Walgit's reviewed trusted-forwarder contract. The hop token is service-only, `write=true/admin=false`, and the edge must reject reserved principal mappings, strip spoofed forwarding headers, support active/next rotation, and retain direct contributor 401 as a blocking live check.
 

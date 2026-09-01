@@ -56,13 +56,34 @@ Do not put these in the repo:
 
 Leave Welcome distinctness and decoder fields `pending`. Humans sign those on the operator machine. Authoring agents must not mark them approved.
 
+## Check the packet before push
+
+Use the local proof checker against the owner-supplied current catalog and
+migration inventory snapshots:
+
+```bash
+node scripts/walgit-publish/contributor-proof.mjs \
+  --packet <packet-directory> \
+  --slug <slug> \
+  --catalog <published-catalog.json> \
+  --inventory <migration-inventory.json>
+```
+
+It returns only a path-free packet digest, file count, and byte count. It
+refuses a live/already-staged slug, private source, assets, secret material,
+local paths, handoffs, or approved human evidence. A passing local check does
+not create owner evidence or publication authority.
+
 `quote-review.json` in the packet is ignored. The operator regenerates it.
 
 ## After you push
 
 Wait. You cannot rebuild or go live. The operator clones your `main` SHA, runs BookOps gates, and only then runs ReleaseOps into `infinity-notes/` on R2.
 
-A minimal packet is supposed to fail at the first missing milestone. That is a successful dry-run.
+A valid first contributor packet is supposed to stop deterministically at
+`owner-evidence-missing` after the operator fetches and lints its exact Walgit
+SHA. Source binding and every release-side operation remain uncalled. That
+durable refusal is the successful v1 proof.
 
 If the token is lost, exposed, or unexpectedly rejected, stop using it and
 contact the owner through the approved out-of-band channel. Do not paste the
