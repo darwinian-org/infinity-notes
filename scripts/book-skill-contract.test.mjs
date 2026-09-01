@@ -723,7 +723,7 @@ test('Claude and Codex projections are drwn-owned, not package materialized', ()
   assert.deepEqual(mismatches, [], `Agents projection differs from the pin: ${mismatches.join(', ')}`);
 });
 
-test('walgit contributor onboarding requires two-layer scoped token operations', () => {
+test('walgit contributor onboarding requires edge-only tokens and a trusted hop', () => {
   const mintingPath = resolve(projectRoot, '.ai/knowledges/walgit_token_minting_runbook.md');
   assert.equal(existsSync(mintingPath), true, 'missing walgit token minting runbook');
   const minting = read(mintingPath);
@@ -731,14 +731,19 @@ test('walgit contributor onboarding requires two-layer scoped token operations',
 
   for (const [description, expression] of [
     ['32-byte generation', /32-byte[^.]*cryptographically secure/iu],
-    ['non-admin walgit principal', /write\s*=\s*true[^.]*admin\s*=\s*false/isu],
+    ['edge-only contributor bearer', /contributor[^.]*bearer[^.]*edge-only/iu],
+    ['non-admin edge-hop principal', /edge-hop[^.]*write\s*=\s*true[^.]*admin\s*=\s*false/isu],
+    ['trusted forwarder allowlist', /trusted_forwarders\s*=\s*\[\s*["']edge-hop["']\s*\]/iu],
     ['exact edge binding', /exact[^.]*principal[^.]*slug[^.]*edge ACL/iu],
-    ['two-layer deployment order', /walgit[^.]*first[^.]*edge[^.]*second/iu],
+    ['active token slot', /WALGIT_EDGE_CONTRIBUTOR_ACTIVE_TOKEN/u],
+    ['next token slot', /WALGIT_EDGE_CONTRIBUTOR_NEXT_TOKEN/u],
+    ['hop token slot', /WALGIT_EDGE_HOP_TOKEN/u],
+    ['direct-host rejection', /contributor[^.]*token[^.]*401[^.]*direct/iu],
     ['owner-only policy installation', /as `me`[^.]*policy[^.]*validate[^.]*dry-run[^.]*PUT/isu],
     ['token-safe smoke verification', /mode-0600[^.]*credential[^.]*own-path[^.]*smoke/iu],
     ['out-of-band delivery', /out-of-band/iu],
-    ['rotation', /rotation/iu],
-    ['revocation', /revocation/iu],
+    ['edge-only rotation', /rotation[^.]*does not[^.]*redeploy Walgit/isu],
+    ['edge-only revocation', /revocation[^.]*edge[^.]*Walgit[^.]*unchanged/isu],
     ['no secret logging', /never[^.]*token[^.]*argv[^.]*log/iu],
     ['rollback', /rollback/iu],
   ]) {
@@ -747,6 +752,8 @@ test('walgit contributor onboarding requires two-layer scoped token operations',
 
   assert.match(onboarding, /public edge URL/iu);
   assert.match(onboarding, /mode-0600 credential helper/iu);
+  assert.match(onboarding, /edge-only/iu);
   assert.doesNotMatch(onboarding, /git\s+-c\s+http\.extraHeader|http\.extraHeader\s*=/iu);
   assert.doesNotMatch(onboarding, /walgit-production\.up\.railway\.app/iu);
+  assert.doesNotMatch(minting, /WALGIT_TOKEN_<PRINCIPAL>|WALGIT_EDGE_CONTRIBUTOR_TOKEN(?!_)/u);
 });

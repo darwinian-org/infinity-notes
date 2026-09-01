@@ -10,12 +10,13 @@ Details of the packet contract live in `.ai/analyses/cl0347_walgit_contributor_i
 
 Out of band, once:
 
-- one Bearer token for your principal
+- one edge-only Bearer token for your principal
 - one git URL `https://<public-edge-host>/books/<slug>.git`
 
 You never get Wrangler, R2, Railway, Pages, principal `me`, or the Worker release token.
 
-First dry-run uses slug `onboard-dry-run` and principal `onboard-dry-run`. That token is operator-held. A real contributor gets a different principal and slug later.
+The operator-only `onboard-dry-run` presentation is a refusal fixture and is
+never delivered as a real contributor credential.
 
 The URL is the public edge URL. The private Walgit service and its internal Railway address are never contributor-facing.
 
@@ -63,4 +64,8 @@ Wait. You cannot rebuild or go live. The operator clones your `main` SHA, runs B
 
 A minimal packet is supposed to fail at the first missing milestone. That is a successful dry-run.
 
-If the token is lost, exposed, or unexpectedly rejected, stop using it and contact the owner through the approved out-of-band channel. Do not paste the token into the report. Rotation and revocation are owner operations across both the edge and Walgit layers.
+If the token is lost, exposed, or unexpectedly rejected, stop using it and
+contact the owner through the approved out-of-band channel. Do not paste the
+token into the report. Rotation and revocation are owner operations at the
+edge; the private Walgit service authenticates a separate service-hop credential
+that is never shared with contributors.
