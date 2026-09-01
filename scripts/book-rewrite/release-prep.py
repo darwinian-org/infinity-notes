@@ -54,7 +54,16 @@ for f in ["source-unit-map.json", "coverage-ledger.json", "claim-ledger.json", "
 # 3. profile: manifest hash + fingerprint recompute + approval refresh
 bp = json.load(open(f"{build}/book-profile.json"))
 bp["source_manifest_sha256"] = new_hash
-core = {k: v for k, v in bp.items() if k not in ("profile_fingerprint", "editorial_approval", "independent_approval")}
+core = {
+    k: v
+    for k, v in bp.items()
+    if k not in (
+        "profile_fingerprint",
+        "editorial_approval",
+        "independent_approval",
+        "reviewer_separation_exception",
+    )
+}
 if isinstance(core.get("thread_exception"), dict):
     core["thread_exception"] = {k: v for k, v in core["thread_exception"].items() if k != "independent_approval"}
 fp_hash = hash_object(core)

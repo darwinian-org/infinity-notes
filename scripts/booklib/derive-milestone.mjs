@@ -139,6 +139,7 @@ export function deriveMilestone({ book, release = false }) {
     claim: graphStage.claim,
     graph: graphStage.graph,
     leadIdentity: graphStage.leadIdentity,
+    separationExceptionValid: graphStage.separationExceptionValid,
     release: false,
   });
   if (!run("private-authoring-complete", authoring.errors)) return finish(stages);
@@ -154,6 +155,7 @@ export function deriveMilestone({ book, release = false }) {
     claim: graphRelease.claim,
     graph: graphRelease.graph,
     leadIdentity: graphRelease.leadIdentity,
+    separationExceptionValid: graphRelease.separationExceptionValid,
     release: true,
   });
   releaseErrors.push(...authoringRelease.errors);

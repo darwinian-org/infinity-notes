@@ -80,7 +80,12 @@ function hashObject(value) {
 function planningCore(profile) {
   if (!record(profile)) return {};
   const core = Object.fromEntries(Object.entries(profile).filter(([key]) =>
-    !["profile_fingerprint", "editorial_approval", "independent_approval"].includes(key)
+    ![
+      "profile_fingerprint",
+      "editorial_approval",
+      "independent_approval",
+      "reviewer_separation_exception",
+    ].includes(key)
   ));
   if (record(core.thread_exception)) {
     core.thread_exception = Object.fromEntries(
@@ -204,20 +209,18 @@ function workspaceFingerprint(bookDirectory, extraPaths = []) {
   const paths = [...HANDOFF_BOUND_PATHS, ...extraPaths]
     .filter((relative) => existsSync(join(bookDirectory, relative)));
   if (paths.length === 0) return null;
-  const hash = createHash("sha256");
   const files = paths
     .map((relative) => {
       const bytes = readFileSync(join(bookDirectory, relative));
-      return {path: relative, sha256: sha256(bytes)};
+      return {
+        path: relative,
+        type: "file",
+        bytes: bytes.byteLength,
+        sha256: sha256(bytes),
+      };
     })
     .sort((left, right) => (left.path < right.path ? -1 : left.path > right.path ? 1 : 0));
-  for (const file of files) {
-    hash.update(file.path);
-    hash.update("\0");
-    hash.update(file.sha256);
-    hash.update("\0");
-  }
-  return hash.digest("hex");
+  return hashObject(files);
 }
 
 function validateLegacyHandoff(bookDirectory, buildDirectory, release, errors) {
@@ -380,6 +383,76 @@ function validateApproval(approval, label, {
       }
     }
   }
+}
+
+function validateReviewerSeparationException(exception, {
+  bookId,
+  errors,
+  expectedHashes,
+  generatedAt,
+  reviewIdentities,
+}) {
+  const label = "book-profile.json: reviewer separation exception";
+  if (!record(exception)) {
+    errors.push(`${label}: an approved hash-bound exception is required for same-person review`);
+    return false;
+  }
+  let valid = true;
+  const reject = (message) => {
+    errors.push(`${label}: ${message}`);
+    valid = false;
+  };
+  if (exception.status !== "approved") reject("status must be approved");
+  if (exception.book_id !== bookId) reject("book id must match the current presentation");
+  if (exception.scope !== "rights-and-hash-only-rebind") {
+    reject("scope must be rights-and-hash-only-rebind");
+  }
+  if (
+    !record(exception.reviewer)
+    || !meaningful(exception.reviewer.identity)
+    || !meaningful(exception.reviewer.role)
+  ) {
+    reject("reviewer identity and role are required");
+  }
+  if (
+    !record(exception.approved_by)
+    || !meaningful(exception.approved_by.identity)
+    || !meaningful(exception.approved_by.role)
+  ) {
+    reject("approver identity and role are required");
+  }
+  const identities = Object.values(reviewIdentities);
+  const leadIdentity = reviewIdentities.editorial;
+  if (
+    !meaningful(leadIdentity)
+    || identities.some((identity) => identity !== leadIdentity)
+    || exception.reviewer?.identity !== leadIdentity
+  ) {
+    reject("reviewer identity must exactly match every same-person review record");
+  }
+  if (exception.approved_by?.identity !== leadIdentity) {
+    reject("approver identity must exactly match the actual owner/reviewer identity");
+  }
+  const approvedAt = approvalTime(exception.approved_at);
+  if (approvedAt === null || approvedAt > Date.now()) {
+    reject("approved_at must be a valid non-future timestamp");
+  } else if (generatedAt && approvedAt < generatedAt) {
+    reject("approval is stale relative to the reviewed profile");
+  }
+  if (!meaningful(exception.rationale)) reject("a meaningful rationale is required");
+  if (!record(exception.reviewed_artifact_hashes)) {
+    reject("reviewed_artifact_hashes are required");
+  } else {
+    for (const key of REVIEW_HASH_KEYS) {
+      if (exception.reviewed_artifact_hashes[key] !== expectedHashes[key]) {
+        reject(`${key.replaceAll("_", " ")} hash mismatch`);
+      }
+    }
+    for (const key of Object.keys(exception.reviewed_artifact_hashes)) {
+      if (!REVIEW_HASH_KEYS.includes(key)) reject(`unknown reviewed artifact hash ${key}`);
+    }
+  }
+  return valid;
 }
 
 // Stage: mapped — the finalized source manifest is exactly reconciled with
@@ -718,7 +791,16 @@ function validateVisuals({ visualInventory, sourceManifest, imageManifest, image
   return { candidates, selected: candidates.filter((candidate) => candidate.disposition === "selected") };
 }
 
-function validateWelcome({ config, profile, graph, acceptedClaimIds, leadIdentity, release, errors }) {
+function validateWelcome({
+  config,
+  profile,
+  graph,
+  acceptedClaimIds,
+  leadIdentity,
+  separationExceptionValid,
+  release,
+  errors,
+}) {
   const paths = Array.isArray(config?.welcome?.reading_paths) ? config.welcome.reading_paths : [];
   const approved = paths.filter((path) => path?.status === "approved");
   const minimum = Math.max(7, Number.isSafeInteger(profile?.welcome_path_minimum) ? profile.welcome_path_minimum : 7);
@@ -748,7 +830,11 @@ function validateWelcome({ config, profile, graph, acceptedClaimIds, leadIdentit
   if (config?.welcome?.paths_fingerprint !== pathsFingerprint) errors.push("book-config.json: Welcome paths fingerprint mismatch");
   const distinctness = config?.welcome?.semantic_distinctness_review;
   validateApproval(distinctness, "book-config.json: Welcome semantic distinctness review", {
-    errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
+    errors,
+    release,
+    differentFrom: separationExceptionValid ? null : leadIdentity,
+    notBefore: null,
+    requireMethod: true,
   });
   if ((release || distinctness?.status === "approved") && distinctness?.reviewed_paths_sha256 !== pathsFingerprint) {
     errors.push("book-config.json: Welcome semantic distinctness review hash mismatch");
@@ -1163,17 +1249,54 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
   };
   const generatedAt = approvalTime(values.bookProfile?.generated_at);
   const leadIdentity = values.bookProfile?.editorial_approval?.reviewer?.identity;
+  const reviewIdentities = {
+    editorial: leadIdentity,
+    independent: values.bookProfile?.independent_approval?.reviewer?.identity,
+    coverage: values.coverageLedger?.aggregate_review?.reviewer?.identity,
+    distinctness: values.claimLedger?.semantic_distinctness_review?.reviewer?.identity,
+    welcome: values.bookConfig?.welcome?.semantic_distinctness_review?.reviewer?.identity,
+  };
+  const hasOverlap = Object.values(reviewIdentities)
+    .slice(1)
+    .some((identity) => meaningful(leadIdentity) && identity === leadIdentity);
+  const exceptionPresent = values.bookProfile?.reviewer_separation_exception !== undefined
+    && values.bookProfile?.reviewer_separation_exception !== null;
+  let separationExceptionValid = false;
+  if (hasOverlap || exceptionPresent) {
+    separationExceptionValid = validateReviewerSeparationException(
+      values.bookProfile?.reviewer_separation_exception,
+      {
+        bookId: values.sourceManifest?.presentation_id,
+        errors,
+        expectedHashes,
+        generatedAt,
+        reviewIdentities,
+      },
+    );
+    if (!hasOverlap && exceptionPresent) {
+      errors.push("book-profile.json: reviewer separation exception: exception is allowed only for actual same-person review");
+      separationExceptionValid = false;
+    }
+  }
   validateApproval(values.bookProfile?.editorial_approval, "book-profile.json: editorial approval", {
     errors, release, notBefore: generatedAt, expectedHashes,
   });
   validateApproval(values.bookProfile?.independent_approval, "book-profile.json: independent approval", {
-    errors, release, differentFrom: leadIdentity, notBefore: generatedAt, expectedHashes,
+    errors,
+    release,
+    differentFrom: separationExceptionValid ? null : leadIdentity,
+    notBefore: generatedAt,
+    expectedHashes,
   });
   validateApproval(values.coverageLedger?.aggregate_review, "coverage-ledger.json: aggregate review", {
-    errors, release, differentFrom: leadIdentity, notBefore: null,
+    errors, release, differentFrom: separationExceptionValid ? null : leadIdentity, notBefore: null,
   });
   validateApproval(values.claimLedger?.semantic_distinctness_review, "claim-ledger.json: semantic distinctness review", {
-    errors, release, differentFrom: leadIdentity, notBefore: null, requireMethod: true,
+    errors,
+    release,
+    differentFrom: separationExceptionValid ? null : leadIdentity,
+    notBefore: null,
+    requireMethod: true,
   });
 
   const graph = validateGraph({
@@ -1184,12 +1307,26 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
     release,
     errors,
   });
-  return { errors, claim, graph, profileFingerprint, expectedHashes, leadIdentity };
+  return {
+    errors,
+    claim,
+    graph,
+    profileFingerprint,
+    expectedHashes,
+    leadIdentity,
+    separationExceptionValid,
+  };
 }
 
 // Stage: private-authoring-complete — visual obligations, identity, and
 // approved Welcome paths over the completed editorial graph.
-export function stageAuthoringComplete(context, { claim, graph, leadIdentity, release }) {
+export function stageAuthoringComplete(context, {
+  claim,
+  graph,
+  leadIdentity,
+  separationExceptionValid,
+  release,
+}) {
   const { values, hashes, bookDirectory } = context;
   const errors = [];
   requirePresent(context, ["visualInventory", "bookConfig"], errors);
@@ -1218,6 +1355,7 @@ export function stageAuthoringComplete(context, { claim, graph, leadIdentity, re
     graph,
     acceptedClaimIds: claim.acceptedClaims.map((entry) => entry.claim_id),
     leadIdentity,
+    separationExceptionValid,
     release,
     errors,
   });
@@ -1437,6 +1575,7 @@ export function validateLedgers({ book, release = false }) {
     claim,
     graph,
     leadIdentity: graphStage.leadIdentity,
+    separationExceptionValid: graphStage.separationExceptionValid,
     release,
   });
   errors.push(...authoring.errors);

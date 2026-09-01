@@ -31,7 +31,12 @@ function hashObject(value) {
 
 function planningCore(profile) {
   const core = Object.fromEntries(Object.entries(profile).filter(([key]) =>
-    !["profile_fingerprint", "editorial_approval", "independent_approval"].includes(key)
+    ![
+      "profile_fingerprint",
+      "editorial_approval",
+      "independent_approval",
+      "reviewer_separation_exception",
+    ].includes(key)
   ));
   if (core.thread_exception && typeof core.thread_exception === "object") {
     core.thread_exception = Object.fromEntries(
@@ -451,16 +456,20 @@ function fixture() {
     "book-profile.json", "book-config.json",
   ];
   const handoffFiles = handoffPaths
-    .map((name) => ({path: `book-build/${name}`, sha256: sha256(readFileSync(join(build, name)))}))
+    .map((name) => {
+      const bytes = readFileSync(join(build, name));
+      return {
+        path: `book-build/${name}`,
+        type: "file",
+        bytes: bytes.byteLength,
+        sha256: sha256(bytes),
+      };
+    })
     .sort((left, right) => (left.path < right.path ? -1 : 1));
-  const handoffHash = createHash("sha256");
-  for (const file of handoffFiles) {
-    handoffHash.update(file.path); handoffHash.update("\0"); handoffHash.update(file.sha256); handoffHash.update("\0");
-  }
   writeJson(join(build, "handoff.json"), {
     schema_version: 2, kind: "handoff", presentation_id: "synthetic-large-book",
     workspace_root: "examples/synthetic-large-book",
-    artifact_fingerprint: handoffHash.digest("hex"),
+    artifact_fingerprint: hashObject(handoffFiles),
     milestone: "release-eligible",
     gate_observations: [], acceptance_event_ids: ["a".repeat(64)],
     checkpoint_id: null, batch_id: "batch-1", attempt_id: "attempt-1", epoch: 1,
@@ -489,13 +498,17 @@ function fixture() {
       "book-profile.json", "book-config.json",
     ];
     const files = paths
-      .map((name) => ({path: `book-build/${name}`, sha256: sha256(readFileSync(join(build, name)))}))
+      .map((name) => {
+        const bytes = readFileSync(join(build, name));
+        return {
+          path: `book-build/${name}`,
+          type: "file",
+          bytes: bytes.byteLength,
+          sha256: sha256(bytes),
+        };
+      })
       .sort((left, right) => (left.path < right.path ? -1 : 1));
-    const hash = createHash("sha256");
-    for (const file of files) {
-      hash.update(file.path); hash.update("\0"); hash.update(file.sha256); hash.update("\0");
-    }
-    handoff.artifact_fingerprint = hash.digest("hex");
+    handoff.artifact_fingerprint = hashObject(files);
     result.write("handoff.json", handoff);
   };
   result.refreshProfileBindings = () => {
@@ -518,6 +531,46 @@ function fixture() {
       profile.thread_exception.independent_approval.reviewed_artifact_hashes = hashes;
     }
     result.write("book-profile.json", profile);
+  };
+  result.approveSameReviewerException = () => {
+    const coverage = result.read("coverage-ledger.json");
+    coverage.aggregate_review.reviewer = { identity: "Lead Editor", role: "lead editor" };
+    result.write("coverage-ledger.json", coverage);
+    const claims = result.read("claim-ledger.json");
+    claims.semantic_distinctness_review.reviewer = { identity: "Lead Editor", role: "lead editor" };
+    result.write("claim-ledger.json", claims);
+    const config = result.read("book-config.json");
+    config.welcome.semantic_distinctness_review.reviewer = {
+      identity: "Lead Editor",
+      role: "lead editor",
+    };
+    result.write("book-config.json", config);
+    const profile = result.read("book-profile.json");
+    profile.independent_approval.reviewer = {
+      identity: "Lead Editor",
+      role: "lead editor and independent reviewer",
+    };
+    result.write("book-profile.json", profile);
+    result.refreshProfileBindings();
+    const rebound = result.read("book-profile.json");
+    rebound.reviewer_separation_exception = {
+      schema_version: 1,
+      status: "approved",
+      book_id: "synthetic-large-book",
+      scope: "rights-and-hash-only-rebind",
+      reviewer: {
+        identity: "Lead Editor",
+        role: "lead editor and independent reviewer",
+      },
+      approved_by: { identity: "Lead Editor", role: "project owner" },
+      approved_at: "2026-08-03T12:00:00.000Z",
+      rationale: "The owner approved one same-person review because this change only rebinds rights and artifact hashes while source, reasoning, notes, sections, and asset bytes remain unchanged.",
+      reviewed_artifact_hashes: structuredClone(
+        rebound.editorial_approval.reviewed_artifact_hashes,
+      ),
+    };
+    result.write("book-profile.json", rebound);
+    result.refreshHandoffFingerprint();
   };
   result.trimDecoders = (count) => {
     const retained = threadRecords.slice(0, count);
@@ -705,7 +758,6 @@ test("release accepts only a current schema-v2 coordinator handoff projection", 
 });
 
 function currentWorkspaceFingerprint(book) {
-  const {createHash} = require_sha_module();
   const paths = [
     "book-build/source-manifest.json", "book-build/source-unit-map.json",
     "book-build/coverage-ledger.json", "book-build/claim-ledger.json",
@@ -713,18 +765,17 @@ function currentWorkspaceFingerprint(book) {
     "book-build/book-profile.json", "book-build/book-config.json",
   ].filter((relative) => existsSync(join(book, relative)));
   const files = paths
-    .map((relative) => ({path: relative, sha256: sha256(readFileSync(join(book, relative)))}))
+    .map((relative) => {
+      const bytes = readFileSync(join(book, relative));
+      return {
+        path: relative,
+        type: "file",
+        bytes: bytes.byteLength,
+        sha256: sha256(bytes),
+      };
+    })
     .sort((left, right) => (left.path < right.path ? -1 : 1));
-  const hash = createHash("sha256");
-  for (const file of files) {
-    hash.update(file.path); hash.update("\0"); hash.update(file.sha256); hash.update("\0");
-  }
-  return hash.digest("hex");
-}
-
-import * as shaModule from "node:crypto";
-function require_sha_module() {
-  return shaModule;
+  return hashObject(files);
 }
 
 test("release requires the canonical image manifest used by the immutable publisher", (t) => {
@@ -798,6 +849,48 @@ test("ledger schema documents every closed artifact contract", () => {
     assert.equal(contract.additionalProperties, false, `${name} must reject unknown fields`);
   }
   assert.match(schema.description, /never inferred from string similarity/i);
+  assert.ok(schema.$defs.reviewerSeparationException);
+  assert.equal(schema.$defs.reviewerSeparationException.additionalProperties, false);
+});
+
+test("same-person editorial review requires one exact hash-bound book exception", async (t) => {
+  await t.test("the exact approved exception passes without weakening other release gates", (t) => {
+    const f = fixture();
+    t.after(() => rmSync(f.root, { recursive: true, force: true }));
+    f.approveSameReviewerException();
+    const result = run(f.book);
+    assert.equal(result.status, 0, `${result.stdout}\n${result.stderr}`);
+  });
+
+  const cases = [
+    ["missing exception", (profile) => { delete profile.reviewer_separation_exception; }, /reviewer separation exception.*required/i],
+    ["null exception", (profile) => { profile.reviewer_separation_exception = null; }, /reviewer separation exception.*required/i],
+    ["pending exception", (profile) => { profile.reviewer_separation_exception.status = "pending"; }, /reviewer.separation.exception.*approved|schema/i],
+    ["wrong book", (profile) => { profile.reviewer_separation_exception.book_id = "another-book"; }, /reviewer separation exception.*book/i],
+    ["wrong scope", (profile) => { profile.reviewer_separation_exception.scope = "general-review"; }, /reviewer.separation.exception.*scope|schema/i],
+    ["alias identity", (profile) => { profile.reviewer_separation_exception.reviewer.identity = "Lead Editor Alias"; }, /reviewer separation exception.*identity/i],
+    ["different approver", (profile) => { profile.reviewer_separation_exception.approved_by.identity = "Other Owner"; }, /reviewer separation exception.*approver/i],
+    ["stale timestamp", (profile) => { profile.reviewer_separation_exception.approved_at = "2026-08-03T10:00:00.000Z"; }, /reviewer separation exception.*stale/i],
+    ["future timestamp", (profile) => { profile.reviewer_separation_exception.approved_at = "2999-01-01T00:00:00.000Z"; }, /reviewer separation exception.*non-future/i],
+    ["placeholder rationale", (profile) => { profile.reviewer_separation_exception.rationale = "TBD"; }, /reviewer separation exception.*meaningful rationale/i],
+    ["wrong artifact hash", (profile) => { profile.reviewer_separation_exception.reviewed_artifact_hashes.source_manifest = "0".repeat(64); }, /reviewer separation exception.*source manifest.*hash/i],
+    ["extra field", (profile) => { profile.reviewer_separation_exception.alias = "not allowed"; }, /reviewer.separation.exception.*alias|schema/i],
+    ["pending underlying approval", (profile) => { profile.independent_approval.status = "pending"; }, /independent approval.*approved/i],
+  ];
+  for (const [label, mutate, expected] of cases) {
+    await t.test(label, (t) => {
+      const f = fixture();
+      t.after(() => rmSync(f.root, { recursive: true, force: true }));
+      f.approveSameReviewerException();
+      const profile = f.read("book-profile.json");
+      mutate(profile);
+      f.write("book-profile.json", profile);
+      f.refreshHandoffFingerprint();
+      const result = run(f.book);
+      assert.notEqual(result.status, 0, result.stdout);
+      assert.match(`${result.stdout}\n${result.stderr}`, expected);
+    });
+  }
 });
 
 test("release gate rejects representative editorial contract violations", (t) => {

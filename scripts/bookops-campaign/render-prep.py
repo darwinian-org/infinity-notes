@@ -34,7 +34,16 @@ vi["image_manifest_sha256"] = imh
 json.dump(vi, open(f"{build}/visual-inventory.json", "w"), indent=2, ensure_ascii=False)
 bp = json.load(open(f"{build}/book-profile.json"))
 bp["image_manifest_sha256"] = imh
-core = {k: v for k, v in bp.items() if k not in ("profile_fingerprint", "editorial_approval", "independent_approval")}
+core = {
+    k: v
+    for k, v in bp.items()
+    if k not in (
+        "profile_fingerprint",
+        "editorial_approval",
+        "independent_approval",
+        "reviewer_separation_exception",
+    )
+}
 if isinstance(core.get("thread_exception"), dict):
     core["thread_exception"] = {k: v for k, v in core["thread_exception"].items() if k != "independent_approval"}
 fp = hash_object(core)

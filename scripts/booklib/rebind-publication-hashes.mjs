@@ -49,7 +49,12 @@ function canonicalText(value) {
 
 function planningCore(profile) {
   const core = Object.fromEntries(Object.entries(profile).filter(([key]) =>
-    !["profile_fingerprint", "editorial_approval", "independent_approval"].includes(key)));
+    ![
+      "profile_fingerprint",
+      "editorial_approval",
+      "independent_approval",
+      "reviewer_separation_exception",
+    ].includes(key)));
   if (record(core.thread_exception)) {
     core.thread_exception = Object.fromEntries(
       Object.entries(core.thread_exception).filter(([key]) => key !== "independent_approval"),

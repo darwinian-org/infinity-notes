@@ -20,7 +20,12 @@ const hashObject = (value) => sha256(JSON.stringify(canonical(value)));
 
 function planningCore(profile) {
   const core = Object.fromEntries(Object.entries(profile).filter(([key]) =>
-    !["profile_fingerprint", "editorial_approval", "independent_approval"].includes(key)));
+    ![
+      "profile_fingerprint",
+      "editorial_approval",
+      "independent_approval",
+      "reviewer_separation_exception",
+    ].includes(key)));
   if (core.thread_exception && typeof core.thread_exception === "object") {
     core.thread_exception = Object.fromEntries(
       Object.entries(core.thread_exception).filter(([key]) => key !== "independent_approval"),

@@ -84,6 +84,32 @@
         "reviewed_artifact_hashes": { "$ref": "#/$defs/reviewedArtifactHashes" }
       }
     },
+    "reviewerSeparationException": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "status",
+        "book_id",
+        "scope",
+        "reviewer",
+        "approved_by",
+        "approved_at",
+        "rationale",
+        "reviewed_artifact_hashes"
+      ],
+      "properties": {
+        "schema_version": { "const": 1 },
+        "status": { "const": "approved" },
+        "book_id": { "$ref": "#/$defs/nonBlank" },
+        "scope": { "const": "rights-and-hash-only-rebind" },
+        "reviewer": { "$ref": "#/$defs/reviewer" },
+        "approved_by": { "$ref": "#/$defs/reviewer" },
+        "approved_at": { "type": "string", "format": "date-time" },
+        "rationale": { "$ref": "#/$defs/nonBlank" },
+        "reviewed_artifact_hashes": { "$ref": "#/$defs/reviewedArtifactHashes" }
+      }
+    },
     "sourceBinding": {
       "type": "object",
       "required": ["schema_version", "source_manifest_sha256", "source_fingerprint"],
@@ -400,7 +426,13 @@
             "generated_at": { "type": "string", "format": "date-time" },
             "profile_fingerprint": { "$ref": "#/$defs/sha256" },
             "editorial_approval": { "$ref": "#/$defs/artifactApproval" },
-            "independent_approval": { "$ref": "#/$defs/artifactApproval" }
+            "independent_approval": { "$ref": "#/$defs/artifactApproval" },
+            "reviewer_separation_exception": {
+              "anyOf": [
+                { "$ref": "#/$defs/reviewerSeparationException" },
+                { "type": "null" }
+              ]
+            }
           }
         }
       ]
