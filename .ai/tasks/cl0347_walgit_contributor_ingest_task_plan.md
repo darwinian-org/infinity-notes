@@ -141,8 +141,11 @@ These observations were produced by the implemented lane against the configured 
 20. `why-we-sleep` root and build image manifests were initially restored byte-identically from recovery hash `b9f1b3031fb54caf34fb3e4ed3dfe839688f36d6c9f3bf6929c0e344f0fb39d3`; the exact cover was then classified without approving it as `publication_kind=source_visual`, `authorization_scope=source_visual_publication`, and `source_candidate_id=source-v1`, producing current root/build hash `4c6d12a5fc151af08dd6159af0a30338c7576668b23475d10eaf716a01c45c44`. Its 73,428-byte JPEG remains exactly `31de81a4864b9659d8bb28423c9558038ee1b73c5224e52c480c9d59c14e6ac3`. Release validation now stops on the explicit pending `source_visual_publication` scope plus the expected image/profile/handoff hash renewals. Booklib commit `9d3d6dc` proves this gate applies even when the visual inventory selects zero inline figures. No rights status or human approval was changed.
 21. `the-infinity-machine` legacy arrays were wrapped losslessly by commit `c231a81`: 58 concept records retain hash `521b28eab92ea7237a43f7eedcc18ab3e1c6857f7963be077f54eb39026bdcf5`, and 56 thread records retain `cce46745165412e7e913bac9ed751e9606e2240f570d148432b73bea6b0f05f9`. Recovery checkpoint `2814299a56ba185d15ff27f7e9c2388a06f9b9a28492bfc86b7d2b4fbc3ebd4f` retains the original arrays. Current BookOps evidence proves only `graph-approved`; every record still lacks current `concept_id` or `claim_id` reconciliation, so sections, decoder acceptance, handoff, and staging remain blocked rather than fabricated.
 22. Exact approval removed only never-deployed offline edge service `72ae14d7-141d-4623-98b2-c849c70dff4e`; a mistakenly recreated empty service was immediately removed after evidence showed the CLI was still linked to the old environment. The local link was corrected before replacement edge service `00df95ad-9d10-487d-8d3d-02f424c73942` was created beside staging Walgit. Edge deployment `c2e47c15-5fc4-4727-86c2-e5c7ef0a553e` runs local-only commit `9a1f6d1`. Staging matrix results: active and next tokens pass, append-only contributor push advanced `main` from `15490a299d10e0442329bfd2124dd0770dec7ad6` to `7ea02e3f8a684b7fcfa26927f069aa6a8eb132e9`, cross-slug/admin/method/query/encoded-path probes deny, direct contributor returns 401, spoofed trust headers resolve only to `i347-containment`, and logs contain no staging credential. A live 499/HTTP2 symptom was traced to nginx retaining Walgit's removed private IP after redeploy; RED/GREEN added dynamic resolver semantics and a live Walgit restart now preserves edge 200 without an edge restart.
-23. The production rollback dossier is retained privately and records current production Walgit deployment `e52d3ca0-a532-44b2-8bc7-c8b2526e7302`, domain `4669c60b-c849-4940-a0a4-2e61349c6288`, bucket `carto-captures`, prefix `walgit`, volume `walgit-volume` at `/var/lib/walgit`, non-secret variable names, and the dashboard/public-API arbitrary-deployment rollback procedure. Production remains unchanged.
+23. The production rollback dossier was retained privately before mutation and records former Walgit deployment `e52d3ca0-a532-44b2-8bc7-c8b2526e7302`, former domain `4669c60b-c849-4940-a0a4-2e61349c6288`, bucket `carto-captures`, prefix `walgit`, volume `walgit-volume` at `/var/lib/walgit`, non-secret variable names, and the dashboard/public-API arbitrary-deployment rollback procedure.
 24. The owner confirmed the exact `why-we-sleep` cover-only authorization. Source manifest hash is now `3edf59132f56c4ce282baa43464b8f4b099ebcf6038fdb9d9b77b38a53359bbe`; image manifest hash remains `4c6d12a5fc151af08dd6159af0a30338c7576668b23475d10eaf716a01c45c44`; corpus, notes, sections, graph, and asset bytes are unchanged. Commit `5707c86` adds a checkpoint-bound rebind tool with three RED/GREEN cases. Baseline checkpoint `c77bdbd517e7fd6dbbe0777e638d538f615af9506b044234017f06840f629acc` retains prior approvals. Rebind produced profile fingerprint `6a231227638eb26a4e5af162c3e060687f2fcd4b428da0a3d9c90ff84a2e2b7e`, left approvals pending, passed draft validation, and yielded BookOps `private-authoring-complete` observation `c19be280ad02aae75d1c1b92acdfe5c4c36607eeb1b43378cdb72cb7656d1255`. Applied inventory is 84 canonical-ready, 60 workspace-incomplete, one already-staged, SHA-256 `b0c4ecc3b72102e50d996aa28d7965280ecf9f54f7c76860c8aa0f70ff02807b`.
+25. Staging domain rehearsal deleted only domain `ce6c8762-d797-4719-bfe2-7f0848931047`: the former hostname returned 404 while the edge stayed 200, and Railway recreated the exact hostname with new domain ID `45dad010-68a0-4aa3-9ba7-20f72a73cb3b`. Staging active/next credentials were then replaced and edge deployment `5f5c5e2b-5a96-477f-86b6-aee5ed23c297` proved old active/next 401, replacement active/next 200, direct replacement 401, and owner 200. No repository or object was removed.
+26. Production containment is live. Walgit deployment `9e06b689-d692-4e8a-985f-1cb18052fe30` runs the trusted-hop config; production edge service `da7a9ccf-b402-4237-a62b-045fdb45381c` serves `https://walgit-edge-production.up.railway.app`. Active/next, clone/push, hostile paths, direct 401, spoof normalization, attribution, and log-redaction tests passed; `contain-test` main is `c3d092429d18cbfa1b7d38bc20121d57a58fd9bb`. Exact approval removed only direct domain `4669c60b-c849-4940-a0a4-2e61349c6288`; its former hostname is 404 and Walgit has no service domain. Edge deployment `efd50475-16d3-441a-8fd3-7804dd4b9a58` revoked both containment tokens: retired active/next are 401, undelivered replacements are bounded 200, and owner remains 200. Bucket, prefix, volume, repositories, and Infinity Notes assets were not deleted.
+27. Catalog wave execution exposed a distinct large receive-pack blocker after production containment. Commit `f6aa8d6` adds idempotent owner PUT repository creation and 101 Walgit-publish tests pass. The first repository was created but remains unborn; no migration journal exists. The exact 376,282-byte Git request uploads completely to nginx in 44 ms, but every nginx streaming/request-buffered/response-buffered variant leaves Walgit waiting for missing body bytes and Git fails near 60 seconds with curl 18. The identical 1,045,322-byte packet pushes directly to staging Walgit in 3.5 seconds, proving Walgit, R2, Git, packet bytes, and Railway's outer proxy are sound. Local-only edge commits `722a1b5` and `e6d423b` and current edge deployment `0111136f-86e6-41f8-8751-63db1e44fdc2` retain the failed hypotheses as evidence; no further nginx tuning is authorized without an architecture amendment. The 84-book catalog wave remains unapplied.
 
 **Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
 
@@ -1499,17 +1502,16 @@ Remove it from both active and next edge slots. Walgit never contains this crede
 
 Phase 6 cannot start until this completes.
 
-**Execution result — 2026-09-01:** Steps 1–3 and 5 are complete. Environment
+**Execution result — 2026-09-01:** Complete. Environment
 `i347-containment-v2` uses isolated prefix `walgit/i347-containment-v2`;
 Walgit deployment `94757716-a7d6-402b-bf31-e1f210b68f2f` and edge deployment
 `c2e47c15-5fc4-4727-86c2-e5c7ef0a553e` are healthy. The complete active/next,
 push/clone, hostile-path, direct-401, spoofing, dynamic-DNS, attribution, and
 redaction matrix passes against remote `main` SHA
-`7ea02e3f8a684b7fcfa26927f069aa6a8eb132e9`. The production rollback dossier
-is complete and production remains unchanged. Step 4 now awaits exact approval
-to delete and recreate only staging Walgit domain
-`ce6c8762-d797-4719-bfe2-7f0848931047`; production deployment and domain
-removal remain separately gated.
+`7ea02e3f8a684b7fcfa26927f069aa6a8eb132e9`. Domain delete/recreate and
+active/next revocation also pass without repository or object loss. Production
+Walgit/edge deployment, direct-domain retirement, and containment-token
+revocation are likewise complete, with evidence in items 23, 25, and 26.
 
 ---
 
@@ -1674,6 +1676,14 @@ Stop on cache/budget threshold, first unexplained mismatch, or first failed veri
 git add scripts/walgit-publish/bulk-stage.mjs scripts/walgit-publish/bulk-stage.test.mjs
 git commit -m "[walgit-publish] stage catalog packets in restartable waves"
 ```
+
+**Execution result — 2026-09-01:** Repository-precreation TDD and production
+containment are complete, but wave apply is stopped before its first journal
+row. Large receive-pack bodies are truncated only across nginx; direct Walgit
+accepts the exact packet. Two bounded nginx hypotheses failed, so the edge
+transport requires an amended design before catalog staging can resume. The
+first repository is empty/unborn, all 84 candidates remain unstaged by this
+wave, and no false success was recorded.
 
 ### Task 7.3: Resolve every non-stageable catalog source disposition
 
