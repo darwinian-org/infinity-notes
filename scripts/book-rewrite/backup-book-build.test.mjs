@@ -13,11 +13,13 @@ const makeBook = () => {
   mkdirSync(join(build, 'sections'), {recursive: true})
   mkdirSync(join(build, 'reviews'), {recursive: true})
   mkdirSync(join(build, 'source-private'), {recursive: true})
+  mkdirSync(join(build, 'visual-private'), {recursive: true})
   writeFileSync(join(build, 'coverage-ledger.json'), '{}')
   writeFileSync(join(build, 'claim-ledger.json'), '{}')
   writeFileSync(join(build, 'sections', 'concepts-01.json'), '{}')
   writeFileSync(join(build, 'reviews', 'packet.json'), '{}')
   writeFileSync(join(build, 'source-private', '01-chapter.md'), 'licensed source text')
+  writeFileSync(join(build, 'visual-private', '01-source-figure.jpg'), 'licensed source illustration')
   return directory
 }
 
@@ -37,6 +39,15 @@ test('never collects licensed source text', () => {
     paths.some((path) => path.split('/')[0] === 'source-private'),
     false,
     'source-private must never reach the backup',
+  )
+})
+
+test('never collects private source illustrations', () => {
+  const paths = backupPaths(makeBook())
+  assert.equal(
+    paths.some((path) => path.split('/')[0] === 'visual-private'),
+    false,
+    'visual-private must never reach the backup',
   )
 })
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // ABOUTME: Backs up each book's derived authoring artifacts to R2 as one archive per book.
-// ABOUTME: Licensed source text under source-private/ is excluded and never leaves the machine.
+// ABOUTME: Licensed source text and private source illustrations are excluded and never leave the machine.
 //
 // Why this exists. Book content lives under examples/, which .gitignore excludes
 // by design, and a release uploads only notes/ and its derived indexes. So the
@@ -14,9 +14,9 @@
 // release wave: coupling it there would protect only books that reach a release, and
 // would perturb the immutable plan's expected inventory and its plan_sha256.
 //
-// source-private/ is excluded. It is the licensed source copy, it is re-obtainable,
-// and the source manifests state that redistributing the source itself is not
-// permitted. The derived artifacts still quote the source in places - a claim
+// source-private/ and visual-private/ are excluded. They are licensed source
+// copies, are re-obtainable, and the source manifests may restrict them to the
+// local/iCloud workspace. The derived artifacts still quote the source in places - a claim
 // ledger's canonical_claim can be near-verbatim - so where these archives land
 // matters, and the destination is not a detail to be assumed.
 //
@@ -46,7 +46,7 @@ import {join} from 'node:path'
 import {spawnSync} from 'node:child_process'
 
 const PREFIX = 'infinity-notes/book-build'
-const EXCLUDED_ROOTS = new Set(['source-private'])
+const EXCLUDED_ROOTS = new Set(['source-private', 'visual-private'])
 
 const bucketName = () => {
   const bucket = process.env.INFINITY_NOTES_BACKUP_BUCKET
