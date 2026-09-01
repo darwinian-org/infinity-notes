@@ -1,13 +1,13 @@
 {
   "card": "@darwinian-org/infinity-notes",
-  "treeSha": "a72db9b0cddeb212dea42c4f9f5d01023487825c",
-  "integrity": "sha256-9024c35e02101d3531924d098fb8b51af850607c9fc5615968e8aa7deab0ba58",
+  "treeSha": "1a50c935ae67292a4b506e5577ff05c2d753a865",
+  "integrity": "sha256-4c2e1224119b8d1b478bb4c5bc08b02dab1cb860c6671855da60f2215a11e3f4",
   "manifest": {
     "files": [
       {
         "path": "card.json",
         "exec": false,
-        "hash": "3b5e7620adc0bae2d703be19edc938ff44c857e84618cccccf078baf60204803"
+        "hash": "512055fa6e83eea0f6ae0afbd18a976b90a938a9c5a127b3e771352e3f08f348"
       },
       {
         "path": "skills/audit-infinity-notes-book/references/book-quality-contract.md",
@@ -37,12 +37,12 @@
       {
         "path": "skills/publish-infinity-notes-book/references/book-publication-runbook.md",
         "exec": false,
-        "hash": "987b9da1154d4595dfbc3ac412713045373f5e47b2f06752fa8c958cf08e41ef"
+        "hash": "eec21e36f4997a5878164470ef0b8dd8f5741b12c2f961d4c4e04a85a3950ae3"
       },
       {
         "path": "skills/publish-infinity-notes-book/SKILL.md",
         "exec": false,
-        "hash": "a391079d283feebc0c4d47f4f8a90e7d7ed3776009abceeacd57b9d86fb642d1"
+        "hash": "0fa4995e3dc8e82f976a5a0462dae334e19f91eeea87958bea7acfb29c5716d7"
       },
       {
         "path": "skills/setup-infinity-notes-project/SKILL.md",

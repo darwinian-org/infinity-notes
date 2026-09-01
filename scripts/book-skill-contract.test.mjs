@@ -748,6 +748,9 @@ test('walgit contributor onboarding requires edge-only tokens and a trusted hop'
     ['out-of-band delivery', /out-of-band/iu],
     ['edge-only rotation', /rotation[^.]*does not[^.]*redeploy Walgit/isu],
     ['edge-only revocation', /revocation[^.]*edge[^.]*Walgit[^.]*unchanged/isu],
+    ['bounded application edge', /bounded application edge/iu],
+    ['complete request spooling', /full(?:y)? spool|complete request bod/iu],
+    ['request-buffered receive-pack', /request-buffered/iu],
     ['no secret logging', /never[^.]*token[^.]*argv[^.]*log/iu],
     ['rollback', /rollback/iu],
   ]) {
@@ -757,7 +760,28 @@ test('walgit contributor onboarding requires edge-only tokens and a trusted hop'
   assert.match(onboarding, /public edge URL/iu);
   assert.match(onboarding, /mode-0600 credential helper/iu);
   assert.match(onboarding, /edge-only/iu);
+  assert.match(onboarding, /contributor-proof\.mjs/iu);
+  assert.match(onboarding, /owner-evidence-missing/iu);
   assert.doesNotMatch(onboarding, /git\s+-c\s+http\.extraHeader|http\.extraHeader\s*=/iu);
   assert.doesNotMatch(onboarding, /walgit-production\.up\.railway\.app/iu);
+  assert.doesNotMatch(minting, /\bnginx\b/iu);
   assert.doesNotMatch(minting, /WALGIT_TOKEN_<PRINCIPAL>|WALGIT_EDGE_CONTRIBUTOR_TOKEN(?!_)/u);
+});
+
+test('canonical publication guidance makes Walgit the only future write lane and freezes legacy gaps', () => {
+  const root = resolve(projectRoot, 'packages/infinity-notes-skills/skills/publish-infinity-notes-book');
+  const skill = read(resolve(root, 'SKILL.md'));
+  const runbook = read(resolve(root, 'references/book-publication-runbook.md'));
+  for (const [description, expression] of [
+    ['only sanctioned future write lane', /Walgit[^.]*only sanctioned future write lane/iu],
+    ['provenance-bound release lock', /release lock[^.]*Walgit[^.]*SHA[^.]*packet/isu],
+    ['hash-bound break glass', /break-glass[^.]*hash-bound[^.]*incident/isu],
+    ['legacy frozen state', /legacy-frozen-live/iu],
+    ['deny until re-intake', /deny_until_reintake/u],
+    ['no writable legacy exception', /no writable (?:manual|legacy) exception/iu],
+  ]) {
+    assert.match(`${skill}\n${runbook}`, expression, description);
+  }
+  assert.doesNotMatch(runbook, /For legacy direct publication/iu);
+  assert.doesNotMatch(runbook, /direct `examples\/`|publish directly from `examples/iu);
 });

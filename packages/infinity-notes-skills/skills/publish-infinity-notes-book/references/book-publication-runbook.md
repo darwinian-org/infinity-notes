@@ -19,6 +19,10 @@ HTTP 200, successful upload, or passing local render is not publication.
   explicit `PUBLISHED_CATALOG_IDS` inventory.
 - Production chat is `POST /api/books/:bookId/chat`; runtime readiness is
   reported by `GET /api/health` without exposing secrets.
+- Walgit is the only sanctioned future write lane. The Worker does not read Git
+  objects; the owner release job fetches one exact Walgit main SHA, validates
+  and binds private owner evidence, and records `{slug, sha, packet_sha256}` in
+  the release lock before R2 mutation.
 
 Next.js and Vercel instructions in historical documents are obsolete. Do not
 use them for the current platform.
@@ -94,6 +98,11 @@ Use these exact readiness states for a legacy presentation book:
   not activated it.
 - `legacy-live-verified`: the planned release has activated and completed exact
   parity, Pages, and the live verification matrix.
+- `legacy-frozen-live`: the older public presentation remains readable from its
+  current immutable R2 objects, but its owner disposition sets
+  `future_writes: deny_until_reintake`. It has no writable manual exception and
+  cannot enter planning until source recovery/current re-intake succeeds and an
+  exact Walgit packet is staged.
 
 An already-live legacy book is not automatically withdrawn unless a recorded
 material integrity, rights, privacy, safety, or misleading-content defect is
@@ -181,17 +190,15 @@ object calculates one. Therefore its dry-run output is useful for local note
 and asset review but is insufficient as the reviewed publication plan required
 by this runbook.
 
-Use `scripts/book-rewrite/release-wave.mjs plan` when versioned-release
-support is configured; it is the non-mutating remote-aware planning boundary.
-For legacy direct publication, read the actual remote previews and pending
-recovery marker, reconcile them against the canonical local inventory,
-calculate and record the metadata hash, and persist the complete plan before
-invoking `--apply`. An independent reviewer must approve that persisted plan
-in the default path. Under explicit project-authorized batch fast track, the
-private project authorization may approve the exact validated plan. The fact
-that `--apply` reads some remote state immediately before mutation is not an
-approval opportunity because the script proceeds without a durable
-authorization boundary.
+Use `scripts/book-rewrite/release-wave.mjs plan` behind the provenance-bound
+Walgit release adapter when versioned-release support is configured; it is the
+non-mutating remote-aware planning boundary. Legacy direct publication is
+retired. A frozen book remains unchanged until current re-intake and Walgit
+staging succeed. A platform emergency may use only an explicitly approved
+break-glass path whose hash-bound incident dossier records exact inputs,
+authority, expiry, rollback, and mandatory Walgit reconciliation. The fact
+that an apply reads remote state immediately before mutation is not an approval
+opportunity.
 
 `--bootstrap` is never a workaround for a missing remote-aware plan. Even for a
 confirmed first publication, observe and record the absence of remote previews,
@@ -282,7 +289,9 @@ rollback and verification procedure before another book is planned or applied.
 
 ## Apply sequence
 
-Run one book at a time through this order:
+Run one book at a time through the provenance-bound Walgit release adapter in
+this order. Do not publish directly from a local authoring workspace or grant a
+frozen legacy slug a writable exception:
 
 1. Reconfirm local inputs and hashes match both the reviewed local-only dry run
    and the appropriately approved remote-aware plan.

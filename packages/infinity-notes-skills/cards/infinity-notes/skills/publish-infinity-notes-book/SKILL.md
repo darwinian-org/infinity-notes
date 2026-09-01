@@ -24,6 +24,21 @@ response, and closure — all as inspectable hash-linked remote records.
 - On any ambiguous failure, retain the local lease and open a
   release-incident; never force the pointer.
 
+## Write-lane authority
+
+Walgit is the only sanctioned future write lane. Every normal release lock
+must bind the exact Walgit slug, full main SHA, and packet SHA-256 before source
+binding or production mutation. A platform break-glass path is permitted only
+for a separately approved, hash-bound incident dossier with exact input bytes,
+reason, owner, expiry, rollback, and post-incident reconciliation; it is never
+a routine legacy publishing alternative.
+
+An existing `legacy-frozen-live` book may remain readable from its current
+immutable R2 objects, but it has `future_writes: deny_until_reintake` and no
+writable manual exception. Recover and validate its current source workspace,
+then stage it through Walgit before any replacement. Do not treat public R2
+output as original-source provenance.
+
 ## Mandatory references
 
 Before publishing, deploying, or describing a book as finished, live, or published, you MUST read this reference completely:
@@ -97,4 +112,6 @@ The authoritative frontend editorial record lives at
 - [ ] Direct reading and chat work in production
 - [ ] KaTeX-integrity audit evidence covers notes, snippets, dictionary entries, and math-bearing aliases
 - [ ] All release gates from `references/book-publication-runbook.md` are met
+- [ ] The release lock binds exact Walgit or approved hash-bound break-glass provenance
+- [ ] The slug is not `legacy-frozen-live`, or its current re-intake has completed and is staged through Walgit
 - [ ] Live verification matrix (12 surfaces from the runbook) passes

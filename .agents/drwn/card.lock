@@ -7,7 +7,7 @@
   "workerRoots": [
     {
       "name": "@darwinian-org/infinity-notes",
-      "requested": "@darwinian-org/infinity-notes@0.1.6",
+      "requested": "@darwinian-org/infinity-notes@0.1.7",
       "kind": "card",
       "members": []
     }
@@ -15,14 +15,14 @@
   "cards": [
     {
       "name": "@darwinian-org/infinity-notes",
-      "requested": "@darwinian-org/infinity-notes@0.1.6",
-      "version": "0.1.6",
-      "path": "/Users/pureicis/.agents/drwn/extracted/a72db9b0cddeb212dea42c4f9f5d01023487825c",
-      "integrity": "sha256-9024c35e02101d3531924d098fb8b51af850607c9fc5615968e8aa7deab0ba58",
-      "treeSha": "a72db9b0cddeb212dea42c4f9f5d01023487825c",
+      "requested": "@darwinian-org/infinity-notes@0.1.7",
+      "version": "0.1.7",
+      "path": "/Users/pureicis/.agents/drwn/extracted/1a50c935ae67292a4b506e5577ff05c2d753a865",
+      "integrity": "sha256-4c2e1224119b8d1b478bb4c5bc08b02dab1cb860c6671855da60f2215a11e3f4",
+      "treeSha": "1a50c935ae67292a4b506e5577ff05c2d753a865",
       "manifest": {
         "name": "@darwinian-org/infinity-notes",
-        "version": "0.1.6",
+        "version": "0.1.7",
         "description": "Infinity Notes project operations: scaffolding, book authoring, publication, and quality auditing for source-grounded book notes on Cloudflare.",
         "skills": {
           "include": [
@@ -49,7 +49,7 @@
       "registry": null,
       "origin": "store",
       "git": {
-        "commit": "db222fe36d935d834d1eaae9eadbc2d14c58dcb7"
+        "commit": "ca166d2ba4e62f43ac7cfd8b49426add7b888cca"
       }
     }
   ]
