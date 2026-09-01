@@ -863,8 +863,12 @@ node scripts/booklib/independent-review.mjs prepare \
   --book examples/the-little-prince \
   --stage gap \
   --reviewer-name JGB \
+  --reviewer-role 'independent human editorial reviewer' \
   --reviewer-account aalps-dev \
-  --output examples/the-little-prince/book-build/reviews/jgb-gap-review-request.json
+  --reviewer-github-id 150200245 \
+  --reviewer-notion-id 346d872b-594c-8111-ae52-0002e9152e4a \
+  --output examples/the-little-prince/book-build/reviews/jgb-gap-review-request.json \
+  --decision-output examples/the-little-prince/book-build/reviews/jgb-gap-review-decision.json
 ```
 
 Expected: a mode-0600 request bound to the current dossier. Re-running against
