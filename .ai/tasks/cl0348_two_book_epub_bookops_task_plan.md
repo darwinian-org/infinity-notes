@@ -51,10 +51,13 @@ gate.
    source-grounded gap or decoder review.
 4. Add a tested `scripts/booklib/independent-review.mjs` workflow with
    `prepare`, `validate`, and `apply` boundaries. `prepare` writes an immutable
-   current-hash request; JGB authors a separate closed-schema decision;
-   `validate` rejects identity, hash, coverage, finding, time, or decision
+   current-hash request; JGB makes the decision personally; `validate` rejects
+   identity, hash, coverage, finding, time, recorder-provenance, or decision
    defects; and `apply` projects an approved decision without letting the
-   reviewer edit canonical ledgers directly.
+   reviewer edit canonical ledgers directly. If JGB delegates data entry after
+   reviewing, the decision binds JGB as reviewer and Remy as the authorized
+   recorder with exact delegation evidence; operating `aalps-dev` by proxy is
+   prohibited.
 5. Keep quotation, source-visual, and derived-diagram publication pending.
    Public output is original paraphrase plus source-unit references and
    source-faithful textual substitutes for every argument-essential
@@ -877,9 +880,12 @@ unchanged inputs is byte-identical.
 #### Step 5: JGB personally reviews and authors the decision
 
 JGB reads the private source and every mapping artifact named by the request,
-then writes the separate decision file. A GitHub PR click, Git author name, AI
-review, Owner instruction, or operating the `aalps-dev` account on JGB's behalf
-is not this step.
+then makes the decision. JGB may enter it directly or authorize Remy to
+transcribe the already-completed judgment; a proxy transcription must include
+the closed `recording` object with Remy's real identity, Notion user ID,
+delegation evidence, and an attestation that the judgment itself was not
+delegated. A GitHub PR click, Git author name, AI review, Owner instruction, or
+operating the `aalps-dev` account on JGB's behalf is not this step.
 
 #### Step 6: Validate and apply only an approved decision
 

@@ -164,7 +164,7 @@ export function validateGapReviewDecision({bookRoot, request, decision, now = ne
     "schema_version", "kind", "stage", "book_id", "request_sha256", "reviewer",
     "reviewed_at", "decision", "rationale", "reviewed_artifact_hashes", "attestation",
     "checks", "unit_reviews", "claim_reviews", "concept_reviews", "thread_reviews",
-    "visual_reviews", "findings",
+    "visual_reviews", "findings", "recording",
   ];
   for (const key of Object.keys(decision ?? {})) {
     if (!allowedDecisionFields.includes(key)) errors.push(`unknown decision field ${key}`);
@@ -195,6 +195,33 @@ export function validateGapReviewDecision({bookRoot, request, decision, now = ne
   if (!meaningful(decision?.rationale)) errors.push("decision requires a meaningful rationale");
   if (!same(decision?.reviewed_artifact_hashes, request?.reviewed_artifact_hashes)) {
     errors.push("decision reviewed_artifact_hashes mismatch");
+  }
+  if (decision?.recording !== undefined) {
+    const allowedRecordingFields = ["entry_method", "recorded_by", "authorization_evidence", "attestation"];
+    for (const key of Object.keys(decision.recording ?? {})) {
+      if (!allowedRecordingFields.includes(key)) errors.push(`unknown recording field ${key}`);
+    }
+    if (decision.recording?.entry_method !== "authorized_proxy_transcription") {
+      errors.push("recording entry_method must be authorized_proxy_transcription");
+    }
+    const recorder = decision.recording?.recorded_by;
+    const allowedRecorderFields = ["identity", "role", "notion_user_id"];
+    for (const key of Object.keys(recorder ?? {})) {
+      if (!allowedRecorderFields.includes(key)) errors.push(`unknown recorded_by field ${key}`);
+    }
+    if (!nonblank(recorder?.identity) || !meaningful(recorder?.role)
+      || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/u.test(recorder?.notion_user_id ?? "")) {
+      errors.push("recording recorded_by identity, role, and Notion user are required");
+    }
+    if (recorder?.identity === decision?.reviewer?.identity) {
+      errors.push("authorized recorder must be distinct from the reviewer");
+    }
+    if (!meaningful(decision.recording?.authorization_evidence)) {
+      errors.push("recording authorization_evidence is required");
+    }
+    if (!meaningful(decision.recording?.attestation)) {
+      errors.push("recording attestation is required");
+    }
   }
   const allowedAttestationFields = [
     "personally_reviewed_private_source",
@@ -265,13 +292,15 @@ export function validateGapReviewDecision({bookRoot, request, decision, now = ne
   }
 
   if (errors.length > 0) throw new Error(`independent review decision invalid:\n- ${errors.join("\n- ")}`);
-  return {
+  const result = {
     status: decision.decision,
     book_id: request.book_id,
     request_sha256: request.request_sha256,
     reviewer: request.reviewer,
     findings: {material_open: materialOpen, advisory_open: advisoryOpen},
   };
+  if (decision.recording) result.recording = decision.recording;
+  return result;
 }
 
 export function applyGapReviewDecision({bookRoot, request, decision, receiptPath, now = new Date()}) {
@@ -409,6 +438,7 @@ export function applyGapReviewDecision({bookRoot, request, decision, receiptPath
     request_sha256: request.request_sha256,
     decision_sha256: decisionSha256,
     reviewer: request.reviewer,
+    recording: decision.recording ?? {entry_method: "reviewer_direct"},
     applied_at: now.toISOString(),
     checkpoint: relative(build, checkpoint),
     before_file_sha256: Object.fromEntries(fileNames.map((name) => [name, sha256Bytes(beforeBytes[name])])),

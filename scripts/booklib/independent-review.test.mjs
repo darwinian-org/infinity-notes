@@ -209,6 +209,41 @@ test("validateGapReviewDecision accepts only a complete current JGB decision", (
   });
 });
 
+test("validateGapReviewDecision preserves JGB as reviewer when Remy is an authorized recorder", () => {
+  const bookRoot = fixture();
+  const request = prepareGapReviewRequest({
+    bookRoot,
+    reviewer: {
+      identity: "JGB",
+      role: "independent human editorial reviewer",
+      github_login: "aalps-dev",
+      github_user_id: 150200245,
+      notion_user_id: "346d872b-594c-8111-ae52-0002e9152e4a",
+    },
+  });
+  const decision = approvedDecision(request);
+  decision.recording = {
+    entry_method: "authorized_proxy_transcription",
+    recorded_by: {
+      identity: "Remy K",
+      role: "project owner and authorized recorder",
+      notion_user_id: "d0486a86-ca9e-4763-9564-2fdef08c8abf",
+    },
+    authorization_evidence: "conversation://2026-09-01/i348-jgb-proxy-transcription-authorization",
+    attestation: "JGB personally reviewed the exact request and authorized Remy to transcribe the decision without changing JGB's judgment.",
+  };
+
+  const result = validateGapReviewDecision({
+    bookRoot,
+    request,
+    decision,
+    now: new Date("2026-09-01T13:00:00.000Z"),
+  });
+  assert.equal(result.reviewer.identity, "JGB");
+  assert.equal(result.recording.recorded_by.identity, "Remy K");
+  assert.equal(result.recording.entry_method, "authorized_proxy_transcription");
+});
+
 test("validateGapReviewDecision rejects unknown decision fields", () => {
   const bookRoot = fixture();
   const request = prepareGapReviewRequest({

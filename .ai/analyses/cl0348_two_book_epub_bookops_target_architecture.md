@@ -84,10 +84,12 @@ JGB is the distinct human reviewer and controls GitHub account `aalps-dev`.
 GitHub may authenticate an optional tracked-code PR review, but it is not the
 editorial acceptance boundary because the source, mapping dossier, decoder
 scores, and approval records are private and ignored. A tested owner-side
-review workflow prepares an immutable request, validates a JGB-authored
-decision against the current hashes, and applies only the mechanical approval
-projection. Neither the Owner nor an agent may operate `aalps-dev` to simulate
-JGB's judgment.
+review workflow prepares an immutable request, validates JGB's decision against
+the current hashes, and applies only the mechanical approval projection. JGB
+may delegate transcription to Remy only after personally performing the exact
+review; the decision then records JGB as reviewer, Remy as authorized recorder,
+and the delegation evidence. Neither the Owner nor an agent may operate
+`aalps-dev` to simulate JGB's judgment.
 
 Walgit is now the only sanctioned normal write lane. After private authoring
 and audit pass, the Owner stages the complete public packet, fast-forwards the
