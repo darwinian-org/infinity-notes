@@ -103,6 +103,10 @@ const blockingRequirements = [
     'MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement.',
   ],
   [
+    'BOOK-REVIEW-SEPARATION-01',
+    'MUST use distinct human editorial and independent reviewers by default. Same-person review MAY proceed only through a closed per-book reviewer_separation_exception naming the one real identity, owner approver, exact rights-and-hash-only-rebind scope, non-future time, meaningful rationale, and all eight current reviewed artifact hashes. The exception MUST stale on artifact change, MUST NOT use aliases, and MUST NOT waive any other quality or release gate.',
+  ],
+  [
     'BOOK-WELCOME-01',
     "MUST provide an elastic, independently intelligible Welcome latent map that preserves the book's central model, major relationships, diagnostic stories or cases, material qualifications, and meaningful decode paths into the graph. The source-specific `welcome_path_minimum` is a planning aid, not a universal quota. Materially misleading or missing compression blocks advancement; optional polish after the second editorial iteration does not.",
   ],
@@ -246,7 +250,7 @@ const artifactContracts = [
   [
     'BOOK-ARTIFACT-BOOK-PROFILE',
     '`book-profile.json`',
-    'source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, and independent_approval.',
+    'source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, independent_approval, and reviewer_separation_exception only when the same real human fills both review roles.',
   ],
   [
     'BOOK-ARTIFACT-BOOK-CONFIG',

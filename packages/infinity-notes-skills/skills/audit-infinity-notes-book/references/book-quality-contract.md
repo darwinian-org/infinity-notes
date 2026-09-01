@@ -27,6 +27,7 @@ These rows are the normative release contract.
 | BOOK-VISUAL-01 | BLOCKING | MUST preserve argument-essential visual evidence with source traceability or a documented rights-aware substitute; unaccounted essential visuals block advancement. |
 | BOOK-QUOTE-01 | BLOCKING | MUST validate exact quotations for source substring, complete thought, speaker, attribution, and context; any failure blocks advancement. |
 | BOOK-GAP-01 | BLOCKING | MUST pass an independent gap review after mapping and before authoring; under explicitly project-authorized batch fast track, one focused private acceptance may substitute for iterative independent re-review. Unresolved material gaps block advancement. |
+| BOOK-REVIEW-SEPARATION-01 | BLOCKING | MUST use distinct human editorial and independent reviewers by default. Same-person review MAY proceed only through a closed per-book reviewer_separation_exception naming the one real identity, owner approver, exact rights-and-hash-only-rebind scope, non-future time, meaningful rationale, and all eight current reviewed artifact hashes. The exception MUST stale on artifact change, MUST NOT use aliases, and MUST NOT waive any other quality or release gate. |
 | BOOK-FAST-TRACK-01 | BLOCKING | MAY use fast track only with explicit project authorization and a private hash-bound acceptance record. That record MUST include its batch ID, effective dates, revocation state, covered presentations, truthful schema-valid reviewer evidence where required, and public identity-scan terms. It MUST retain every other blocking obligation, identify material findings by contract ID, artifact hash, and consequence, permit no more than one focused repair pass, and record non-material polish as advisory. A repair MUST record before/after hashes, exact field/path differences, and direct dependency closure in `validation-report.json`; unexpected semantic, public-output, or transitive graph drift escalates. Project-owner authorization is a governance authorization, never a fabricated independent-review signature. |
 | BOOK-WELCOME-01 | BLOCKING | MUST provide an elastic, independently intelligible Welcome latent map that preserves the book's central model, major relationships, diagnostic stories or cases, material qualifications, and meaningful decode paths into the graph. The source-specific `welcome_path_minimum` is a planning aid, not a universal quota. Materially misleading or missing compression blocks advancement; optional polish after the second editorial iteration does not. |
 | BOOK-CURATION-01 | BLOCKING | MUST complete editorial homepage curation before publication; a direct URL alone never advances the book. |
@@ -77,6 +78,20 @@ Welcome minimum, visual and formal-content obligations, primary shelf proposal,
 and both editorial and independent approvals in `book-profile.json`. A profile
 with pending approvals or an exception that lacks artifact-bound reviewer
 evidence cannot approve the graph.
+
+Distinct human editorial and independent reviewers remain the default. When
+the actual owner and reviewer are the same person, do not invent a second name,
+spelling, or alias. The only supported overlap is an optional closed
+`book-profile.json.reviewer_separation_exception` with schema version 1,
+approved status, the containing book ID, scope
+`rights-and-hash-only-rebind`, the same exact identity in `reviewer` and
+`approved_by`, a non-future approval time no earlier than the profile, a
+meaningful source-specific rationale, and the exact current eight reviewed
+artifact hashes. The exception is excluded from the planning fingerprint to
+avoid self-reference, but its own hash set is checked on every release. It is
+invalid after any reviewed artifact changes and cannot waive approval status,
+review substance, rights, decoder, Welcome, graph, render, handoff,
+publication, or live verification.
 
 ### Thread distinctness test
 

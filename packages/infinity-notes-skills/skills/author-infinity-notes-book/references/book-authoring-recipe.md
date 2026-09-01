@@ -93,9 +93,13 @@ Project-owner authorization is a private governance authorization, not a
 fabricated independent-editorial signature. Where the current executable schema
 requires a distinct human reviewer, the project owner must designate a real
 private reviewer with a truthful, schema-valid record; fast track removes
-repeated review rounds, not that schema requirement. If the owner also led the
-authoring and no distinct reviewer is available, the book stays at the current
-approval boundary. The private acceptance record must also list the literal
+repeated review rounds, not that schema requirement. Distinct people remain the
+default. If the same actual human is both owner and reviewer for an exact
+rights-and-hash-only rebind, the book may proceed only with the closed,
+per-book, eight-hash-bound `reviewer_separation_exception` defined by the
+quality contract and executable ledger schema. Never create a second spelling
+or alias to simulate independence. Without that exact exception, the book stays
+at the current approval boundary. The private acceptance record must also list the literal
 names and role labels that the public identity scan must exclude from notes,
 metadata, and assets.
 
@@ -115,7 +119,7 @@ the tracked public repository.
 | BOOK-ARTIFACT-CHAPTER-MAP | `chapter-map.md` | REQUIRED | Human-readable whole-book map and source-order audit linked to frozen source-unit identities. |
 | BOOK-ARTIFACT-CONCEPT-INVENTORY | `concept-inventory.json` | REQUIRED | Stable concept identity, definition, boundaries, source units, recurrence, neighboring concepts, merge/split questions, disposition, and review outcome. |
 | BOOK-ARTIFACT-THREAD-SKELETON | `thread-skeleton.json` | REQUIRED | Stable claim IDs in a one-root argument tree with source support, explicit parent-edge relationships, depth, and approval status. |
-| BOOK-ARTIFACT-BOOK-PROFILE | `book-profile.json` | REQUIRED | source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, and independent_approval. |
+| BOOK-ARTIFACT-BOOK-PROFILE | `book-profile.json` | REQUIRED | source_scale, adaptive_depth_rationale, thread_planning_band or thread_exception, welcome_path_minimum, visual_obligations, formal_content_obligations, primary_shelf_proposal, editorial_approval, independent_approval, and reviewer_separation_exception only when the same real human fills both review roles. |
 | BOOK-ARTIFACT-BOOK-CONFIG | `book-config.json` | REQUIRED | Publication metadata, language, root thread, approved Welcome paths, About context, generator inputs, and book-profile reference. |
 | BOOK-ARTIFACT-SECTIONS | `sections/` | REQUIRED | Deterministic source-backed decoder records with stable IDs, roles, definitions or claims, typed reasoning, boundaries, anchors, qualifications, consequences, relationship roles, evidence locators, and source bindings. |
 | BOOK-ARTIFACT-QUOTE-REVIEW | `quote-review.json` | REQUIRED | Specific quote-integrity warning resolutions, reviewer, rationale, and disposition; no blanket waivers. |
@@ -163,6 +167,9 @@ infer approval from a count or later publication. `coverage-ledger.json` uses
 `review_status` per source unit and for aggregate coverage. Every claim receives
 a stable `claim_id`, an explicit `disposition` such as accepted, merged,
 rejected, or deferred, and an `independent_review_outcome` tied to the reviewer.
+The planning fingerprint excludes approvals and
+`reviewer_separation_exception`; the exception instead binds its own exact
+current eight-hash set so it cannot hash itself and becomes stale on change.
 
 ### Legacy remediation and workspace handoff
 
@@ -407,6 +414,11 @@ non-lead review decision in `book-profile.json.independent_approval`; both must
 name the reviewed artifact hashes and any approved exception. Existing schemas
 that require a human-review field must record the project-authorized private
 acceptance accurately; they must not invent an AI or public reviewer identity.
+If one real human fills both roles, every affected review record and the
+exception must use the same exact identity. The closed exception must name the
+containing book, owner approver, `rights-and-hash-only-rebind` scope, time,
+rationale, and current hashes; it never generalizes to another book or semantic
+change and never waives a downstream gate.
 
 Run the canonical ledger-schema gate after each repair. A Pass 1 packet is not
 eligible for authoring if its current `validate-ledgers.mjs` result fails, even

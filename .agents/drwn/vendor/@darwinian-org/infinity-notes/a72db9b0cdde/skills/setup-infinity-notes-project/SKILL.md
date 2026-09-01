@@ -5,6 +5,24 @@ description: Use when creating, scaffolding, configuring, or deploying an Infini
 
 # Setting Up an Infinity Notes Project
 
+## Current operating contract (post-migration)
+
+The repository now runs the BookOps control plane alongside the canonical
+validators. For any production-facing operation:
+
+- The canonical milestone oracle is `node scripts/booklib/derive-milestone.mjs
+  examples/<book-id>` — it reports the highest consecutively proven milestone
+  and the first exact blocker. Treat its output as the only milestone truth.
+- Release mode rejects direct production mutation: `validate-ledgers.mjs
+  --release` enforces closure gates (quotation publication authority, a
+  current persisted quote audit, public identity binding, and human decoder
+  review provenance) plus a current schema-v2 handoff projection.
+- Never recommend `upload.sh`, a raw Worker rebuild, or any
+  not-yet-implemented command as a production path; scaffolding and local
+  development flows remain valid for new projects.
+- `pnpm bookops doctor|status|scan` are read-only and safe to run anytime;
+  mutating BookOps verbs are plan-only until `--apply`.
+
 ## Overview
 
 Infinity Notes runs as three packages:
@@ -55,6 +73,7 @@ least `2026-06-01`, set production `ALLOWED_ORIGINS`, configure the production
 reports chat readiness without exposing values. CORS is not authorization.
 
 Notes are organized into two optional subdirectories under `notes/`:
+
 - **`concepts/`** — atomic, reusable knowledge entries (definitions, terms, mechanisms)
 - **`threads/`** — hierarchical argument/theme notes that reference concepts and form a tree
 
@@ -77,7 +96,7 @@ npx create-infinity-notes platform
 
 **Interactive prompts:**
 
-```
+```text
 ? Platform name: my-infinity-notes
 ? Cloudflare R2 bucket name: infinity-notes
 ? R2 key prefix (default: books): books
@@ -87,7 +106,7 @@ npx create-infinity-notes platform
 
 **Output:**
 
-```
+```text
 my-infinity-notes/
   package.json                     # Workspace root
   README.md
@@ -159,7 +178,7 @@ npx create-infinity-notes
 
 **Interactive prompts:**
 
-```
+```text
 ? Book ID (url-friendly): surfaces-and-essences
 ? Book title: Surfaces and Essences
 ? Authors (comma-separated): Douglas Hofstadter, Emmanuel Sander
@@ -169,7 +188,7 @@ npx create-infinity-notes
 
 **Output:**
 
-```
+```text
 surfaces-and-essences/
   meta.json
   notes/
@@ -194,7 +213,7 @@ npx create-infinity-notes book --lang ko
 
 **Interactive prompts:**
 
-```
+```text
 ? Book ID (must match existing book): surfaces-and-essences
 ? Language code (e.g., ko, ja, fr): ko
 ? Book title in this language: 표면과 본질
@@ -204,7 +223,7 @@ npx create-infinity-notes book --lang ko
 
 **Output:**
 
-```
+```text
 surfaces-and-essences-ko/
   notes/
     Welcome.md
@@ -226,7 +245,7 @@ No `meta.json` is created — the language entry is added to the existing book's
 
 The planned CLI behavior is:
 
-```
+```text
 Welcome to create-infinity-notes!
 
 ? What would you like to create?
@@ -358,7 +377,7 @@ All keys are prefixed with `R2_PREFIX` (default: `"books"`).
 
 ### Monolingual
 
-```
+```text
 {prefix}/{bookId}/meta.json
 {prefix}/{bookId}/notes/Welcome.md
 {prefix}/{bookId}/notes/concepts/Analogy.md
@@ -375,7 +394,7 @@ All keys are prefixed with `R2_PREFIX` (default: `"books"`).
 > **Status: Planned — not yet implemented.** Language-specific R2 subtrees and
 > per-language rebuilds are design work, not current storage behavior.
 
-```
+```text
 {prefix}/{bookId}/meta.json
 {prefix}/{bookId}/en/notes/Welcome.md
 {prefix}/{bookId}/en/notes/concepts/Analogy.md
@@ -407,6 +426,7 @@ bash upload.sh
 ```
 
 The script:
+
 1. Uploads `meta.json` directly to R2
 2. Uploads each `.md` file directly to R2
 3. Triggers `POST /api/books/:bookId/rebuild` to recompute previews, hydrated
@@ -479,7 +499,7 @@ falls back to the default language and indicates this via response headers.
 
 ## Book Directory Structure
 
-```
+```text
 my-book/
 ├── meta.json                    # Book metadata (id, title, authors, description)
 ├── notes/
@@ -504,12 +524,15 @@ book with all notes in the root works fine.
 ## UI Features
 
 ### Concept Dictionary
+
 A collapsible A-Z dictionary of all concept notes appears at the bottom of every page. Collapsed by default. Clicking a letter expands that letter's concepts (accordion-style). Each entry shows the concept title and snippet.
 
 ### Thread Breadcrumbs
+
 Thread notes with a `parent` field display a breadcrumb trail above the title: `Root > Parent > Current`. Each ancestor is clickable and stacks the parent note in the browser.
 
 ### Note Type Badge
+
 Notes with a `type` field display a subtle badge ("concept" or "thread") near the title for orientation.
 
 ### Language Selector
@@ -520,6 +543,7 @@ Notes with a `type` field display a subtle badge ("concept" or "thread") near th
 Multilingual books show a language toggle in the header (e.g., `[EN] [KO]`). Switching languages re-fetches content for the current note. If a note isn't translated, the default language is shown with a "not yet translated" indicator.
 
 ### Multi-Book Selector
+
 The frontend home page lists all available books. Each book card shows title, authors, and note count.
 
 ---
