@@ -7,8 +7,8 @@
 - **Issue page:** `https://app.notion.com/p/3ccf1fbef8c2811cbedcdcdb9060fa4b`
 - **Companion architecture:** `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - **Companion task plan:** `.ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md`
-- **Evidence date:** 2026-08-31
-- **Status:** Amended G1/G2 passed 2026-09-01; TDD execution authorized; destructive production actions retain their explicit action-time gates
+- **Evidence date:** 2026-08-31 through 2026-09-01
+- **Status:** Transport/reviewer amendment owner-approved 2026-09-01; amended G1/G2 record pending; no content-destructive action is authorized
 
 ---
 
@@ -36,7 +36,7 @@ or authorize production mutation by itself.
 Think of the system as a warehouse:
 
 - Walgit is the receiving dock where contributors deliver book packets.
-- The nginx edge is the security guard deciding which contributor may use
+- The bounded application edge is the security guard deciding which contributor may use
   which dock.
 - BookOps is the inspection desk checking provenance, rights, and editorial
   quality.
@@ -913,6 +913,126 @@ desktop/mobile evidence, book-specific chat, closure, and idempotent rerun.
 
 ---
 
+## Blocker 5 — nginx truncates otherwise valid receive-pack bodies
+
+### SCQA
+
+**Situation.** The exact catalog packet is valid: Git uploads its 376,282-byte
+HTTP request to nginx in 44 ms, Walgit accepts the same packet directly in 3.5
+seconds, and packet/R2/Git tests pass.
+
+**Complication.** Across request-streaming, request-buffered, and
+response-buffered nginx variants, Walgit waits for body bytes until the client
+fails near 60 seconds with curl 18. Walgit later logs `error reading a body from
+connection`. Two bounded nginx hypotheses failed, while bypassing nginx alone
+changes the result. Continuing to tune the same boundary would ignore the
+controlled comparison.
+
+**Question.** What is the smallest architecture change that removes
+request/response duplex coupling without weakening authorization or loading a
+100-MiB packet into memory?
+
+**Answer A — continue nginx tuning.** It minimizes file changes but lacks a new
+falsifiable mechanism after two failed variants and keeps the causal boundary.
+
+**Answer B — bounded application proxy (selected and owner-approved).** Fully
+receive a bounded request into a private temporary file before opening the
+upstream request; then replay exact bytes with a measured length and stream the
+response. This creates an observable phase boundary and preserves the exact
+ACL/trusted-hop model.
+
+**Answer C — expose Walgit directly.** The packet works, but contributors would
+bypass repository-scoped edge authorization. This is rejected.
+
+### Fixed transport contract
+
+The application edge uses the runtime's HTTP/HTTPS and filesystem primitives;
+it adds no proxy framework. It validates all environment state before
+readiness, keeps the four literal smart-HTTP targets and all hostile-path
+denials, strips client trust headers, replaces upstream authorization with
+`edge-hop`, and supports owner plus contributor active/next tokens.
+
+For every non-empty request it creates a unique mode-0600 temporary file,
+counts bytes, rejects byte 104,857,601, and makes no DNS lookup or upstream
+connection before client completion. It forwards the exact measured bytes with
+`Content-Length`, removes the file after completion/failure, and sends no
+partial request after abort, size failure, or local I/O failure. Upstream
+responses stream; repository reads are not fully buffered. DNS is resolved for
+each request.
+
+The falsification suite must observe upstream connection count, timing, bytes,
+headers, response chunk timing, cleanup, and credential redaction. A local
+proxy against staging Walgit must push the exact formerly failing large packet
+before Railway production changes. Production replacement is additive at the
+service/deployment level and keeps known-good deployment
+`8f9100c8-b61f-4171-a8aa-5f6c61090e7c` as the rollback target. No repository,
+volume, R2 object, release layer, or asset is deleted.
+
+### Definition of resolved
+
+This blocker closes only when the fake-upstream causal tests pass, the exact
+large packet succeeds through the application edge and real Walgit, the full
+security/rotation/redaction matrix passes locally and in production, and the
+catalog wave can write and verify its first journal row without a false skip.
+
+---
+
+## Blocker 6 — Remy is both owner and reviewer for the asset proof
+
+### SCQA
+
+**Situation.** The `why-we-sleep` rights/hash rebind is mechanically complete.
+Corpus, notes, sections, graph, and JPEG bytes are unchanged; the current
+profile approvals are correctly pending because their reviewed hashes changed.
+The actual authorized human available to renew them is Remy, who is also the
+owner and editorial reviewer.
+
+**Complication.** The validator requires an independent reviewer identity to
+differ from the editorial identity. Inventing a second spelling or alias would
+make the evidence less truthful, while globally deleting reviewer separation
+would weaken every book.
+
+**Question.** How can the system accurately represent this one owner-approved
+overlap without silently weakening its default?
+
+**Answer A — invent two Remy identities.** Rejected because it misstates the
+human review topology and can make a single review appear independent.
+
+**Answer B — remove separation globally.** Rejected because one exceptional
+book does not justify lowering the release contract for all books.
+
+**Answer C — per-book, hash-bound exception (selected and owner-approved).** Add
+a closed `reviewer_separation_exception` to `book-profile.json`; validate exact
+book, scope, real identity, timestamp, meaningful rationale, and all eight
+current artifact hashes. The normal different-identity error remains unless
+that object is valid.
+
+### Fixed reviewer-exception contract
+
+The only initial scope is `rights-and-hash-only-rebind`; the only initial book
+is `why-we-sleep`; and the actual identity is `Remy` throughout. Editorial,
+independent, coverage, and semantic-distinctness evidence must use that exact
+identity. The exception is excluded from the planning fingerprint to prevent
+self-reference, but its own reviewed hashes are compared to all eight current
+hashes. Any artifact change stales it. It cannot waive approval status,
+rationale, time, rights, decoder, Welcome, graph, render, handoff, release, or
+live verification.
+
+Tests must prove the ordinary same-reviewer case still fails; a missing,
+pending, stale, wrong-book, wrong-scope, aliased, weak-rationale, wrong-hash, or
+extra-field exception fails; the exact approved object passes; and every
+unrelated fixture's behavior remains unchanged. The canonical quality contract
+and generated skill projections must be updated from canonical sources.
+
+### Definition of resolved
+
+This blocker closes only when RED/GREEN schema and validator tests pass,
+canonical/projected contracts agree, the exact `why-we-sleep` exception and
+approvals validate at release level, and the resulting BookOps handoff is
+current. The exception is evidence, not a waived gate.
+
+---
+
 ## Consolidated fixed strategy
 
 ### Stage 1 — approve and document the containment correction
@@ -926,16 +1046,18 @@ desktop/mobile evidence, book-specific chat, closure, and idempotent rerun.
 
 1. TDD the hop-token edge and reserved-principal rules.
 2. Add active/next contributor rotation slots.
-3. Rehearse in the isolated Railway environment and R2 prefix.
-4. Prove actual Walgit plus nginx behavior, not only a fake upstream.
+3. TDD the full-spool request boundary with a fake upstream.
+4. Prove the formerly failing packet through the application edge and actual
+   Walgit, not only a fake upstream.
+5. Rehearse in the isolated Railway environment and R2 prefix.
 
 ### Stage 3 — production containment
 
-1. Deploy Walgit hop trust additively.
-2. Deploy and expose the edge.
-3. Prove direct contributor 401 before deleting any domain.
-4. Remove the direct domain only after action-time approval.
-5. Revoke the containment token and prove 401.
+1. Preserve the current healthy Walgit deployment and immutable storage.
+2. Replace only the edge deployment with the reviewed application edge.
+3. Run health, exact ACL, large-push, direct-401, rotation, redaction, and
+   dynamic-DNS checks.
+4. Roll back to the recorded nginx baseline if any blocking check fails.
 
 ### Stage 4 — contributor proof
 
@@ -959,8 +1081,10 @@ desktop/mobile evidence, book-specific chat, closure, and idempotent rerun.
 
 1. Reconcile `why-we-sleep` cover rights.
 2. Restore and rebind exact evidence without changing asset bytes.
-3. Renew only genuinely invalidated human approvals.
-4. Run the complete Walgit-to-R2 asset replacement and live closure.
+3. Implement the per-book reviewer-separation exception contract.
+4. Record Remy under one truthful identity and renew only genuinely invalidated
+   approvals against exact current hashes.
+5. Run the complete Walgit-to-R2 asset replacement and live closure.
 
 ### Stage 7 — cutover and G3
 
@@ -996,23 +1120,28 @@ architecture and plan in one reviewed revision:
    `why-we-sleep`, conditional on exact cover-rights reconciliation.
 9. Add the cover-rights validator case.
 10. Specify the authorization-hash rebind and approval invalidation boundary.
+11. Replace nginx with the bounded application-edge request phase boundary;
+    preserve exact ACL/trusted-hop/rotation behavior and add the large-packet
+    causal suite.
+12. Add a default-deny, per-book, per-hash reviewer-separation exception and
+    authorize its exact first use for Remy on `why-we-sleep`.
 
 Because these change a selected architecture decision, they require owner
 approval before code or production changes.
 
 ## Owner decisions and inputs still required
 
-1. Approve or reject the trusted-forwarder edge architecture.
-2. Decide whether I347 retains the strict zero-unresolved completion target or
+1. Decide whether I347 retains the strict zero-unresolved completion target or
    receives a formal scope amendment for legacy recovery.
-3. Supply the first contributor's identity, slug, consent, and delivery
+2. Supply the first contributor's identity, slug, consent, and delivery
    channel after containment.
-4. Confirm or reject the recorded 2026-08-11 `why-we-sleep` cover
-   authorization as admissible evidence for the exact cover-only public scope.
-5. Supply exact source locations and authorization evidence for the 59
+3. Supply exact source locations and authorization evidence for the 59
    source-missing workspaces, in recoverable cohorts.
-6. Approve action-time production domain removal and containment-token
-   revocation after the additive matrix passes.
+
+The trusted-hop architecture, cover-only authorization, bounded application
+edge, Remy reviewer overlap, prior production domain removal, and containment
+token revocation are already owner-approved or completed and are not listed as
+open decisions.
 
 ## Non-destructive boundaries
 

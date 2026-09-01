@@ -1,13 +1,13 @@
 # Contributor book onboarding — target architecture
 
-**Status:** Amended G1 passed 2026-09-01; corrective implementation authorized
-**Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, and asset-proof amendments 2026-08-31
+**Status:** Transport/reviewer amendment owner-approved 2026-09-01; amended G1/G2 record pending
+**Date:** 2026-08-29; execution-readiness amendments 2026-08-30; trusted-hop, recovery-cohort, asset-proof, transport, and reviewer-exception amendments 2026-08-31 through 2026-09-01
 **Canonical issue:** I347 — Walgit contributor ingest and provenance-bound publication lane
 **Product:** Infinity Notes / [Oh My Beliefs](https://ohmybeliefs.com)
 **Audience:** Operator, stewards, independent reviewers
 **Does not implement:** no product code, no publish job, no walgit policy, no Worker changes
 
-This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. The 2026-08-31 blocker-resolution amendment replaces duplicated contributor credentials with Walgit's reviewed trusted-forwarder contract, classifies the unresolved catalog into explicit remediation cohorts, and selects `why-we-sleep` as the evidence-minimizing asset proof. The amendments do not invent a second ingest path, a GitHub markdown PR flow, or a Worker that reads walgit objects.
+This is the decided target. The 2026-08-30 amendments close the owner-evidence, replay, containment, release-resume, and catalog-migration gaps found during GATE 2 readiness review. The 2026-08-31 blocker-resolution amendment replaces duplicated contributor credentials with Walgit's reviewed trusted-forwarder contract, classifies the unresolved catalog into explicit remediation cohorts, and selects `why-we-sleep` as the evidence-minimizing asset proof. The 2026-09-01 amendment replaces the causally implicated nginx receive-pack boundary with a bounded application edge and permits one explicit, hash-bound reviewer-separation exception for `why-we-sleep`, where Remy is both owner and reviewer. The amendments do not invent a second ingest path, a GitHub markdown PR flow, a reviewer alias, or a Worker that reads walgit objects.
 
 ---
 
@@ -456,7 +456,7 @@ The owner's private manuscript is attached at book-build/source-private/ on the 
 | Principal | Who | Token | Writes |
 | --- | --- | --- | --- |
 | me | Owner / stewards | Owner-only Bearer | Any repo, including clones for publish. Never share. |
-| edge-hop | nginx service only | One Bearer, write=true, admin=false; configured in Walgit and nginx only | Authenticates the private edge-to-Walgit hop and may forward only the principal already resolved by the exact edge ACL. Never deliver to a contributor. |
+| edge-hop | application edge only | One Bearer, write=true, admin=false; configured in Walgit and the edge only | Authenticates the private edge-to-Walgit hop and may forward only the principal already resolved by the exact edge ACL. Never deliver to a contributor. |
 | contributor-id | One human contributor | One edge-only Bearer; absent from Walgit | Only books/<slug>.git after the edge passes (see section 8). |
 | contributor-id-agent | Authoring agent acting for that human | Separate edge-only Bearer; absent from Walgit | Same repo as the human. Cannot publish. Must not be me. |
 
@@ -575,14 +575,37 @@ Until the edge and policy are live-tested together:
 
 Required v1 containment:
 
-- Walgit is private-network only; nginx is the sole public ingress.
+- Walgit is private-network only; the bounded application edge is the sole
+  public ingress.
 - Contributor credentials exist only at the edge. Walgit recognizes `me` and one non-admin `edge-hop`; only `edge-hop` is a trusted forwarder.
 - The edge maps a bearer to one principal, rejects reserved contributor principals, allows `me` globally, and allows a contributor only Git upload-pack/receive-pack on one exact `.git` path. Everything else is 403.
 - The edge replaces upstream `Authorization` with the hop credential and sets `X-Walgit-Principal` from the resolved map after stripping all client-supplied Walgit trust headers. It does not announce `client-authorization` for this flow.
 - The same contributor bearer sent directly to Walgit returns 401. A direct caller cannot self-assert `X-Walgit-Principal`; Walgit honors it only from authenticated `edge-hop`.
-- Runtime-rendered edge config contains token bytes; committed templates contain placeholders only.
+- Runtime environment contains token bytes; committed source contains only
+  variable names. Configuration validation fails closed before the listener
+  becomes ready, and neither exceptions nor request logs may disclose a
+  credential.
+- The edge accepts at most 100 MiB of request-body bytes. It writes every
+  non-empty body to a unique mode-0600 temporary file, and it does not resolve,
+  connect to, or write any byte to Walgit until the client body has completed
+  locally. It then forwards the measured bytes with a known `Content-Length`.
+  An oversized, incomplete, aborted, or locally failed body is refused and
+  never reaches Walgit. The temporary file is removed after upstream
+  completion or failure.
+- Upload-pack and every other upstream response stream to the client after the
+  request-body boundary has closed; the edge does not buffer a repository read
+  in memory or on disk. Upstream DNS is resolved for each request so a Walgit
+  redeploy cannot strand the edge on a stale private address.
 - Per-repo `policy.json` locks `refs/heads/main` to the contributor/agent plus `me` as defense-in-depth.
-- A live matrix proves own-slug push, cross-slug denial, policy/settings/API/repo-admin denial, direct contributor 401 before domain removal, direct-host unavailability after removal, `me` access, active/next rotation, and revoked-token 401.
+- A local fake-upstream test proves zero upstream connections before full body
+  receipt, exact byte forwarding afterward, 100-MiB-plus-one refusal,
+  disconnected-body refusal, response streaming, dynamic DNS, exact headers,
+  and cleanup. A real-Walgit test proves the previously failing large Git
+  packet through the application edge before production deployment.
+- A live matrix proves own-slug small and large push, cross-slug denial,
+  policy/settings/API/repo-admin denial, direct contributor 401 before domain
+  removal, direct-host unavailability after removal, `me` access, active/next
+  rotation, and revoked-token 401.
 - Then, and only then, mint one real contributor.
 
 ---
@@ -602,13 +625,71 @@ Required v1 containment:
 1. Follow `.ai/knowledges/walgit_token_minting_runbook.md`: configure one non-admin trusted `edge-hop` in Walgit, configure the contributor only in the exact edge ACL, redeploy, prove the contributor token returns 401 directly, install policy as `me`, and hand the contributor token + URL only.
 2. Keep the manuscript in the existing private drop. Record corpus_sha256.
 3. When a packet SHA is ready, run the owner publish job (section 6).
-4. Sign decoder and Welcome as a human other than the authoring agent. Bind to artifact hashes.
+4. Sign decoder and Welcome as a human other than the authoring agent. Bind to artifact hashes. Editorial and independent review use different people by default; the narrow exception below does not permit an authoring agent to self-review.
 5. Only then let ReleaseOps take the lock.
 6. On live-verify success, close BookOps remotely. Do not push review objects back to the contributor repo as a requirement of going live (owner workspace is source for signed objects).
 
 ### Independent reviewer
 
 Reads the clone or BookOps review objects. Signs decoder / distinctness. Does not hold the Worker release-publish secret. Does not push to walgit unless they are also the contributor for that slug.
+
+### Per-book reviewer-separation exception
+
+Different human identities remain the release default. A book may use the same
+human for editorial and independent review only when its `book-profile.json`
+contains a valid `reviewer_separation_exception`; absence, `null`, pending,
+stale, malformed, differently named, or differently hashed evidence preserves
+the current blocking error.
+
+The exception is a closed object with these fields:
+
+```json
+{
+  "schema_version": 1,
+  "status": "approved",
+  "book_id": "why-we-sleep",
+  "scope": "rights-and-hash-only-rebind",
+  "reviewer": {
+    "identity": "Remy",
+    "role": "owner and human editorial reviewer"
+  },
+  "approved_by": {
+    "identity": "Remy",
+    "role": "book owner"
+  },
+  "approved_at": "<non-future ISO-8601 timestamp>",
+  "rationale": "<meaningful explanation of the exact bounded exception>",
+  "reviewed_artifact_hashes": {
+    "source_manifest": "<sha256>",
+    "source_unit_map": "<sha256>",
+    "coverage_ledger": "<sha256>",
+    "claim_ledger": "<sha256>",
+    "thread_skeleton": "<sha256>",
+    "visual_inventory": "<sha256>",
+    "image_manifest": "<sha256>",
+    "profile_fingerprint": "<sha256>"
+  }
+}
+```
+
+For `rights-and-hash-only-rebind`, the validator accepts overlap only when the
+editorial approval, independent profile approval, coverage aggregate review,
+and claim-distinctness review use the exact same identity string as the
+exception; the exception's `approved_by` is that same real identity; both
+profile approvals and the exception contain the exact current eight-hash set;
+the timestamp is current relative to the profile; and all ordinary approval,
+rights, decoder, Welcome, graph, render, handoff, and release gates pass. It
+does not treat display-name variants or aliases as separate reviewers and it
+does not waive review quality.
+
+`reviewer_separation_exception` is excluded from the planning-core fingerprint,
+just as approvals are, so its own `reviewed_artifact_hashes.profile_fingerprint`
+does not create a self-referential digest. Its eight stored hashes are still
+validated against the current artifacts on every release run. The exception
+applies only to the containing `book_id`, has no global switch, and is invalid
+after any reviewed artifact changes. I347 authorizes exactly one initial
+instance: Remy on `why-we-sleep` for the already evidenced cover-rights and
+hash-only rebind. Other books retain the distinct-reviewer rule.
 
 ### Authoring agent
 
@@ -693,5 +774,24 @@ The original target was agreed 2026-08-29. Remy ratified the execution-readiness
 11. **Containment hop.** Supersede the duplicated contributor-token implementation with edge-only contributor bearers and Walgit's reviewed trusted-forwarder contract. The hop token is service-only, `write=true/admin=false`, and the edge must reject reserved principal mappings, strip spoofed forwarding headers, support active/next rotation, and retain direct contributor 401 as a blocking live check.
 
 12. **Asset proof.** Supersede the tentative `how-to-solve-it` candidate with `why-we-sleep`, conditional on exact cover-only rights reconciliation. Its recovery checkpoint image-manifest hash matches the canonical build manifest and reviewed profile hashes, and its existing Remy decoder acceptance binds the current 50 rendered notes. Any rights or hash rebind invalidates only the evidence actually changed; no approval or signature is fabricated.
+
+13. **Receive-pack transport.** Supersede nginx after the exact production
+    packet repeatedly uploaded to nginx but did not complete at Walgit, while
+    that packet succeeded directly against staging Walgit in 3.5 seconds.
+    Implement a dependency-free application edge that fully spools each
+    bounded request before connecting upstream, forwards a measured
+    `Content-Length`, streams responses, re-resolves upstream DNS per request,
+    and retains the exact trusted-hop ACL. Prove the causal boundary with a
+    fake upstream and the real formerly failing packet before replacing the
+    production edge. Keep deployment `8f9100c8-b61f-4171-a8aa-5f6c61090e7c`
+    available for rollback until the new matrix passes.
+
+14. **Reviewer overlap.** Preserve separate human reviewers as the default and
+    permit one explicit per-book, per-hash exception when the actual owner and
+    reviewer are the same person. The exception is not an alias, cannot be
+    global, cannot waive any non-separation gate, is excluded from the planning
+    fingerprint to avoid self-reference, and is invalid unless its eight
+    reviewed hashes exactly match current artifacts. The first authorized use
+    is Remy on `why-we-sleep`, scoped only to the rights-and-hash-only rebind.
 
 Not in scope still: feed, mobile, GitHub public lag, MCP authoring tools, Tauri.

@@ -5,12 +5,12 @@
 
 > Execute via the plan-execution skill (`executing-plans` or `subagent-driven-development`) only after Gate 0 passes.
 
-**Status:** Execution in progress — amended G1/G2 passed 2026-09-01; corrective implementation authorized at Task 5.1a
+**Status:** Execution paused only for formal amended G1/G2 recording — bounded application edge and `why-we-sleep` reviewer exception owner-approved 2026-09-01
 **Created:** 2026-08-30
 **Updated:** 2026-08-31 after production proof and blocker-resolution investigation selected trusted edge-hop forwarding, explicit recovery cohorts, and `why-we-sleep` as the asset proof
 **Goal:** Build one owner-controlled, resumable CLI that ingests a recorded walgit commit, refuses untrusted or incomplete packets with durable evidence, and releases only owner-authorized packets through the existing production protocol; then prove containment, onboard one contributor, stage the recoverable catalog, and retire direct publication only when every cutover gate is closed.
-**Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance. Contributor Bearers exist only at nginx; nginx authenticates to Walgit as non-admin `edge-hop` and sets `X-Walgit-Principal`, which Walgit accepts only from that trusted forwarder. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
-**Tech Stack:** Node 20-compatible ESM (`node --test`; local Node 26 is supported), pnpm 10.16, system Git >= 2.46, existing BookOps/booklib oracles, Hono Worker release routes, walgit pinned to a reviewed upstream commit, nginx tested in Docker, Railway, Cloudflare Workers/Pages.
+**Architecture:** `scripts/walgit-publish/` owns packet staging, object-safe Git transport, owner-evidence binding, canonical BookOps gating, and a resumable release adapter. BookOps owns blocker and handoff authority; the Worker release lock carries walgit provenance or explicit break-glass provenance. Contributor Bearers exist only at a bounded application edge; it fully spools each at-most-100-MiB request before connecting upstream, then authenticates to Walgit as non-admin `edge-hop` and sets `X-Walgit-Principal`, which Walgit accepts only from that trusted forwarder. Different editorial and independent humans remain the book-quality default; a closed, per-book, eight-hash-bound exception truthfully represents Remy as both roles for the `why-we-sleep` rights/hash-only rebind. The Worker continues to read only `infinity-notes/` on R2—walgit remains a write/provenance lane, never a reader-serving dependency.
+**Tech Stack:** Node 20-compatible ESM (`node --test`; local Node 26 is supported), pnpm 10.16, system Git >= 2.46, existing BookOps/booklib oracles, Hono Worker release routes, walgit pinned to a reviewed upstream commit, a dependency-free Node application edge tested against fake and real Walgit upstreams in Docker, Railway, Cloudflare Workers/Pages.
 
 **Canonical issue identity:** The CL Issue Tracker generated **I347** (`3ccf1fbe-f8c2-811c-bedc-dcdb9060fa4b`). All architecture, plan, review, branch, PR, and completion artifacts use the zero-padded `cl0347_` / `I347` identity.
 
@@ -146,6 +146,7 @@ These observations were produced by the implemented lane against the configured 
 25. Staging domain rehearsal deleted only domain `ce6c8762-d797-4719-bfe2-7f0848931047`: the former hostname returned 404 while the edge stayed 200, and Railway recreated the exact hostname with new domain ID `45dad010-68a0-4aa3-9ba7-20f72a73cb3b`. Staging active/next credentials were then replaced and edge deployment `5f5c5e2b-5a96-477f-86b6-aee5ed23c297` proved old active/next 401, replacement active/next 200, direct replacement 401, and owner 200. No repository or object was removed.
 26. Production containment is live. Walgit deployment `9e06b689-d692-4e8a-985f-1cb18052fe30` runs the trusted-hop config; production edge service `da7a9ccf-b402-4237-a62b-045fdb45381c` serves `https://walgit-edge-production.up.railway.app`. Active/next, clone/push, hostile paths, direct 401, spoof normalization, attribution, and log-redaction tests passed; `contain-test` main is `c3d092429d18cbfa1b7d38bc20121d57a58fd9bb`. Exact approval removed only direct domain `4669c60b-c849-4940-a0a4-2e61349c6288`; its former hostname is 404 and Walgit has no service domain. Edge deployment `efd50475-16d3-441a-8fd3-7804dd4b9a58` revoked both containment tokens: retired active/next are 401, undelivered replacements are bounded 200, and owner remains 200. Bucket, prefix, volume, repositories, and Infinity Notes assets were not deleted.
 27. Catalog wave execution exposed a distinct large receive-pack blocker after production containment. Commit `f6aa8d6` adds idempotent owner PUT repository creation and 101 Walgit-publish tests pass. The first repository was created but remains unborn; no migration journal exists. The exact 376,282-byte Git request uploads completely to nginx in 44 ms, but every nginx streaming/request-buffered/response-buffered variant leaves Walgit waiting for missing body bytes and Git fails near 60 seconds with curl 18. The identical 1,045,322-byte packet pushes directly to staging Walgit in 3.5 seconds, proving Walgit, R2, Git, packet bytes, and Railway's outer proxy are sound. Local-only edge commits `722a1b5` and `e6d423b` retain the failed hypotheses as evidence; no further nginx tuning is authorized without an architecture amendment. Production was restored to proven dynamic-DNS baseline commit `9a1f6d1` at deployment `8f9100c8-b61f-4171-a8aa-5f6c61090e7c`; edge health, owner, and replacement contributor checks are 200. The 84-book catalog wave remains unapplied.
+28. Remy approved two evidence-driven corrections: replace the causally implicated nginx boundary with an application edge that fully spools each bounded request before upstream connection, and add one per-book, eight-hash-bound `reviewer_separation_exception` for truthful Remy owner/reviewer overlap on the `why-we-sleep` rights-and-hash-only rebind. Separate reviewers remain the default, no alias is invented, no quality gate is waived, and the current nginx production deployment remains the rollback target until the new edge passes local, real-Walgit, and production matrices.
 
 **Architecture impact:** none. The existing design requires canonical containment and rejects aliases inside the trusted tree. Correct implementation normalizes an already verified, non-symlink directory leaf to its `realpath`; it does not require the caller's lexical spelling to equal that real path when an operating-system ancestor is aliased.
 
@@ -197,7 +198,7 @@ The completed state is one provenance-bound publication lane with explicit human
 - **Situation:** The deployed walgit build has host-wide write tokens and no per-principal repository scope.
 - **Complication:** Ref policy alone cannot stop cross-slug creation/push, and the deployed revision cannot be read from health metadata.
 - **Question:** Where does v1 principal-to-repository authorization live?
-- **Answer 1 — exact edge ACL with a trusted hop (selected, amended):** A private walgit service sits behind a public nginx edge. Contributor Bearers exist only at the edge. The edge maps a Bearer to one principal, allows `me` globally, allows a contributor only the four smart-HTTP operations on one exact `.git` path, replaces upstream authorization with a service-only non-admin `edge-hop` Bearer, and sets `X-Walgit-Principal`. Walgit lists only `edge-hop` in `trusted_forwarders`, so the contributor Bearer returns 401 directly. *Pros:* bounded, independently testable, no Rust fork, no duplicated contributor credential, direct bypass closes before domain deletion. *Cons:* the hop credential is high-value and requires strict header stripping, reserved-principal rejection, and rotation evidence.
+- **Answer 1 — exact application-edge ACL with a trusted hop (selected, amended):** A private walgit service sits behind a public bounded application edge. Contributor Bearers exist only at the edge. The edge maps a Bearer to one principal, allows `me` globally, allows a contributor only the four smart-HTTP operations on one exact `.git` path, fully spools every at-most-100-MiB request before upstream connection, replaces upstream authorization with a service-only non-admin `edge-hop` Bearer, and sets `X-Walgit-Principal`. Walgit lists only `edge-hop` in `trusted_forwarders`, so the contributor Bearer returns 401 directly. *Pros:* bounded, causally testable, no Rust fork, no duplicated contributor credential, no request/response duplex dependency, direct bypass remains closed. *Cons:* the hop credential is high-value, request disk capacity must be monitored, and cleanup/header stripping/reserved-principal rejection require blocking tests.
 - **Answer 2 — maintain a scoped Rust fork:** Add repository scopes to walgit. *Pros:* one authorization layer. *Cons:* delays v1 and creates a fork burden.
 - **Decision:** Use amended Answer 1 for v1, with current-upstream admin separation and policy as defense-in-depth. The local duplicated-token edge is evidence for the ACL but is superseded before deployment.
 
@@ -255,6 +256,25 @@ The completed state is one provenance-bound publication lane with explicit human
 - **Answer 2 — require callers to pre-canonicalize every path:** Reject whenever the lexical spelling differs from `realpath`. *Pros:* a superficially simple precondition. *Cons:* treats an operating-system ancestor alias as hostile, makes correct behavior depend on caller path spelling, and already failed the authenticated live seam despite a non-symlink leaf.
 - **Decision:** Use Answer 1. Continue to reject a leaf symlink, child symlink, hard-link alias, traversal, non-regular entry, and inventory/hash drift. Do not weaken `verifySourcePrivateAgainstManifest`; pass it the canonical root produced at the boundary.
 
+### Decision H — receive-pack phase boundary
+
+- **Situation:** The exact large packet reaches nginx completely but leaves Walgit waiting; the same packet reaches staging Walgit directly in 3.5 seconds.
+- **Complication:** Request-streaming, request-buffered, and response-buffered nginx variants all failed, so more tuning lacks a new causal mechanism and blocks all 84 canonical-ready catalog packets.
+- **Question:** Which bounded transport can prove the upstream never sees a partial client request while preserving exact authorization?
+- **Answer 1 — dependency-free application edge with full request spooling (selected):** Receive at most 100 MiB into a mode-0600 temporary file, open the upstream only after completion, replay the measured bytes, and stream the response. *Pros:* explicit and testable phase boundary, bounded memory/disk, exact ACL retained, real packet can falsify it. *Cons:* temporary disk and cleanup become operational responsibilities.
+- **Answer 2 — continue nginx variants:** *Pros:* fewer source changes. *Cons:* retains the isolated failing boundary without new evidence.
+- **Decision:** Use Answer 1. Preserve nginx deployment `8f9100c8-b61f-4171-a8aa-5f6c61090e7c` as rollback until the replacement passes the complete production matrix. Do not expose Walgit directly.
+
+### Decision I — truthful same-person review
+
+- **Situation:** Remy is the actual owner and reviewer for the `why-we-sleep` rights/hash-only rebind; all content and asset bytes are unchanged, but reviewed artifact hashes changed.
+- **Complication:** The default validator requires a different editorial and independent identity. An alias would fabricate independence; removing the rule globally would weaken unrelated books.
+- **Question:** How is the actual overlap represented without waiving quality gates?
+- **Answer 1 — per-book, eight-hash-bound exception (selected):** A closed profile object names the exact book, real identity, owner approver, narrow scope, time, rationale, and all current hashes. *Pros:* truthful, auditable, stale on change, default separation preserved. *Cons:* this one review is visibly non-independent.
+- **Answer 2 — identity alias:** *Pros:* no validator change. *Cons:* false evidence; rejected.
+- **Answer 3 — global relaxation:** *Pros:* simple. *Cons:* weakens every book; rejected.
+- **Decision:** Use Answer 1 only for Remy on `why-we-sleep` and only for `rights-and-hash-only-rebind`. The exception cannot waive approval status, review substance, rights, decoder, Welcome, handoff, or release checks.
+
 ---
 
 ## Execution graph
@@ -267,10 +287,11 @@ flowchart LR
   O --> D["Live dry-run refusal"]
   D --> R["Provenance-bound release adapter"]
   R --> X["Text replacement proof"]
-  G0 --> E["Edge ACL and live containment"]
+  G0 --> E["Bounded application edge and live containment"]
   E --> C["First contributor refusal"]
   X --> M["Catalog inventory and staged waves"]
-  M --> A["Asset-bearing proof"]
+  M --> Q["Hash-bound reviewer exception"]
+  Q --> A["Asset-bearing proof"]
   A --> Z["Manual-lane retirement"]
   C --> Z
 ```
@@ -1461,6 +1482,112 @@ smoke usable without weakening the required pre-removal direct-401 proof. The
 runbook contract now passes with contributor secrets present only in the edge's
 active/next slots.
 
+### Task 5.1b: Replace the nginx duplex boundary with a bounded application edge
+
+**Files in `/Users/pureicis/dev/walgit`:**
+
+- Create: `deploy/railway-edge/server.mjs`
+- Modify: `deploy/railway-edge/Dockerfile`
+- Modify: `deploy/railway-edge/docker-entrypoint.sh`
+- Modify: `deploy/railway-edge/live-smoke.sh`
+- Delete only after GREEN: `deploy/railway-edge/nginx.conf.template`
+- Modify: `tests/railway_edge.py`
+- Modify if its architecture assertions name nginx: `tests/architecture_overview.py`
+
+**Step 1: Preserve baseline and write the causal RED tests.**
+
+Extend the fake upstream to count connection acceptance and received bytes.
+Send a contributor receive-pack body in two chunks with the second chunk held
+back. Assert zero upstream connections and zero upstream bytes until the client
+request ends. Then release the final chunk and assert one upstream connection,
+the exact body bytes, measured `Content-Length`, hop authorization, and mapped
+principal. The existing nginx image must fail this phase-boundary assertion.
+
+**Step 2: Add bounded failure RED cases.**
+
+Assert byte 104,857,601 returns 413 without an upstream connection; a client
+disconnect/incomplete declared body produces no upstream connection; a local
+spool failure returns a non-success without upstream activity; and all created
+temporary files are removed. Read tokens only from the test environment and
+assert they never appear in output, error bodies, or logs.
+
+**Step 3: Add unchanged-security and response-streaming RED cases.**
+
+Retain anonymous/unknown 401, owner access, all four exact contributor Git
+targets, hostile-path/query/method/encoded-path 403, reserved-principal startup
+failure, active/next rotation, trust-header stripping, hop/principal headers,
+and invalid-configuration refusal. Make the fake upstream emit two response
+chunks separated by a synchronization point and prove the client sees the
+first after its request completed but before the second is emitted. Prove a
+fresh upstream resolution/connection occurs per request.
+
+**Step 4: Run RED and capture the expected mechanism.**
+
+```bash
+uv run --with pytest python -m pytest tests/railway_edge.py -q
+```
+
+Expected: the new causal/bounded cases fail because nginx does not provide the
+observable full-request phase boundary required here; the pre-existing ACL
+cases remain green.
+
+**Step 5: Implement the minimal dependency-free edge.**
+
+Use Node 20-compatible built-in HTTP/HTTPS, stream, filesystem, and temporary
+directory APIs. Validate configuration before readiness. Parse the raw request
+target without normalization and apply the existing literal ACL. For a
+non-empty body, create one private temporary directory/file with mode 0700/0600,
+count bytes while streaming to disk, stop at 100 MiB, and do not construct the
+upstream request until local completion. Forward the measured bytes with
+`Content-Length`; remove hop-by-hop and client trust headers; set only the
+resolved hop authorization and principal. Stream upstream responses and remove
+temporary state on every terminal path. Resolve the configured hostname on
+each new upstream request. Do not retain an nginx compatibility path.
+
+**Step 6: Run focused GREEN, image, and native trust tests.**
+
+```bash
+uv run --with pytest python -m pytest tests/architecture_overview.py tests/railway_edge.py -q
+docker build -t walgit-edge:test deploy/railway-edge
+cargo test -p walgit-server auth::tests::forwarded_principal_requires_trusted_caller --lib
+```
+
+Expected: all pass, the image contains no nginx runtime/config dependency, and
+no committed/runtime output contains a credential.
+
+**Step 7: Prove the real formerly failing packet before deployment.**
+
+Run the application edge locally with an HTTPS upstream pointing to staging
+Walgit. Pre-create a disposable staging repository as `me`, push the exact
+large canonical packet through the local edge, and verify remote `main`, tree,
+and packet hashes. Repeat one small push, active/next, hostile-path, direct-401,
+and redaction checks. This may create only a disposable staging repository; it
+must not delete a repository, volume, R2 object, or asset.
+
+**Step 8: Commit locally only.**
+
+Stage only reviewed edge/test files, run `git diff --check`, and commit with the
+Walgit deployment prefix. Keep the sole remote at
+`https://github.com/tobi/walgit.git`; do not push upstream or create a fork.
+
+**Step 9: Replace production edge with a recorded rollback.**
+
+Record current edge deployment
+`8f9100c8-b61f-4171-a8aa-5f6c61090e7c`, service/domain, non-secret variable
+names, bucket `carto-captures`, Walgit prefix `walgit`, and volume
+`walgit-volume` at `/var/lib/walgit`. Deploy only the edge service. Do not
+change or delete the Walgit service, domain state, repository, volume, bucket,
+prefix, release layer, or asset.
+
+**Step 10: Run production smoke/E2E and decide forward or rollback.**
+
+Require health/readiness, owner, replacement active/next, exact small and large
+push/clone, cross-slug/admin/method/query/encoded-path denial, spoof
+normalization, direct contributor 401, dynamic-DNS recovery across a safe
+Walgit redeploy only if already authorized, and log redaction. If a blocking
+case fails, roll the edge service back to the recorded baseline and retain all
+evidence. Only a full pass permits Task 7.2 to resume.
+
 ### Task 5.2: Rehearse, deploy, and prove live containment
 
 **Files:**
@@ -1764,13 +1891,81 @@ Prove corpus, candidates, units, notes, sections, graph, and asset bytes are unc
 
 Restore only the missing file from the verified BookOps checkpoint. Prove its bytes equal the current build manifest and reviewed hash. Run the author and audit skills, deterministic rendering, quote audit, identity scan, draft/release ledgers, and decoder hash comparison.
 
-**Step 6: Renew invalidated human approval and BookOps handoff.**
+**Step 6: Write RED for the default-deny reviewer-separation exception.**
 
-If note and section hashes are unchanged, preserve the existing decoder acceptance. Remy reviews the exact rights/hash-only delta and renews affected profile approvals. Run BookOps release adoption to record a current release-eligible observation, acceptance event, checkpoint, and schema-v2 handoff.
+Modify `scripts/booklib/validate-ledgers.test.mjs` before the validator or schema.
+Prove the existing same-identity editorial/independent case still fails.
+Add one exact passing target that will require a closed
+`reviewer_separation_exception`, plus failing missing, null, pending,
+wrong-book, wrong-scope, wrong/aliased reviewer, mismatched approver, stale
+timestamp, placeholder rationale, wrong hash, and extra-field variants. Assert
+the exception cannot make a pending or otherwise invalid approval pass.
 
-No gate is waived. Expected: fresh `release-eligible`, current human decoder/Welcome evidence, authoritative cover rights, and byte-identical root/build image manifests.
+**Step 7: Run the focused RED.**
 
-**Step 7: Stage, push, preflight, approve, and execute an explicit replacement release through the Phase 4 adapter.**
+```bash
+pnpm test:booklib
+```
+
+Expected: the exact approved-overlap target fails because the schema rejects
+the new field and the validator unconditionally rejects equal identities; the
+ordinary separation cases remain green.
+
+**Step 8: Implement the closed, hash-bound exception.**
+
+Modify `scripts/booklib/ledger-schema.json` and
+`scripts/booklib/validate-ledgers.mjs`. Add optional
+`reviewer_separation_exception` to `bookProfile`, with required
+`schema_version=1`, `status=approved`, exact containing `book_id`, enum scope
+`rights-and-hash-only-rebind`, reviewer and approver identity/role, non-future
+`approved_at`, meaningful rationale, and the existing closed eight-hash object.
+Exclude only this authority object from `planningCore()` so it cannot hash
+itself. When editorial and independent identities are equal, accept only if
+the exception, both profile approvals, aggregate coverage review, and semantic
+distinctness review use the exact same identity and every current hash matches.
+Do not normalize aliases. Leave distinct-reviewer behavior untouched when the
+field is absent.
+
+**Step 9: Run focused GREEN and quality-contract tests.**
+
+```bash
+pnpm test:booklib
+pnpm test:book-skill
+```
+
+Expected: all pass; all unrelated fixtures retain their prior result.
+
+**Step 10: Update canonical quality documentation and projections.**
+
+Modify the canonical audit/authoring quality contract and checklist under
+`packages/infinity-notes-skills/skills/`; add contract-test assertions for the
+default and exception. Regenerate owned Card, `.agents`, and `.codex`
+projections using the repository's projection command. Do not hand-edit a
+generated projection. Run the projection/skill gates and require zero drift.
+
+**Step 11: Record the exact Remy exception and renew approvals.**
+
+If note and section hashes are unchanged, preserve the existing decoder
+acceptance. In `examples/why-we-sleep/book-build/book-profile.json`, record one
+approved exception for book `why-we-sleep`, scope
+`rights-and-hash-only-rebind`, identity `Remy` as both actual reviewer and
+owner approver, a meaningful bounded rationale, current timestamp, and the
+exact current eight-hash set. Use `Remy`—never a second spelling or alias—in
+editorial, independent, aggregate coverage, and semantic-distinctness evidence.
+Renew only the two profile approvals invalidated by the rights/hash rebind.
+
+**Step 12: Revalidate and create the current BookOps handoff.**
+
+Run draft and release ledgers, deterministic render, quote, decoder, Welcome,
+rights, image-manifest, identity, and graph checks. Then run BookOps release
+adoption to record a current `release-eligible` observation, acceptance event,
+checkpoint, and schema-v2 handoff.
+
+No gate is waived. Expected: fresh `release-eligible`, current human
+decoder/Welcome and profile evidence, authoritative cover rights, exact
+exception hashes, and byte-identical root/build image manifests.
+
+**Step 13: Stage, push, preflight, approve, and execute an explicit replacement release through the Phase 4 adapter.**
 
 Expected: exact asset bytes/MIME/manifest provenance in the packet and live layer; Pages and visual/mobile checks pass; closure records the walgit SHA.
 
@@ -1903,14 +2098,21 @@ The PR description includes the mandatory `Testing & CI evidence` section. The i
 - Every release lock carries exact walgit provenance or explicit evidenced break-glass provenance.
 - Release execution is resumable after every remote transition and retains the lock on ambiguity.
 - Edge authorization is exact principal + method + URI + service, deny-by-default.
+- The edge makes no upstream connection before a bounded request body has been
+  completely and durably spooled; oversize, abort, and local spool failure send
+  no partial request upstream. Responses stream after that phase boundary.
+- Separate editorial and independent reviewers remain the default. Same-person
+  overlap requires a closed per-book exception for the exact real identity,
+  approved scope, timestamp, rationale, and current eight reviewed hashes; an
+  exception never waives any other quality gate.
 - Bulk staging is dry-run-first, bounded, journaled, resumable, and incapable of silent skips.
 - Manual-path retirement is impossible while any catalog ID is unresolved or either production proof is incomplete.
 
 ### Layer ownership
 
 - **Unit:** `pnpm walgit-publish:test` for packet, Git, cache, staging, audit, orchestration, release state, migration; BookOps Vitest for blockers/handoff; Worker Vitest for release provenance.
-- **Integration:** local bare Git remotes with real `git`; the production default-effect stack from parsed CLI input through fetch, materialization, and source bind; real uncanonicalized `tmpdir()` paths plus portable ancestor-alias fixtures; real booklib subprocesses over synthetic packet fixtures; nginx Docker tests with a fake/private upstream.
-- **Live smoke:** authenticated clone of `onboard-dry-run`, Railway health/readiness, exact edge ACL matrix, policy install/GET, token revocation.
+- **Integration:** local bare Git remotes with real `git`; the production default-effect stack from parsed CLI input through fetch, materialization, and source bind; real uncanonicalized `tmpdir()` paths plus portable ancestor-alias fixtures; real booklib subprocesses over synthetic packet fixtures; application-edge tests with a connection-counting fake upstream; Docker image tests; the exact large packet through a local edge to real staging Walgit.
+- **Live smoke:** authenticated clone of `onboard-dry-run`, Railway health/readiness, exact edge ACL matrix, small and large Git push, policy install/GET, token revocation.
 - **Production E2E:** text replacement, asset replacement, Pages deploy, API/catalog/search/reading/chat/browser/mobile verification, closure and idempotent rerun.
 
 ### TDD sequence (ordered RED → GREEN increments)
@@ -1930,10 +2132,12 @@ The PR description includes the mandatory `Testing & CI evidence` section. The i
 13. Resumable release adapter.
 14. Text replacement proof.
 15. Edge ACL and containment.
-16. Contributor refusal.
-17. Migration inventory and bulk staging.
-18. Asset replacement proof.
-19. Skill/runbook cutover guard.
+16. Full-spool request boundary and real large-packet transport.
+17. Contributor refusal.
+18. Migration inventory and bulk staging.
+19. Reviewer-separation exception default denial and exact approval.
+20. Asset replacement proof.
+21. Skill/runbook cutover guard.
 
 Every code task follows: one behavior test → confirm meaningful failure → minimal implementation → focused green → broader affected tier → commit. Do not batch several RED behaviors behind an untested implementation.
 
@@ -1946,14 +2150,20 @@ Every code task follows: one behavior test → confirm meaningful failure → mi
 - Quote: hostile waiver, owner waiver, stale waiver, warning/failure, current notes binding.
 - Orchestration: failure at every boundary, exact first blocker, no downstream effect, parsed-input/default-effect propagation, protected environment token source, fetch-to-bind through the real temporary-root spelling, refusal idempotency, denylisted slug, release seam.
 - Release: addition/replacement, provenance drift, lock contention, crash/resume at each state, upload retry, Pages/live failure, closure retry, already-live no-op, break-glass.
-- Edge: anonymous, unknown token, own repo, other repo, policy/settings/API/delete, method mismatch, contributor absent from Walgit, direct contributor 401, spoofed forwarded principal, untrusted forwarder, trusted `edge-hop`, reserved-principal rejection, active/next rotation, direct-host removal, token drift/revocation.
+- Edge: anonymous, unknown token, own repo, other repo, policy/settings/API/delete, method mismatch, contributor absent from Walgit, direct contributor 401, spoofed forwarded principal, untrusted forwarder, trusted `edge-hop`, reserved-principal rejection, active/next rotation, direct-host removal, token drift/revocation, no upstream connection before complete body, exact replay, 100-MiB-plus-one, incomplete/disconnected body, spool failure, temp cleanup, response streaming, per-request DNS, formerly failing real packet.
 - Migration: every classification, every remediation lane, no silent lane default, catalog drift, dry-run, wave cap, crash/resume, identical/change SHA, budget abort, source/corpus recovery mismatch, exact checkpoint restore, zero-unresolved cutover.
+- Reviewer exception: default same-identity refusal; missing/null/pending, wrong book/scope/identity/approver, alias spelling, stale/future time, placeholder rationale, wrong artifact hash, extra field, invalid underlying approval, exact approved overlap, unrelated distinct reviewer.
 - Asset proof: source-derived cover with pending authoritative scope, image-rights text that cannot grant, authorization-only manifest rebind, unchanged corpus/notes/sections/assets, selective approval invalidation, exact checkpoint manifest restore, asset MIME/hash/live responsive evidence.
 
 ### Harness, fixtures, and test data
 
 - Synthetic dry-run packet is the only checked-in book packet fixture.
 - Tests generate mutations in temporary directories and use local bare Git repositories; no test reads a real token. Do not pre-canonicalize every temporary fixture: the seam suite must pass the lexical `tmpdir()` result into the binder, and the portable alias fixture must distinguish an aliased ancestor from a symlink leaf.
+- Edge tests use a connection-counting fake upstream and synchronization gates,
+  not elapsed-time guesses, to prove the no-upstream-before-completion boundary.
+  The 100-MiB boundary may use generated bytes and must not check a large blob
+  into Git. Real-Walgit transport uses only a disposable staging repository and
+  the already materialized canonical packet; it does not alter production R2.
 - BookOps tests use isolated temporary runtime roots and real event-chain writes.
 - Live tests are opt-in through `WALGIT_LIVE=1` and require operator credentials outside CI.
 - Production tests never run from CI; exact outputs are recorded in private runtime evidence and the issue/completion artifacts without secrets.
@@ -1971,7 +2181,7 @@ pnpm test:book-skill
 pnpm verify
 ```
 
-CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on Node 26-only behavior unless the entire repository and CI are deliberately upgraded in a separately reviewed toolchain change. Git must be >= 2.46. Nginx validation runs through Docker because host nginx is not required.
+CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on Node 26-only behavior unless the entire repository and CI are deliberately upgraded in a separately reviewed toolchain change. Git must be >= 2.46. The application edge and its Node runtime are validated through Docker; no host proxy is required.
 
 ### Required CI and definition of green
 
@@ -1984,7 +2194,7 @@ CI uses Node 20. Local Node 26 is allowed, but implementation may not depend on 
 
 - **Non-goals:** Worker reads from walgit; contributor self-publication; contributor approval promotion in v1; feed/accounts/mobile; GitHub note PRs; six-record release-chain wiring; `the-prince` repair; new rights scopes.
 - **Manual checks:** Notion workflow transitions, replay approval, Railway domain cutover, contributor identity/consent, decoder/Welcome reviews, Pages/browser/mobile verification, missing-source dispositions.
-- **Residual risk:** Edge and walgit duplicate token configuration but fail closed; upstream walgit is young; packet cloning still consumes bounded network/storage; filesystem path spellings differ by host, so canonical containment is tested at the seam rather than inferred from unit fixtures; release-wave closure remains one mutable lock record until the follow-up immutable-chain issue; complete catalog cutover depends on recovering truthful private inputs for currently incomplete/live-only entries.
+- **Residual risk:** The edge-hop remains a high-value service secret; concurrent receive-pack requests consume bounded temporary disk until forwarding completes; upstream walgit is young; packet cloning still consumes bounded network/storage; a same-person reviewer exception truthfully removes independence for one exact review and is therefore deliberately narrow, visible, and hash-staled; filesystem path spellings differ by host, so canonical containment is tested at the seam rather than inferred from unit fixtures; release-wave closure remains one mutable lock record until the follow-up immutable-chain issue; complete catalog cutover depends on recovering truthful private inputs for currently incomplete/live-only entries.
 
 ---
 
