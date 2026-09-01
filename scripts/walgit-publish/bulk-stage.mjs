@@ -102,7 +102,7 @@ export async function runBulkStage({
   if (!Array.isArray(journalEntries) || !(initialRepositoryIds instanceof Set)) {
     throw new Error("bulk staging journal or repository census is invalid");
   }
-  for (const name of ["prepare", "capacity", "materialize", "push", "appendJournal", "reconcile"]) {
+  for (const name of ["prepare", "capacity", "ensureRepository", "materialize", "push", "appendJournal", "reconcile"]) {
     if (typeof effects?.[name] !== "function") throw new Error(`bulk staging effect is missing: ${name}`);
   }
 
@@ -149,6 +149,7 @@ export async function runBulkStage({
       completed.push({sha: existing.walgit_sha, slug: item.entry.id, status: "journaled"});
       continue;
     }
+    await effects.ensureRepository({entry: item.entry, prepared: item, wave});
     await effects.materialize({entry: item.entry, prepared: item, wave});
     const pushed = await effects.push({entry: item.entry, prepared: item, wave});
     const row = journalRow({
@@ -257,6 +258,18 @@ async function listRepositories({baseUrl, token}) {
   return new Set(value);
 }
 
+async function ensureRepository({baseUrl, slug, token}) {
+  const remote = new URL(`${slug}.git`, baseUrl.endsWith("/") ? baseUrl : `${baseUrl}/`);
+  const response = await fetch(remote, {
+    headers: {authorization: `Bearer ${token}`},
+    method: "PUT",
+  });
+  if (![200, 201, 409].includes(response.status)) {
+    throw new Error(`walgit repository creation failed for ${slug}: HTTP ${response.status}`);
+  }
+  return {status: response.status === 409 ? "existing" : "created"};
+}
+
 function parseArgs(argv) {
   const options = {apply: false, batchSize: 10, wave: undefined};
   for (let index = 0; index < argv.length; index += 1) {
@@ -313,6 +326,9 @@ export async function main(argv = process.argv.slice(2)) {
       minimumFreeBytes: Number(process.env.WALGIT_MIGRATION_MIN_FREE_BYTES ?? 2 * 1024 * 1024 * 1024),
       root,
     }),
+    ensureRepository({entry}) {
+      return ensureRepository({baseUrl: options.base_url, slug: entry.id, token});
+    },
     prepare({entry}) {
       const book = join(root, entry.workspace_path);
       const preview = stageOperatorPacket({

@@ -22,6 +22,7 @@ function effects(calls, overrides = {}) {
   return {
     async appendJournal({row}) { calls.push(`journal:${row.slug}`); },
     async capacity({totalBytes}) { calls.push(`capacity:${totalBytes}`); return {status: "ok"}; },
+    async ensureRepository({entry}) { calls.push(`ensure:${entry.id}`); return {status: "ready"}; },
     async materialize({entry}) { calls.push(`materialize:${entry.id}`); },
     async prepare({entry}) {
       calls.push(`prepare:${entry.id}`);
@@ -67,8 +68,8 @@ test("apply appends durable progress before advancing and reconciles repository 
   assert.equal(result.completed.length, 2);
   assert.deepEqual(calls, [
     "prepare:book-01", "prepare:book-02", "capacity:20",
-    "materialize:book-01", "push:book-01", "journal:book-01",
-    "materialize:book-02", "push:book-02", "journal:book-02",
+    "ensure:book-01", "materialize:book-01", "push:book-01", "journal:book-01",
+    "ensure:book-02", "materialize:book-02", "push:book-02", "journal:book-02",
     "reconcile:book-01,book-02,existing",
   ]);
 });
@@ -118,6 +119,7 @@ test("resume skips exact journaled packets and changed workspaces create a new S
   }, effects(resumedCalls));
   assert.equal(resumedCalls.some((call) => call.startsWith("push:")), false);
   assert.equal(resumedCalls.some((call) => call.startsWith("materialize:")), false);
+  assert.equal(resumedCalls.some((call) => call.startsWith("ensure:")), false);
 });
 
 test("a failed push stops the wave after preserving earlier journal progress", async () => {
@@ -139,8 +141,29 @@ test("a failed push stops the wave after preserving earlier journal progress", a
   assert.ok(calls.includes("journal:book-01"));
   assert.equal(calls.includes("journal:book-02"), false);
   assert.equal(calls.includes("prepare:book-03"), true);
+  assert.equal(calls.includes("ensure:book-03"), false);
   assert.equal(calls.includes("materialize:book-03"), false);
   assert.equal(calls.includes("push:book-03"), false);
+});
+
+test("repository creation failure stops before packet materialization", async () => {
+  const calls = [];
+  await assert.rejects(runBulkStage({
+    apply: true,
+    batchSize: 1,
+    initialRepositoryIds: new Set(),
+    inventory: inventory(),
+    journalEntries: [],
+    wave: 1,
+  }, effects(calls, {
+    async ensureRepository({entry}) {
+      calls.push(`ensure:${entry.id}`);
+      throw new Error("repository creation failed");
+    },
+  })), /repository creation failed/);
+  assert.deepEqual(calls.slice(-2), ["capacity:10", "ensure:book-01"]);
+  assert.equal(calls.some((call) => call.startsWith("materialize:")), false);
+  assert.equal(calls.some((call) => call.startsWith("journal:")), false);
 });
 
 test("capacity or remote verification failures abort without false success", async () => {
