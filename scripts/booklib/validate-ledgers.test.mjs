@@ -641,6 +641,11 @@ test("ledger boundary reconciles concept inventory and chapter-map evidence", (t
       });
       f.write("concept-inventory.json", inventory);
     }, /concept-inventory\.json: .*Phantom Concept.*not reconciled/i],
+    ["covered concept missing from inventory", (f) => {
+      const inventory = f.read("concept-inventory.json");
+      inventory.concepts = [];
+      f.write("concept-inventory.json", inventory);
+    }, /coverage-ledger\.json: concept 'Synthetic mechanism' is absent from concept-inventory\.json/i],
     ["missing chapter-map evidence in release", (f) => {
       rmSync(join(f.build, "chapters.json"));
     }, /chapters\.json: required/i],

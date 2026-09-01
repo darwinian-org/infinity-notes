@@ -273,10 +273,22 @@ function checkInventoryReconciliation(inventory, coverageLedger, errors) {
   const covered = new Set(
     (coverageLedger?.units ?? []).flatMap((unit) => unit?.concepts ?? []),
   );
+  const planned = new Set(
+    (inventory?.concepts ?? [])
+      .map((concept) => concept?.name)
+      .filter((name) => typeof name === "string" && name.length > 0),
+  );
   for (const concept of inventory?.concepts ?? []) {
     if (typeof concept?.name === "string" && concept.name.length > 0 && !covered.has(concept.name)) {
       errors.push(
         `concept-inventory.json: concept '${concept.name}' is not reconciled by coverage-ledger.json`,
+      );
+    }
+  }
+  for (const concept of covered) {
+    if (typeof concept === "string" && concept.length > 0 && !planned.has(concept)) {
+      errors.push(
+        `coverage-ledger.json: concept '${concept}' is absent from concept-inventory.json`,
       );
     }
   }
