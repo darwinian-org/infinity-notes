@@ -5,7 +5,9 @@ import {join} from "node:path";
 import test from "node:test";
 
 import {
+  buildRemediationPlan,
   buildMigrationInventory,
+  classifyRemediationEntry,
   classifyMigrationEntry,
   formatUnresolvedEntry,
   unresolvedEntries,
@@ -119,4 +121,89 @@ test("unresolved view includes only source/workspace/live gaps", () => {
     invalid_evidence: [{path: "examples/d/image-manifest.json", reason: "manifest drift"}],
     missing_paths: [],
   }), /examples\/d\/image-manifest\.json.*manifest drift/iu);
+});
+
+function unresolved(overrides = {}) {
+  return {
+    class: "workspace-incomplete",
+    corpus_sha256: null,
+    evidence_paths: ["examples/book-x/meta.json"],
+    id: "book-x",
+    invalid_evidence: [],
+    missing_paths: [],
+    packet_sha256: null,
+    source_status: "missing",
+    workspace_path: "examples/book-x",
+    ...overrides,
+  };
+}
+
+test("assigns remediation lanes from explicit source and manifest evidence", () => {
+  assert.equal(classifyRemediationEntry(unresolved({
+    id: "why-we-sleep",
+    missing_paths: ["examples/why-we-sleep/image-manifest.json"],
+    source_status: "present",
+    workspace_path: "examples/why-we-sleep",
+  })).remediation_lane, "local-repair");
+
+  assert.equal(classifyRemediationEntry(unresolved({
+    corpus_sha256: corpus,
+    evidence_paths: ["examples/book-x/book-build/source-manifest.json"],
+    missing_paths: ["examples/book-x/book-build/source-private"],
+  })).remediation_lane, "exact-corpus-recovery");
+
+  assert.equal(classifyRemediationEntry(unresolved({
+    corpus_sha256: corpus,
+    evidence_paths: ["examples/book-x/book-build/source-manifest.json"],
+    invalid_evidence: [{
+      path: "examples/book-x/book-build/source-manifest.json",
+      reason: "source manifest is obsolete schema 1",
+    }],
+    missing_paths: ["examples/book-x/book-build/source-private"],
+  })).remediation_lane, "legacy-reintake");
+
+  assert.equal(classifyRemediationEntry(unresolved({
+    missing_paths: [
+      "examples/book-x/book-build/source-manifest.json",
+      "examples/book-x/book-build/source-private",
+    ],
+  })).remediation_lane, "full-reconstruction");
+
+  const unknown = classifyRemediationEntry(unresolved({
+    evidence_paths: [],
+    missing_paths: ["examples/book-x/book-build/source-private"],
+  }));
+  assert.equal(unknown.remediation_lane, "owner-decision-required");
+  assert.match(unknown.required_owner_input, /classify/i);
+});
+
+test("remediation plan is deterministic and binds every unresolved row", () => {
+  const entries = [
+    unresolved({id: "why-we-sleep", source_status: "present"}),
+    unresolved({
+      corpus_sha256: corpus,
+      evidence_paths: ["examples/exact/book-build/source-manifest.json"],
+      id: "exact",
+      missing_paths: ["examples/exact/book-build/source-private"],
+      workspace_path: "examples/exact",
+    }),
+    {id: "ready", class: "canonical-ready"},
+  ];
+  const first = buildRemediationPlan({
+    inventory: {entries, inventory_sha256: "f".repeat(64)},
+    recoveryCheckpointExists: (id) => id === "why-we-sleep",
+  });
+  const second = buildRemediationPlan({
+    inventory: {entries, inventory_sha256: "f".repeat(64)},
+    recoveryCheckpointExists: (id) => id === "why-we-sleep",
+  });
+
+  assert.deepEqual(first, second);
+  assert.equal(first.entries.length, 2);
+  assert.equal(first.counts["local-repair"], 1);
+  assert.equal(first.counts["exact-corpus-recovery"], 1);
+  const whyWeSleep = first.entries.find((entry) => entry.id === "why-we-sleep");
+  assert.equal(whyWeSleep.recovery_checkpoint_present, true);
+  assert.match(whyWeSleep.next_command, /bookops scan examples\/why-we-sleep/u);
+  assert.match(first.remediation_sha256, /^[a-f0-9]{64}$/u);
 });

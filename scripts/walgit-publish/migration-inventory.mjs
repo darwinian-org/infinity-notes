@@ -33,6 +33,35 @@ const UNRESOLVED = new Set([
   "workspace-incomplete",
   "live-only",
 ]);
+const REMEDIATION_LANES = [
+  "local-repair",
+  "exact-corpus-recovery",
+  "legacy-reintake",
+  "full-reconstruction",
+  "owner-decision-required",
+];
+const LOCAL_REPAIRS = new Map([
+  ["why-we-sleep", {
+    approvals: ["source-visual-publication", "profile-approval", "bookops-handoff"],
+    ownerInput: "confirm or reject the exact cover-only publication authorization before restoring the verified root image manifest",
+    publicImpact: "expected-none; abort if rights/hash rebind changes notes, sections, graph, or asset bytes",
+  }],
+  ["thinking-in-systems", {
+    approvals: ["profile-approval", "bookops-handoff"],
+    ownerInput: "approve the already reviewed root image manifest as the canonical zero-asset manifest before making root and build copies byte-identical",
+    publicImpact: "expected-none; abort if manifest repair changes rendered notes or asset membership",
+  }],
+  ["total-freedom", {
+    approvals: ["profile-approval", "bookops-handoff"],
+    ownerInput: "approve the already reviewed root image manifest as the canonical zero-asset manifest before making root and build copies byte-identical",
+    publicImpact: "expected-none; abort if manifest repair changes rendered notes or asset membership",
+  }],
+  ["the-infinity-machine", {
+    approvals: ["decoder-acceptance", "profile-approval", "bookops-handoff"],
+    ownerInput: "review the lossless conversion of legacy array sections into current object records and reconcile every accepted claim",
+    publicImpact: "unknown-until-revalidated; preserve note meaning and abort on unexplained rendered drift",
+  }],
+]);
 const STRUCTURAL_PACKET_FILES = [
   "meta.json",
   "notes/Welcome.md",
@@ -161,6 +190,107 @@ export function formatUnresolvedEntry(entry) {
     throw new Error("unresolved inventory entry has no exact evidence path");
   }
   return `${entry.id}\t${entry.class}\t${details.join(",")}`;
+}
+
+function hasEvidencePath(entry, suffix) {
+  return entry.evidence_paths.some((path) => path.endsWith(suffix));
+}
+
+function hasMissingPath(entry, suffix) {
+  return entry.missing_paths.some((path) => path.endsWith(suffix));
+}
+
+function hasInvalidPath(entry, suffix) {
+  return entry.invalid_evidence.some((evidence) => evidence.path.endsWith(suffix));
+}
+
+export function classifyRemediationEntry(entry) {
+  if (
+    !SLUG.test(entry?.id ?? "")
+    || !UNRESOLVED.has(entry?.class)
+    || !Array.isArray(entry.evidence_paths)
+    || !Array.isArray(entry.missing_paths)
+    || !Array.isArray(entry.invalid_evidence)
+  ) throw new Error("remediation entry requires one valid unresolved inventory row");
+
+  const sourceSuffix = "book-build/source-private";
+  const manifestSuffix = "book-build/source-manifest.json";
+  const sourceMissing = hasMissingPath(entry, sourceSuffix);
+  const manifestMissing = hasMissingPath(entry, manifestSuffix);
+  const manifestSeen = hasEvidencePath(entry, manifestSuffix) || hasInvalidPath(entry, manifestSuffix);
+  const manifestInvalid = hasInvalidPath(entry, manifestSuffix);
+  const localRepair = LOCAL_REPAIRS.get(entry.id);
+  let approvals;
+  let lane;
+  let ownerInput;
+  let publicImpact;
+
+  if (!sourceMissing && ["present", "invalid", "verified"].includes(entry.source_status) && localRepair) {
+    lane = "local-repair";
+    approvals = localRepair.approvals;
+    ownerInput = localRepair.ownerInput;
+    publicImpact = localRepair.publicImpact;
+  } else if (sourceMissing && manifestSeen && !manifestInvalid && SHA256.test(entry.corpus_sha256 ?? "")) {
+    lane = "exact-corpus-recovery";
+    approvals = ["source-authorization", "profile-approval", "bookops-handoff"];
+    ownerInput = `supply the exact private source candidate whose normalized corpus is ${entry.corpus_sha256}`;
+    publicImpact = "expected-none only after exact corpus match; a mismatch requires a new intake and owner decision";
+  } else if (sourceMissing && manifestSeen && manifestInvalid) {
+    lane = "legacy-reintake";
+    approvals = ["source-authorization", "coverage-approval", "decoder-acceptance", "profile-approval", "bookops-handoff"];
+    ownerInput = "identify the exact source edition and approve a new pre-extraction schema-v2 intake plus processing/publication scope";
+    publicImpact = "unknown; preserve existing notes only as candidate editorial work until reverse-mapping and current review pass";
+  } else if (sourceMissing && manifestMissing) {
+    lane = "full-reconstruction";
+    approvals = ["source-authorization", "coverage-approval", "decoder-acceptance", "welcome-approval", "profile-approval", "bookops-handoff"];
+    ownerInput = "supply the exact private source and decide whether existing public notes are retained as candidate work or reconstructed";
+    publicImpact = "unknown; full provenance reconstruction may change public bytes and requires explicit review";
+  } else {
+    lane = "owner-decision-required";
+    approvals = ["owner-disposition"];
+    ownerInput = "classify the contradictory source/manifest evidence before any recovery command is authorized";
+    publicImpact = "unknown; no default recovery or publication claim is permitted";
+  }
+
+  return {
+    corpus_sha256: SHA256.test(entry.corpus_sha256 ?? "") ? entry.corpus_sha256 : null,
+    current_class: entry.class,
+    evidence_paths: [...entry.evidence_paths].sort(),
+    id: entry.id,
+    invalid_evidence: [...entry.invalid_evidence]
+      .sort((left, right) => left.path.localeCompare(right.path)),
+    invalidated_approvals: [...approvals],
+    local_source_present: !sourceMissing,
+    missing_paths: [...entry.missing_paths].sort(),
+    next_command: `pnpm bookops scan examples/${entry.id} --presentation ${entry.id}`,
+    proposed_class: "canonical-ready",
+    public_byte_impact: publicImpact,
+    remediation_lane: lane,
+    required_owner_input: ownerInput,
+    source_manifest_status: manifestMissing ? "missing" : manifestInvalid ? "legacy-invalid" : manifestSeen ? "finalized" : "unknown",
+  };
+}
+
+export function buildRemediationPlan({inventory, recoveryCheckpointExists}) {
+  if (!SHA256.test(inventory?.inventory_sha256 ?? "") || typeof recoveryCheckpointExists !== "function") {
+    throw new Error("remediation plan requires a verified inventory and checkpoint inspector");
+  }
+  const entries = unresolvedEntries(inventory)
+    .map((entry) => ({
+      ...classifyRemediationEntry(entry),
+      recovery_checkpoint_present: Boolean(recoveryCheckpointExists(entry.id)),
+    }))
+    .sort((left, right) => left.id.localeCompare(right.id));
+  const counts = Object.fromEntries(REMEDIATION_LANES.map((lane) => [lane, 0]));
+  for (const entry of entries) counts[entry.remediation_lane] += 1;
+  const core = {
+    counts,
+    entries,
+    inventory_sha256: inventory.inventory_sha256,
+    schema_version: 1,
+    unresolved_count: entries.length,
+  };
+  return {...core, remediation_sha256: sha256(canonicalJson(core))};
 }
 
 export function writeMigrationInventory({inventory, path}) {
@@ -379,6 +509,11 @@ function parseArgs(argv) {
       options.command = "show-unresolved";
       continue;
     }
+    if (argument === "--show-remediation") {
+      if (options.command) throw new Error("choose one inventory command");
+      options.command = "show-remediation";
+      continue;
+    }
     if (argument === "--refresh") {
       if (options.command) throw new Error("choose one inventory command");
       options.command = "refresh";
@@ -399,10 +534,10 @@ function parseArgs(argv) {
     throw new Error(`unknown argument: ${argument}`);
   }
   if (!options.command || (options.command === "refresh" && options.apply === null)) {
-    throw new Error("usage: migration-inventory.mjs --refresh (--dry-run|--apply) [--api-url <url>] [--output <path>] | --show-unresolved [--output <path>]");
+    throw new Error("usage: migration-inventory.mjs --refresh (--dry-run|--apply) [--api-url <url>] [--output <path>] | --show-unresolved [--output <path>] | --show-remediation [--output <path>]");
   }
-  if (options.command === "show-unresolved" && options.apply !== null) {
-    throw new Error("--show-unresolved does not accept an apply mode");
+  if (["show-unresolved", "show-remediation"].includes(options.command) && options.apply !== null) {
+    throw new Error(`--${options.command} does not accept an apply mode`);
   }
   return options;
 }
@@ -438,6 +573,18 @@ export async function main(argv = process.argv.slice(2)) {
       process.stdout.write(`${formatUnresolvedEntry(entry)}\n`);
     }
     return unresolved.length === 0 ? 0 : 2;
+  }
+  if (options.command === "show-remediation") {
+    const inventory = readInventory(output);
+    const plan = buildRemediationPlan({
+      inventory,
+      recoveryCheckpointExists: (id) => lstatSync(
+        join(projectRoot, ".infinity-notes", "bookops", "recovery", id),
+        {throwIfNoEntry: false},
+      )?.isDirectory() === true,
+    });
+    process.stdout.write(`${JSON.stringify(plan, null, 2)}\n`);
+    return 0;
   }
 
   const catalogPath = join(projectRoot, "packages", "frontend", "src", "data", "curation", "published-catalog.json");
