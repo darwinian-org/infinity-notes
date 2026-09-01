@@ -28,7 +28,7 @@ BeautifulSoup, pytest), Node.js ESM, JSZip, JSON/Markdown BookOps ledgers,
 `https://app.notion.com/p/I348-Two-book-EPUB-BookOps-The-Doom-Loop-and-The-Little-Prince-3cdf1fbef8c281ccbde0ef95ac91a079`
 **Architecture:**
 `.ai/analyses/cl0348_two_book_epub_bookops_target_architecture.md`
-**Status:** Building behind amended G1/G2 review; Little-Prince-first execution approved by Owner 2026-09-01
+**Status:** Little Prince checkpoint live-verified 2026-09-01; I348 remains open for the deferred Doom Loop release and ordered workflow review
 **Production order:** `the-little-prince`, then `the-doom-loop`
 
 ## 2026-09-01 authoritative execution amendment
@@ -78,15 +78,26 @@ gate.
 
 - Finalized source: complete; 30 units, 27 substantive, corpus SHA-256
   `fb9dd2686cdd2e071f886b89f2339869855b5432df1b1f20a262f05ff4df82ef`.
-- Pass 1: complete candidate dossier; 26 accepted claim candidates and 33
-  concepts; milestone remains `mapped` because all 30 unit reviews and all
-  independent claim/profile approvals are pending.
-- Public artifacts: no notes, curation, R2 release, Worker catalog entry, or
-  Pages activation exists.
-- Order: review workflow → JGB gap decision → apply/validate → canonical
-  sections → deterministic render → JGB decoder decision → release audit →
-  curation TDD → Walgit staging → remote plan/lock → immutable apply/parity →
-  activation → Pages → live matrix → closure.
+- Review and authoring: JGB personally completed the hash-bound gap, decoder,
+  Welcome, and paraphrase-only reviews; Remy transcribed the decisions under
+  JGB's authorization. The rendered book contains 33 concepts, 26 threads, 8
+  reading paths, 59 decoder-reviewed notes, zero source quotations, and zero
+  public source or derived assets.
+- Walgit: the release source is full main SHA
+  `241543fd9406d1c60c9baf58a528018278f21d03`, with canonical packet SHA-256
+  `bbeccac15aac3cad9393dab368c411f25a08d956f6abbebe0b178b561a69223b`.
+- Production: immutable release `i348-little-prince-241543fd-r1` contains 128
+  exactly verified objects under
+  `infinity-notes/releases/i348-little-prince-241543fd-r1/books`; the active
+  catalog contains 146 books, Pages deployment
+  `9ec3e244-92e7-4b71-aeee-3d562b9f43ce` serves the reviewed curation commit,
+  API/chat and desktop/mobile browser matrices pass, and the release lock is
+  closed `live-verified`.
+- Remaining I348 sequence: preserve the closed Little Prince evidence; resume
+  `the-doom-loop` from its current `mapped` milestone; implement the still
+  absent candidate-pinned PLibrary adapter before any new acquisition that
+  needs it; repeat independent review, authoring, curation, Walgit, immutable
+  release, Pages, live verification, and ordered G1 → G2 → G3 closure.
 
 ## 1. Governing constraints
 
@@ -1152,12 +1163,15 @@ Use only `live-verified` or fully proven `rollback-verified`.
 #### Step 1: Run final local verification
 
 ```bash
-PLIBRARY_ROOT=/Users/pureicis/dev/plibrary \
-  /Users/pureicis/dev/plibrary/.venv/bin/python -m pytest -q \
-  scripts/booklib/test_plibrary_candidate.py
 cd /Users/pureicis/dev/plibrary && uv run pytest -q
 cd /Users/pureicis/dev/infinity-notes && pnpm verify
 ```
+
+The Little Prince amendment reused an already finalized and verified source;
+therefore it did not implement or use the planned
+`scripts/booklib/plibrary_candidate.py` adapter. Do not run or claim a passing
+test for the absent `scripts/booklib/test_plibrary_candidate.py`. Implement its
+TDD task before Doom Loop acquisition if that intake still requires PLibrary.
 
 #### Step 2: Re-prove the Little Prince release and Doom Loop deferral
 

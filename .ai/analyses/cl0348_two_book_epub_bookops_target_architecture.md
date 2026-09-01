@@ -4,7 +4,7 @@
 
 **Issue:** I348
 **Date:** 2026-08-30
-**Status:** Amended GATE 1 review candidate; Little-Prince-first execution approved by Owner 2026-09-01
+**Status:** Little Prince checkpoint live-verified 2026-09-01; target architecture remains open for Doom Loop and ordered workflow review
 **Decision:** Acquire one exact English-language EPUB candidate for each of
 *The Doom Loop* and *The Little Prince* through a candidate-pinned PLibrary
 flow, retain every source-derived artifact privately, author paraphrase-first
@@ -73,6 +73,16 @@ the first production release; `the-doom-loop` remains truthfully at `mapped`
 and resumes only after the Little Prince release lock closes. This changes
 release order, not release isolation, source identity, quality gates, or the
 two-book I348 target end state.
+
+That checkpoint is now achieved. Release `i348-little-prince-241543fd-r1`
+closed `live-verified` from Walgit SHA
+`241543fd9406d1c60c9baf58a528018278f21d03` and packet SHA-256
+`bbeccac15aac3cad9393dab368c411f25a08d956f6abbebe0b178b561a69223b`.
+Its immutable R2 layer contains only public notes and derived indexes; the
+asset set is empty. The active Worker catalog, real chat stream, homepage,
+reader, and desktop/mobile navigation all passed. No target-architecture
+change is required: this is evidence that the selected Walgit → immutable R2
+layer → active pointer → Pages design works for the first book.
 
 The exact Little Prince candidate is the already finalized Mammoth 1991 EPUB at
 SHA-256 `09e763cf6b2798df454f2f9ab9aa4b971147368403a97f39a70fb2725dba72c7`.
