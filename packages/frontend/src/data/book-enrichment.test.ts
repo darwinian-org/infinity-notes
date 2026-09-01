@@ -259,6 +259,7 @@ describe('published catalog curation', () => {
     'the-intelligent-investor',
     'the-king-of-oil',
     'the-land-trap',
+    'the-little-prince',
     'the-man-who-solved-the-market',
     'the-new-lombard-street',
     'the-order-of-time',
@@ -351,6 +352,7 @@ describe('published catalog curation', () => {
     story: 'understand-communicate',
     'the-rockefellers': 'history',
     'the-land-trap': 'structures-power',
+    'the-little-prince': 'understand-communicate',
     'the-order-of-time': 'reality',
     'basic-writings-of-john-stuart-mill': 'structures-power',
     'two-paths-to-prosperity': 'coordination',
@@ -553,6 +555,7 @@ describe('published catalog curation', () => {
     'the-intelligent-investor',
     'the-king-of-oil',
     'the-land-trap',
+    'the-little-prince',
     'the-man-who-solved-the-market',
     'the-new-lombard-street',
     'the-order-of-time',
@@ -598,6 +601,9 @@ describe('published catalog curation', () => {
     ['homo-deus', 'the-infinity-machine'],
     ['mastra-guidebook', 'the-infinity-machine'],
     ['surfaces-and-essences', 'ways-of-seeing'],
+    ['surfaces-and-essences', 'the-little-prince'],
+    ['ways-of-seeing', 'the-little-prince'],
+    ['story', 'the-little-prince'],
     ['surfaces-and-essences', 'godel-escher-bach'],
     ['fabric-of-reality', 'godel-escher-bach'],
     ['great-mental-models', 'godel-escher-bach'],
@@ -741,6 +747,25 @@ describe('published catalog curation', () => {
     expect(PUBLISHED_CATALOG_IDS).toEqual(expectedPublishedCatalogIds)
   })
 
+  it('curates The Little Prince as a paraphrase-first relational-perception book', () => {
+    const book = enrichBook({
+      id: 'the-little-prince',
+      title: 'The Little Prince',
+      authors: ['Antoine de Saint-Exupéry'],
+      description: 'A philosophical novella about care, perception, and responsibility.',
+      noteCount: 61,
+    })
+    expect(book.cluster).toBe('understand-communicate')
+    expect(book.year).toBe('1943')
+    expect(book.essence).toMatch(/care|unique|irreplaceable/i)
+    expect(book.synthesis).toMatch(/paraphrase|Katherine Woods|illustration/i)
+    expect(book.kindred).toEqual([
+      'surfaces-and-essences',
+      'ways-of-seeing',
+      'story',
+    ])
+  })
+
   it('assigns every production catalog record to its approved primary shelf', () => {
     for (const id of expectedPublishedCatalogIds) {
       expect(enrichBook({...sapiens, id}).cluster).toBe(
@@ -780,13 +805,13 @@ describe('published catalog curation', () => {
     expect(presented.map((book) => book.id)).toEqual(
       expectedPresentationIds,
     )
-      expect(presented).toHaveLength(143)
+      expect(presented).toHaveLength(144)
     expect(
       presented.every(
         (book) => book.cluster !== UNCATEGORIZED_CLUSTER_ID,
       ),
     ).toBe(true)
-    expect(new Set(presented.map((book) => book.id)).size).toBe(143)
+    expect(new Set(presented.map((book) => book.id)).size).toBe(144)
   })
 })
 
