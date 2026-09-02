@@ -5,7 +5,7 @@ markdown notes as a browsable knowledge graph.
 
 ![Infinity Notes screenshot](assets/infinity-notes-screenshot.png)
 
-It has four shared packages:
+Its content packages are:
 
 - `@infinity-notes/markdown` owns CommonMark/GFM parsing, math and wiki-link
   semantics, source quotes, visible-text projection, headings, and diagnostics.
@@ -14,6 +14,12 @@ It has four shared packages:
 - `@infinity-notes/worker` serves the note API from Cloudflare Workers and R2.
 - `@infinity-notes/frontend` renders the notes and a streaming book-chat
   interface in a Vite React app.
+
+Alongside them are `@infinity-notes/bookops` (the private control plane that
+coordinates authoring work), `@infinity-notes/release-ops` (release record and
+curation tooling), `@infinity-notes/mcp-server` (a remote MCP server exposing
+search and book chat), and `infinity-notes-skills` (the packaged agent skills
+for setting up, authoring, auditing, and publishing books).
 
 The `create-infinity-notes` CLI creates a book content directory with metadata,
 starter notes, and an upload script.
@@ -130,6 +136,13 @@ calls the worker rebuild endpoint for that book. You can override:
 - `INFINITY_NOTES_R2_PREFIX` for the root key prefix, such as `books` or `staging/books`
 - `INFINITY_NOTES_WORKER_URL` for the deployed worker base URL
 
+> **Which lane is this?** The direct upload-and-rebuild flow above works against
+> your own deployment — local, staging, or any Worker without an active release
+> pointer. A release-configured deployment (one with `ACTIVE_RELEASE_POINTER_KEY`
+> and `RELEASES_ROOT` set, as the hosted site is) refuses direct rebuilds with a
+> 403 and serves content from immutable release layers instead. To add a book to
+> the hosted collection, use the contributor lane below rather than this script.
+
 ## Note Format
 
 Notes are markdown files. The filename, relative to `notes/`, becomes the note
@@ -215,6 +228,10 @@ packages/
   note-processor/         Markdown parsing, links, backlinks, previews, indexing
   worker/                 Hono API for Cloudflare Workers and R2
   frontend/               Vite React frontend
+  bookops/                Private control plane for coordinating authoring work
+  release-ops/            Release records, curation, and publication tooling
+  mcp-server/             Remote MCP server exposing search and book chat
+  infinity-notes-skills/  Packaged agent skills (setup, author, audit, publish)
 ```
 
 Useful package commands:
@@ -236,8 +253,14 @@ The worker exposes:
 - `GET /api/books/:bookId/previews`
 - `GET /api/books/:bookId/concepts`
 - `GET /api/books/:bookId/note/*`
+- `GET /api/books/:bookId/assets/*`
 - `POST /api/books/:bookId/chat`
 - `POST /api/books/:bookId/rebuild`
+
+It also exposes a token-gated `/api/releases/*` family (lock acquire/assert/
+release, upload, rebuild, activate, inventory, and status) used by the
+publication protocol. Those routes are operator surface, not reader API; see
+the [deployment knowledge doc](.ai/knowledges/03_deployment_book_operations.md).
 
 The chat endpoint streams answers grounded in the selected book's notes.
 `GET /api/health` reports whether chat is configured without exposing secret
@@ -249,6 +272,11 @@ Book content is stored under:
 <R2_PREFIX>/<bookId>/meta.json
 <R2_PREFIX>/<bookId>/notes/**/*.md
 ```
+
+On a release-configured deployment those keys are the base layer only: reads
+resolve through an active-release pointer naming ordered immutable release
+layers under `RELEASES_ROOT`, and a book is served from the newest layer that
+contains it.
 
 Rebuilding a book reads markdown from R2 and writes generated JSON indexes:
 
@@ -365,13 +393,26 @@ pnpm exec wrangler r2 object get --remote \
   "$BUCKET/$R2_PREFIX/$BOOK_ID/_search_index.json" --pipe > /dev/null
 ```
 
-## Maintainer Knowledge
+## Guides and References
 
-The `.ai/knowledges/` directory contains the living technical references:
+The `.ai/knowledges/` directory holds the living guides and technical
+references for this project:
 
 - [Platform architecture](.ai/knowledges/01_platform_architecture.md)
 - [Chat runtime configuration](.ai/knowledges/02_chat_runtime_configuration.md)
 - [Deployment and book operations](.ai/knowledges/03_deployment_book_operations.md)
+- [MCP server usage](.ai/knowledges/04_mcp_server_usage.md)
+- [Contributor onboarding](.ai/knowledges/05_walgit_contributor_onboarding.md)
+  — start here to contribute a book
+- [Token minting runbook](.ai/knowledges/06_walgit_token_minting_runbook.md)
+  — operator-only
+- [Book authoring guide](.ai/knowledges/07_book_authoring_guide.md)
+- [EPUB image review](.ai/knowledges/08_epub_image_review.md)
+- [BookOps control plane](.ai/knowledges/09_bookops_control_plane.md)
+
+Packaged agent skills for setting up, authoring, auditing, and publishing
+books live in `packages/infinity-notes-skills/`; the publication runbook there
+is the authority for the release procedure.
 
 Completed task plans and analyses preserve implementation history. Use the
 knowledge documents and live code for current operational behavior.
@@ -399,7 +440,30 @@ pnpm verify
 - npm package dry-runs do not include examples, local env files, build caches,
   Wrangler state, or nested dependencies.
 
-## Contributing
+## Contributing a Book
+
+Adding a book to the hosted collection does not require Cloudflare, R2,
+Railway, or Pages access. Contributors push a **packet** — the book's notes
+plus its build evidence — to a dedicated Git remote, and the operator runs the
+gates and publishes. You never touch production storage or the release
+protocol.
+
+Start here: **[Contributor onboarding](.ai/knowledges/05_walgit_contributor_onboarding.md)**.
+It covers the credential you receive, what a packet must and must not contain,
+how to check your packet locally before pushing, and what happens after.
+
+Two things worth knowing before you begin:
+
+- This is the only sanctioned write lane for the hosted collection. The direct
+  upload script above is for your own deployments.
+- A first valid packet is *expected* to stop at `owner-evidence-missing`. That
+  is the pipeline working correctly, not a rejection — human review evidence is
+  signed on the operator's machine, never by an authoring agent.
+
+For writing the notes themselves, see the
+[book authoring guide](.ai/knowledges/07_book_authoring_guide.md).
+
+## Contributing Code
 
 Use pnpm for workspace operations. Keep generated content, private examples,
 local R2 state, and dependency directories out of commits.

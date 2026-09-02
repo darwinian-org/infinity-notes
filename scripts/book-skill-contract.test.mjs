@@ -728,10 +728,10 @@ test('Claude and Codex projections are drwn-owned, not package materialized', ()
 });
 
 test('walgit contributor onboarding requires edge-only tokens and a trusted hop', () => {
-  const mintingPath = resolve(projectRoot, '.ai/knowledges/walgit_token_minting_runbook.md');
+  const mintingPath = resolve(projectRoot, '.ai/knowledges/06_walgit_token_minting_runbook.md');
   assert.equal(existsSync(mintingPath), true, 'missing walgit token minting runbook');
   const minting = read(mintingPath);
-  const onboarding = read(resolve(projectRoot, '.ai/knowledges/walgit_contributor_onboarding.md'));
+  const onboarding = read(resolve(projectRoot, '.ai/knowledges/05_walgit_contributor_onboarding.md'));
 
   for (const [description, expression] of [
     ['32-byte generation', /32-byte[^.]*cryptographically secure/iu],

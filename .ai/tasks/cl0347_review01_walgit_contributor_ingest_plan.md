@@ -14,7 +14,7 @@
 
 - `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - `.ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md`
-- `.ai/knowledges/walgit_contributor_onboarding.md`
+- `.ai/knowledges/05_walgit_contributor_onboarding.md`
 - `scripts/book-rewrite/gen-book.mjs`
 - `scripts/booklib/render-notes.mjs`
 - `scripts/booklib/derive-milestone.mjs`

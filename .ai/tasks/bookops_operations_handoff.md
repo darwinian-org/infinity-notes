@@ -50,7 +50,7 @@ pnpm verify
 |---|---|
 | `.ai/tasks/bookops_factory_blueprint.html` | How the factory works — 10 phases, tools, criteria, agent roles |
 | `.ai/tasks/bookops_dashboard.html` | What needs doing right now — 88 work items |
-| `docs/bookops.md` | The operator runbook — exact commands for every procedure |
+| `.ai/knowledges/09_bookops_control_plane.md` | The operator runbook — exact commands for every procedure |
 
 Open the factory blueprint first. It gives you the bird's-eye view.
 
@@ -437,6 +437,6 @@ bash scripts/book-rewrite/publish-book.sh examples/<book-id> [--apply] [--bootst
 
 - Factory blueprint: `.ai/tasks/bookops_factory_blueprint.html`
 - Dashboard: `.ai/tasks/bookops_dashboard.html`
-- Runbook: `docs/bookops.md`
+- Runbook: `.ai/knowledges/09_bookops_control_plane.md`
 - Architecture: `.ai/analyses/cl0021_infinity_notes_bookops_target_architecture.md`
 - All tests: `pnpm verify`

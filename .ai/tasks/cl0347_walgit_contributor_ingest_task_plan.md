@@ -19,7 +19,7 @@
 - `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - `.ai/analyses/cl0347_walgit_blocker_resolution_strategy.md`
 - `.ai/tasks/cl0347_walgit_completion_gates_strategy.md`
-- `.ai/knowledges/walgit_contributor_onboarding.md`
+- `.ai/knowledges/05_walgit_contributor_onboarding.md`
 - `.ai/tasks/plib_canon_authoring_campaign.md`
 - `scripts/booklib/derive-milestone.mjs`
 - `scripts/booklib/validate-ledgers.mjs`
@@ -329,7 +329,7 @@ The edge lane may run alongside BookOps/packet implementation after Gate 0. Cont
 - Verify: Issue Tracker row and issue page
 - Verify or rename: `.ai/analyses/cl0347_walgit_contributor_ingest_target_architecture.md`
 - Verify or rename: `.ai/tasks/cl0347_walgit_contributor_ingest_task_plan.md`
-- Verify: `.ai/knowledges/walgit_contributor_onboarding.md`
+- Verify: `.ai/knowledges/05_walgit_contributor_onboarding.md`
 
 **Step 1: Prove the tracker-generated issue ID.**
 
@@ -1684,8 +1684,8 @@ revocation are likewise complete, with evidence in items 23, 25, and 26.
 
 **Files:**
 
-- Create: `.ai/knowledges/walgit_token_minting_runbook.md`
-- Modify: `.ai/knowledges/walgit_contributor_onboarding.md`
+- Create: `.ai/knowledges/06_walgit_token_minting_runbook.md`
+- Modify: `.ai/knowledges/05_walgit_contributor_onboarding.md`
 - Modify: `scripts/book-skill-contract.test.mjs`
 
 **Step 1: Document preconditions and the trusted-hop configuration.**
@@ -1712,8 +1712,8 @@ Expected: PASS.
 **Step 5: Commit.**
 
 ```bash
-git add .ai/knowledges/walgit_token_minting_runbook.md \
-  .ai/knowledges/walgit_contributor_onboarding.md scripts/book-skill-contract.test.mjs
+git add .ai/knowledges/06_walgit_token_minting_runbook.md \
+  .ai/knowledges/05_walgit_contributor_onboarding.md scripts/book-skill-contract.test.mjs
 git commit -m "[docs:onboarding] document scoped walgit token operations"
 ```
 

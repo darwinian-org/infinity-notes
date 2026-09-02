@@ -174,9 +174,15 @@ Responses carry a release-aware cache contract: content JSON
 5. The Worker clears its in-memory chat-context cache so subsequent chat turns
    load the rebuilt artifacts.
 
-The current rebuild route has no application-level authentication. CORS is a
-browser policy, not authorization, so the route must not be treated as a remote
-content-management API.
+Authorization on the rebuild route depends on the deployment lane. When the
+Worker is release-configured (production: `ACTIVE_RELEASE_POINTER_KEY` and
+`RELEASES_ROOT` are set), `POST /api/books/:bookId/rebuild` requires both the
+`x-release-token` header matching `RELEASE_PUBLISH_TOKEN` and a currently held
+release lock; anything else returns 403 directing the caller to the immutable
+release protocol. On a pointer-less deployment (staging, dev, or a self-hosted
+instance) that gate does not apply and the route remains open, so such a
+deployment must be protected at the edge. In neither lane is CORS
+authorization — it is a browser policy, not an access control.
 
 ### Chat flow
 

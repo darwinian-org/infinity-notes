@@ -64,7 +64,7 @@ Think of the pair as *the library catalog* and *the reading room*:
 | Purpose | Find the right book | Interrogate one book |
 | Latency | Milliseconds | Seconds (agentic retrieval + LLM) |
 | Cost | Negligible | Bounded LLM call (≤6 retrieval steps, ≤1,500 output tokens) |
-| Scope | Catalog metadata across all books (~118 titles) | Full notes of exactly one book |
+| Scope | Catalog metadata across all books (~146 titles) | Full notes of exactly one book |
 | Safe to retry | Yes (idempotent) | Only on transient errors (each call is a fresh LLM run) |
 | Returns | Ranked ids + metadata | Grounded answer + `[[citations]]` |
 
@@ -302,7 +302,7 @@ Why the guide looks like this, in one table (details in the [architecture decisi
 | --- | --- |
 | Two narrow tools instead of one broad one | Cheap discovery vs expensive execution; models pick correctly because the descriptions say "search first" |
 | Top-10, server-side ranked, no paging | At catalog scale, better vocabulary beats pagination; deterministic ranking keeps results reproducible |
-| Keyword (BM25-style) search, not semantic | 118 short metadata records; keyword retrieval is instant, dependency-free, and was already the proven pattern (per-note search in the chat runtime) |
+| Keyword (BM25-style) search, not semantic | ~146 short metadata records; keyword retrieval is instant, dependency-free, and was already the proven pattern (per-note search in the chat runtime) |
 | Static bearer token, not OAuth | Minimal surface for header-capable clients; OAuth is deferred behind a concrete trigger (claude.ai web support) |
 | Stateless server, `history` param | Nothing to corrupt, restart, or rotate; continuity is explicit and inspectable |
 | Service binding to the existing chat runtime | One implementation of grounding/citations; the MCP layer is a thin, isolated adapter |

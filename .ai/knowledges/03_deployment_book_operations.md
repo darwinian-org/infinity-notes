@@ -246,6 +246,16 @@ failures that an HTTP header check cannot detect.
 
 ## Upload and rebuild a book
 
+> **Lane check — this is not the hosted-production path.** Direct upload plus
+> `POST /api/books/:bookId/rebuild` applies to deployments with no active
+> release pointer: local, staging, and self-hosted instances. A
+> release-configured deployment (`ACTIVE_RELEASE_POINTER_KEY` and
+> `RELEASES_ROOT` set, as production is) refuses direct rebuilds with 403 and
+> serves books from immutable release layers. To publish a book to the hosted
+> collection, follow the publication runbook in
+> `packages/infinity-notes-skills/skills/publish-infinity-notes-book/`, which
+> owns the release procedure end to end.
+
 A generated book directory contains `meta.json`, `notes/**/*.md`, an `assets/`
 directory for images referenced from notes, and `upload.sh`. It does not own
 Worker or Pages configuration. Always supply the
@@ -288,6 +298,13 @@ A successful response includes `success: true` and `noteCount`. Compare the
 count with the number of local Markdown files.
 
 ## Remove stale book objects
+
+> **Applies to the base prefix only.** On a release-configured deployment a
+> book is served from the newest release layer that contains it, so deleting
+> objects under the base `R2_PREFIX` does not change what readers see and does
+> not belong to any release procedure. Release layers are immutable and are
+> never edited or deleted in place; supersede a book by publishing a
+> replacement layer instead.
 
 Uploading is additive: it does not remove remote objects for notes that were
 renamed or deleted locally. Because rebuild discovers remote Markdown, stale
@@ -459,6 +476,11 @@ public custom domain. A Pages rollback does not alter the Worker or R2.
 
 ### Book-content rollback
 
+> On a release-configured deployment, roll back by pointer — activate the
+> previous release pointer so routing resolves to the prior layer — rather than
+> by rewriting book objects. The runbook owns that procedure. The steps below
+> apply to pointer-less deployments.
+
 Derived indexes cannot restore deleted or overwritten source Markdown. Restore
 the known-good `meta.json` and `notes/` snapshot, remove any remote paths that
 should not exist in that snapshot, upload it, and rebuild. Verify path parity,
@@ -470,9 +492,11 @@ Worker version, Pages deployment, book note count, and verification evidence.
 
 ## Security and operational cautions
 
-- `POST /api/books/:bookId/rebuild` is currently public and unauthenticated. It
-  must not be treated as a protected content-management endpoint, and its URL
-  must not be mistaken for authorization.
+- `POST /api/books/:bookId/rebuild` is gated only on release-configured
+  deployments, where it requires the `x-release-token` header to match
+  `RELEASE_PUBLISH_TOKEN` and a currently held release lock (403 otherwise).
+  On a pointer-less deployment it is open and must be protected at the edge.
+  A URL is never authorization in either lane.
 - CORS controls which browsers may expose responses to frontend JavaScript. It
   is not authentication and does not stop scripts, servers, or `curl` from
   calling the Worker directly.

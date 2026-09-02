@@ -131,7 +131,7 @@ CORS applies to `/api/*` browser requests. `ALLOWED_ORIGINS` accepts comma-separ
 
 CORS is a browser response-sharing policy, not an authentication boundary. It does not prevent scripts, command-line clients, servers, or direct HTTP callers from reaching an endpoint. Do not use the CORS allowlist as evidence that chat, reads, or maintenance operations are private.
 
-The chat endpoint currently has no user authentication; its abuse control is the production rate limiter plus request and generation caps. Most importantly, `POST /api/books/:bookId/rebuild` is currently public and unauthenticated. It performs R2 reads and writes, rebuilds the shared catalog, and clears the in-isolate chat context cache. Treat this as an unresolved security boundary: until route authentication is implemented, protect the rebuild path with a path-specific Cloudflare control and do not represent CORS as sufficient protection.
+The chat endpoint has no user authentication; its abuse control is the production rate limiter plus request and generation caps. `POST /api/books/:bookId/rebuild` performs R2 reads and writes, rebuilds the shared catalog, and clears the in-isolate chat context cache. Its protection is lane-dependent: a release-configured Worker (production) requires the `x-release-token` header to match `RELEASE_PUBLISH_TOKEN` *and* a held release lock, returning 403 otherwise, while a pointer-less deployment leaves the route open and must be protected with a path-specific Cloudflare control. Do not represent CORS as protection in either lane.
 
 ## Cache behavior and invalidation
 
@@ -144,7 +144,7 @@ A successful rebuild clears the entire in-isolate context cache after writing th
 - Deploying or recycling an isolate eventually yields an empty process-local cache, but it is not a substitute for rebuilding derived artifacts.
 - A failed rebuild does not reach the cache-clear step.
 
-The read APIs also attach HTTP cache headers to catalog, preview, concept, and note responses: one hour for clients and one day for shared caches. Clearing chat's in-memory context does not purge those browser or edge caches. Operators must distinguish chat-context freshness from cached read-API freshness when validating an update.
+The read APIs also attach HTTP cache headers. Content JSON (catalog, preview, concept, and note responses) carries `public, max-age=60, stale-while-revalidate=600` with a strong `ETag` derived from the active pointer's R2 etag; assets carry `public, max-age=3600, stale-while-revalidate=86400`. The authoritative matrix lives in the deployment knowledge doc. Clearing chat's in-memory context does not purge those browser or edge caches, and the Worker's own 60-second pointer/catalog memo is separate again. Operators must distinguish chat-context freshness from cached read-API freshness when validating an update: JSON settles within roughly two minutes of an activation, while a replaced same-path asset can remain visible for up to an hour.
 
 ## Operational and security invariants
 
@@ -157,7 +157,7 @@ The following conditions must remain true for a production chat deployment:
 5. Every raw-note change is followed by a successful rebuild and artifact verification before chat freshness is accepted.
 6. Book metadata, previews, user messages, and tool-read note markdown may be sent to the configured provider. Only content approved for that processing boundary belongs in the corpus.
 7. Provider output and citations remain untrusted generated content at rendering boundaries. The frontend must continue to escape or safely render stream content.
-8. CORS is never treated as endpoint authentication. The public, unauthenticated rebuild route remains a known hardening priority until explicit authorization is implemented.
+8. CORS is never treated as endpoint authentication. The rebuild route is token- and lock-gated on release-configured deployments and open on pointer-less ones; the latter must be protected at the edge.
 9. Health, CORS, R2, rate-limit, and end-to-end stream checks are separate signals; no single check establishes full readiness.
 
 When implementation behavior changes, update this document in the same change and verify it against the Worker route, configuration manifest, context loader, model runner, tools, and Wrangler file.

@@ -1,3 +1,6 @@
+<!-- ABOUTME: Operator reference for the BookOps private control plane and its CLI. -->
+<!-- ABOUTME: Covers state boundaries, migration, fleet views, blockers, recovery, and the publication seam. -->
+
 # BookOps Operator Runbook
 
 BookOps is the private file-backed control plane and foreground coordinator
@@ -59,11 +62,11 @@ schema-v2 handoff last:
 pnpm bookops migrate adopt --presentation <id> --workspace examples/<id> --apply
 ```
 
-### Starting the coordinator
+### The coordinator
 
-```bash
-pnpm bookops coordinator run --batch <batch-id>
-```
+The coordinator loop is a library entry point (`src/coordinator/run.ts`), not a
+CLI verb — there is no `bookops coordinator` command. Its behaviour is
+described here because the invariants below govern any process that drives it.
 
 One foreground process owns mutation. A second live coordinator refuses;
 an expired-but-live owner refuses takeover; a proven-dead owner is replaced
@@ -117,28 +120,64 @@ pnpm bookops status --json         # initialization + implementation fingerprint
 pnpm bookops scan examples/<id>    # canonical milestone + first blocker
 ```
 
-## Publication
+### Fleet views
 
-Publication is an external authority. The release protocol persists an
-immutable hash-linked chain — plan, Worker-computed target verification
-(from actual R2 bytes), activation with resolved routing/catalog snapshots,
-Pages verification (bound to the reviewed frontend commit), live
-verification (endpoint/asset/UI matrix plus a real book-chat response,
-hashed — never full prose), and closure — under a conditional active-lock
-pointer. In release-configured mode the Worker rejects the direct rebuild
-bypass, and a second book cannot begin before the prior release's immutable
-closure. Local BookOps reconciliation (`integrations/release/client.ts`)
-requires the production lease, accepts only immutable remote closure
-references, and on ambiguity retains the lease and opens a
-`release-incident` blocker. Every external mutation requires its own
-explicit confirmation.
+```bash
+pnpm bookops fleet [--refresh] [--summary]   # scan every book's milestone state
+pnpm bookops work [--summary]                # ready-work queue from the cached scan
+pnpm bookops dashboard                       # render the HTML work dashboard
+```
+
+`fleet` writes a cached scan that `work` reads; `work` fails with a pointer to
+`fleet --refresh` when no cache exists. `dashboard` runs a scan itself if the
+cache is missing. All three are read-only projections over canonical state.
+
+### Blocker reconciliation
+
+```bash
+pnpm bookops blockers reconcile [--presentation <id>] [--dry-run|--apply]
+```
+
+This resolves **adoption** blockers only (`blk-adopt-*`). Walgit refusal
+(`blk-walgit-*`) and release-incident (`blk-release-incident-*`) blockers are
+matched by a different prefix and are deliberately out of its scope; a typed
+resolver for those exists in the domain layer but is not yet exposed on the
+CLI.
+
+## The publication seam
+
+Publication is an external authority. BookOps does not own the release
+protocol and does not describe it here: the publication runbook
+(`packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md`)
+is the single authority for release procedure, records, gates, and rollback.
+What follows is only the BookOps side of the boundary.
+
+- **BookOps never mutates production.** In release-configured mode the Worker
+  rejects the direct rebuild bypass, and a second book cannot begin before the
+  prior release's closure. Every external mutation requires its own explicit
+  confirmation.
+- **Reconciliation is lease-bound.** Local reconciliation
+  (`integrations/release/client.ts`) requires the production lease and accepts
+  only immutable remote closure references — never a locally asserted outcome.
+- **Ambiguity fails closed.** When reconciliation cannot establish a terminal
+  remote state, BookOps retains the lease and opens a `release-incident`
+  blocker (`blk-release-incident-<releaseId>`, `lease_retained: true`) rather
+  than guessing.
+- **Resolution is evidence-bound.** Clearing that blocker appends a
+  `blocker-resolved` event bound to the exact evidence hash; blocker history is
+  immutable and is never deleted or rewritten to clear a queue.
 
 ## Incident handling
 
 1. Retain the local production lease (it is `lease_retained: true` on the
    incident blocker).
-2. Inspect the immutable remote chain: `GET /api/releases/status` on the
-   Worker reports lock holder and closure presence.
-3. Reconcile with the hardened rollback path; never force the pointer.
+2. Establish the true remote state. Use the token-gated
+   `GET /api/releases/lock`, which reads the release lock store directly. Do
+   not rely on `GET /api/releases/status` alone for holder identity: it reports
+   a `state` of `unknown` whenever the lock record does not carry one, so an
+   `unknown` answer is not evidence that no lock is held. Release-plane
+   inspection steps belong to the publication runbook.
+3. Reconcile with the hardened rollback path described in that runbook; never
+   force the pointer.
 4. Record the resolution as a `blocker-resolved` event with the evidence
    hash.

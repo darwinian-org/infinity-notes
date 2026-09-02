@@ -1,3 +1,6 @@
+<!-- ABOUTME: Explains how to review EPUB image extraction candidates and cover selection. -->
+<!-- ABOUTME: Covers candidate roles, occurrence counts, and cover discovery ranking. -->
+
 # EPUB cover and figure review
 
 `extract-epub-images.mjs` creates a private review inventory. It never creates

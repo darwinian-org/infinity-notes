@@ -19,7 +19,7 @@ description: Use when authoring, drafting, mapping, or writing book notes — no
   author, copy, or advance a handoff; a missing or stale handoff is
   projection drift for the coordinator, not editorial regression.
 - The accepted repository-side contract (CLI verbs, schemas, runbook in
-  `docs/bookops.md`) is fixed evidence — do not invent commands or
+  `.ai/knowledges/09_bookops_control_plane.md`) is fixed evidence — do not invent commands or
   endpoints beyond it.
 
 ## Mandatory references

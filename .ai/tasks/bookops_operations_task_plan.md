@@ -8,7 +8,7 @@
 **Status:** Active — post-migration operations
 **Created:** 2026-08-18
 **Architecture:** `.ai/analyses/cl0021_infinity_notes_bookops_target_architecture.md`
-**Runbook:** `docs/bookops.md`
+**Runbook:** `.ai/knowledges/09_bookops_control_plane.md`
 
 ---
 

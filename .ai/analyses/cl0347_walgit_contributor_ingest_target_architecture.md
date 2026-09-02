@@ -640,7 +640,7 @@ Required v1 containment:
 
 ### Steward / operator
 
-1. Follow `.ai/knowledges/walgit_token_minting_runbook.md`: configure one non-admin trusted `edge-hop` in Walgit, configure the contributor only in the exact edge ACL, redeploy, prove the contributor token returns 401 directly, install policy as `me`, and hand the contributor token + URL only.
+1. Follow `.ai/knowledges/06_walgit_token_minting_runbook.md`: configure one non-admin trusted `edge-hop` in Walgit, configure the contributor only in the exact edge ACL, redeploy, prove the contributor token returns 401 directly, install policy as `me`, and hand the contributor token + URL only.
 2. Keep the manuscript in the existing private drop. Record corpus_sha256.
 3. When a packet SHA is ready, run the owner publish job (section 6).
 4. Sign decoder and Welcome as a human other than the authoring agent. Bind to artifact hashes. Editorial and independent review use different people by default; the narrow exception below does not permit an authoring agent to self-review.

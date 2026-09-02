@@ -1,3 +1,6 @@
+<!-- ABOUTME: Guides a complete source-grounded book rewrite into Infinity Notes. -->
+<!-- ABOUTME: Covers extraction, generation, required headings, validation, and review. -->
+
 # Source-Grounded Book Rewrite Guide
 
 Use this workflow for complete book-to-Infinity-Notes rewrites. The original
@@ -290,6 +293,29 @@ node scripts/book-rewrite/validate-notes.mjs \
 Korean use localized required headings for concept, thread, Welcome, and About
 notes. Korean navigation headings are `읽기 경로`, `출처`, `집필 방법`, `개념`,
 and `논증 구조`, in addition to the concept/thread headings described below.
+
+### Required headings for the primary gate
+
+`validate-notes.mjs` is the gate every book must pass. Its English requirements
+are:
+
+| Note type | Required headings, in order |
+| --- | --- |
+| concept | `Examples in the Book`, `Boundaries and Common Confusions`, `Why the Book Needs It`, `Source References` |
+| thread | `How the Argument Works`, `Evidence and Cases`, `Limits and Counterpressure`, `What Follows`, `Connections`, `Source References` |
+| `Welcome` | `Reading Paths` |
+| `About` | `Source`, `Method`, `Concepts`, `Thread Organization` |
+
+All concept and thread sections above except `Source References` are decoder
+sections and carry the decoder realization requirements. `Failure Modes` is an
+optional additional concept section.
+
+> **Do not confuse these with the bilingual parity headings.** The separate
+> `validate-bilingual.mjs` tool requires a different and older set (`Key
+> Examples`, `Why It Matters`, `The Argument`). The two validators genuinely
+> disagree today; `validate-notes.mjs` is the gate that governs publication, so
+> author against the table above. The divergence is tracked as a code defect,
+> not a documentation choice.
 
 Each note may declare two stable identifiers:
 
