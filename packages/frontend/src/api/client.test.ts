@@ -19,7 +19,7 @@ describe('api client', () => {
     )
 
     await expect(fetchBooks()).resolves.toEqual([{id: 'book'}])
-    expect(fetch).toHaveBeenCalledWith('/api/books?catalog=2', {cache: 'no-store'})
+    expect(fetch).toHaveBeenCalledWith('/api/books')
   })
 
   it('should use the remote Worker API by default in production', () => {
@@ -47,7 +47,6 @@ describe('api client', () => {
     })
     expect(fetch).toHaveBeenCalledWith(
       '/api/books/hofstadter/note/concepts%2FZeugma',
-      {cache: 'no-store'},
     )
   })
 
@@ -71,15 +70,7 @@ describe('api client', () => {
     await expect(fetchConcepts('hofstadter')).resolves.toEqual([
       {path: 'concepts/Zeugma'},
     ])
-    expect(fetchMock).toHaveBeenNthCalledWith(
-      1,
-      '/api/books/hofstadter/previews',
-      {cache: 'no-store'},
-    )
-    expect(fetchMock).toHaveBeenNthCalledWith(
-      2,
-      '/api/books/hofstadter/concepts',
-      {cache: 'no-store'},
-    )
+    expect(fetchMock).toHaveBeenNthCalledWith(1, '/api/books/hofstadter/previews')
+    expect(fetchMock).toHaveBeenNthCalledWith(2, '/api/books/hofstadter/concepts')
   })
 })

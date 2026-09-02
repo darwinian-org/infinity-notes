@@ -52,6 +52,9 @@ export const BookCover: React.FC<CoverProps> = ({
                 className="feed-cover-image"
                 src={assetUrl(book.id, book.coverImage!)}
                 alt={`Cover of ${book.title}`}
+                loading="lazy"
+                width={width}
+                height={height}
                 onError={() => setCoverFailed(true)}
               />
               <div className="feed-cover-image-lockup">

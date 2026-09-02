@@ -1,0 +1,14 @@
+HTTP/2 200 
+date: Mon, 31 Aug 2026 04:31:08 GMT
+content-type: image/jpeg
+content-length: 188744
+cache-control: public, max-age=3600, stale-while-revalidate=86400
+etag: "0770c9d0f67d08b2993abad0972129dc"
+vary: Origin
+x-content-type-options: nosniff
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=mLApHaHUyLCDs9mBJaxW87Sjf7ewSn%2FiprIlDtPwXHuBu136sDp9pzOXYk%2BtQVw2ka89C4MRCVugp6Bbrltln94v%2FM83qNe2NK6M09LMWzNgoL8wwkmpeR7J7N8T%2BbcMOZzZe0SbZrdfwd5XxLRgBGljGzdNh%2FJe4A%3D%3D"}]}
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+server: cloudflare
+cf-ray: a3394dc0eaf3ed39-SJC
+alt-svc: h3=":443"; ma=86400
+

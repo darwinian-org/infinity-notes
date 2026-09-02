@@ -6,7 +6,7 @@
 **Status**: Active
 **Category**: Reference
 **Tags**: deployment, operations, cloudflare, workers, pages, r2, books, rollback
-**Last Updated**: 2026-07-18
+**Last Updated**: 2026-08-31
 **References**:
 [.ai/knowledges/01_platform_architecture.md,
 .ai/knowledges/02_chat_runtime_configuration.md,
@@ -176,6 +176,35 @@ curl -sS -D - -o /dev/null \
 For a chat-enabled production release, health must report `chat: "ready"`. The
 CORS response must include the intended public origin. Also verify that an
 unapproved test origin receives no `Access-Control-Allow-Origin` header.
+
+### Response cache contract
+
+Since 2026-08-31 content responses are cacheable, and curl verification should
+expect exactly this contract:
+
+| Response class | Headers |
+| --- | --- |
+| Content JSON (`/api/books`, previews, concepts, notes) | `Cache-Control: public, max-age=60, stale-while-revalidate=600`, strong `ETag` (the active pointer's R2 etag), `304` on matching `If-None-Match` |
+| Assets (`/api/books/:id/assets/*`) | `Cache-Control: public, max-age=3600, stale-while-revalidate=86400`, streamed body, `304` on matching `If-None-Match` |
+| Error responses (unknown book/note/asset) | `Cache-Control: no-store` |
+| Pointer-less deployments (staging shape) | `Cache-Control: no-store` on content reads |
+
+Freshness after an activation is bounded at roughly two minutes worst case
+(60 s Worker memo + 60 s browser `max-age`); a revoked asset can remain visible
+in a browser up to one hour. The emergency freshness escape for JSON routes is
+to rewrite the pointer — any rewrite rotates its etag and therefore every JSON
+cache entry and validator. Asset caches are different: they key on each asset's
+own R2 etag under `max-age=3600`, so a pointer rewrite does not force asset
+revalidation — a replaced same-path asset settles as browsers revalidate
+against its new etag within the one-hour window.
+
+### Release lock status
+
+`GET /api/releases/status` reads the real active lock since task 24 (worker
+9a70fabb, commit 9a7ca43); before that it reported `state: "unknown"` because
+it read the pointer instead of the lock. `GET /api/releases/lock` (token-gated
+by `INFINITY_NOTES_RELEASE_TOKEN`) remains the authoritative view of lock
+state; prefer it when the two could disagree.
 
 ## Deploy Cloudflare Pages
 
@@ -459,6 +488,17 @@ Worker version, Pages deployment, book note count, and verification evidence.
 - Preserve deployment IDs and content snapshots before rollback is needed;
   derived R2 artifacts are reproducible, but overwritten source objects may not
   be recoverable from the platform itself.
+
+## Production deployment record
+
+| Date | Surface | Version / deployment | Source |
+| --- | --- | --- | --- |
+| 2026-08-31 | Worker | `9a70fabb` (memo + HTTP caching, commit e1cfdbe) | branch `perf/read-path-quick-wins` |
+| 2026-08-31 | Worker | `623b02e5` (book_index read path + activation evolution, commit 63fb58a) | branch `perf/read-path-quick-wins` |
+| 2026-08-31 | Pages (production) | deployment `308b5427` | commit `7826d97` |
+
+Live evidence for these deployments is recorded in
+`.ai/tasks/24_artifacts/gate-live-evidence.txt`.
 
 ## Completion checklist
 

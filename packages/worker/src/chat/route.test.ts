@@ -1,9 +1,10 @@
 // ABOUTME: Tests the chat HTTP route: validation, rate limiting, wiring
 import {simulateReadableStream} from 'ai'
 import {MockLanguageModelV4} from 'ai/test'
-import {describe, expect, it, vi} from 'vitest'
+import {beforeEach, describe, expect, it, vi} from 'vitest'
 import app from '../index'
 import {FakeR2Bucket, seedBook} from '../test/fakes'
+import {clearRuntimeCaches} from '../releases'
 import {clearContextCache} from './context'
 import {chatModel} from './model'
 
@@ -54,6 +55,10 @@ const seededBucket = async () => {
 }
 
 describe('chat route', () => {
+  beforeEach(() => {
+    clearRuntimeCaches()
+  })
+
   it('should return 503 when chat configuration is missing', async () => {
     vi.mocked(chatModel).mockReturnValue(mockTextModel())
     const bucket = await seededBucket()

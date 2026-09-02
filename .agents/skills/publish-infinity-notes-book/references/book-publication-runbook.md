@@ -240,10 +240,22 @@ Only after the active pointer matches the verified plan may the matching
 frontend commit be deployed through Pages and live endpoints be checked.
 
 An active-pointer change can alter the content behind an unchanged book URL.
-The Worker and frontend therefore MUST use `no-store` (or a release-addressed
-equivalent) for catalog, preview, note, concept, and chat-context reads. A
-cacheable response from the preceding release is a failed post-activation
-check, even if the new R2 layer itself passed parity.
+Since 2026-08-31 content is cacheable by contract, versioned on the active
+pointer's etag: catalog, preview, note, and concept JSON carry
+`Cache-Control: public, max-age=60, stale-while-revalidate=600` with a strong
+pointer-derived `ETag` and 304 revalidation; assets carry
+`public, max-age=3600, stale-while-revalidate=86400`. Reader staleness after an
+activation is therefore bounded, not zero: roughly two minutes worst case for
+JSON (60 s Worker memo plus 60 s browser max-age), and a revoked asset can
+remain visible in a reader's browser up to one hour. Post-activation checks
+must verify the new content appears within that bounded window — poll past it
+rather than demanding `no-store` — and must confirm the response `ETag`
+changed from the pre-activation value, proving the pointer rotated. Emergency
+freshness escape for JSON routes: rewrite the active pointer so its etag
+rotates; every JSON cache entry and validator invalidates with no purge
+tooling. Asset caches key on each asset's own R2 etag (`max-age=3600`), not
+the pointer's — a replaced same-path asset settles within the one-hour window
+as browsers revalidate against its new etag.
 
 Record the pre-activation pointer and the prior Pages deployment as the
 rollback snapshot. If post-activation checks fail, restore that pointer and

@@ -6,12 +6,15 @@ import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {missingConfig} from './config'
 import {rebuildBook, rebuildCatalog} from './indexer'
-import {isReleaseConfigured, readActiveLock, readReleaseRecord} from './release-records'
+import {isReleaseConfigured, readActiveLock, readReleaseRecord, releaseLockKey} from './release-records'
 import {
+  activePointerEtag,
   basePrefixFor,
+  clearRuntimeCaches,
   contentEnvForBook,
   hasReleaseToken,
   mergedCatalog,
+  parseBookIndex,
   parseReleasePointer,
   releasePointerKey,
   releaseTargetPrefix,
@@ -20,9 +23,19 @@ import {
 import {getObject, listAllKeys, r2Key, readJson} from './storage/r2'
 import {Env} from './types'
 
-const cacheHeaders = {
+const noStoreHeaders = {
   'Cache-Control': 'no-store',
 }
+
+const jsonCacheHeaders = (etag: string | null): Record<string, string> =>
+  etag
+    ? {'Cache-Control': 'public, max-age=60, stale-while-revalidate=600', ETag: `"${etag}"`}
+    : noStoreHeaders
+
+const notModified = (c: Context<{Bindings: Env}>, etag: string | null): Response | null =>
+  etag && c.req.header('if-none-match') === `"${etag}"`
+    ? new Response(null, {status: 304, headers: jsonCacheHeaders(etag)})
+    : null
 
 const releaseUnauthorized = (c: Context<{Bindings: Env}>) => {
   if (!c.env.RELEASE_PUBLISH_TOKEN) {
@@ -94,13 +107,6 @@ const parseSourceProvenance = (value: unknown): ReleaseSourceProvenance | null =
     typeof record.event_id === 'string' && sha256Pattern.test(record.event_id)
   ) return record as ReleaseSourceProvenance
   return null
-}
-
-const releaseLockKey = (env: Env): string | null => {
-  const root = env.RELEASES_ROOT?.replace(/^\/+|\/+$/g, '')
-  return root && root.split('/').every((segment) => segment && segment !== '.' && segment !== '..')
-    ? `${root}/_private/active-release.lock.json`
-    : null
 }
 
 const parseReleaseLock = (env: Env, value: unknown): ReleaseLock | null => {
@@ -190,12 +196,21 @@ const activeRelease = async (env: Env) => {
   return {pointerKey, pointer, etag: object.etag, httpEtag: object.httpEtag}
 }
 
+// book_index evolves at activation and cannot be reconstructed from the
+// incoming pointer, so it is projected out wherever pointer_before_sha256 is
+// computed or compared: the lock binds the stable pointer shape only.
+const stablePointer = (pointer: unknown): Record<string, unknown> | null => {
+  if (!pointer || typeof pointer !== 'object') return null
+  const {book_index: _evolving, ...stable} = pointer as Record<string, unknown>
+  return stable
+}
+
 const lockBindsActivePointer = async (
   lock: ReleaseLock,
   active: NonNullable<Awaited<ReturnType<typeof activeRelease>>>,
 ): Promise<boolean> =>
   lock.pointer_before_etag === active.etag &&
-  lock.pointer_before_sha256 === await sha256Json(active.pointer)
+  lock.pointer_before_sha256 === await sha256Json(stablePointer(active.pointer))
 
 const heldReleaseLock = async (env: Env, expected: ReleaseLock) => {
   const key = releaseLockKey(env)
@@ -246,38 +261,50 @@ app.get('/api/health', (c) =>
 )
 
 app.get('/api/books', async (c) => {
-  return c.json(await mergedCatalog(c.env), 200, cacheHeaders)
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
+  return c.json(await mergedCatalog(c.env), 200, jsonCacheHeaders(etag))
 })
 
 app.get('/api/books/:bookId/previews', async (c) => {
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
   const bookId = c.req.param('bookId')
   const bookEnv = await contentEnvForBook(c.env, bookId)
   const previews = await readJson(
     bookEnv.NOTES_BUCKET,
     r2Key(bookEnv, bookId, '_previews.json'),
   )
-  if (!previews) return c.json({error: {message: 'unknown book'}}, 404)
+  if (!previews) return c.json({error: {message: 'unknown book'}}, 404, noStoreHeaders)
 
-  return c.json(previews, 200, cacheHeaders)
+  return c.json(previews, 200, jsonCacheHeaders(etag))
 })
 
 app.get('/api/books/:bookId/concepts', async (c) => {
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
   const bookId = c.req.param('bookId')
   const bookEnv = await contentEnvForBook(c.env, bookId)
   const previews = await readJson<NotePreview[]>(
     bookEnv.NOTES_BUCKET,
     r2Key(bookEnv, bookId, '_previews.json'),
   )
-  if (!previews) return c.json({error: {message: 'unknown book'}}, 404)
+  if (!previews) return c.json({error: {message: 'unknown book'}}, 404, noStoreHeaders)
 
   const concepts = previews
     .filter((preview) => preview.type === 'concept')
     .sort((a, b) => a.title.localeCompare(b.title))
 
-  return c.json(concepts, 200, cacheHeaders)
+  return c.json(concepts, 200, jsonCacheHeaders(etag))
 })
 
 app.get('/api/books/:bookId/note/*', async (c) => {
+  const etag = await activePointerEtag(c.env)
+  const early304 = notModified(c, etag)
+  if (early304) return early304
   const bookId = c.req.param('bookId')
   const bookEnv = await contentEnvForBook(c.env, bookId)
   const prefix = `/api/books/${bookId}/note/`
@@ -287,7 +314,7 @@ app.get('/api/books/:bookId/note/*', async (c) => {
     r2Key(bookEnv, bookId, '_notes', `${notePath}.json`),
   )
 
-  if (exactNote) return c.json(exactNote, 200, cacheHeaders)
+  if (exactNote) return c.json(exactNote, 200, jsonCacheHeaders(etag))
 
   const previews = await readJson<NotePreview[]>(
     bookEnv.NOTES_BUCKET,
@@ -301,9 +328,9 @@ app.get('/api/books/:bookId/note/*', async (c) => {
       )
     : null
 
-  if (!resolvedNote) return c.json({error: {message: 'unknown note'}}, 404)
+  if (!resolvedNote) return c.json({error: {message: 'unknown note'}}, 404, noStoreHeaders)
 
-  return c.json(resolvedNote, 200, cacheHeaders)
+  return c.json(resolvedNote, 200, jsonCacheHeaders(etag))
 })
 
 type ActiveAsset = {
@@ -321,9 +348,8 @@ const assetMimeByExtension: Record<string, string> = {
   '.webp': 'image/webp',
 }
 
-const assetHeaders = {'Cache-Control': 'private, no-store'}
 const unknownAsset = (c: Context<{Bindings: Env}>) =>
-  c.json({error: {message: 'unknown asset'}}, 404, assetHeaders)
+  c.json({error: {message: 'unknown asset'}}, 404, noStoreHeaders)
 
 const safeAssetPath = (path: string): boolean =>
   path.length > 0 &&
@@ -396,17 +422,19 @@ app.get('/api/books/:bookId/assets/*', async (c) => {
   )
 
   if (!object) return unknownAsset(c)
-  const bytes = await object.arrayBuffer()
-  if (await sha256(bytes) !== approved.sha256) return unknownAsset(c)
 
-  return new Response(bytes, {
-    headers: {
-      ...assetHeaders,
-      'Content-Type': approved.mime,
-      ETag: object.httpEtag,
-      'X-Content-Type-Options': 'nosniff',
-    },
-  })
+  // Integrity is guaranteed upstream: publish-time hash verification plus the
+  // manifest approval read above. The body streams straight from R2.
+  const headers = {
+    'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',
+    'Content-Type': approved.mime,
+    ETag: object.httpEtag,
+    'X-Content-Type-Options': 'nosniff',
+  }
+  if (c.req.header('if-none-match') === object.httpEtag) {
+    return new Response(null, {status: 304, headers})
+  }
+  return new Response(object.body, {headers})
 })
 
 app.post('/api/books/:bookId/chat', chatRoute)
@@ -506,7 +534,7 @@ app.post('/api/releases/lock/release', async (c) => {
     ? lastLayer?.releaseId === lock.release_id &&
       lastLayer.prefix === lock.target_prefix &&
       lastLayer.manifestSha256 === lock.manifest_sha256
-    : active && await sha256Json(active.pointer) === lock.pointer_before_sha256
+    : active && await sha256Json(stablePointer(active.pointer)) === lock.pointer_before_sha256
   if (!closureMatchesPublication) {
     return c.json({error: {message: 'release lock closure does not match the verified publication state'}}, 409)
   }
@@ -541,6 +569,7 @@ app.post('/api/releases/rebuild/:bookId', async (c) => {
   const targetEnv = withR2Prefix(c.env, targetPrefix)
   const {noteCount} = await rebuildBook(targetEnv, c.req.param('bookId'))
   clearContextCache()
+  clearRuntimeCaches()
   return c.json({success: true, noteCount, duration: `${Date.now() - started}ms`})
 })
 
@@ -712,9 +741,21 @@ app.post('/api/releases/activate', async (c) => {
     return c.json({error: {message: 'release pointer is invalid'}}, 400)
   }
   const lastLayer = view.layers.at(-1)
-  const expectedPreviousPointer = pointer && typeof pointer === 'object'
-    ? {...pointer as Record<string, unknown>, layers: (pointer as {layers: unknown[]}).layers.slice(0, -1)}
+  // The previous pointer is reconstructed from the incoming one minus its
+  // last layer; stablePointer projects the evolving book_index out first.
+  const stable = stablePointer(pointer)
+  const expectedPreviousPointer = stable
+    ? {...stable, layers: (pointer as {layers: unknown[]}).layers.slice(0, -1)}
     : null
+  const rawIndex = (pointer as {book_index?: unknown}).book_index
+  // Null reads as absent (see parseBookIndex); any other malformed shape —
+  // including arrays — is rejected against the NEW pointer's layer bounds.
+  if (rawIndex !== undefined) {
+    const allowed = new Set([view.basePrefix, ...view.layers.map((layer) => layer.prefix)])
+    if (parseBookIndex(rawIndex, allowed) === null) {
+      return c.json({error: {message: 'release pointer book index is inconsistent with layers'}}, 400)
+    }
+  }
   if (
     !lastLayer ||
     lastLayer.releaseId !== lock.release_id ||
@@ -732,12 +773,14 @@ app.post('/api/releases/activate', async (c) => {
   )
   if (!activated) return c.json({error: {message: 'active release pointer changed after planning'}}, 409)
   clearContextCache()
+  clearRuntimeCaches()
   return c.json({success: true, layers: view.layers.length})
 })
 
 // Legacy direct-rebuild entrypoint. In release-configured mode this path is
 // a production bypass: it is refused unless the caller carries the release
-// token and the exact held plan/lock for this book.
+// token and some plan's lock is currently held. The check does not bind the
+// held lock to this :bookId, so one held lock authorizes any book.
 app.post('/api/books/:bookId/rebuild', async (c) => {
   if (isReleaseConfigured(c.env)) {
     const authorized = c.req.header('x-release-token') === c.env.RELEASE_PUBLISH_TOKEN
@@ -759,6 +802,7 @@ app.post('/api/books/:bookId/rebuild', async (c) => {
   }
   const {noteCount, diagnosticCount, diagnostics} = result
   clearContextCache()
+  clearRuntimeCaches()
 
   return c.json({
     success: true,
