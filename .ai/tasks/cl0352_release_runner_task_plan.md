@@ -3,7 +3,7 @@
 
 # I352 task plan: provenance-enforcing release runner
 
-**Status**: Building — T1–T11 landed on main through `3b586a8` (stacked beneath an unreviewed G1/G2 under the v0.4 contract; nothing approved out of order); T12–T15 remain and are gated
+**Status**: Building — G1 passed 2026-09-03; T1–T12 landed (staging release-configured and deployed); T13 (staging proof) is the remaining goal. **Scope decision 2026-09-03 (owner):** a working staging is the target; production is not shipped by this issue, so T14 (production pre-chain backfill) and T15 (production canary) are deferred indefinitely and the wave remains the production path. The production release token is therefore not required.
 **Created**: 2026-09-03
 **Updated**: 2026-09-03
 **Assigned**: Claude (implementation); independent Reviewer required per D5
