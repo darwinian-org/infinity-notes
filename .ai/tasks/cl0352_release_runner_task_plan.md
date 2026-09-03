@@ -171,7 +171,7 @@ Every task below was seen RED before its change and left `pnpm verify` at exit 0
 | T5 | 6685992 | Worker-backed ReleaseRemote; client speaks the Worker's lock contract; integration through the real Worker app |
 | T6 | d5b359f | custody from dossier to bytes and identity; one plan digest by construction |
 | T7 | aae17e9, 834a445, c83966b | release-incident blocker; runner with resume and the crash matrix; CLI and built entries |
-| T7b | (this commit) | abandon-after-partial-apply topology; custody derives the target prefix from the configured releases root |
+| T7b | 1543130 | abandon-after-partial-apply topology; custody derives the target prefix from the configured releases root |
 | T8 | 9b0f917 | pre-chain backfill with dry-run/apply; production pointer verified read-only: 47 layers, released lock on the last |
 | T9 | 9308bb0, 5d5304f | build-commit marker stamped and asserted at build; Pages verification; runbook prerequisite |
 | T10 | ad1346d | live matrix and chat digests; CLI run/resume enabled |
