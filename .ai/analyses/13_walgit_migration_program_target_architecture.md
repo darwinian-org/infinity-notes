@@ -569,7 +569,7 @@ count for the abort case, the activation it reverses for the post-activation
 case). `reconstructClosure` gains the two branches and tamper tests for each.
 The `rollback-verified` disposition binds to whichever topology applies.
 
-### D5 — Reviewer independence · **DECIDED: option C**
+### D5 — Reviewer independence · **DECIDED: option C** · *superseded 2026-09-03 for I352: the owner reviews as both Owner and Reviewer, by explicit decision*
 
 **Situation**: all open issues record the same person as Owner and Reviewer.
 **Complication**: the gate discipline assumes cross-person review.

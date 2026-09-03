@@ -7,8 +7,11 @@
 
 **Status:** Execution-ready remediation strategy; workstreams 1 (GAP-01
 Phase A) and 2 (GAP-04) are **executed and verified on 2026-09-02** — see the
-execution record in the evidence register. Workstreams 3 and 4 remain
-issue-bound. Not a new production authorization for the remaining work. Every operational claim was independently re-verified on
+execution record in the evidence register. Workstream 3 (I352) is **built and
+proven locally as of 2026-09-03** (G1 passed 2026-09-03; T1–T11 landed on main;
+staging proof, production Worker deploy, pre-chain backfill, and canary remain,
+each gated — see `tasks/cl0352_release_runner_task_plan.md` §Execution record).
+Workstream 4 (I351) remains issue-bound. Not a new production authorization for the remaining work. Every operational claim was independently re-verified on
 2026-09-02 against live services, the tracker, and all relevant code baselines
 (see the amendment block in the evidence register). Workstreams 1
 (containment phase) and 2 carry exact commands, probes, gates, and rollback;
@@ -36,12 +39,14 @@ Execution must not treat the primary worktree as the only code truth.
   of the `tobi/walgit` upstream, pushed nowhere.
 
 **Issue ownership:** I351 owns legacy source recovery; I352 owns production
-release-chain wiring (both re-verified `Created / Before G1` in the tracker on
-2026-09-02). The storage exposure gap is owned by **I356**, created on
-2026-09-02 via the generated-ID convention. Tracker integrity note: I351 and I352 record the same person as Owner and Reviewer. Resolved by
-program decision D5 (2026-09-02): an independent Reviewer is required for
-any issue whose G3 mutates production state (I352, I356 Phase B, I351);
-docs and bookkeeping issues may be self-reviewed.
+release-chain wiring (I352 reached `Building / G1 Passed` on 2026-09-03; I351
+remains `Created / Before G1`). The storage exposure gap is owned by **I356**,
+created on 2026-09-02 via the generated-ID convention. Tracker integrity note:
+I351 and I352 record the same person as Owner and Reviewer. Program decision
+D5 (2026-09-02) prescribed an independent Reviewer for issues whose G3 mutates
+production state; on 2026-09-03 the owner decided explicitly to review as both
+Owner and Reviewer for I352, superseding that rule for this program (recorded
+in `analyses/13_walgit_migration_program_target_architecture.md` §D5).
 
 ## 1. Executive summary
 
@@ -98,8 +103,9 @@ containment.
 I347's recorded G3 passage covers its accepted functional cutover scope. It
 does not invalidate the subsequently observed public-storage exposure or turn
 the I351/I352 follow-ups into completed work. At the 2026-09-02 status check,
-I347 was `In Review / G3 Passed`; I351 and I352 were `Created / Before G1`.
-Notion remains authoritative for current workflow state.
+I347 was `In Review / G3 Passed`; I351 and I352 were `Created / Before G1`. On
+2026-09-03 I352 is `Building / G1 Passed` with G2 submitted for review. Notion
+remains authoritative for current workflow state.
 
 ## 3. Non-destructive operating constraints
 
@@ -725,7 +731,7 @@ merge, create a fork, or push upstream under this documentation request.
 | --- | --- | --- | --- |
 | 1 ✅ | Storage confidentiality (Phase A) — **done 2026-09-02** | Issue row created (I356); Remy approved | Met: probe URLs return no public object content; reader/asset/Pages/chat/edge paths verified; all objects retained |
 | 2 ✅ | Inventory/disposition refresh — **done 2026-09-02** | Snapshot taken; §7 commands used verbatim | Met: fresh matched pair on `fb505f32…`; zero undispositioned; same 60-ID incomplete set; exact rerun reproduced the digest |
-| 3 | I352 release runner | `codex/i332` reconciliation decision; deployed-Worker compatibility baseline adopted; reviewed G1/G2 | Source-to-release lineage, remote chain, crash/replay, rollback and canary proved |
+| 3 ◐ | I352 release runner — **built and proven locally 2026-09-03** (i332 ported not merged; deployed-Worker baseline adopted; G1 passed) | Staging release-configured on the existing bucket under a staging prefix (decided 2026-09-03); production Worker deploy with the record/rollback routes; owner approvals for backfill and canary | Source-to-release lineage, remote chain, crash/replay and both rollback topologies proved against the real Worker code; canary and staging proof still to run |
 | 4 | I351 recovery | Per-book source/authorization/evidence available | Each recovered book individually live-verified; missing-input books remain explicitly frozen |
 | As justified | Contributor scale, read cost (perf-branch merge, then tasks/22 Phases 2–3), typed resolution, source handoff | Measured need or delegation requirement | Focused contract tests and non-destructive operational proof |
 
