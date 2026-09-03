@@ -141,7 +141,9 @@ export function closureReference(record: Json): ReleaseClosureReference {
     resolvedCatalogSha256: String(record.resolved_catalog_sha256),
     pagesVerificationSha256: String(record.pages_verification_sha256),
     liveOrRollbackVerificationSha256: String(record.live_verification_sha256),
-    closureSha256: String(record.closure_sha256 ?? record.self_sha256 ?? ""),
+    // Only a real recorded digest counts; a closure record does not contain
+    // its own hash, so callers that need it hash the stored bytes themselves.
+    closureSha256: typeof record.closure_sha256 === "string" ? record.closure_sha256 : "",
     disposition: record.disposition as "live-verified" | "rollback-verified",
   };
 }

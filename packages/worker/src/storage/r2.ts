@@ -48,13 +48,16 @@ export const writeJson = async (
   await bucket.put(key, JSON.stringify(value))
 }
 
-/** No-clobber write: resolves false when the key already exists. */
+/**
+ * No-clobber write: resolves false when the key already exists. The write is
+ * conditional, so a concurrent writer cannot be clobbered between the check
+ * and the put.
+ */
 export const putIfAbsent = async (
   bucket: R2Bucket,
   key: string,
   value: string,
 ): Promise<boolean> => {
-  if (await bucket.head(key)) return false
-  await bucket.put(key, value)
-  return true
+  const written = await bucket.put(key, value, {onlyIf: {etagDoesNotMatch: '*'}})
+  return written !== null
 }

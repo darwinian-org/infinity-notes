@@ -16,8 +16,9 @@ export interface ReleaseRemote {
   /** Conditional pointer replace: resolves false when the expected value mismatches. */
   compareAndSwapPointer(key: string, expected: string | null, next: string): Promise<boolean>;
   get(key: string): Promise<string | null>;
-  /** Upload object bytes (the apply phase). */
-  put(key: string, value: string): Promise<void>;
+  /** Upload object bytes (the apply phase). Binary content is passed through
+   * unchanged; re-encoding it as text would corrupt non-UTF-8 assets. */
+  put(key: string, value: string | Uint8Array): Promise<void>;
 }
 
 export interface ReleaseOpsError extends Error {
@@ -145,6 +146,21 @@ export async function acquireLock(
   return {lockPointer: pointer};
 }
 
+/**
+ * Lock ownership is decided on parsed fields. A substring test would accept any
+ * record that merely happens to contain the hash somewhere.
+ */
+function lockHeldBy(body: string, releaseId: string, planSha256: string): boolean {
+  try {
+    const parsed = JSON.parse(body) as {state?: string; release_id?: string; plan_sha256?: string};
+    return parsed.state === "held"
+      && parsed.release_id === releaseId
+      && parsed.plan_sha256 === planSha256;
+  } catch {
+    return false;
+  }
+}
+
 // Phase 3: apply the inventory under the held lock and plan hash. The
 // Worker-side apply performs the same verification.
 export async function applyInventory(
@@ -153,11 +169,16 @@ export async function applyInventory(
   entries: InventoryEntry[],
 ): Promise<void> {
   const held = await context.remote.get(context.activeLockKey);
-  if (held === null || !held.includes(plan.planSha256)) {
+  if (held === null || !lockHeldBy(held, context.releaseId, plan.planSha256)) {
     fail("lock-mismatch", "apply requires the exact held lock and plan hash");
   }
   for (const entry of entries) {
-    await context.remote.put(entry.key, typeof entry.content === "string" ? entry.content : entry.content.toString("binary"));
+    // Buffers are passed through as bytes; converting them to a string would
+    // re-encode every byte above 0x7F and corrupt the asset.
+    await context.remote.put(
+      entry.key,
+      typeof entry.content === "string" ? entry.content : new Uint8Array(entry.content),
+    );
   }
 }
 
@@ -278,7 +299,7 @@ export async function closeRelease(
     resolved_catalog_sha256: chain.activation.resolvedCatalogSha256,
     pages_verification_sha256: chain.pages.recordSha256,
     live_verification_sha256: chain.live.recordSha256,
-    self_sha256: "pending",
+    // A record cannot carry its own digest; callers hash the stored bytes.
     disposition: "live-verified",
   });
   // closureSha256 binds the record body with its own digest embedded.
@@ -294,9 +315,16 @@ export async function closeRelease(
     closureSha256: recordSha256,
     disposition: "live-verified",
   };
+  // Only this run's own lock may be freed. Reading the expected value inside
+  // the swap would make the comparison vacuous and could release a lock that
+  // another run has since taken.
+  const heldLock = await context.remote.get(context.activeLockKey);
+  if (heldLock === null || !lockHeldBy(heldLock, context.releaseId, chain.plan.planSha256)) {
+    fail("lock-not-held", "closure requires this release to still hold the active lock");
+  }
   const released = await context.remote.compareAndSwapPointer(
     context.activeLockKey,
-    await context.remote.get(context.activeLockKey),
+    heldLock,
     serialize({state: "free", last_closed_release: context.releaseId}),
   );
   if (!released) {
@@ -314,6 +342,9 @@ export async function reconstructClosure(
 ): Promise<ReleaseClosureReference> {
   const kinds = ["release/plan", "release/target-verification", "release/activation", "release/pages-verification", "release/live-verification", "release/closure"];
   const records: Record<string, Record<string, unknown>> = {};
+  // The digest of each record's exact stored bytes. Every later check compares
+  // against these, so a record cannot claim a lineage it does not have.
+  const recordSha256s: Record<string, string> = {};
   for (const kind of kinds) {
     const body = await remote.get(recordKey(releasesRoot, releaseId, kind));
     if (body === null) {
@@ -323,9 +354,47 @@ export async function reconstructClosure(
     if (problems.length > 0 || record === null) {
       fail("chain-invalid", `release ${releaseId} ${kind}: ${problems.map((p) => p.detail).join("; ")}`);
     }
+    if (record.release_id !== releaseId) {
+      fail("chain-foreign-record", `release ${releaseId} ${kind} belongs to release ${String(record.release_id)}`);
+    }
+    if (record.kind !== kind) {
+      fail("chain-kind-mismatch", `release ${releaseId} ${kind} is stored under the wrong kind: ${String(record.kind)}`);
+    }
     records[kind] = record;
+    recordSha256s[kind] = sha256(body);
   }
+
+  // Recompute the hash graph rather than trusting the recorded links.
+  const expectedPredecessors: Record<string, string[]> = {
+    "release/plan": [],
+    "release/target-verification": [recordSha256s["release/plan"]!],
+    "release/activation": [recordSha256s["release/target-verification"]!],
+    "release/pages-verification": [recordSha256s["release/activation"]!],
+    "release/live-verification": [recordSha256s["release/activation"]!],
+    "release/closure": [recordSha256s["release/pages-verification"]!, recordSha256s["release/live-verification"]!],
+  };
+  for (const kind of kinds) {
+    const recorded = records[kind]!.predecessor_sha256s;
+    if (JSON.stringify(recorded) !== JSON.stringify(expectedPredecessors[kind])) {
+      fail("chain-predecessor", `release ${releaseId} ${kind} does not follow the records it claims`);
+    }
+  }
+
   const closure = records["release/closure"]!;
+  // The closure names the digests it closes over; each must match the record
+  // actually present in this chain.
+  const closureBindings: [string, unknown, string][] = [
+    ["plan_sha256", closure.plan_sha256, String(records["release/plan"]!.plan_sha256)],
+    ["target_verification_sha256", closure.target_verification_sha256, recordSha256s["release/target-verification"]!],
+    ["activation_sha256", closure.activation_sha256, recordSha256s["release/activation"]!],
+    ["pages_verification_sha256", closure.pages_verification_sha256, recordSha256s["release/pages-verification"]!],
+    ["live_verification_sha256", closure.live_verification_sha256, recordSha256s["release/live-verification"]!],
+  ];
+  for (const [field, recorded, expected] of closureBindings) {
+    if (String(recorded) !== expected) {
+      fail("chain-closure-binding", `release ${releaseId} closure ${field} does not match the stored record`);
+    }
+  }
   return {
     releaseId,
     planSha256: String(closure.plan_sha256),

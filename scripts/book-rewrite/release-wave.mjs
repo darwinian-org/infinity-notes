@@ -58,6 +58,8 @@ const walkMarkdown = (directory, relativeDirectory = '') =>
   })
 
 export const buildBookReleaseInventory = (book) => {
+  // `directory` is a local filesystem path and is legitimately absolute; only
+  // the fields that become R2 keys are constrained by safePath.
   if (!book || typeof book !== 'object' || !safePath(book.id) || typeof book.directory !== 'string') {
     throw new Error('release manifest contains an invalid book')
   }

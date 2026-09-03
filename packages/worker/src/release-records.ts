@@ -15,7 +15,11 @@ export interface ReleaseRecordEnvelope {
 export const releaseRecordKey = (releasesRoot: string, releaseId: string, kind: string): string =>
   `${releasesRoot}/_private/releases/${releaseId}/${kind}.json`
 
-/** No-clobber persistence: resolves false when the record already exists. */
+/**
+ * No-clobber persistence: resolves false when the record already exists.
+ * The write is conditional so a writer that commits between an existence check
+ * and the put cannot be overwritten; immutable records stay immutable.
+ */
 export const persistReleaseRecord = async (
   env: Env,
   releaseId: string,
@@ -25,9 +29,8 @@ export const persistReleaseRecord = async (
   const releasesRoot = env.RELEASES_ROOT
   if (!releasesRoot) throw new Error('release records require RELEASES_ROOT')
   const key = releaseRecordKey(releasesRoot, releaseId, kind)
-  if (await env.NOTES_BUCKET.head(key)) return false
-  await env.NOTES_BUCKET.put(key, body)
-  return true
+  const written = await env.NOTES_BUCKET.put(key, body, {onlyIf: {etagDoesNotMatch: '*'}})
+  return written !== null
 }
 
 /** Protected read-only inspection of a stored record. */
@@ -56,11 +59,14 @@ export const computeTargetInventorySha256 = async (
   const {createHash} = await import('node:crypto')
   const hash = createHash('sha256')
   for (const key of [...keys].sort()) {
-    const body = await readText(env.NOTES_BUCKET, key)
-    if (body === null) throw new Error(`target verification encountered a missing object: ${key}`)
+    const object = await getObject(env.NOTES_BUCKET, key)
+    if (object === null) throw new Error(`target verification encountered a missing object: ${key}`)
+    // Hash the stored bytes. Decoding to text first would collapse distinct
+    // binary assets onto identical replacement characters.
+    const bytes = new Uint8Array(await object.arrayBuffer())
     hash.update(key)
     hash.update('\0')
-    hash.update(createHash('sha256').update(body).digest('hex'))
+    hash.update(createHash('sha256').update(bytes).digest('hex'))
     hash.update('\0')
   }
   return hash.digest('hex')
