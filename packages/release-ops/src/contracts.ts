@@ -35,6 +35,23 @@ export type SourceProvenance =
   | {kind: "walgit"; slug: string; sha: string; packet_sha256: string}
   | {kind: "break-glass"; reason: string; event_id: string};
 
+/**
+ * The exact upload-plan payload the Worker digests: JSON.stringify of this
+ * object, in this key order, minus `status`/`planSha256`. The runner sends it
+ * verbatim and the lock binds its digest.
+ */
+export interface UploadPlanPayload {
+  schema_version: 1;
+  releaseId: string;
+  targetPrefix: string;
+  bookIds: string[];
+  manifestSha256: string;
+  pointerBeforeSha256: string;
+  pointerBeforeEtag: string;
+  sourceProvenance: SourceProvenance;
+  expectedInventory: Array<{key: string; bytes: number; sha256: string}>;
+}
+
 /** The identity fields a plan record binds (the custody guarantee). */
 export interface ReleaseIdentityFields {
   release_identity_sha256: string;
@@ -50,6 +67,18 @@ export interface ReleaseIdentityFields {
   manifest_sha256: string;
   /** Etag of the pointer the plan was made against; the Worker's lock binds it. */
   pointer_before_etag: string;
+  /** The Worker-digested upload plan; `plan_sha256` is its digest. */
+  upload_plan: UploadPlanPayload;
+}
+
+export interface ValidateOptions {
+  /**
+   * The caller's digest of `record.upload_plan`, computed with whatever hasher
+   * it has (the client uses node:crypto, the Worker uses crypto.subtle). When
+   * supplied it must equal `plan_sha256`. This module stays free of any hasher
+   * so the Worker can bundle it.
+   */
+  uploadPlanDigest?: string;
 }
 
 export interface ReleaseRecordProblem {
@@ -85,7 +114,13 @@ const safeLayerPrefix = (value: unknown): boolean =>
   SAFE_PREFIX.test(value) &&
   value.split("/").every((segment) => segment !== "." && segment !== "..");
 
-export function validateReleaseRecord(value: unknown): {problems: ReleaseRecordProblem[]; record: Json | null} {
+const sortedJson = (value: unknown): string =>
+  JSON.stringify(value, (_key, v) =>
+    v && typeof v === "object" && !Array.isArray(v)
+      ? Object.fromEntries(Object.keys(v as Json).sort().map((k) => [k, (v as Json)[k]]))
+      : v);
+
+export function validateReleaseRecord(value: unknown, options: ValidateOptions = {}): {problems: ReleaseRecordProblem[]; record: Json | null} {
   const problems: ReleaseRecordProblem[] = [];
   if (typeof value !== "object" || value === null || Array.isArray(value)) {
     return {problems: [{rule: "shape", detail: "record must be a JSON object"}], record: null};
@@ -172,6 +207,52 @@ export function validateReleaseRecord(value: unknown): {problems: ReleaseRecordP
       // must carry everything that lock binds.
       requireSha("manifest_sha256");
       requireString("pointer_before_etag");
+      {
+        // The upload plan is the single object the Worker digests; the
+        // identity's snake-case fields must agree with it so the record has
+        // one truth, and the caller-supplied digest must match plan_sha256.
+        const up = record.upload_plan;
+        if (!up || typeof up !== "object" || Array.isArray(up)) {
+          problems.push({rule: "upload_plan", detail: "plan must carry the Worker-digested upload plan"});
+        } else {
+          const u = up as Json;
+          const inv = u.expectedInventory;
+          const invalidInventory = !Array.isArray(inv) || !inv.every((e) =>
+            e && typeof e === "object" && typeof (e as Json).key === "string" &&
+            Number.isSafeInteger((e as Json).bytes) && SHA256.test(String((e as Json).sha256)));
+          if (
+            u.schema_version !== 1 || typeof u.releaseId !== "string" || typeof u.targetPrefix !== "string" ||
+            !Array.isArray(u.bookIds) || u.bookIds.length !== 1 || typeof u.manifestSha256 !== "string" ||
+            typeof u.pointerBeforeSha256 !== "string" || typeof u.pointerBeforeEtag !== "string" ||
+            !validateSourceProvenance(u.sourceProvenance) || invalidInventory
+          ) {
+            problems.push({rule: "upload_plan", detail: "upload plan is missing a field the Worker requires"});
+          } else {
+            const pairs: [string, unknown, unknown][] = [
+              ["upload_plan.releaseId", u.releaseId, record.release_id],
+              ["upload_plan.targetPrefix", u.targetPrefix, record.target_prefix],
+              ["upload_plan.bookIds", (u.bookIds as unknown[])[0], record.book_id],
+              ["upload_plan.manifestSha256", u.manifestSha256, record.manifest_sha256],
+              ["upload_plan.pointerBeforeSha256", u.pointerBeforeSha256, record.pointer_before_sha256],
+              ["upload_plan.pointerBeforeEtag", u.pointerBeforeEtag, record.pointer_before_etag],
+              ["upload_plan.sourceProvenance", sortedJson(u.sourceProvenance), sortedJson(record.source_provenance)],
+            ];
+            for (const [rule, a, b] of pairs) {
+              if (a !== b) problems.push({rule, detail: "must equal its identity counterpart"});
+            }
+            const norm = (list: unknown) => Array.isArray(list)
+              ? sortedJson([...list].map((e) => ({key: (e as Json).key, bytes: (e as Json).bytes, sha256: (e as Json).sha256}))
+                  .sort((x, y) => String(x.key).localeCompare(String(y.key))))
+              : "";
+            if (norm(inv) !== norm(record.entries)) {
+              problems.push({rule: "upload_plan.expectedInventory", detail: "must equal the plan entries"});
+            }
+          }
+        }
+        if (options.uploadPlanDigest !== undefined && options.uploadPlanDigest !== record.plan_sha256) {
+          problems.push({rule: "plan_sha256", detail: "must equal the Worker digest of upload_plan"});
+        }
+      }
       break;
     case "release/target-verification":
       requireSha("plan_sha256");

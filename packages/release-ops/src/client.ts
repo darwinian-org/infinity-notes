@@ -5,10 +5,13 @@
 // HTTP 200, pointer mutation, a local event, or a client status field can
 // never produce one.
 import { createHash } from "node:crypto";
-import { validateReleaseRecord, type ReleaseClosureReference, type ReleaseIdentityFields } from "./contracts.ts";
-import { type InventoryEntry, planSha256For } from "./artifact-builder.ts";
+import { validateReleaseRecord, type ReleaseClosureReference, type ReleaseIdentityFields, type UploadPlanPayload } from "./contracts.ts";
+import { type InventoryEntry } from "./artifact-builder.ts";
 
 const sha256 = (input: string) => createHash("sha256").update(input, "utf8").digest("hex");
+
+/** The Worker's plan digest: JSON.stringify of the upload plan, key order as sent. */
+export const workerPlanSha256 = (uploadPlan: UploadPlanPayload): string => sha256(JSON.stringify(uploadPlan));
 
 export interface ReleaseRemote {
   /** Conditional write: resolves false when the key already exists. */
@@ -60,7 +63,10 @@ async function appendRecord(context: ReleaseOperationContext, kind: string, pred
     predecessor_sha256s: predecessorSha256s,
     ...payload,
   };
-  const {problems} = validateReleaseRecord(record);
+  const options = kind === "release/plan" && payload.upload_plan
+    ? {uploadPlanDigest: workerPlanSha256(payload.upload_plan as UploadPlanPayload)}
+    : {};
+  const {problems} = validateReleaseRecord(record, options);
   if (problems.length > 0) {
     fail("invalid-record", `${kind}: ${problems.map((p) => `${p.rule}: ${p.detail}`).join("; ")}`);
   }
@@ -96,7 +102,7 @@ export async function planRelease(
 ): Promise<LocalReleasePlan> {
   return {
     status: "planned",
-    planSha256: planSha256For(entries),
+    planSha256: workerPlanSha256(identity.upload_plan),
     entries: [...entries],
     identity,
     pointerKey: observation.pointerKey,
@@ -129,9 +135,10 @@ export async function persistPlan(
   entries: InventoryEntry[],
   identity: ReleaseIdentityFields,
 ): Promise<PersistedPlan> {
-  const planSha256 = planSha256For(entries);
-  // The identity binds the human decision to the exact packet, evidence,
-  // toolchain, frontend, and inventory it was made over.
+  // plan_sha256 is the Worker's digest of the upload plan, so the lock, the
+  // upload route, and this record bind one digest; the entries-only digest
+  // lives inside the release identity as inventory_sha256.
+  const planSha256 = workerPlanSha256(identity.upload_plan);
   const {record, recordSha256} = await appendRecord(context, "release/plan", [], {
     plan_sha256: planSha256,
     book_id: context.bookId,

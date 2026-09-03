@@ -1,7 +1,11 @@
 // ABOUTME: Contract tests for immutable release-record validation.
 // ABOUTME: Covers the pre-chain kind, rollback topologies, plan identity fields, and closure references.
+import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { closureReference, validateReleaseRecord } from "../src/contracts.ts";
+
+// The Worker digests JSON.stringify of the upload plan minus status/planSha256.
+const workerDigest = (value: unknown) => createHash("sha256").update(JSON.stringify(value), "utf8").digest("hex");
 
 const SHA = "a".repeat(64);
 const SHA1 = "b".repeat(40);
@@ -32,7 +36,19 @@ const identity = {
   pointer_before_sha256: SHA,
   manifest_sha256: SHA,
   pointer_before_etag: "etag-before",
+  upload_plan: {
+    schema_version: 1,
+    releaseId: "release-1",
+    targetPrefix: "books/_releases/release-1",
+    bookIds: ["book-a"],
+    manifestSha256: SHA,
+    pointerBeforeSha256: SHA,
+    pointerBeforeEtag: "etag-before",
+    sourceProvenance: {kind: "walgit", slug: "book-a", sha: SHA1, packet_sha256: SHA},
+    expectedInventory: [],
+  },
 };
+const planDigest = workerDigest(identity.upload_plan);
 
 describe("release/pre-chain records (D3)", () => {
   it("accepts a well-formed pre-chain record and references it with the pre-chain disposition", () => {
@@ -137,10 +153,10 @@ describe("rollback-verification topologies (D4)", () => {
 
 describe("plan identity (custody)", () => {
   const plan = (extra: Record<string, unknown>) =>
-    base("release/plan", {plan_sha256: SHA, book_id: "book-a", entries: [], ...extra});
+    base("release/plan", {plan_sha256: planDigest, book_id: "book-a", entries: [], ...extra});
 
   it("accepts a plan that binds its full release identity", () => {
-    expect(validateReleaseRecord(plan(identity)).problems).toEqual([]);
+    expect(validateReleaseRecord(plan(identity), {uploadPlanDigest: planDigest}).problems).toEqual([]);
   });
 
   it("requires the lock-composition fields the Worker's lock needs: manifest_sha256 and pointer_before_etag", () => {
@@ -148,6 +164,23 @@ describe("plan identity (custody)", () => {
     const rules = validateReleaseRecord(plan(withoutLockFields)).problems.map((p) => p.rule);
     expect(rules).toContain("manifest_sha256");
     expect(rules).toContain("pointer_before_etag");
+  });
+
+  it("requires the upload plan the Worker will digest", () => {
+    const {upload_plan: _u, ...withoutUploadPlan} = identity;
+    expect(validateReleaseRecord(plan(withoutUploadPlan)).problems.map((p) => p.rule)).toContain("upload_plan");
+  });
+
+  it("binds plan_sha256 to the Worker's digest of the upload plan", () => {
+    const mismatched = validateReleaseRecord(plan({...identity, plan_sha256: "c".repeat(64)}), {uploadPlanDigest: planDigest});
+    expect(mismatched.problems.map((p) => p.rule)).toContain("plan_sha256");
+    expect(validateReleaseRecord(plan(identity), {uploadPlanDigest: planDigest}).problems).toEqual([]);
+  });
+
+  it("requires the identity fields to agree with their upload-plan counterparts", () => {
+    const disagree = {...identity, upload_plan: {...identity.upload_plan, targetPrefix: "books/_releases/other"}};
+    const record = plan({...disagree, plan_sha256: workerDigest(disagree.upload_plan)});
+    expect(validateReleaseRecord(record).problems.map((p) => p.rule)).toContain("upload_plan.targetPrefix");
   });
 
   it("rejects a plan with no release identity", () => {
@@ -168,8 +201,10 @@ describe("plan identity (custody)", () => {
   it("validates source provenance with the Worker's exact key set", () => {
     const wrongKeys = {...identity, source_provenance: {kind: "walgit", slug: "book-a", sha: SHA1}};
     expect(validateReleaseRecord(plan(wrongKeys)).problems.map((p) => p.rule)).toContain("source_provenance");
-    const breakGlass = {...identity, source_provenance: {kind: "break-glass", reason: "incident", event_id: SHA}};
-    expect(validateReleaseRecord(plan(breakGlass)).problems).toEqual([]);
+    const provenance = {kind: "break-glass", reason: "incident", event_id: SHA};
+    const uploadPlan = {...identity.upload_plan, sourceProvenance: provenance};
+    const breakGlass = {...identity, source_provenance: provenance, upload_plan: uploadPlan, plan_sha256: workerDigest(uploadPlan)};
+    expect(validateReleaseRecord(plan(breakGlass), {uploadPlanDigest: workerDigest(uploadPlan)}).problems).toEqual([]);
   });
 });
 

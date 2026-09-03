@@ -96,7 +96,10 @@ Input to the runner is the intake **dossier** emitted at
 4. **Bind one release identity.** The plan record carries
    `release_identity_sha256 = sha256(canonical({packet_sha256, walgit_sha,
    slug, evidence_sha256s, validator_commit, frontend_commit,
-   inventory_sha256}))` where `evidence_sha256s` are the digests of the
+   inventory_sha256}))` — where `inventory_sha256` is `planSha256For(entries)`, and
+   `plan_sha256` is **not** that value but the Worker's digest of the upload
+   plan (see §7.1), so that the lock, the upload route, and the record bind
+   one digest — and where `evidence_sha256s` are the digests of the
    packet's `rights/grants.json`, `book-build/source-manifest.json`,
    `source-unit-map.json`, `coverage-ledger.json`, plus the BookOps handoff
    record digest the intake path recorded; `validator_commit` is the
@@ -121,7 +124,7 @@ by conditional put; never overwritten.
 
 | Kind | Predecessors | Payload (beyond the common fields) |
 | --- | --- | --- |
-| `release/plan` | — | `plan_sha256`, `book_id`, `entries[{key,sha256,bytes}]`, **new:** `release_identity_sha256`, `packet_sha256`, `walgit_sha`, `source_provenance`, `evidence_sha256s`, `validator_commit`, `frontend_commit`, `target_prefix`, `pointer_before_sha256` (over the stable pointer, §9), `manifest_sha256`, `pointer_before_etag` |
+| `release/plan` | — | `plan_sha256`, `book_id`, `entries[{key,sha256,bytes}]`, **new:** `release_identity_sha256`, `packet_sha256`, `walgit_sha`, `source_provenance`, `evidence_sha256s`, `validator_commit`, `frontend_commit`, `target_prefix`, `pointer_before_sha256` (over the stable pointer, §9), `manifest_sha256`, `pointer_before_etag`, `upload_plan` (the exact `ReleaseUploadPlan` payload the Worker will digest, minus `status`/`planSha256`) — with `plan_sha256` equal to the Worker's digest of `upload_plan`, and the paired snake-case fields required equal to their camel-case counterparts |
 | `release/target-verification` | plan | `plan_sha256`, `target_inventory_sha256`, `source: "worker-r2-bytes"` |
 | `release/activation` | target-verification | `plan_sha256`, `target_verification_sha256`, `resolved_routing_sha256`, `resolved_catalog_sha256`, **new:** `pointer_after_sha256`, `pointer_after_etag` |
 | `release/pages-verification` | activation | `activation_sha256`, `deployment_url`, `frontend_commit_sha256` |
@@ -314,6 +317,15 @@ Plus `pnpm verify` green throughout.
   local file.
 
 ## Change log
+
+**2026-09-03 (amendment, before T5)**: the plan record carries `upload_plan`
+and binds `plan_sha256` to the Worker's digest of it (`sha256Json` of the
+plan minus `status`/`planSha256`, key order as sent), because the upload route
+recomputes exactly that and requires the lock's `plan_sha256` to match. The
+entries-only `planSha256For` remains as `inventory_sha256` inside the release
+identity. The validator enforces equality between the identity's snake-case
+fields and the upload plan's camel-case counterparts so the record has one
+truth.
 
 **2026-09-03 (amendment, during T5)**: §7.3 rewritten on evidence from the
 Worker routes and the wave's release path — explicit lock, activate, and

@@ -68,6 +68,12 @@ every task boundary.
 - GREEN: token-gated; requires the lock held by `lock.release_id`; accepts `{pointer, lock}` only when `stablePointerSha256(pointer) === lock.pointer_before_sha256` (the pre-release pointer and nothing else); etag-conditional put on the pointer key; clears runtime and chat caches; returns `{restored, etag}`; idempotent (`restored:false`) when the pointer already equals the requested one. Uploaded layer objects are untouched.
 - Verify: `pnpm --filter @infinity-notes/worker test` and build.
 
+### T1c — Plan carries the upload plan and binds the Worker's digest (added 2026-09-03)
+- Files: `packages/release-ops/src/contracts.ts`, `packages/release-ops/src/client.ts`, tests
+- RED: a plan without `upload_plan` is accepted; a plan whose `plan_sha256` is not the Worker digest of its `upload_plan` is accepted; a plan whose `target_prefix` disagrees with `upload_plan.targetPrefix` is accepted.
+- GREEN: contract requires `upload_plan` (the Worker's `ReleaseUploadPlan` payload minus `status`/`planSha256`: `schema_version`, `releaseId`, `targetPrefix`, `bookIds`, `manifestSha256`, `pointerBeforeSha256`, `pointerBeforeEtag`, `sourceProvenance`, `expectedInventory`), requires `plan_sha256 === sha256(JSON.stringify(upload_plan))`, and requires the paired fields equal. `persistPlan` builds the upload plan and its digest; `acquireLock` composes the Worker lock from the stored plan.
+- Verify: `pnpm test:release-ops`.
+
 ### T5 — `ReleaseRemote` over the Worker (reshaped 2026-09-03)
 - Files: `packages/release-ops/src/worker-remote.ts` (new), `packages/release-ops/test/worker-remote.test.ts`
 - RED: no adapter exists; the integration test that drives the real Hono app over `FakeR2Bucket` through the adapter fails to import.

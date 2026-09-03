@@ -67,20 +67,32 @@ function context(remote: ReleaseRemote, releaseId = "release-1", bookId = "book-
 
 const POINTER_AFTER = {sha256: "9".repeat(64), etag: "etag-after"};
 
-function identity() {
+function identity(forEntries = entries(), releaseId = "release-1", bookId = "book-a") {
   const sha = "a".repeat(64);
   const commit = "b".repeat(40);
+  const provenance = {kind: "walgit" as const, slug: bookId, sha: commit, packet_sha256: sha};
   return {
+    upload_plan: {
+      schema_version: 1 as const,
+      releaseId,
+      targetPrefix: `books/_releases/${releaseId}`,
+      bookIds: [bookId],
+      manifestSha256: sha,
+      pointerBeforeSha256: sha,
+      pointerBeforeEtag: "etag-before",
+      sourceProvenance: provenance,
+      expectedInventory: forEntries.map(({key, bytes, sha256: digest}) => ({key, bytes, sha256: digest})),
+    },
     release_identity_sha256: sha,
     packet_sha256: sha,
     walgit_sha: commit,
-    source_provenance: {kind: "walgit" as const, slug: "book-a", sha: commit, packet_sha256: sha},
+    source_provenance: provenance,
     evidence_sha256s: {
       rights_grants: sha, source_manifest: sha, source_unit_map: sha, coverage_ledger: sha, handoff_record: sha,
     },
     validator_commit: commit,
     frontend_commit: commit,
-    target_prefix: "books/_releases/release-1",
+    target_prefix: `books/_releases/${releaseId}`,
     pointer_before_sha256: sha,
     manifest_sha256: sha,
     pointer_before_etag: "etag-before",
@@ -136,7 +148,7 @@ describe("release protocol", () => {
     await acquireLock(first, plan);
     // The lock is held without closure: a second release must refuse.
     const second = context(remote, "release-2", "book-b");
-    const plan2 = await persistPlan(second, entries(), identity());
+    const plan2 = await persistPlan(second, entries(), identity(entries(), "release-2", "book-b"));
     await expect(acquireLock(second, plan2)).rejects.toThrow(/without an immutable closure/);
     // After a full closure, the pointer frees and the second may acquire.
     const target = await recordTargetVerification(first, {targetInventorySha256: "a".repeat(64)}, plan);
@@ -193,7 +205,7 @@ describe("release protocol", () => {
 async function completeChain(releaseId = "release-1") {
   const remote = new MemoryRemote();
   const ctx = context(remote, releaseId);
-  const plan = await persistPlan(ctx, entries(), identity());
+  const plan = await persistPlan(ctx, entries(), identity(entries(), releaseId));
   await acquireLock(ctx, plan);
   await applyInventory(ctx, plan, entries());
   const target = await recordTargetVerification(ctx, {targetInventorySha256: "a".repeat(64)}, plan);
@@ -320,7 +332,7 @@ describe("release protocol guards its own lock and bytes", () => {
       sha256: "0".repeat(64),
       bytes: bytes.length,
     };
-    const plan = await persistPlan(ctx, [binaryEntry], identity());
+    const plan = await persistPlan(ctx, [binaryEntry], identity([binaryEntry]));
     await acquireLock(ctx, plan);
     await applyInventory(ctx, plan, [binaryEntry]);
     const written = remote.written.get("books/book-a/assets/cover.png");

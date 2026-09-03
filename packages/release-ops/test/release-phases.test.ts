@@ -54,11 +54,28 @@ class MemoryRemote implements ReleaseRemote {
   }
 }
 
-const identity = () => ({
+const entries = () => [
+  inventoryEntry("books/_releases/release-1/books/book-a/notes/Welcome.md", "# Welcome\n"),
+  inventoryEntry("books/_releases/release-1/books/book-a/meta.json", '{"id":"book-a"}\n'),
+];
+
+const PROVENANCE = {kind: "walgit" as const, slug: "book-a", sha: COMMIT, packet_sha256: SHA};
+const identity = (forEntries = entries()) => ({
+  upload_plan: {
+    schema_version: 1 as const,
+    releaseId: "release-1",
+    targetPrefix: "books/_releases/release-1/books",
+    bookIds: ["book-a"],
+    manifestSha256: SHA,
+    pointerBeforeSha256: SHA,
+    pointerBeforeEtag: "etag-before",
+    sourceProvenance: PROVENANCE,
+    expectedInventory: forEntries.map(({key, bytes, sha256: digest}) => ({key, bytes, sha256: digest})),
+  },
   release_identity_sha256: SHA,
   packet_sha256: SHA,
   walgit_sha: COMMIT,
-  source_provenance: {kind: "walgit" as const, slug: "book-a", sha: COMMIT, packet_sha256: SHA},
+  source_provenance: PROVENANCE,
   evidence_sha256s: {rights_grants: SHA, source_manifest: SHA, source_unit_map: SHA, coverage_ledger: SHA, handoff_record: SHA},
   validator_commit: COMMIT,
   frontend_commit: COMMIT,
@@ -68,10 +85,7 @@ const identity = () => ({
   pointer_before_etag: "etag-before",
 });
 
-const entries = () => [
-  inventoryEntry("books/_releases/release-1/books/book-a/notes/Welcome.md", "# Welcome\n"),
-  inventoryEntry("books/_releases/release-1/books/book-a/meta.json", '{"id":"book-a"}\n'),
-];
+
 
 const context = (remote: MemoryRemote, releaseId = "release-1") => ({
   remote,
