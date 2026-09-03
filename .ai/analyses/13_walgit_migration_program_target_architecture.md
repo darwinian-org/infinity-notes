@@ -5,7 +5,7 @@
 
 **Date**: 2026-09-02
 **Author**: Claude + Remy
-**Status**: Authority — all six decisions ratified by Remy on 2026-09-02; governs I351, I352, I356, I357, I358, I359 and successor issues
+**Status**: Authority — all six decisions ratified by Remy on 2026-09-02; governs I351, I352, I356, I357, I358, I359, I360 and successor issues
 **References**: [analyses/cl0347_walgit_contributor_ingest_target_architecture.md, analyses/cl0347_walgit_migration_gaps_remediation_strategy.md, analyses/12_docs_usage_docs_streamlining_strategy.md, knowledges/01_platform_architecture.md, knowledges/03_deployment_book_operations.md, knowledges/05_walgit_contributor_onboarding.md, knowledges/09_bookops_control_plane.md, packages/worker/src/index.ts, packages/worker/src/release-records.ts, packages/release-ops/src/client.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md]
 
 ---
@@ -263,6 +263,7 @@ been verified by the standard in §7.
 | W4 | Legacy recovery | I351 | Each of the 60 frozen books is either (a) re-intaken from a lawful source, regenerated deterministically, reviewed against its frozen snapshot with material drift explained, staged through Walgit, and live-verified as a replacement layer; or (b) recorded as terminally frozen with the decided unfreeze path (D1). No public notes are promoted into source provenance. |
 | W5 | Documentation alignment | I357 | Every usage/knowledge/skill doc audits ACCURATE; one authority per topic; the contributor lane prominent from README; doc updates are G3 exit evidence for the issues that change behavior. Phases 0–1 **met**; 2–4 open. |
 | W6 | Carved-out defects | I358, I359 | I358: one version invariant across the skills package's VERSION/bundle/card/manifests, enforced by a corrected identity check; all copies byte-identical after re-sync. I359: both note validators derive required headings from one definition, or the difference is documented in code with rationale; a bilingual fixture passes both. |
+| W7 | Published-book management | I360 | Every published book is a Walgit repository: 86 as full packets, the 60 source-absent books as `preserved/<slug>` preservation records that state the published-byte provenance and name the absent evidence, asserting no source or rights claim. A preservation tree cannot pass the packet contract, so no dossier is derivable and the tier can never reach a release; every record reconciles to the 2026-09-01 live snapshot or names its drift; no serving disposition changes and no object is deleted. |
 
 Secondary items S1–S4 (§4.7) are **not** part of done. They are recommendations
 that become scope only when their trigger condition is met and an issue is

@@ -84,7 +84,8 @@ The recommended sequence is:
 4. Recover and migrate I351 books individually, while preserving unrecovered
    books as explicitly frozen legacy content.
 5. Bring every published book under Walgit management through a preservation
-   tier that fabricates no provenance and cannot reach a release (GAP-05).
+   tier that fabricates no provenance and cannot reach a release (GAP-05,
+   issue I360).
 
 Multi-contributor scaling, release-layer read cost (partially deployed
 already — see S2), typed blocker resolution, and reproducible local
@@ -636,9 +637,10 @@ including the fault gates passed. Details in the evidence register.
 
 ## 8. GAP-05 — Published books outside Walgit management
 
-**Owner:** proposed. The 60 books belong to I351, but this is registration
-rather than recovery and could equally be carved out. Deciding the owning
-issue is a prerequisite to its G1.
+**Owner:** I360 — bring every published book under Walgit management. Carved
+out of I351's recovery scope on 2026-09-03 because registration is distinct
+from source recovery; I351 keeps the source-recovery work. The `preserved/`
+namespace is accepted (2026-09-03).
 
 ### Situation
 
@@ -765,9 +767,10 @@ preservation record reconciles to a recorded snapshot or names its drift. No
 preservation record can produce a dossier. No source, rights, or coverage
 claim is asserted anywhere in the tier, and no existing object is deleted.
 
-**Readiness:** recommended, not execution-ready. It needs an owner decision on
-the namespace and the owning issue, then a G1 specifying the record schema,
-the reconciliation report format, and the drift policy.
+**Readiness:** owned by I360 with the `preserved/` namespace accepted
+(2026-09-03); not yet execution-ready. I360's G1 must specify the
+`PRESERVATION.json` schema, the reconciliation report format, and the drift
+policy.
 
 ## 9. Secondary gaps and bounded strategies
 
@@ -893,7 +896,7 @@ catalog-owner decision, not a technical one.
 | 2 ✅ | Inventory/disposition refresh — **done 2026-09-02** | Snapshot taken; §7 commands used verbatim | Met: fresh matched pair on `fb505f32…`; zero undispositioned; same 60-ID incomplete set; exact rerun reproduced the digest |
 | 3 ✅ | I352 release runner — **built and proven on staging 2026-09-03** (i332 ported not merged; G1 passed; G2 submitted) | Met: staging release-configured and deployed; the staging proof passed a full release, a no-op rerun, a `SIGKILL`-and-resume, a post-activation rollback and an abandonment after partial upload | Met for the staging scope the owner set on 2026-09-03. Production checkpoints (pre-chain backfill, canary) are deferred by that decision; the wave remains the production path |
 | 4 | I351 recovery | Per-book source/authorization/evidence available | Each recovered book individually live-verified; missing-input books remain explicitly frozen |
-| 5 | GAP-05 preservation registration | Owning issue and namespace decided; a reviewed G1 specifying the record schema, reconciliation report and drift policy | Every published book is a packet or a preservation record; every record reconciles to a snapshot or names its drift; no record can produce a dossier; no object deleted |
+| 5 | GAP-05 preservation registration (I360) | Owning issue (I360) and namespace (`preserved/`) decided 2026-09-03; awaiting a reviewed G1 specifying the `PRESERVATION.json` schema, reconciliation report and drift policy | Every published book is a packet or a preservation record; every record reconciles to a snapshot or names its drift; no record can produce a dossier; no object deleted |
 | As justified | Contributor scale, read cost (perf-branch merge, then tasks/22 Phases 2–3), typed resolution, source handoff | Measured need or delegation requirement | Focused contract tests and non-destructive operational proof |
 
 The order prioritizes security containment and dependable release machinery.
@@ -1178,6 +1181,11 @@ observations, among them the journal-integrity finding that 84 of 86
 `already-staged` classifications rest on an unverified append log bound to a
 superseded inventory generation. Section numbers 8 through 11 shifted by one;
 `§7` references were unaffected.
+
+**2026-09-03 (sixth amendment).** GAP-05 assigned to new issue I360, carved out
+of I351 rather than folded into the P0 security issue I356 (confidentiality and
+content management are orthogonal). The `preserved/` namespace is accepted. The
+GAP-05 owner and readiness lines and the ordered-execution row now name I360.
 
 direction. GAP-01 Phase A contained the public bucket exposure (one mutation:
 `dev-url disable`) with full before/after evidence, and live-proved the
