@@ -198,6 +198,15 @@ own R2 etag under `max-age=3600`, so a pointer rewrite does not force asset
 revalidation — a replaced same-path asset settles as browsers revalidate
 against its new etag within the one-hour window.
 
+The provenance-enforcing release runner (`packages/release-ops`, `release-runner`)
+is the successor to `release-wave.mjs` + `publish-book.sh` pending its staging
+proof and one authorized production canary (I352). Until that canary passes the
+wave remains the production path and both paths coexist: they share the
+stable-pointer digest, the packet inventory, and the release planner, and the
+runner's plan digest equals the wave's by construction. Existing release layers
+are grandfathered through `release/pre-chain` records; nothing downstream may
+treat a pre-chain release as live-verified.
+
 ### Release lock status
 
 `GET /api/releases/status` reads the real active lock since task 24 (worker

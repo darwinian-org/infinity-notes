@@ -435,6 +435,15 @@ Only sanitized examples are committed to this repository.
 
 ## Release Safety
 
+The provenance-enforcing release runner (`packages/release-ops`, `release-runner`)
+is the successor to `release-wave.mjs` + `publish-book.sh` pending its staging
+proof and one authorized production canary (I352). Until that canary passes the
+wave remains the production path and both paths coexist: they share the
+stable-pointer digest, the packet inventory, and the release planner, and the
+runner's plan digest equals the wave's by construction. Existing release layers
+are grandfathered through `release/pre-chain` records; nothing downstream may
+treat a pre-chain release as live-verified.
+
 Before publishing packages or pushing a public release, run:
 
 ```bash
