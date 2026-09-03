@@ -40,14 +40,13 @@ The absence of `book-build/` and `rights/` makes the tier evident on inspection 
 
 ## 6. The `PRESERVATION.json` record
 
-One JSON document, canonical key order, `record_sha256` computed over the record with that field removed:
+One JSON document, deterministic from the captured content and the recorded snapshot (no wall-clock field, so an unchanged book re-registers to an identical tree), `record_sha256` computed over the record with that field removed:
 
 ```
 {
   "schema_version": 1,
   "kind": "walgit/preservation-record",
   "id": "<slug>",
-  "captured_at": "<ISO-8601>",
   "source": { "kind": "published-worker", "worker_base_url": "https://infinity-notes-api.dev-726.workers.dev" },
   "tree": {
     "files": [ { "path": "meta.json", "bytes": <n>, "sha256": "<64hex>" }, ... ],   // every repo file except PRESERVATION.json, sorted by path

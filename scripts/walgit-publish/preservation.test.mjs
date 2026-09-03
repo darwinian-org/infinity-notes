@@ -83,7 +83,7 @@ test("buildPreservationRecord reconciles against a matching recorded snapshot", 
   const root = mkdtempSync(join(tmpdir(), "pres-rec-"));
   try {
     buildPreservationTree(c, root);
-    const record = buildPreservationRecord({treeRoot: root, content: c, recordedSnapshot: recorded, workerBaseUrl: "https://w.test", now: () => new Date("2026-09-03T00:00:00Z")});
+    const record = buildPreservationRecord({treeRoot: root, content: c, recordedSnapshot: recorded, workerBaseUrl: "https://w.test"});
     assert.equal(record.kind, "walgit/preservation-record");
     assert.equal(record.id, "book-x");
     assert.equal(record.live_snapshot.reconciles, true);
@@ -114,7 +114,7 @@ test("buildPreservationRecord records drift when the live bytes changed since th
   const root = mkdtempSync(join(tmpdir(), "pres-drift-"));
   try {
     buildPreservationTree(drifted, root);
-    const record = buildPreservationRecord({treeRoot: root, content: drifted, recordedSnapshot: recorded, workerBaseUrl: "https://w.test", now: () => new Date("2026-09-03T00:00:00Z")});
+    const record = buildPreservationRecord({treeRoot: root, content: drifted, recordedSnapshot: recorded, workerBaseUrl: "https://w.test"});
     assert.equal(record.live_snapshot.reconciles, false);
     assert.deepEqual(record.drift.notes.changed, ["Welcome"]);
     assert.deepEqual(record.drift.notes.removed, ["concepts/Prior"]);

@@ -70,7 +70,7 @@ function diffSnapshots(recorded, current) {
   };
 }
 
-export function buildPreservationRecord({treeRoot, content, recordedSnapshot, workerBaseUrl, now = () => new Date()}) {
+export function buildPreservationRecord({treeRoot, content, recordedSnapshot, workerBaseUrl}) {
   if (!recordedSnapshot || !/^[a-f0-9]{64}$/u.test(recordedSnapshot.live_snapshot_sha256 ?? "")) {
     throw new Error("preservation record requires the recorded live snapshot");
   }
@@ -81,7 +81,6 @@ export function buildPreservationRecord({treeRoot, content, recordedSnapshot, wo
     schema_version: 1,
     kind: "walgit/preservation-record",
     id: content.id,
-    captured_at: now().toISOString(),
     source: {kind: "published-worker", worker_base_url: workerBaseUrl},
     tree: {files: treeFiles, tree_sha256: sha256(canonicalJson(treeFiles))},
     live_snapshot: {
