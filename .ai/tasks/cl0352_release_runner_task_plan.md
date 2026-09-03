@@ -3,7 +3,7 @@
 
 # I352 task plan: provenance-enforcing release runner
 
-**Status**: Planning — G2 for I352, stacked beneath an unreviewed G1 (v0.4 contract); executes only in gate order
+**Status**: Building — T1–T11 landed on main through `3b586a8` (stacked beneath an unreviewed G1/G2 under the v0.4 contract; nothing approved out of order); T12–T15 remain and are gated
 **Created**: 2026-09-03
 **Updated**: 2026-09-03
 **Assigned**: Claude (implementation); independent Reviewer required per D5
@@ -152,3 +152,22 @@ before its implementation.
 The `packetInventory` duplication (`publish-from-walgit.mjs:38`,
 `stage-packet.mjs:462`) is resolved in T6 by exporting one and importing it
 in the other, per the house rule against duplication.
+
+## Execution record
+
+Every task below was seen RED before its change and left `pnpm verify` at exit 0 (796 node tests, 10 vitest suites) at its commit; verify was rerun standalone at `9308bb0` and at `3b586a8`.
+
+| Task | Commits | Note |
+| --- | --- | --- |
+| T1–T3 | b608a94, adb5696, 2c80b7d | contracts, phase split, both rollback topologies, shared stable-pointer digest |
+| T1c | 8955cae, 27f5a94 | plan record bound to the Worker's upload-plan digest, verified by the record route |
+| T4, T4b | 97000ed, 112ae16, 477332d, 15d91b6, e9abbf2 | Worker record routes; lock-bound rollback route; verify builds release-ops |
+| T5 | 6685992 | Worker-backed ReleaseRemote; client speaks the Worker's lock contract; integration through the real Worker app |
+| T6 | d5b359f | custody from dossier to bytes and identity; one plan digest by construction |
+| T7 | aae17e9, 834a445, c83966b | release-incident blocker; runner with resume and the crash matrix; CLI and built entries |
+| T8 | 9b0f917 | pre-chain backfill with dry-run/apply; production pointer verified read-only: 47 layers, released lock on the last |
+| T9 | 9308bb0, 5d5304f | build-commit marker stamped and asserted at build; Pages verification; runbook prerequisite |
+| T10 | ad1346d | live matrix and chat digests; CLI run/resume enabled |
+| T11 | 3b586a8 | successor note in both runbooks; no wave behavior change |
+| T12–T15 | — | gated: staging today has no bucket binding, releases root, pointer key, or token in its environment; the deployed production Worker predates the record and rollback routes (both 404, `/active` 401) |
+

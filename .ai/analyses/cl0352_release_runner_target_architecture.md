@@ -349,6 +349,23 @@ Plus `pnpm verify` green throughout.
 
 ## Change log
 
+**2026-09-03 (amendments during T5–T10, each recorded inline where it applies)**:
+§7.3 — the Worker admits a `release/plan` record only under a held lock for
+that plan, so `beginRelease` locks first and persists second; `put` became
+`upload(plan, files)` and `inventory(prefix)` was added. §7.1 — the activation
+record carries `resolved_routing` and `resolved_catalog` inline (they were side
+artifacts outside any record); `frontend_commit_sha256` is defined as the digest
+of the `build-commit` marker read from `deployment_url`; the pre-chain row
+defines `released_lock_sha256` and `recorded_from_pointer_sha256` exactly.
+§6 — `packetInventory` lives in its own module with three consumers, and
+`buildReleasePlan` resolves book directories outside the manifest so no
+checkout path enters the manifest digest (a re-fetch on resume would otherwise
+change the lock). §8 — a gap for the Reviewer in SCQA form: a truthful non-zero
+abort count contradicts the validator's zero-only `abort-before-apply`, so a
+release abandoned after a partial upload has no legitimate closure; the runner
+refuses that abort explicitly. Live verification targets the Worker URL, since
+Pages serves only the compiled frontend and every probed route is `/api/...`.
+
 **2026-09-03 (amendment, before T5)**: the plan record carries `upload_plan`
 and binds `plan_sha256` to the Worker's digest of it (`sha256Json` of the
 plan minus `status`/`planSha256`, key order as sent), because the upload route
