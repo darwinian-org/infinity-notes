@@ -151,7 +151,7 @@ async function requestWithRetries(fetchImpl, url, label) {
   throw new Error(`${label} failed after 3 attempts: ${lastError?.message ?? "unknown network failure"}`);
 }
 
-export async function captureLiveSnapshot({
+export async function capturePublishedContent({
   baseUrl,
   catalogRow,
   fetchImpl = fetch,
@@ -198,7 +198,11 @@ export async function captureLiveSnapshot({
       if (!response.ok) throw new Error(`${id} asset ${path} failed: HTTP ${response.status}`);
       return [path, Buffer.from(await response.arrayBuffer())];
     }));
-  return buildLiveSnapshot({assetBodies, catalogRow, id, noteBodies, previews});
+  return {assetBodies, catalogRow, id, noteBodies, previews};
+}
+
+export async function captureLiveSnapshot(input) {
+  return buildLiveSnapshot(await capturePublishedContent(input));
 }
 
 export function buildMigrationEvidenceReport({
