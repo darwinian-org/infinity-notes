@@ -66,6 +66,8 @@ const planRecord = (releaseId: string, extra: Record<string, unknown> = {}) => (
   frontend_commit: COMMIT,
   target_prefix: `infinity-notes/releases/${releaseId}/books`,
   pointer_before_sha256: SHA,
+  manifest_sha256: SHA,
+  pointer_before_etag: 'etag-before',
   ...extra,
 })
 

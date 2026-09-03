@@ -12,8 +12,8 @@
     "build": "tsc --noEmit",
     "test": "vitest run",
     "dev": "wrangler dev",
-    "pretest": "test -f ../release-ops/dist/contracts.js || pnpm --filter @infinity-notes/release-ops build --silent",
-    "prebuild": "test -f ../release-ops/dist/contracts.js || pnpm --filter @infinity-notes/release-ops build --silent"
+    "pretest": "pnpm --filter @infinity-notes/release-ops build --silent",
+    "prebuild": "pnpm --filter @infinity-notes/release-ops build --silent"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.12",
