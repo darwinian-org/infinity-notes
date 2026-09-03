@@ -902,4 +902,36 @@ app.get('/api/releases/record/:releaseId/:namespace/:name', async (c) => {
   })
 })
 
+// Restores the pointer a release was planned against. Only that pointer is
+// accepted: its stable digest must equal the held lock's pointer_before, so
+// a rollback can never install an arbitrary pointer. Uploaded objects are
+// left in place; the operation is idempotent once the pointer is restored.
+app.post('/api/releases/rollback', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const body = await c.req.json().catch(() => null)
+  const lock = parseReleaseLock(c.env, body && typeof body === 'object' ? (body as {lock?: unknown}).lock : null)
+  const pointer = body && typeof body === 'object' ? (body as {pointer?: unknown}).pointer : null
+  const pointerKey = releasePointerKey(c.env)
+  if (!lock || !pointerKey || !parseReleasePointer(c.env, pointer)) {
+    return c.json({error: {message: 'rollback requires a valid lock and pointer'}}, 400)
+  }
+  if (!await heldReleaseLock(c.env, lock)) {
+    return c.json({error: {message: 'release lock is not held by this exact plan'}}, 409)
+  }
+  if (await sha256Json(stablePointer(pointer)) !== lock.pointer_before_sha256) {
+    return c.json({error: {message: 'rollback accepts only the pointer the lock was taken against'}}, 409)
+  }
+  const current = await activeRelease(c.env)
+  if (!current) return c.json({error: {message: 'active release pointer is missing or invalid'}}, 503)
+  if (JSON.stringify(current.pointer) === JSON.stringify(pointer)) {
+    return c.json({restored: false, etag: current.etag})
+  }
+  const restored = await c.env.NOTES_BUCKET.put(pointerKey, JSON.stringify(pointer), {onlyIf: {etagMatches: current.etag}})
+  if (!restored) return c.json({error: {message: 'active release pointer changed during rollback'}}, 409)
+  clearContextCache()
+  clearRuntimeCaches()
+  return c.json({restored: true, etag: restored.etag})
+})
+
 export default app

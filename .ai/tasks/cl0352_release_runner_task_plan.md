@@ -1,0 +1,147 @@
+<!-- ABOUTME: G2 implementation plan for I352 — the provenance-enforcing release runner. -->
+<!-- ABOUTME: Ordered RED/GREEN tasks with files, tests, verification commands, and the three production approval checkpoints. -->
+
+# I352 task plan: provenance-enforcing release runner
+
+**Status**: Planning — G2 for I352, stacked beneath an unreviewed G1 (v0.4 contract); executes only in gate order
+**Created**: 2026-09-03
+**Updated**: 2026-09-03
+**Assigned**: Claude (implementation); independent Reviewer required per D5
+**Priority**: High — critical path for the program
+**Dependencies**: G1 `analyses/cl0352_release_runner_target_architecture.md`; decisions D3, D4 (ratified); commit `e0385b5` (record-integrity prerequisites)
+**References**: [analyses/cl0352_release_runner_target_architecture.md, analyses/13_walgit_migration_program_target_architecture.md, packages/release-ops/src/client.ts, packages/release-ops/src/contracts.ts, packages/worker/src/index.ts, packages/worker/src/release-records.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, scripts/walgit-publish/git-client.mjs, scripts/walgit-publish/live-verify.mjs]
+
+---
+
+## Objective
+
+Implement the G1 exactly: custody from the re-fetched packet to live bytes,
+the record chain persisted through the Worker, both rollback topologies,
+pre-chain grandfathering, re-entrant resume, and a staged rollout with three
+approval checkpoints — every behavior test-first, with `pnpm verify` green at
+every task boundary.
+
+## Success criteria
+
+- [ ] Every G1 §10 gate has a test that was seen RED against the prior code.
+- [ ] `pnpm verify` exit 0 after every task; no wave behavior changes until T11.
+- [ ] Staging proof complete (T13) before any production write.
+- [ ] Pre-chain backfill: dry-run lists 47; apply writes 47; re-apply writes 0.
+- [ ] One production canary with an idempotent exact rerun; G3 signed by an independent Reviewer.
+
+## Rules for every task
+
+1. Write the failing test, run it, see it fail, then change code.
+2. Run the package suite, then `pnpm verify`, before moving on.
+3. Commit per task with a `[release-ops]` / `[workers]` / `[frontend]` prefix; no AI attribution.
+4. Nothing here deploys or writes to production. Tasks marked **⛔ checkpoint** stop for explicit approval.
+
+## Tasks
+
+### T1 — Contracts: pre-chain kind, rollback topologies, plan identity fields
+- Files: `packages/release-ops/src/contracts.ts`, `packages/release-ops/test/contracts.test.ts` (new)
+- RED: validation rejects a `release/pre-chain` record today (unknown kind); accepts a rollback-verification record with no `topology`; accepts a plan without `release_identity_sha256`.
+- GREEN: add `release/pre-chain` (`layer_prefix` safe prefix, `manifest_sha256`, `evidence_scope` enum, optional `released_lock_sha256`, `recorded_from_pointer_sha256`); require `topology ∈ {abort-before-apply, post-activation}` on rollback-verification with per-topology required fields; require on plan: `release_identity_sha256`, `packet_sha256`, `walgit_sha` (40-hex), `source_provenance` (same shape the Worker parses), `evidence_sha256s` (object of sha256), `validator_commit` (40-hex), `frontend_commit` (40-hex), `target_prefix`, `pointer_before_sha256`; require `pointer_after_sha256`/`pointer_after_etag` on activation; `closureReference` returns `disposition: "pre-chain"` for pre-chain.
+- Verify: `pnpm test:release-ops`.
+
+### T2 — Client: `planRelease`/`beginRelease`, both rollbacks, reconstruct branches
+- Files: `packages/release-ops/src/client.ts`, `packages/release-ops/test/release-protocol.test.ts`
+- RED: `abortBeforeApply` does not exist; `rollbackAfterActivation` does not exist; `reconstructClosure` throws on a rollback-verified chain and on a pre-chain record.
+- GREEN: port i332's `planRelease` (pure) and `beginRelease` (drift refusal → persistPlan → lock); `abortBeforeApply` measures `target_mutation_count` from an injected inventory read (must be 0), writes rollback-verification `topology: abort-before-apply` then closure, releases only its own lock via `lockHeldBy`; `rollbackAfterActivation` re-activates the previous pointer through the remote, writes rollback-verification `topology: post-activation` with restored pointer digest+etag, then closure; `reconstructClosure` selects the expected-predecessor graph by disposition/topology and returns pre-chain for pre-chain records. Tamper tests for each topology (forged predecessor, foreign release, wrong topology).
+- Verify: `pnpm test:release-ops`.
+
+### T3 — Stable-pointer helper shared by runner, wave, and Worker
+- Files: `packages/release-ops/src/pointer.ts` (new), `scripts/book-rewrite/release-wave.mjs`, tests in both
+- RED: a pointer carrying `book_index` hashes differently in `release-wave.mjs` than the Worker's `stablePointer` (assert the wave's current `sha256(stable(pointer))` ≠ Worker digest when an index is present).
+- GREEN: `stablePointerSha256(pointer)` strips `book_index`, preserves key order, hashes canonical JSON exactly as the Worker's `sha256Json(stablePointer(...))`; the wave's `pointerBeforeSha256` uses it. Cross-check test computes the same digest with the Worker's function from `packages/worker/src/index.ts` (export `stablePointer` for the test).
+- Verify: `pnpm test:book-rewrite`, `pnpm --filter @infinity-notes/worker test`.
+
+### T4 — Worker record routes
+- Files: `packages/worker/src/index.ts`, `packages/worker/src/release-records.test.ts` / `index.test.ts`
+- RED: `POST /api/releases/record` and `GET /api/releases/record/:releaseId/:kind` are 404.
+- GREEN: `POST` validates with the shared contract (import from release-ops source — confirm the worker can import release-ops `contracts.ts` without Node-only deps; else vendor the validator into `packages/worker/src/release-contracts.ts` with a parity test), requires token, requires the lock held by `record.release_id` (`assertHeldReleaseLock` binding) except `pre-chain` with `?backfill=1` which requires no record of any kind for that release id; writes via `persistReleaseRecord`; `created:false` with identical stored body → 200 idempotent, differing body → 409. `GET` returns stored bytes verbatim + `X-Record-Sha256`. Concurrency test: two writers, exactly one `created`.
+- Verify: `pnpm --filter @infinity-notes/worker test`.
+
+### T4b — Worker rollback route (added 2026-09-03; see G1 §7.3 amendment)
+- Files: `packages/worker/src/index.ts`, `packages/worker/src/release-rollback-route.test.ts` (new)
+- RED: `POST /api/releases/rollback` is 404; there is no way to restore a previous pointer through the Worker.
+- GREEN: token-gated; requires the lock held by `lock.release_id`; accepts `{pointer, lock}` only when `stablePointerSha256(pointer) === lock.pointer_before_sha256` (the pre-release pointer and nothing else); etag-conditional put on the pointer key; clears runtime and chat caches; returns `{restored, etag}`; idempotent (`restored:false`) when the pointer already equals the requested one. Uploaded layer objects are untouched.
+- Verify: `pnpm --filter @infinity-notes/worker test` and build.
+
+### T5 — `ReleaseRemote` over the Worker (reshaped 2026-09-03)
+- Files: `packages/release-ops/src/worker-remote.ts` (new), `packages/release-ops/test/worker-remote.test.ts`
+- RED: no adapter exists; the integration test that drives the real Hono app over `FakeR2Bucket` through the adapter fails to import.
+- GREEN: `ReleaseRemote` gains `acquireLock(lock)`, `releaseLock(lock, closure)`, `activate(pointer, lock)`, `restorePointer(previousPointer, lock)`; the client's `acquireLock`, `activate`, `closeRelease`, and both rollbacks use them (the in-memory remote implements them trivially). Contracts gain `manifest_sha256` and `pointer_before_etag` on the plan (RED first). The adapter maps every operation per G1 §7.3, asserts the record route's `record_sha256` equals the local digest of the posted body, and reads the token from a mode-0600 file path (never argv/env echo). Integration test drives the real Hono app over `FakeR2Bucket` through the adapter for the full live chain and both rollback topologies.
+- Verify: `pnpm test:release-ops`.
+
+### T6 — Custody
+- Files: `scripts/walgit-publish/publish-from-walgit.mjs` (export `packetInventory`; remove the duplicate in `stage-packet.mjs` by importing), `packages/release-ops/src/custody.ts` (new), tests
+- RED: `packetInventory` is not importable; no function turns a dossier into a verified checkout + inventory.
+- GREEN: `materializeApprovedPacket({dossier, baseUrl, tokenSource})` fetches at `dossier.release_source.sha`, recomputes `packet_sha256`, throws `packet-drift` on mismatch; `buildInventoryFromPacket` calls `buildBookReleaseInventory({id: slug, directory: checkout, targetPrefix})`; `releaseIdentity(...)` computes the canonical identity digest. Tests: mutate a packet file after "gating" → drift; mutate `examples/<slug>` → inventory unchanged; binary asset digest identical through custody.
+- Verify: `pnpm walgit-publish:test`, `pnpm test:release-ops`.
+
+### T7 — Runner CLI with resume
+- Files: `packages/release-ops/src/cli.ts` (new), `packages/release-ops/tsup.config.ts` (entries: curation, client, cli), `packages/release-ops/package.json` (bin), tests
+- RED: `pnpm --filter @infinity-notes/release-ops build` emits no cli; no resume logic.
+- GREEN: verbs `run --dossier <path> --worker <url> --token-file <path> [--frontend-commit <sha>] [--deployment-url <url>]`, `resume --release <id> ...`, `abort --release <id>`, `rollback --release <id>`, `reconstruct --release <id>`; on start reads all records, verifies the partial chain, re-observes pointer/lock/inventory, resumes from the highest record; incident path writes a BookOps `release-incident` blocker and prints the resume command. Crash injection test: `crashAfter(<phase>)` for every phase; resume completes or aborts correctly; identical rerun is a no-op.
+- Verify: `pnpm test:release-ops`; build produces `dist/cli.js`.
+
+### T8 — Pre-chain backfill tool
+- Files: `packages/release-ops/src/pre-chain.ts` (new), CLI verb `backfill-pre-chain --dry-run|--apply`, tests
+- RED: no tool; reconstruct on an existing release id throws chain-incomplete.
+- GREEN: reads the live pointer via `GET /api/releases/active`, builds one pre-chain record per layer with `evidence_scope` (`pointer-layer+released-lock` for the layer matching the current released lock), writes via record POST with `?backfill=1`; dry-run prints the 47 records and digests; apply is idempotent (second run writes 0). Refuses when any record exists for a release id.
+- Verify: `pnpm test:release-ops`; dry-run against the production Worker is read-only and may run during T13.
+
+### T9 — Frontend build-commit marker + Pages verification
+- Files: `packages/frontend/vite.config.ts`, `packages/frontend/index.html` (a `<meta name="build-commit">` injected from `VITE_BUILD_COMMIT`), `packages/release-ops/src/pages-verify.ts` (new), tests
+- RED: the built `index.html` contains no commit; `verifyPages` cannot probe anything.
+- GREEN: build injects the commit; `pages-verify` fetches `deployment_url`, extracts the marker, requires it to equal the plan's `frontend_commit`, records `pages-verification`. Publication runbook notes the marker as a deploy prerequisite (W5 Phase 3 will own the fuller rewrite).
+- Verify: `pnpm --filter @infinity-notes/frontend test` and build; `pnpm test:release-ops`.
+
+### T10 — Live verification integration
+- Files: `packages/release-ops/src/live.ts` (new) wrapping `scripts/walgit-publish/live-verify.mjs`'s `verifyLiveSurfaces`, tests
+- RED: runner has no live phase.
+- GREEN: runs the live matrix + chat probe, hashes the matrix and the chat response (never stores prose), records `live-verification`; failure → post-activation rollback branch or incident per G1 §8.
+- Verify: `pnpm test:release-ops`.
+
+### T11 — Wave parity and coexistence
+- Files: `scripts/book-rewrite/publish-book.sh`, `release-wave.mjs` (already switched to the stable-pointer helper in T3), docs
+- RED: none new; regression guard — full `pnpm verify`.
+- GREEN: no behavior change to the wave beyond T3; add a `--runner` note to the runbook that the runner is the successor path pending canary. `pnpm verify` green.
+
+### T12 — ⛔ checkpoint A: staging becomes release-configured
+- Files: `packages/worker/wrangler.toml` (`[env.staging.vars]` gains `ACTIVE_RELEASE_POINTER_KEY = "infinity-notes/staging/active-release.json"`, `RELEASES_ROOT = "infinity-notes/staging/releases"`), staging `RELEASE_PUBLISH_TOKEN` secret set by the owner via `wrangler secret put --env staging`
+- Action: `wrangler deploy --env staging`. **Staging-only mutation; stop for approval first.**
+
+### T13 — Staging proof
+- Fixture packet through the full chain on staging; crash injection at every boundary against the real staging Worker; both rollback topologies; exact rerun idempotent; pre-chain backfill **dry-run** against the production pointer (read-only). Evidence recorded in the I352 thread.
+
+### T14 — ⛔ checkpoint B: production pre-chain backfill
+- 47 conditional writes via the record route; no other mutation; read back and reconstruct each. Stop for approval first.
+
+### T15 — ⛔ checkpoint C: production canary
+- One real approved packet; full chain; exact rerun; live verification. Independent Reviewer signs G3. Only then: retire-the-wave decision and W5 Phase 3.
+
+## Testing strategy
+
+Unit (contracts, client, custody, pointer helper) with `MemoryRemote`;
+Worker route tests over `FakeR2Bucket`; one end-to-end integration test that
+drives the real Hono app through `WorkerRemote`; crash-injection matrix in
+T7; staging proof in T13. Every new behavior's test is run and seen failing
+before its implementation.
+
+## Risks & mitigation
+
+- The worker importing release-ops contracts could pull Node-only code into
+  the Worker bundle → T4 confirms or vendors with a parity test.
+- Pages verification depends on a marker the frontend does not yet expose →
+  T9 adds it; until deployed, `verifyPages` cannot pass on production, which
+  correctly blocks the canary.
+- Coexistence: the runner's records are additive; the wave ignores them.
+- Staging is pointer-less today → T12 is an explicit checkpoint, not assumed.
+
+## Notes
+
+The `packetInventory` duplication (`publish-from-walgit.mjs:38`,
+`stage-packet.mjs:462`) is resolved in T6 by exporting one and importing it
+in the other, per the house rule against duplication.

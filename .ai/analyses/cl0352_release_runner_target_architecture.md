@@ -1,0 +1,325 @@
+<!-- ABOUTME: G1 target architecture for I352 — the provenance-enforcing release runner wired to production. -->
+<!-- ABOUTME: Specifies custody from packet to live bytes, the record chain and its Worker persistence, rollback and pre-chain topologies, resume, tests, and rollout. -->
+
+# I352 target architecture: the provenance-enforcing release runner
+
+**Date**: 2026-09-03
+**Author**: Claude + Remy
+**Status**: Draft — G1 for I352, awaiting independent review (program decision D5: this issue mutates production, so its gates need an independent Reviewer). Downstream work is stacked under the v0.4 contract; nothing is approved out of order.
+**References**: [analyses/13_walgit_migration_program_target_architecture.md, analyses/cl0347_walgit_migration_gaps_remediation_strategy.md, packages/release-ops/src/client.ts, packages/release-ops/src/contracts.ts, packages/worker/src/index.ts, packages/worker/src/release-records.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, scripts/walgit-publish/git-client.mjs, scripts/walgit-publish/live-verify.mjs]
+
+---
+
+## 1. Purpose
+
+Close the custody gap in production publication and wire the immutable
+release-record chain to production persistence, so that every release
+**proves** its live bytes derive from the approved Walgit packet and can be
+**reconstructed and verified from remote records alone**.
+
+Today (program architecture §2.1): the intake path gates a fetched packet and
+then deletes the checkout; the operator hand-writes a manifest naming a local
+`examples/<book>` directory; the planner builds the release from that
+directory and checks the packet's SHA and digest for *shape only*. The human
+reviewed the packet; the site publishes the directory; nothing proves they are
+the same bytes.
+
+## 2. Decisions this architecture implements
+
+- **D3 (ratified)** — the 47 existing releases are grandfathered through an
+  explicit `release/pre-chain` record kind. No six-record history is ever
+  synthesized.
+- **D4 (ratified)** — two rollback topologies: abort-before-apply
+  `plan → rollback-verification → closure`, and post-activation
+  `activation → rollback-verification → closure`. Both reconstructible.
+- **Port, do not merge (2026-09-02)** — `codex/i332`'s `planRelease` /
+  `beginRelease` / `abortBeforeApply` phase split is adopted as design; its
+  branch is not merged.
+- **Drive the Worker, do not bypass it** — the Worker already owns the lock
+  store, byte verification, and pointer activation behind token-gated routes.
+  The runner uses those routes. It does not touch R2 directly.
+
+## 3. Non-goals
+
+- Replacing `publish-book.sh` / `release-wave.mjs` before the runner passes
+  staging and an authorized production canary. Both paths coexist until then.
+- Emitting `book_index` into the pointer (S2 Phase 2). The runner activates
+  layers exactly as the wave does today.
+- Multi-book releases. The planner's one-book-per-release rule stands.
+- Automating the Pages deploy. The runner *verifies* a deployment; it does not
+  hold Pages credentials.
+- Any change to the contributor lane, the edge, or the owner gates.
+
+## 4. The one fact that shapes everything
+
+The operator machine's R2 credentials are **read-only** (`R2_*` in `.env`,
+GET-only in practice per tasks/21), and the runner must not be handed write
+credentials to production storage. Therefore the release-ops `ReleaseRemote`
+— `putIfAbsent`, `compareAndSwapPointer`, `get`, `put` — **cannot** be
+implemented over R2 from the operator machine. It is implemented **over the
+Worker**: existing routes for lock, upload, activate, inventory, and pointer,
+plus two new token-gated routes for immutable records. "Wire the chain to
+production persistence" means exactly those two routes and this adapter.
+
+## 5. Components
+
+| Component | Location | Role |
+| --- | --- | --- |
+| Runner CLI | `packages/release-ops/src/cli.ts` (new; built by tsup alongside `client.ts`) | Operator entry point; drives phases; re-entrant |
+| Phase logic | `packages/release-ops/src/client.ts` | `planRelease`, `beginRelease`, `applyInventory`, `recordTargetVerification`, `activate`, `verifyPages`, `verifyLive`, `closeRelease`, `abortBeforeApply`, `rollbackAfterActivation`, `reconstructClosure` |
+| Record contracts | `packages/release-ops/src/contracts.ts` | Validation for every record kind incl. `release/pre-chain` and both rollback payloads |
+| Worker remote | `packages/release-ops/src/worker-remote.ts` (new) | `ReleaseRemote` over `/api/releases/*`; token from a mode-0600 curl-config file, never argv |
+| Custody | `packages/release-ops/src/custody.ts` (new) | Fetch the approved packet, verify its digest, build the inventory from it |
+| Worker record + rollback routes | `packages/worker/src/index.ts` | `POST /api/releases/record`, `GET /api/releases/record/:releaseId/:kind`, `POST /api/releases/rollback` |
+| Pre-chain backfill | `packages/release-ops/src/pre-chain.ts` (new) + CLI verb | Truthful records for the 47 existing layers; dry-run and apply |
+
+## 6. Custody: from approved packet to release bytes
+
+Input to the runner is the intake **dossier** emitted at
+`awaiting-production-approval`:
+`{milestone, packet_sha256, release_source: {kind: "walgit", sha, slug}}`.
+
+1. **Fetch again.** `fetchAndMaterializePacket({baseUrl, destination, sha,
+   slug, tokenSource})` into a fresh temporary checkout — the same function
+   the intake path used, at the same SHA.
+2. **Prove it is the gated packet.** Recompute `packet_sha256` over the
+   checkout with `packetInventory`; it must equal the dossier's
+   `packet_sha256`. Mismatch fails closed (`packet-drift`). This is the link
+   the current path lacks: the bytes about to be built are the bytes that
+   were gated.
+3. **Build from the checkout.** `buildBookReleaseInventory({id: slug,
+   directory: <checkout>, targetPrefix})` — the existing planner function,
+   pointed at the packet instead of `examples/`. The packet contract already
+   guarantees `meta.json`, `notes/`, and `book-build/image-manifest.json` are
+   present; assets on a first wave are absent by contract and the inventory
+   is built accordingly.
+4. **Bind one release identity.** The plan record carries
+   `release_identity_sha256 = sha256(canonical({packet_sha256, walgit_sha,
+   slug, evidence_sha256s, validator_commit, frontend_commit,
+   inventory_sha256}))` where `evidence_sha256s` are the digests of the
+   packet's `rights/grants.json`, `book-build/source-manifest.json`,
+   `source-unit-map.json`, `coverage-ledger.json`, plus the BookOps handoff
+   record digest the intake path recorded; `validator_commit` is the
+   repository commit the runner runs from; `inventory_sha256` is the wave's
+   `planSha256For(entries)`. A change to any input changes the identity and
+   therefore invalidates the plan.
+5. **Delete the checkout only after closure or rollback**, never at the
+   handoff. Resume re-fetches and re-proves the digest.
+
+The hand-authored manifest disappears: the runner derives every field the
+wave's plan shape needs from the dossier and the checkout, and writes the
+same `ReleaseUploadPlan` shape the Worker's upload route validates today.
+
+## 7. The chain and its persistence
+
+### 7.1 Records
+
+All records: `schema_version: 1`, `kind`, `release_id`, `recorded_at`,
+`predecessor_sha256s` (digests of the exact stored bytes of the records they
+follow). Stored at `<RELEASES_ROOT>/_private/releases/<release-id>/<kind>.json`
+by conditional put; never overwritten.
+
+| Kind | Predecessors | Payload (beyond the common fields) |
+| --- | --- | --- |
+| `release/plan` | — | `plan_sha256`, `book_id`, `entries[{key,sha256,bytes}]`, **new:** `release_identity_sha256`, `packet_sha256`, `walgit_sha`, `source_provenance`, `evidence_sha256s`, `validator_commit`, `frontend_commit`, `target_prefix`, `pointer_before_sha256` (over the stable pointer, §9), `manifest_sha256`, `pointer_before_etag` |
+| `release/target-verification` | plan | `plan_sha256`, `target_inventory_sha256`, `source: "worker-r2-bytes"` |
+| `release/activation` | target-verification | `plan_sha256`, `target_verification_sha256`, `resolved_routing_sha256`, `resolved_catalog_sha256`, **new:** `pointer_after_sha256`, `pointer_after_etag` |
+| `release/pages-verification` | activation | `activation_sha256`, `deployment_url`, `frontend_commit_sha256` |
+| `release/live-verification` | activation | `activation_sha256`, `live_matrix_sha256`, `chat_probe_book_id`, `chat_response_sha256` |
+| `release/rollback-verification` (abort) | plan | `plan_sha256`, `restored_pointer_sha256`, `target_mutation_count: 0`, `topology: "abort-before-apply"` |
+| `release/rollback-verification` (post-activation) | activation | `plan_sha256`, `activation_sha256`, `restored_pointer_sha256`, `restored_pointer_etag`, `topology: "post-activation"` |
+| `release/closure` (live) | pages-verification, live-verification | the seven digests as today; `disposition: "live-verified"` |
+| `release/closure` (rollback) | rollback-verification | `plan_sha256`, `rollback_verification_sha256`, `disposition: "rollback-verified"`, `topology` |
+| `release/pre-chain` | — | `layer_prefix`, `manifest_sha256`, `evidence_scope: "pointer-layer" \| "pointer-layer+released-lock"`, `released_lock_sha256?`, `recorded_from_pointer_sha256` |
+
+`validateReleaseRecord` gains the `pre-chain` kind, the `topology` field on
+rollback records, and per-topology required fields. `closureReference`
+returns `disposition: "pre-chain"` for pre-chain records.
+
+### 7.2 Persistence through the Worker
+
+Two new token-gated routes, both requiring the release lock to be held by the
+release named in the record (the same `assertHeldReleaseLock` binding the
+upload route uses), except `pre-chain` writes, which require the token and an
+explicit `?backfill=1` flag and refuse when a record of any kind already
+exists for that release id:
+
+- `POST /api/releases/record` — body `{record}`; validates with the shared
+  contract; writes via `persistReleaseRecord` (conditional put); returns
+  `{created: boolean, record_sha256}`. `created: false` with an identical
+  stored body is a successful idempotent retry; with a different body it is
+  a conflict (409) — "identical retry is idempotent, conflicting retry is
+  rejected."
+- `GET /api/releases/record/:releaseId/:kind` — returns the stored bytes
+  verbatim with their SHA-256 header; 404 when absent.
+
+The Worker's `readActiveLock`, `persistReleaseRecord`, and
+`readReleaseRecord` are now all live code with callers.
+
+### 7.3 `ReleaseRemote` over the Worker
+
+**Amended 2026-09-03 on evidence.** The first draft mapped lock acquire and
+release onto a generic `compareAndSwapPointer` over the lock key. That is
+lossy: the Worker's acquire route needs the full `ReleaseLock`, and its
+release route needs a closure disposition — neither survives a bare CAS. The
+draft also assumed a previous pointer could be restored through the activate
+route; it cannot, because activate asserts the pointer's last layer *is this
+release*. The wave has no pointer-restore step at all today — its
+`rollback-verified` release merely verifies the pointer never moved — so
+restoring one is new capability and gets its own lock-bound route.
+
+| Interface operation | Implementation |
+| --- | --- |
+| `putIfAbsent(key, body)` | `POST /api/releases/record` (key parsed strictly into release id + kind; body posted as the record object; the returned `record_sha256` must equal the local digest of `body`, proving byte fidelity) |
+| `get(key)` | records → `GET /api/releases/record/…`; the pointer key → `GET /api/releases/active`; the lock key → `GET /api/releases/lock` (its `lock` object, serialized, when present) |
+| `getWithEtag(pointerKey)` | `GET /api/releases/active` with its `X-Infinity-Notes-Release-Pointer-Etag` header |
+| `listKeys(prefix)` | `GET /api/releases/inventory?prefix=` (keys only) |
+| `put(key, bytes)` | `POST /api/releases/upload/:bookId` with `{plan, files:[{key, content_base64}]}` |
+| `acquireLock(lock)` | `POST /api/releases/lock/acquire` with the full `ReleaseLock`; 200 → true, 409 → false |
+| `releaseLock(lock, closure)` | `POST /api/releases/lock/release` with `{lock, closure:{disposition, plan_sha256}}` |
+| `activate(pointer, lock)` | `POST /api/releases/activate` with `{pointer, lock}`; returns the new pointer etag |
+| `restorePointer(previousPointer, lock)` | **new** `POST /api/releases/rollback` (T4b): token + held lock; accepts only the pointer whose stable digest equals `lock.pointer_before_sha256`; etag-conditional put; returns the restored etag; idempotent when already restored |
+
+`compareAndSwapPointer` remains on the interface only for the in-memory
+remote used by unit tests; the Worker-backed remote never uses it. Because
+the client composes the exact `ReleaseLock` the Worker parses, the plan
+record additionally carries `manifest_sha256` and `pointer_before_etag`
+(added in T5; both are part of the identity the lock is taken for).
+
+The `MemoryRemote` in tests keeps the pure interface; a Worker-integration
+test drives the real Hono app over `FakeR2Bucket` through this adapter, so
+the adapter and the routes are tested together.
+
+## 8. Phases and the state machine
+
+```
+[dossier] → fetch+prove → plan(local) → begin → apply → target-verify → activate → pages-verify → live-verify → close
+                                          │        │                         │
+                                          │        └─(no mutation yet)──► abort-before-apply → rollback-verification → closure
+                                          │                                  └─(after activation)──► rollback-after-activation → rollback-verification → closure
+                                          └─ pointer drifted since plan → refuse (remote-drift), nothing written
+```
+
+| Phase | Effect | Record | Idempotent re-entry |
+| --- | --- | --- | --- |
+| plan | pure; reads pointer + catalog; builds inventory; computes identity | none | recompute; must equal stored plan if one exists |
+| begin | refuse on pointer drift; write plan; acquire lock | plan | plan present + identical → skip write; lock held by this plan → continue |
+| apply | upload every entry | none | upload route returns `remaining`; re-upload only missing keys |
+| target-verify | `GET /api/releases/inventory` → compare → record | target-verification | record present → verify digest, continue |
+| activate | `POST /api/releases/activate` with pointer + layer | activation | pointer already shows this layer → record if missing, continue |
+| pages-verify | probe `deployment_url` for the frontend commit marker | pages-verification | record present → continue |
+| live-verify | live matrix + chat probe (`live-verify.mjs`) | live-verification | record present → continue |
+| close | closure record; `lock/release` with disposition | closure | closure present + lock released → done |
+
+**Resume rule:** on every start, the runner reads all records for the release
+id, verifies the partial chain exactly as `reconstructClosure` would (identity,
+kind, predecessor digests, closure bindings so far), determines the next
+phase from the highest present record, and re-observes remote state
+(pointer, lock, inventory) before acting. A local journal may exist for
+convenience; it is never consulted for truth.
+
+**Failure branches:**
+- Any failure before the first upload → `abort-before-apply` (requires
+  `GET /api/releases/inventory` on the target prefix to be empty:
+  `target_mutation_count: 0` is measured, not asserted).
+- Failure after activation (Pages or live verification fails, or the
+  operator aborts) → `rollback-after-activation`: restore the previous
+  pointer via the lock-bound `POST /api/releases/rollback` route (§7.3), record
+  `rollback-verification` with the restored pointer digest and etag, then
+  closure `rollback-verified`, then `lock/release` with that disposition (the
+  Worker's release route already validates the rollback disposition against
+  the stable pointer). Uploaded layer objects are retained (constraint: no
+  deletion).
+- Failure between first upload and activation → the target prefix holds
+  partial objects and nothing is live. This is the incident state the program
+  requires to be explicit: the runner records nothing further, leaves the lock
+  held, emits a BookOps `release-incident` blocker, and prints the resume
+  command. Resume either completes apply or performs abort with the measured
+  mutation count recorded (a non-zero count under the abort topology is
+  recorded truthfully, not zeroed).
+
+## 9. Compatibility
+
+- **Lock shape.** The runner emits the exact `ReleaseLock` the Worker parses
+  (`schema_version, release_id, target_prefix, manifest_sha256,
+  pointer_before_sha256, pointer_before_etag, plan_sha256,
+  source_provenance`). `manifest_sha256` is computed over the *derived*
+  manifest object the runner builds from the dossier, so the field keeps its
+  meaning without a hand-written file.
+- **`pointer_before_sha256` is computed over the stable pointer** — the
+  pointer with `book_index` removed — matching the Worker's `stablePointer`.
+  The wave client's full-pointer hash (`release-wave.mjs:239`) is a latent
+  409 the moment any pointer carries an index; the runner does not inherit
+  it. A shared `stablePointerSha256` helper is added to release-ops and the
+  wave is switched to it in the same change, so both clients agree with the
+  Worker.
+- **The 47 existing releases (D3).** The backfill reads the live pointer's
+  layers and writes one `release/pre-chain` record per layer:
+  `evidence_scope: "pointer-layer"` for all but the last, and
+  `"pointer-layer+released-lock"` for the release whose released lock record
+  is the current lock file. `reconstructClosure` on a pre-chain release
+  returns `disposition: "pre-chain"`; nothing downstream may treat it as
+  `live-verified`.
+- **The wave** keeps working unchanged until the canary passes; the runner's
+  records are additive and invisible to it.
+- **Staging** must be release-configured to exercise any of this:
+  `[env.staging.vars]` gains `ACTIVE_RELEASE_POINTER_KEY`, `RELEASES_ROOT`,
+  and a staging `RELEASE_PUBLISH_TOKEN` secret, under staging prefixes. This
+  is a Worker configuration change and a staging deploy; it is called out as
+  its own approval checkpoint in the rollout.
+
+## 10. Test plan (each RED first)
+
+| Program gate | Test |
+| --- | --- |
+| Changed local workspace after approval cannot alter release bytes | Runner never reads `examples/`; inventory built from checkout; mutate `examples/<slug>` mid-run → bytes unchanged |
+| Changed packet or evidence invalidates the release | Alter one packet file after gating → `packet-drift`; alter `rights/grants.json` → identity mismatch → plan refused |
+| Binary fixtures preserve hashes end to end | Cover asset through custody → upload → inventory; digests equal at every step (worker fake now retains bytes) |
+| One winner among concurrent record writers; idempotent identical retry; rejected conflicting retry | Worker record route: two writers, one `created`; same body twice → `created:false` 200; different body → 409 |
+| Crash at every side effect and record boundary | `crashAfter(<phase>)` injection in the adapter; resume completes or aborts correctly for every phase |
+| Forged/incomplete chains cannot reconstruct | Existing tamper tests + pre-chain forgery + both rollback topologies |
+| Post-activation resume verifies actual pointer and lock | Crash after activate; resume reads pointer etag + held lock; `verify`/`assert` succeed after activation |
+| Pages/live failure leaves explicit incident state | Simulated live failure → incident blocker written, lock held, resume command printed |
+| Rollback preserves layers and proves routing/catalog | Post-activation rollback: previous pointer restored, uploaded objects still present, `/api/books` equals pre-release catalog |
+| Pre-chain backfill is truthful and idempotent | Dry-run lists 47; apply writes 47 conditionally; second apply writes 0; a release with any record refuses backfill |
+| stable-pointer parity | A pointer carrying `book_index` hashes identically in runner, wave, and Worker |
+
+Plus `pnpm verify` green throughout.
+
+## 11. Rollout
+
+1. G2 plan reviewed. Implementation lands with all tests above; `pnpm verify`
+   green; the wave untouched.
+2. **Approval checkpoint A** — staging becomes release-configured and is
+   deployed (`wrangler deploy --env staging`). Staging-only mutation.
+3. Staging proof: a fixture packet through the full chain; crash injection at
+   every boundary against the real staging Worker; both rollback topologies;
+   pre-chain backfill dry-run against the *production* pointer (read-only).
+4. **Approval checkpoint B** — production pre-chain backfill (47 conditional
+   writes, no other mutation), verified by reading back and reconstructing
+   each.
+5. **Approval checkpoint C** — one production canary: a real approved packet,
+   full chain, exact rerun (must be idempotent end to end), live verification.
+   Independent Reviewer signs G3.
+6. Only after C: decision to retire the hand-manifest path; W5 Phase 3 docs.
+
+## 12. Open items for G2
+
+- Exact CLI verbs and the resume command format.
+- The BookOps handoff record digest's precise source (which event id).
+- The Pages "frontend commit marker" probe: the frontend must expose its
+  build commit (a meta tag or `/__build.json`) for the runner to verify;
+  confirm whether it already does.
+- Whether the runner's journal is written as BookOps events (preferred) or a
+  local file.
+
+## Change log
+
+**2026-09-03 (amendment, during T5)**: §7.3 rewritten on evidence from the
+Worker routes and the wave's release path — explicit lock, activate, and
+restore operations replace the lossy CAS mapping; a lock-bound rollback route
+is added as T4b because no route could restore a previous pointer and the
+wave has no restore step; the plan record gains `manifest_sha256` and
+`pointer_before_etag`. §5 and §8 updated to match.
+
+**2026-09-03**: initial draft.
