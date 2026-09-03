@@ -20,6 +20,7 @@ import {
   listActiveWalgitBlockers,
   listBookOpsEvents,
   recordGateRefusal,
+  recordReleaseIncident,
 } from "./bookops-events.mjs";
 
 function writeJson(path, value) {
@@ -222,4 +223,31 @@ test("assertOperatorAuthority binds owner rights, me staging, handoff observatio
   } finally {
     rmSync(f.root, {recursive: true, force: true});
   }
+});
+
+test("recordReleaseIncident writes an event and an active blocker naming the resume command, idempotently", () => {
+  const f = fixture();
+  const input = {
+    runtimeRoot: f.runtimeRoot,
+    slug: f.slug,
+    releaseId: "i999-x-r1",
+    phase: "apply",
+    error: "upload interrupted after 3 of 9 objects",
+    resumeCommand: "release-runner resume --release i999-x-r1 --dossier d.json",
+  };
+  const first = recordReleaseIncident(input);
+  const second = recordReleaseIncident(input);
+  assert.equal(second.blockerId, first.blockerId);
+  assert.equal(second.eventId, first.eventId);
+  const blockers = listActiveWalgitBlockers(f.runtimeRoot, f.slug);
+  assert.equal(blockers.length, 1);
+  assert.equal(blockers[0].blocker_id, first.blockerId);
+  assert.equal(blockers[0].resource_id, "release:i999-x-r1");
+  assert.match(blockers[0].reason, /i999-x-r1.*apply.*upload interrupted/u);
+  const events = listBookOpsEvents(f.runtimeRoot, f.slug);
+  const incident = events.find((event) => event.payload_type === "release-incident");
+  assert.ok(incident);
+  assert.equal(incident.payload.resume_command, input.resumeCommand);
+  assert.equal(incident.payload.release_id, "i999-x-r1");
+  assert.throws(() => recordReleaseIncident({...input, error: "  "}), /exact error/u);
 });

@@ -338,6 +338,64 @@ function observationIds(runtimeRoot, slug) {
   return ids;
 }
 
+/**
+ * A release halted between first upload and activation is an explicit
+ * incident: nothing further is recorded, the Worker lock stays held, and this
+ * blocker names the exact resume command. Idempotent for identical evidence.
+ */
+export function recordReleaseIncident({
+  runtimeRoot,
+  slug,
+  releaseId,
+  phase,
+  error,
+  resumeCommand,
+  now = () => new Date(),
+}) {
+  validateSlug(slug);
+  if (!SLUG.test(releaseId)) throw new Error("release incident requires a valid release id");
+  if (typeof phase !== "string" || !phase.trim() || typeof error !== "string" || !error.trim()
+    || typeof resumeCommand !== "string" || !resumeCommand.trim()) {
+    throw new Error("release incident requires a phase, an exact error, and the resume command");
+  }
+  const evidence = {
+    error,
+    kind: "release/incident",
+    phase,
+    presentation_id: slug,
+    release_id: releaseId,
+    resume_command: resumeCommand,
+    schema_version: 1,
+  };
+  const eventId = sha256(canonicalJson(evidence));
+  const event = appendBookOpsEvent({
+    eventId,
+    payload: evidence,
+    payloadType: "release-incident",
+    recordedAt: now().toISOString(),
+    runtimeRoot,
+    slug,
+  });
+  const blockerId = `blk-release-incident-${releaseId}-${eventId.slice(0, 16)}`;
+  const blocker = {
+    blocker_id: blockerId,
+    created_at: event.record.recorded_at,
+    kind: "blocker",
+    lease_retained: false,
+    presentation_id: slug,
+    reason: `release ${releaseId} halted after ${phase}: ${error}`,
+    resolver_class: "release-operator",
+    resource_id: `release:${releaseId}`,
+    schema_version: 1,
+    unblock_evidence_sha256: sha256(canonicalJson({
+      blocker_id: blockerId,
+      requirement: "a release closure record for this release id",
+    })),
+  };
+  exactCreate(join(blockerDirectory(runtimeRoot), `${blockerId}.json`), blocker);
+  return {blockerId, eventId, status: event.status};
+}
+
 export function assertOperatorAuthority({
   runtimeRoot,
   packetRoot,
