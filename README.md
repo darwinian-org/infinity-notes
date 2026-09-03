@@ -368,8 +368,17 @@ pnpm --filter @infinity-notes/frontend build
 cd packages/frontend
 pnpm exec wrangler pages deploy dist \
   --project-name infinity-notes \
-  --branch production
+  --branch production \
+  --commit-hash "$(git rev-parse HEAD)"
 ```
+
+The build stamps the commit it was built from into the page as
+`<meta name="build-commit">` (an explicit `VITE_BUILD_COMMIT`, else the
+`CF_PAGES_COMMIT_SHA` Cloudflare provides, else the repository HEAD) and fails
+when the marker is missing. Pass that same commit to `--commit-hash`. A release's
+Pages verification reads the marker from the deployment and requires it to equal
+the commit the release plan binds, so build and deploy from a clean checkout of
+the commit you intend to release.
 
 Current public surfaces:
 
