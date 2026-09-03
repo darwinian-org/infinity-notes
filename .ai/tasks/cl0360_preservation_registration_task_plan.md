@@ -1,0 +1,70 @@
+<!-- ABOUTME: I360 G2 task plan — RED/GREEN tasks to register the 60 source-absent published books under Walgit as preservation records. -->
+<!-- ABOUTME: Ordered tasks with tests, verification commands, and a deployed-version rollout (local integration, read-only dry-run, canary, full run). -->
+
+# I360 task plan: preservation registration
+
+**Status**: G2 for I360, stacked beneath G1 (`cl0360_preservation_registration_target_architecture.md`); owner reviews as both. Work in the primary worktree.
+**Created**: 2026-09-03
+
+## Objective
+
+Implement G1 exactly: capture each of the 60 unmanaged books from the deployed Worker, build a `preserved/<slug>` repository with a truthful `PRESERVATION.json`, reconcile against the 2026-09-01 snapshot, record a BookOps event, and prove the tier can never reach a release — every behavior test-first, `pnpm verify` green at each task, no wave or release-lane behavior changed.
+
+## Success criteria
+
+- [ ] Every G1 §13 criterion has a test seen RED against the prior code.
+- [ ] `pnpm verify` exit 0 after every task.
+- [ ] Local integration proves the push mechanics before any production write.
+- [ ] Read-only reconciliation dry-run against the deployed Worker covers all 60.
+- [ ] Canary before the full run; the full run leaves all 146 books in Walgit (86 packets, 60 preservation records) with an idempotent re-run.
+
+## Tasks
+
+### T1 — Shared `pushTreeToWalgit`
+- Files: `scripts/walgit-publish/git-client.mjs`, `git-client.d.mts`, `git-client.test.mjs`
+- RED: no general tree push; `pushPacketToWalgit` is packet-only and commits `Stage packet …`.
+- GREEN: extract `pushTreeToWalgit({baseUrl, slug, treeRoot, commitMessage, tokenSource, ...})` carrying the existing bare-init / write-tree / ls-remote-parent / commit-tree / push / verify logic; `pushPacketToWalgit` delegates with `Stage packet <sha>` after its packet-digest check. Idempotent existing-tree short-circuit preserved.
+- Verify: `pnpm walgit-publish:test`; a local bare-repo push round-trips.
+
+### T2 — Capture and record builder (`preservation.mjs`)
+- Files: `scripts/walgit-publish/preservation.mjs` (new), `migration-evidence.mjs` (extract `capturePublishedContent`), tests
+- RED: no builder; nothing turns captured content into a preservation tree and record.
+- GREEN: `capturePublishedContent({baseUrl, id, catalogRow, fetchImpl})` fetches once and returns `{catalogRow, previews, noteBodies, assetBodies}`; `captureLiveSnapshot` delegates to it. `buildPreservationTree(content)` writes `meta.json`, `notes/*.md`, `assets/*`; `buildPreservationRecord({content, recordedSnapshotSha256, workerBaseUrl, now})` computes `buildLiveSnapshot`, the tree inventory via `packetInventory`, the reconciliation verdict and drift block, and `record_sha256`.
+- Verify: `pnpm walgit-publish:test`; a fixture capture yields a stable record; a mutated capture flips `reconciles` and emits the exact drift.
+
+### T3 — Reconciliation and drift detail
+- Files: `preservation.mjs`, tests
+- RED: `reconciles` alone does not say what changed.
+- GREEN: the drift block lists added/removed/changed notes (by path and digest) and added/removed/changed/status-changed assets; a matching capture emits no drift block; the 21 already-404 assets reconcile without drift when unchanged.
+- Verify: `pnpm walgit-publish:test`.
+
+### T4 — Preservation BookOps event
+- Files: `bookops-events.mjs`, `bookops-events.d.mts`, `bookops-events.test.mjs`
+- RED: no `recordPreservationRegistration`.
+- GREEN: content-addressed `walgit-preservation-registered` event via `appendBookOpsEvent`; genesis for a scopeless slug, chains for `the-infinity-machine`; idempotent for identical evidence; throws on same id / different evidence.
+- Verify: `pnpm walgit-publish:test`.
+
+### T5 — Enforcement guard
+- Files: `preservation.test.mjs`
+- RED: nothing proves a preservation tree is unreleasable.
+- GREEN: a tree from `buildPreservationTree` is refused by `validatePacketTree` in both modes; the intake path derives no dossier from it. Asserted as a standing regression test.
+- Verify: `pnpm walgit-publish:test`.
+
+### T6 — Driver CLI (`register-preservation.mjs`)
+- Files: `scripts/walgit-publish/register-preservation.mjs` (new), tests
+- RED: no driver; the 60 cannot be processed.
+- GREEN: `reconcile --dry-run` (read-only: capture, reconcile, write a report, push nothing, append no event); `--apply` (build, `pushTreeToWalgit`, append event, idempotent); refuses a slug already in `books/`; writes only `preserved/`; bounded concurrency; a JSON summary. Tokens from a mode-0600 file, never argv.
+- Verify: `pnpm walgit-publish:test`; a fake-remote apply is idempotent.
+
+### T7 — Read-only reconciliation dry-run against the deployed Worker (operational)
+- Run `reconcile --dry-run` for all 60 against `https://infinity-notes-api.dev-726.workers.dev`. Record the report: how many reconcile, how many drifted, and each drift. Writes nothing.
+
+### T8 — ⛔ canary (first production Walgit write)
+- Push one clean, reconciling book to `preserved/<slug>.git`; verify `ls-remote`, a fresh clone, tree digest equals the record, the BookOps event, and an exact-rerun no-op.
+
+### T9 — Full run
+- Apply the remaining 59; verify all 60 resolve in `preserved/`, each reconciles or records drift, none appears in `books/`, `pnpm verify` green, and a full re-run writes nothing.
+
+## Execution record
+
+(To be filled per task with commits and evidence.)
