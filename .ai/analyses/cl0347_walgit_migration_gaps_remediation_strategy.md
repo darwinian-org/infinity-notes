@@ -884,6 +884,7 @@ Unlike the 60, these books have their source, so this is ordinary forward work
 through the existing path rather than recovery: obtain the rights grant,
 finish the remaining milestone transitions, stage, and release. Priority is a
 catalog-owner decision, not a technical one.
+
 ## 10. Ordered execution and handoff readiness
 
 | Order | Workstream | Entry gate | Exit gate |
