@@ -77,8 +77,9 @@ T1–T6 landed on main 2026-09-03, each RED before GREEN; `pnpm verify` exit 0 a
 | T4 | a55a163 | `recordPreservationRegistration` content-addressed BookOps event, genesis or chained, idempotent |
 | T5 | 94a6126 | regression guard: `validatePacketTree` refuses a preservation tree in both modes (no `book-build/`, no `rights/`) |
 | T6 | a15606b | `register-preservation` driver: reconcile dry-run and apply; local-integration apply pushes to a file:// remote, records the event, idempotent; refuses a `books/`-managed slug |
-| T7 | — | read-only reconciliation dry-run against the deployed Worker (in progress) |
-| T8 | — | canary (first production Walgit write) — pending T7 |
-| T9 | — | full run — pending canary |
+| T1b | daeb32a | `ensureWalgitRepository` (PUT create) added test-first after the canary surfaced that the edge does not auto-create on push |
+| T7 | — | read-only reconciliation dry-run against the deployed Worker: **all 60 reconcile exactly** against the 2026-09-01 snapshot, zero drift |
+| T8 | — | canary **done**: `age-of-thinking` pushed to production `preserved/`; cloned back, `tree.files` matches the bytes, the pushed tree (with `PRESERVATION.json`) is refused by the packet contract in both modes, the BookOps genesis event is recorded, and re-apply is a no-op with no duplicate event |
+| T9 | — | full run over all 60 (in progress) |
 
 Testing strategy realized: unit coverage for every builder and the event; a local-integration push proving the git mechanics against a `file://` remote without touching production; then the deployed-version proofs (read-only dry-run, one-book canary, full run).
