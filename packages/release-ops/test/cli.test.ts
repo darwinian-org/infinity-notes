@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { assertVerbEnabled, parseArgs } from "../src/cli.ts";
+import { parseArgs } from "../src/cli.ts";
 
 const PACKAGE_DIR = fileURLToPath(new URL("..", import.meta.url));
 const RUN_ARGS = ["run", "--dossier", "d.json", "--release", "r-1", "--worker", "https://w.test", "--token-file", "/t",
@@ -28,14 +28,6 @@ describe("parseArgs", () => {
   });
 });
 
-describe("verb gating", () => {
-  it("refuses run and resume until live verification (T10) is wired; the other verbs are enabled", () => {
-    expect(() => assertVerbEnabled("run")).toThrow(/T10/);
-    expect(() => assertVerbEnabled("resume")).toThrow(/T10/);
-    for (const verb of ["abort", "rollback", "reconstruct", "backfill-pre-chain"] as const) expect(() => assertVerbEnabled(verb)).not.toThrow();
-  });
-});
-
 describe("dist/cli.js", () => {
   const run = (args: string[]) => {
     try {
@@ -50,9 +42,10 @@ describe("dist/cli.js", () => {
     expect(result.status).toBe(2);
     expect(result.stderr).toMatch(/usage: release-runner/i);
   });
-  it("refuses run before touching any remote", () => {
+  it("fails closed on a missing token file before touching any remote", () => {
     const result = run(RUN_ARGS);
-    expect(result.status).toBe(2);
-    expect(result.stderr).toMatch(/T10/);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toMatch(/token/i);
+    expect(result.stderr).not.toMatch(/fetch|ENOTFOUND|network/i);
   });
 });

@@ -6,9 +6,10 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokenSourceFromFile } from "../../../scripts/walgit-publish/publish-from-walgit.mjs";
 import type { Dossier } from "./custody.ts";
+import { verifyLiveRelease } from "./live.ts";
 import { verifyPagesDeployment } from "./pages-verify.ts";
 import { applyPreChainBackfill, planPreChainBackfill } from "./pre-chain.ts";
-import { RunnerError, abortRelease, reconstructRelease, rollbackRelease, runRelease } from "./runner.ts";
+import { abortRelease, reconstructRelease, rollbackRelease, runRelease } from "./runner.ts";
 import { WorkerRemote } from "./worker-remote.ts";
 
 export type Verb = "run" | "resume" | "abort" | "rollback" | "reconstruct" | "backfill-pre-chain";
@@ -99,13 +100,6 @@ export function parseArgs(argv: string[]): CliArgs {
   return args;
 }
 
-/** run and resume need the Pages marker probe (T9) and live digests (T10) before they can be trusted end to end. */
-export function assertVerbEnabled(verb: Verb): void {
-  if (verb === "run" || verb === "resume") {
-    throw new Error("run and resume are not enabled yet: live verification (T10) must be wired first (Pages verification, T9, is wired); abort, rollback, reconstruct, and backfill-pre-chain are available");
-  }
-}
-
 const resumeCommandFor = (args: CliArgs): string =>
   ["release-runner resume", `--dossier ${args.dossier}`, `--release ${args.release}`, `--worker ${args.worker}`, `--token-file ${args.tokenFile}`,
     `--walgit ${args.walgit}`, `--walgit-token-file ${args.walgitTokenFile}`, `--frontend-commit ${args.frontendCommit}`,
@@ -115,14 +109,13 @@ export async function main(argv: string[]): Promise<number> {
   let args: CliArgs;
   try {
     args = parseArgs(argv);
-    assertVerbEnabled(args.verb);
   } catch (error) {
     process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n${usage}\n`);
     return 2;
   }
-  const remote = new WorkerRemote({baseUrl: args.worker, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey, tokenFile: args.tokenFile});
-  const verb = {remote, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey, releaseId: args.release, log: (line: string) => process.stderr.write(`${line}\n`)};
   try {
+    const remote = new WorkerRemote({baseUrl: args.worker, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey, tokenFile: args.tokenFile});
+    const verb = {remote, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey, releaseId: args.release, log: (line: string) => process.stderr.write(`${line}\n`)};
     switch (args.verb) {
       case "abort": process.stdout.write(`${JSON.stringify(await abortRelease(verb), null, 2)}\n`); return 0;
       case "rollback": process.stdout.write(`${JSON.stringify(await rollbackRelease(verb), null, 2)}\n`); return 0;
@@ -145,7 +138,7 @@ export async function main(argv: string[]): Promise<number> {
           remote, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey,
           custody: {baseUrl: args.walgit!, tokenSource: tokenSourceFromFile(args.walgitTokenFile!)},
           verifyPages: (probe) => verifyPagesDeployment(probe),
-          verifyLive: async () => { throw new RunnerError("live-verification-unavailable", "live verification digests land with T10"); },
+          verifyLive: ({slug, releaseId}) => verifyLiveRelease({baseUrl: args.worker, slug, releaseId}),
           bookops: {runtimeRoot: resolve(args.bookopsRoot)},
           resumeCommand: resumeCommandFor(args),
           log: verb.log,

@@ -57,3 +57,26 @@ test("verifyLiveEvidenceFile binds owner browser/mobile evidence to the release 
     assert.throws(() => verifyLiveEvidenceFile({path, releaseId: "other"}), /identity/i);
   } finally { rmSync(root, {recursive: true, force: true}); }
 });
+
+test("verifyLiveSurfaces digests the matrix and the chat response and never carries the prose", async () => {
+  const {createHash} = await import("node:crypto");
+  const sha256 = (value) => createHash("sha256").update(value).digest("hex");
+  const chatBody = 'data: {"type":"text","text":"A story about belief."}\n\ndata: {"type":"finish"}\n\n';
+  const bodies = (welcome) => async (url) => {
+    const path = new URL(url).pathname;
+    if (path.includes("/chat")) return new Response(chatBody, {status: 200, headers: {"x-vercel-ai-ui-message-stream": "v1"}});
+    const value = path === "/api/books" ? {books: [{id: "book-x"}]}
+      : path.includes("/previews") ? [{path: "Welcome", title: "Welcome"}]
+        : {id: "book-x", content: welcome};
+    return new Response(JSON.stringify(value), {status: 200, headers: {"content-type": "application/json"}});
+  };
+  const first = await verifyLiveSurfaces({baseUrl: "https://example.test", fetchImpl: bodies("Welcome"), slug: "book-x"});
+  const same = await verifyLiveSurfaces({baseUrl: "https://example.test", fetchImpl: bodies("Welcome"), slug: "book-x"});
+  const changed = await verifyLiveSurfaces({baseUrl: "https://example.test", fetchImpl: bodies("Welcome (edited)"), slug: "book-x"});
+  assert.match(first.liveMatrixSha256, /^[a-f0-9]{64}$/u);
+  assert.equal(first.liveMatrixSha256, same.liveMatrixSha256);
+  assert.notEqual(first.liveMatrixSha256, changed.liveMatrixSha256);
+  assert.equal(first.chatResponseSha256, sha256(chatBody));
+  assert.deepEqual(first.checks.map((check) => check.name), ["catalog", "reading", "previews", "chat"]);
+  assert.ok(!JSON.stringify(first).includes("A story about belief"));
+});

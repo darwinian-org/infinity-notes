@@ -38,6 +38,11 @@ describe("WorkerRemote", () => {
   const make = (fetchImpl: (url: string, init?: RequestInit) => Promise<Response>, mode = 0o600) =>
     new WorkerRemote({baseUrl: "https://worker.test", releasesRoot: root, pointerKey: "infinity-notes/active-release.json", tokenFile: tokenFile(mode), fetchImpl});
 
+  it("names the token file when it is missing instead of leaking a raw filesystem error", () => {
+    expect(() => new WorkerRemote({baseUrl: "https://worker.test", releasesRoot: root, pointerKey: "k", tokenFile: "/definitely/missing/token", fetchImpl: async () => json({})}))
+      .toThrow(/release token file.*\/definitely\/missing\/token/);
+  });
+
   it("refuses a token file that other users can read", () => {
     expect(() => make(async () => json({}), 0o644)).toThrow(/mode/);
   });

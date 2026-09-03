@@ -91,7 +91,7 @@ every task boundary.
 - RED: `pnpm --filter @infinity-notes/release-ops build` emits no cli; no resume logic.
 - GREEN: verbs `run --dossier <path> --worker <url> --token-file <path> [--frontend-commit <sha>] [--deployment-url <url>]`, `resume --release <id> ...`, `abort --release <id>`, `rollback --release <id>`, `reconstruct --release <id>`; on start reads all records, verifies the partial chain, re-observes pointer/lock/inventory, resumes from the highest record; incident path writes a BookOps `release-incident` blocker and prints the resume command. Crash injection test: `crashAfter(<phase>)` for every phase; resume completes or aborts correctly; identical rerun is a no-op.
 - Verify: `pnpm test:release-ops`; build produces `dist/cli.js`.
-- Landed 834a445 (runner) + CLI: `run`/`resume` are refused by the CLI until T9 (Pages marker) and T10 (live digests) wire their seams, so the tool cannot activate-then-rollback by default; `abort`, `rollback`, `reconstruct` are live. Flags: `--walgit`/`--walgit-token-file` for custody in addition to the Worker token.
+- Landed 834a445 (runner) + c83966b (CLI). `run`/`resume` were gated until T9 (9308bb0) and T10 wired their seams; the gate is now lifted and the live matrix targets the Worker URL (`--worker`), since Pages serves only the compiled frontend and every probed route is `/api/...`. Flags: `--walgit`/`--walgit-token-file` for custody in addition to the Worker token.
 
 ### T8 — Pre-chain backfill tool
 - Files: `packages/release-ops/src/pre-chain.ts` (new), CLI verb `backfill-pre-chain --dry-run|--apply`, tests

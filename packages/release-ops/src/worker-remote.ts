@@ -33,7 +33,12 @@ export class WorkerRemote implements ReleaseRemote {
   private readonly fetchImpl: (url: string, init?: RequestInit) => Promise<Response>;
 
   constructor(options: WorkerRemoteOptions) {
-    const mode = statSync(options.tokenFile).mode & 0o777;
+    let mode: number;
+    try {
+      mode = statSync(options.tokenFile).mode & 0o777;
+    } catch {
+      throw new Error(`release token file is missing or unreadable: ${options.tokenFile}`);
+    }
     if ((mode & 0o077) !== 0) {
       throw new Error(`release token file must be mode 0600, found ${mode.toString(8)}`);
     }
