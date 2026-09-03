@@ -11,7 +11,11 @@ execution record in the evidence register. Workstream 3 (I352) is **built and
 proven locally as of 2026-09-03** (G1 passed 2026-09-03; T1–T11 landed on main;
 staging proof, production Worker deploy, pre-chain backfill, and canary remain,
 each gated — see `tasks/cl0352_release_runner_task_plan.md` §Execution record).
-Workstream 4 (I351) remains issue-bound. Not a new production authorization for the remaining work. Every operational claim was independently re-verified on
+Workstream 3's staging scope completed on 2026-09-03; its production
+checkpoints are deferred by owner decision. Workstream 4 (I351) remains
+issue-bound, and **GAP-05 (§8) is new on 2026-09-03**: 60 published books are
+outside Walgit management, and the recommended preservation tier is not yet
+execution-ready. Not a new production authorization for the remaining work. Every operational claim was independently re-verified on
 2026-09-02 against live services, the tracker, and all relevant code baselines
 (see the amendment block in the evidence register). Workstreams 1
 (containment phase) and 2 carry exact commands, probes, gates, and rollback;
@@ -60,6 +64,9 @@ The 2026-09-02 read-only checks established:
 | Walgit catalog staging | 86 `already-staged` books | Staging does not imply all 86 were re-released through the new production path. |
 | Legacy workspaces | 60 `workspace-incomplete` books | Existing public content is preserved, but current reproducible source/workspace evidence is incomplete. |
 | Walgit repository census | 88 repositories | 86 catalog repositories plus `contain-test` and `onboard-dry-run`. |
+| Walgit coverage of the catalog (2026-09-03) | 86 of 146 books | Re-verified per slug against the production edge. The 60 without a repository are exactly the `workspace-incomplete` set; they are published but unmanaged. See GAP-05. |
+| Recoverability of unmanaged public bytes (2026-09-03) | Complete for the 13 books with no local notes | Each is enumerable from R2 and retains its metadata, so preservation does not depend on the local workspace. |
+| Staged-book classification provenance (2026-09-03) | 84 of 86 rest on a flat journal | The journal is never digest-verified when read and still binds the superseded inventory generation `b0c4ecc3…`. See GAP-05 and the evidence register. |
 | Production content | 47 active release layers | The last layer is `i348-little-prince-241543fd-r1`. |
 | Release lock | Released, `live-verified` | No publication is currently held open by that release. |
 | Edge service | Health HTTP 200 | Functional service health, not proof of storage confidentiality. |
@@ -76,6 +83,8 @@ The recommended sequence is:
    merely a wrapper around existing commands.
 4. Recover and migrate I351 books individually, while preserving unrecovered
    books as explicitly frozen legacy content.
+5. Bring every published book under Walgit management through a preservation
+   tier that fabricates no provenance and cannot reach a release (GAP-05).
 
 Multi-contributor scaling, release-layer read cost (partially deployed
 already — see S2), typed blocker resolution, and reproducible local
@@ -625,7 +634,142 @@ evidence captured, per-book comparison found zero field changes across all 60
 books, the original decision was carried forward verbatim, and every gate
 including the fault gates passed. Details in the evidence register.
 
-## 8. Secondary gaps and bounded strategies
+## 8. GAP-05 — Published books outside Walgit management
+
+**Owner:** proposed. The 60 books belong to I351, but this is registration
+rather than recovery and could equally be carved out. Deciding the owning
+issue is a prerequisite to its G1.
+
+### Situation
+
+Observed 2026-09-03, all read-only:
+
+| Fact | Evidence |
+| --- | --- |
+| 86 of 146 published books have a Walgit repository; 60 have none | per-slug `git ls-remote` against the production edge for all 146. The split is exactly the inventory classification with no exception in either direction. A first parallel scan produced false negatives under concurrency; the figure above is the serial re-check with retries |
+| All 146 serve from `ohmybeliefs.com` | catalog, previews and reading routes return 200, including for unregistered books |
+| Only two code paths read a book repository | the intake gate (`publish-from-walgit.mjs`) and release custody (`release-ops/src/custody.ts`) |
+| The 60 hold 10.6 MB of notes across 3,805 files, plus 19.2 MB of assets | local measurement; a staged repository costs ≈268 KB on the server |
+| 13 of the 60 have no local notes, and all 13 are fully recoverable from R2 | each has `_previews.json` enumerating 31–123 notes and a `meta.json`; one book was fetched exhaustively, 31 of 31 present |
+| Each of the 60 already carries a live snapshot recorded 2026-09-01 | `disposition-evidence.json`: per-note digests, previews digest, catalog-row digest, per-asset status. 5,182 notes and 56 assets, of which **21 already return 404** |
+| No book of the 60 is recovery-ready | all 60 carry `source_candidate_evidence_sha256: null`; 59 are `source-recovery-required`, 1 is `repair-now`. The cohort counts in GAP-03 are historical investigation, not registry state |
+| 59 of the 60 have no BookOps scope at all | only `the-infinity-machine` has an event; for the rest a registration event would be the scope genesis |
+
+### Complication
+
+The packet contract cannot express these books, and the obstruction is
+structural rather than a matter of effort. The rights mirror is **derived**
+from the source manifest's candidates, so no source manifest yields an empty
+grant list, which fails a non-empty check that carries no mode parameter and
+therefore applies to every packet. Satisfying it would require inventing a
+source candidate, which §3 constraint 6 and GAP-03's rejected option both
+forbid. This was confirmed directly: a content-only tree is refused by
+`validatePacketTree` in both contributor and operator mode.
+
+The consequence today is that 60 published books are unmanaged. Their only
+copy is the live R2 bucket, they have no version history, and they have no
+integrity binding more recent than the 2026-09-01 snapshot. Separately,
+`backup-book-build.mjs` excludes `source-private` from its R2 backups on the
+stated assumption that source is re-obtainable, which is now known to be false
+for 59 books.
+
+### Question
+
+How can every published book come under Walgit management without fabricating
+provenance, and without creating any path by which a book that cannot prove
+its lineage could reach a release?
+
+### Answers and alternatives
+
+| Option | Pros | Cons |
+| --- | --- | --- |
+| Recover source first; register only conforming books (status quo) | No new machinery; one tier and one meaning | Leaves 60 books unmanaged indefinitely. 59 have no fingerprinted candidate, so for most the wait has no end date |
+| Relax the packet contract so the 60 pass | Cheapest to write | `validateGrantMirror` has no mode parameter, so relaxing it relaxes every packet. Destroys the gate that makes staging meaningful. Rejected |
+| A third source-provenance kind threaded through the release lane | One vocabulary end to end | ≈45 change sites across the Worker, release-ops, the planner, two inline shell guards and their tests; the three existing provenance validators have already drifted apart; and it adds an acceptance path to the very lane that must refuse. Rejected on risk |
+| **Preservation registration, outside the packet contract and outside the release lane** | One registry for all 146; no fabricated evidence; refusal at release is by construction rather than by new checks; the release lane is untouched | A new record kind and tool; two visible tiers to explain |
+
+**Recommendation:** preservation registration. Its decisive property is that
+safety comes from the *absence* of a path rather than from added refusals. A
+preservation tree cannot pass `validatePacketTree`, so the intake job stops at
+its second gate, no dossier is emitted, and the runner cannot start.
+
+### Target design
+
+1. **A separate namespace.** Repositories live at `preserved/<slug>.git`, not
+   `books/<slug>.git`. Intake and custody resolve the `books/` namespace, so a
+   preservation repository is unreachable from the release lane by URL and not
+   merely by validation.
+2. **Repository contents.** `notes/`, `meta.json`, `assets/` where bytes exist,
+   and one top-level `PRESERVATION.json`. The absence of `book-build/` and
+   `rights/` makes the tier evident on inspection.
+3. **The record states only what is true.** `PRESERVATION.json` carries
+   `schema_version`, `kind: "walgit/preservation-record"`, the book id, the
+   exact R2 keys and pointer generation the bytes came from, the 2026-09-01
+   `live_snapshot_sha256` it reconciles against, per-note digests, per-asset
+   presence including the known 404s, the absent-evidence list naming the
+   source manifest, unit map, coverage ledger, rights grants and handoff, and
+   an explicit non-claim: these are published outputs, not source, and the
+   record asserts no rights position.
+4. **One BookOps event per book**, content-addressed, `payload_type:
+   walgit-preservation-registered`, in scope `presentations/<slug>`. The scope
+   name must satisfy the slug pattern; `__external_catalog__` already
+   demonstrates that a non-conforming scope makes the whole chain unreadable to
+   the `walgit-publish` reader.
+5. **Enforcement is the absent path, plus one regression guard** asserting that
+   a preservation tree is refused by `validatePacketTree` in both modes and
+   that no dossier can be derived from it.
+6. **Promotion only through recovery.** A preservation record is superseded by
+   a real packet when I351 recovers a book's source; it is never upgraded in
+   place, and it never becomes evidence for a release.
+
+### What this deliberately does not do
+
+- **It does not restore the protection that was lost.** The audit that binds
+  recorded excerpts to real source text cannot run without source: removing
+  `source-private` from a real packet produced 795 hard `missing-source-file`
+  failures. Whether published notes reproduce copyrighted wording is a
+  two-sided comparison and one side is gone; the only tool that measures it has
+  no caller and exits when the source glob is empty. What still runs on
+  published notes is formatting hygiene, not a rights check. Registration
+  therefore improves custody of the bytes and changes nothing about rights.
+- **It does not implement D1.** The registry has no terminal/pending
+  distinction, its entry fields are a closed set that throws on an unknown
+  field, and only 30 of the 60 have a registry record at all. I351's G1 still
+  owns that decision.
+- **It does not change any serving disposition.** All 60 remain
+  `legacy-frozen-live`.
+
+### Execution sequence
+
+1. **Reconcile, read-only.** For each of the 60, assemble the published byte
+   set from disk where present and from R2 for the 13 that lack local notes,
+   then compare every digest against the 2026-09-01 live snapshot. Emit a
+   reconciliation report classifying each book as matching, drifted, or
+   partially unavailable. Drift is surfaced, never papered over.
+2. **Build and register, dry-run first.** Generate each `PRESERVATION.json`
+   and repository tree; a dry run prints the trees and digests and writes
+   nothing. Apply creates `preserved/<slug>.git` and appends the genesis event.
+   Re-running writes nothing.
+3. **Verify.** Every repository's tree digest equals its record; every record's
+   note digests equal the reconciled snapshot or carry an explained drift; the
+   intake path refuses every preserved slug; the release lane is unchanged and
+   `pnpm verify` is green.
+4. **Standing rule.** Re-run reconciliation after any catalog change, and
+   supersede a preservation record when I351 recovers that book.
+
+### Completion gates
+
+Every published book is either a full packet in `books/` or a preservation
+record in `preserved/`, with no book in both and none in neither. Every
+preservation record reconciles to a recorded snapshot or names its drift. No
+preservation record can produce a dossier. No source, rights, or coverage
+claim is asserted anywhere in the tier, and no existing object is deleted.
+
+**Readiness:** recommended, not execution-ready. It needs an owner decision on
+the namespace and the owning issue, then a G1 specifying the record schema,
+the reconciliation report format, and the drift policy.
+
+## 9. Secondary gaps and bounded strategies
 
 These are separate from the four primary remediation workstreams. Priorities
 below are recommendations, not claims that new issues have been created.
@@ -725,14 +869,30 @@ latter, inventorying required local changes and dependencies, verifying a clean
 reconstruction, and planning any local branch integration explicitly. Do not
 merge, create a fork, or push upstream under this documentation request.
 
-## 9. Ordered execution and handoff readiness
+### S5 — Deployable books held outside the catalog
+
+`examples/` holds 156 workspaces against a 146-book catalog. The ten
+unpublished ones are not uniform: `leviathan` (431 notes), `last-economy` (74)
+and `the-federalist-papers` (58) are complete books with full private source
+evidence; `the-doom-loop` and `surfaces-and-essences-next` have source
+pipelines but no generated public notes; `deutsch`, `harari` and
+`mental-models` are empty shells; `demo-01` and `demo-basic` are demos. None of
+the five real candidates has a rights grant, and `leviathan` and
+`the-federalist-papers` sit at milestone `mapped`, not `release-eligible`.
+
+Unlike the 60, these books have their source, so this is ordinary forward work
+through the existing path rather than recovery: obtain the rights grant,
+finish the remaining milestone transitions, stage, and release. Priority is a
+catalog-owner decision, not a technical one.
+## 10. Ordered execution and handoff readiness
 
 | Order | Workstream | Entry gate | Exit gate |
 | --- | --- | --- | --- |
 | 1 ✅ | Storage confidentiality (Phase A) — **done 2026-09-02** | Issue row created (I356); Remy approved | Met: probe URLs return no public object content; reader/asset/Pages/chat/edge paths verified; all objects retained |
 | 2 ✅ | Inventory/disposition refresh — **done 2026-09-02** | Snapshot taken; §7 commands used verbatim | Met: fresh matched pair on `fb505f32…`; zero undispositioned; same 60-ID incomplete set; exact rerun reproduced the digest |
-| 3 ◐ | I352 release runner — **built and proven locally 2026-09-03** (i332 ported not merged; deployed-Worker baseline adopted; G1 passed) | Staging release-configured on the existing bucket under a staging prefix (decided 2026-09-03); production Worker deploy with the record/rollback routes; owner approvals for backfill and canary | Source-to-release lineage, remote chain, crash/replay and both rollback topologies proved against the real Worker code; canary and staging proof still to run |
+| 3 ✅ | I352 release runner — **built and proven on staging 2026-09-03** (i332 ported not merged; G1 passed; G2 submitted) | Met: staging release-configured and deployed; the staging proof passed a full release, a no-op rerun, a `SIGKILL`-and-resume, a post-activation rollback and an abandonment after partial upload | Met for the staging scope the owner set on 2026-09-03. Production checkpoints (pre-chain backfill, canary) are deferred by that decision; the wave remains the production path |
 | 4 | I351 recovery | Per-book source/authorization/evidence available | Each recovered book individually live-verified; missing-input books remain explicitly frozen |
+| 5 | GAP-05 preservation registration | Owning issue and namespace decided; a reviewed G1 specifying the record schema, reconciliation report and drift policy | Every published book is a packet or a preservation record; every record reconciles to a snapshot or names its drift; no record can produce a dossier; no object deleted |
 | As justified | Contributor scale, read cost (perf-branch merge, then tasks/22 Phases 2–3), typed resolution, source handoff | Measured need or delegation requirement | Focused contract tests and non-destructive operational proof |
 
 The order prioritizes security containment and dependable release machinery.
@@ -750,7 +910,7 @@ The next sequenced action is the `perf/read-path-quick-wins` reconciliation,
 which relieves constraint 10, supplies I352's compatibility baseline, and
 unblocks the coupled documentation phases.
 
-## 10. Evidence register
+## 11. Evidence register
 
 ### Dated operational observations
 
@@ -766,6 +926,35 @@ unblocks the coupled documentation phases.
 - Release `i348-little-prince-241543fd-r1`: active last layer, lock released
   with `live-verified` disposition.
 - Shared bucket public delivery enabled; known Walgit manifest key HTTP 200.
+
+Added 2026-09-03, all read-only:
+
+- Walgit coverage: 86 of 146 books have a repository, verified per slug against
+  the production edge. A parallel scan produced false negatives under
+  concurrency; the serial re-check with retries is authoritative.
+- Public content of the 60 unmanaged books: 10.6 MB of notes across 3,805
+  files and 19.2 MB of assets. A staged repository costs ≈268 KB bare.
+- The 13 books with no local notes are each enumerable from R2 through
+  `_previews.json` (31 to 123 notes) and retain `meta.json`; one was fetched
+  exhaustively at 31 of 31.
+- The recorded 2026-09-01 live snapshots cover 5,182 notes and 56 assets, of
+  which 21 already return 404.
+- All 60 dispositions carry `source_candidate_evidence_sha256: null`, so no
+  book is recovery-ready; the GAP-03 cohort counts are historical.
+- 59 of the 60 have no BookOps scope; only `the-infinity-machine` has an event.
+- 47 blockers are active, 16 of them on books in the 60.
+- Journal integrity: 84 of the 86 `already-staged` classifications derive from
+  `walgit-migration/journal.jsonl`, which is a flat append log with no hash
+  chain, is never digest-verified on read, and binds the superseded inventory
+  digest `b0c4ecc3…` rather than the current `fb505f32…`.
+- The BookOps scope `__external_catalog__` violates the slug pattern and makes
+  that chain unreadable to the `walgit-publish` reader.
+- `backup-book-build.mjs` excludes `source-private` from R2 backups on the
+  stated assumption that source is re-obtainable, which is false for 59 books.
+- Removing `source-private` from a real packet produces 795 hard
+  `missing-source-file` audit failures and demotes the derived milestone to
+  `gap-accepted`, confirming that the source-backed protection cannot be
+  re-established from published notes.
 
 These observations came from read-only migration dry runs, authenticated
 repository/Worker inspection, Notion reads, Wrangler bucket inspection, and a
@@ -950,7 +1139,7 @@ integrity defects were fixed test-first. Not the runner itself.
 - [Cloudflare R2 bucket creation](https://developers.cloudflare.com/r2/buckets/create-buckets/)
   — private-by-default buckets and supported bulk-copy tooling.
 
-## 11. Document authority and change log
+## 12. Document authority and change log
 
 This document records the newly identified gaps and recommended remediation. It
 supplements, rather than rewrites, the historical I347 completion evidence.
@@ -974,6 +1163,21 @@ any public push (D6; origin verified public). Readiness lines for GAP-01, GAP-02
 updated accordingly.
 
 **2026-09-02 (execution):** executed workstreams 1 and 2 under owner
+**2026-09-03 (fifth amendment).** Added §8 GAP-05 on the 60 published books
+that no Walgit repository manages, after a four-part read-only study of the
+packet contract, the source-dependent protections, the BookOps state model and
+every release-lane enforcement point. Recorded the recommendation
+(preservation registration outside the packet contract and outside the release
+lane) with the three rejected alternatives and their reasons, including the
+≈45-site change surface a third provenance kind would require. Added §9 S5 on
+the five deployable books held outside the catalog. Refreshed the executive
+summary and the ordered-execution table for the completed I352 staging scope
+and its deferred production checkpoints, and added the 2026-09-03 read-only
+observations, among them the journal-integrity finding that 84 of 86
+`already-staged` classifications rest on an unverified append log bound to a
+superseded inventory generation. Section numbers 8 through 11 shifted by one;
+`§7` references were unaffected.
+
 direction. GAP-01 Phase A contained the public bucket exposure (one mutation:
 `dev-url disable`) with full before/after evidence, and live-proved the
 Walgit direct-domain removal via Railway's unattached-domain fallback header.
