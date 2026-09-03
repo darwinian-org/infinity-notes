@@ -177,6 +177,33 @@ Every task below was seen RED before its change and left `pnpm verify` at exit 0
 | T10 | ad1346d | live matrix and chat digests; CLI run/resume enabled |
 | T11 | 3b586a8 | successor note in both runbooks; no wave behavior change |
 | T12 | 88cc6f4 + deploy | **Done 2026-09-03**: staging Worker deployed (`infinity-notes-api-staging.dev-726.workers.dev`, version `abc49ca4-91c5-4abf-bd71-1174d4c5dbd4`); `RELEASE_PUBLISH_TOKEN` set from a mode-0600 file; pointer (`infinity-notes/staging/active-release.json`, base_prefix `infinity-notes/staging/books`, no layers) and empty catalog seeded and read back; with the token: health, books, active, lock, inventory 200, record/rollback POST 400 on an empty body (routes present), active 401 unauthenticated. Pages preview `https://bacdfc53.infinity-notes-96c.pages.dev` (branch `staging`) built against the staging API carries `build-commit` = `88cc6f4d028316b76404e4b080d01acb68cfb1e1` = HEAD. |
-| T13 | — | Blocked on two owner-held inputs: `CHAT_API_KEY` on staging (the chat probe of live verification) and a Walgit token file for custody's re-fetch (none on this machine). Everything else is in place: dossier for `the-little-prince` at `241543fd…` / packet `bbeccac1…`, staging Worker, preview URL, frontend commit. |
+| T13 | — (operational) | **Done 2026-09-03.** Five scenarios against the real staging Worker, real R2, real Walgit custody, the real Pages preview, and a real chat probe — dossier `the-little-prince` at `241543fd…`, packet `bbeccac1…` re-fetched from production Walgit and digest-matched every run. See §Staging proof below. |
 | T14, T15 | — | Gated. The deployed production Worker predates the record and rollback routes (both 404, `/active` 401), so a production deploy precedes both. The T14 dry-run was attempted read-only on 2026-09-03 and stopped at the first read: the release-token file on this machine is not accepted by the production Worker (401 "release token is invalid" under both the current header name and the older `x-release-token`); production runs the 2026-08-18 build (version `38102a15…`), and the wave reads its token from the `INFINITY_NOTES_RELEASE_TOKEN` environment variable, which is unset here — the production token is not on this machine and its source must be re-established (or the secret rotated) before checkpoint B. |
+
+## Staging proof (T13, 2026-09-03)
+
+Worker `infinity-notes-api-staging.dev-726.workers.dev` (`RELEASES_ROOT
+infinity-notes/releases/staging`, pointer `infinity-notes/staging/active-release.json`),
+Pages preview `https://bacdfc53.infinity-notes-96c.pages.dev` (marker
+`88cc6f4d…`), custody from `https://walgit-edge-production.up.railway.app/books`
+with a mode-0600 token. Nothing was mocked: every step crossed the network.
+
+| # | Scenario | Result |
+| --- | --- | --- |
+| r1 | Uninterrupted release | 128 objects; `live-verified`; closure `a77b515b…`; lock released; the book serves from the staging catalog, reading route, and previews |
+| r1 | Exact rerun | `already-closed`; nothing written |
+| r2 | `SIGKILL` mid-upload, then `resume` | 11 of 128 objects present at the kill, lock still held; resume uploaded exactly the 117 missing and closed `live-verified` |
+| r3 | Pages marker mismatch after activation | automatic `post-activation` rollback: pointer restored to `[r1, r2]`, all 128 objects retained, lock released `rollback-verified`, reconstructs as `rollback-verified / post-activation` |
+| r4 | `SIGKILL` mid-upload, then abort | plain `abort` refused naming the 14 uploaded objects; `abort --abandon-partial` recorded `abandon-after-partial-apply`, objects retained, pointer untouched, reconstructs with that topology |
+
+Custody was proven independently first: `fetchAndMaterializePacket` at
+`241543fd…` returned 80 files digesting to `bbeccac1…`, exactly the packet
+digest recorded in the I348 release provenance.
+
+Two environment facts found while setting this up and fixed or recorded:
+the `CHAT_API_KEY` value in `packages/worker/.dev.vars` is dead (401 at the
+provider) while the shell's `ZAI_API_KEY` is live, and the mode-644 `.dev.vars`
+holding it should be tightened; `.ai/knowledges/01_platform_architecture.md`
+named the release header `x-release-token` where the Worker reads
+`x-infinity-notes-release-token` (corrected in f28ad5d).
 
