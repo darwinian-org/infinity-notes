@@ -11,12 +11,15 @@
   "scripts": {
     "build": "tsc --noEmit",
     "test": "vitest run",
-    "dev": "wrangler dev"
+    "dev": "wrangler dev",
+    "pretest": "test -f ../release-ops/dist/contracts.js || pnpm --filter @infinity-notes/release-ops build --silent",
+    "prebuild": "test -f ../release-ops/dist/contracts.js || pnpm --filter @infinity-notes/release-ops build --silent"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "^4.0.12",
     "@infinity-notes/markdown": "workspace:*",
     "@infinity-notes/note-processor": "workspace:*",
+    "@infinity-notes/release-ops": "workspace:*",
     "ai": "^7.0.22",
     "hono": "^4.6.0",
     "zod": "^4.4.3"

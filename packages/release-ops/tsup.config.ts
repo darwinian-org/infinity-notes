@@ -1,7 +1,7 @@
 import { defineConfig } from "tsup";
 
 export default defineConfig({
-  entry: ["src/curation.ts"],
+  entry: {curation: "src/curation.ts", contracts: "src/contracts.ts"},
   format: ["esm"],
   dts: true,
   clean: true,
