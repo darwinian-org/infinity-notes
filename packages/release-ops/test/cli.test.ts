@@ -29,10 +29,10 @@ describe("parseArgs", () => {
 });
 
 describe("verb gating", () => {
-  it("refuses run and resume until Pages (T9) and live (T10) verification are wired; the other verbs are enabled", () => {
-    expect(() => assertVerbEnabled("run")).toThrow(/T9.*T10|T10.*T9/);
-    expect(() => assertVerbEnabled("resume")).toThrow(/T9.*T10|T10.*T9/);
-    for (const verb of ["abort", "rollback", "reconstruct"] as const) expect(() => assertVerbEnabled(verb)).not.toThrow();
+  it("refuses run and resume until live verification (T10) is wired; the other verbs are enabled", () => {
+    expect(() => assertVerbEnabled("run")).toThrow(/T10/);
+    expect(() => assertVerbEnabled("resume")).toThrow(/T10/);
+    for (const verb of ["abort", "rollback", "reconstruct", "backfill-pre-chain"] as const) expect(() => assertVerbEnabled(verb)).not.toThrow();
   });
 });
 
@@ -53,6 +53,6 @@ describe("dist/cli.js", () => {
   it("refuses run before touching any remote", () => {
     const result = run(RUN_ARGS);
     expect(result.status).toBe(2);
-    expect(result.stderr).toMatch(/T9/);
+    expect(result.stderr).toMatch(/T10/);
   });
 });

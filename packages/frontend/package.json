@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/assert-build-commit.mjs",
     "smoke:mobile": "node scripts/mobile-smoke.mjs",
     "test": "vitest run"
   },

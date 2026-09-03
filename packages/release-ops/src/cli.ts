@@ -6,6 +6,7 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokenSourceFromFile } from "../../../scripts/walgit-publish/publish-from-walgit.mjs";
 import type { Dossier } from "./custody.ts";
+import { verifyPagesDeployment } from "./pages-verify.ts";
 import { applyPreChainBackfill, planPreChainBackfill } from "./pre-chain.ts";
 import { RunnerError, abortRelease, reconstructRelease, rollbackRelease, runRelease } from "./runner.ts";
 import { WorkerRemote } from "./worker-remote.ts";
@@ -101,7 +102,7 @@ export function parseArgs(argv: string[]): CliArgs {
 /** run and resume need the Pages marker probe (T9) and live digests (T10) before they can be trusted end to end. */
 export function assertVerbEnabled(verb: Verb): void {
   if (verb === "run" || verb === "resume") {
-    throw new Error("run and resume are not enabled yet: Pages verification (T9) and live verification (T10) must be wired first; abort, rollback, and reconstruct are available");
+    throw new Error("run and resume are not enabled yet: live verification (T10) must be wired first (Pages verification, T9, is wired); abort, rollback, reconstruct, and backfill-pre-chain are available");
   }
 }
 
@@ -143,7 +144,7 @@ export async function main(argv: string[]): Promise<number> {
           deploymentUrl: args.deploymentUrl!,
           remote, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey,
           custody: {baseUrl: args.walgit!, tokenSource: tokenSourceFromFile(args.walgitTokenFile!)},
-          verifyPages: async () => { throw new RunnerError("pages-verification-unavailable", "the frontend build-commit marker probe lands with T9"); },
+          verifyPages: (probe) => verifyPagesDeployment(probe),
           verifyLive: async () => { throw new RunnerError("live-verification-unavailable", "live verification digests land with T10"); },
           bookops: {runtimeRoot: resolve(args.bookopsRoot)},
           resumeCommand: resumeCommandFor(args),

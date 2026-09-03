@@ -137,7 +137,7 @@ by conditional put; never overwritten.
 | `release/plan` | — | `plan_sha256`, `book_id`, `entries[{key,sha256,bytes}]`, **new:** `release_identity_sha256`, `packet_sha256`, `walgit_sha`, `source_provenance`, `evidence_sha256s`, `validator_commit`, `frontend_commit`, `target_prefix`, `pointer_before_sha256` (over the stable pointer, §9), `manifest_sha256`, `pointer_before_etag`, `upload_plan` (the exact `ReleaseUploadPlan` payload the Worker will digest, minus `status`/`planSha256`) — with `plan_sha256` equal to the Worker's digest of `upload_plan`, and the paired snake-case fields required equal to their camel-case counterparts |
 | `release/target-verification` | plan | `plan_sha256`, `target_inventory_sha256`, `source: "worker-r2-bytes"` |
 | `release/activation` | target-verification | `plan_sha256`, `target_verification_sha256`, `resolved_routing_sha256`, `resolved_catalog_sha256`, **new:** `pointer_after_sha256`, `pointer_after_etag` |
-| `release/pages-verification` | activation | `activation_sha256`, `deployment_url`, `frontend_commit_sha256` |
+| `release/pages-verification` | activation | `activation_sha256`, `deployment_url`, `frontend_commit_sha256` (sha256 of the `build-commit` marker read from `deployment_url`, which must equal the plan's `frontend_commit`) |
 | `release/live-verification` | activation | `activation_sha256`, `live_matrix_sha256`, `chat_probe_book_id`, `chat_response_sha256` |
 | `release/rollback-verification` (abort) | plan | `plan_sha256`, `restored_pointer_sha256`, `target_mutation_count: 0`, `topology: "abort-before-apply"` |
 | `release/rollback-verification` (post-activation) | activation | `plan_sha256`, `activation_sha256`, `restored_pointer_sha256`, `restored_pointer_etag`, `topology: "post-activation"` |
