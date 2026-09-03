@@ -54,7 +54,7 @@ const sha256 = async (bytes: ArrayBuffer): Promise<string> => {
     .join('')
 }
 
-const sha256Json = async (value: unknown): Promise<string> =>
+export const sha256Json = async (value: unknown): Promise<string> =>
   sha256(new TextEncoder().encode(JSON.stringify(value)).buffer as ArrayBuffer)
 
 type ReleaseLock = {
@@ -199,7 +199,7 @@ const activeRelease = async (env: Env) => {
 // book_index evolves at activation and cannot be reconstructed from the
 // incoming pointer, so it is projected out wherever pointer_before_sha256 is
 // computed or compared: the lock binds the stable pointer shape only.
-const stablePointer = (pointer: unknown): Record<string, unknown> | null => {
+export const stablePointer = (pointer: unknown): Record<string, unknown> | null => {
   if (!pointer || typeof pointer !== 'object') return null
   const {book_index: _evolving, ...stable} = pointer as Record<string, unknown>
   return stable

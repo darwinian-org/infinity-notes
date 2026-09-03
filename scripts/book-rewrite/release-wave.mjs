@@ -7,6 +7,7 @@ import {
   buildSearchIndex,
   parseNote,
 } from '../../packages/note-processor/dist/index.js'
+import {stablePointerSha256} from './stable-pointer.mjs'
 
 const sha256 = (value) => createHash('sha256').update(value).digest('hex')
 const safePath = (value) =>
@@ -236,7 +237,9 @@ export const buildReleasePlan = (manifest, remote) => {
     curatedCatalogIds: [...manifest.curated_catalog_ids].sort(),
     manifestSha256: sha256(stable(manifest)),
     pointerBefore: remote.activePointer,
-    pointerBeforeSha256: sha256(stable(remote.activePointer)),
+    // The lock binds the pointer with book_index projected out, exactly as
+    // the Worker hashes it; the full pointer would 409 once an index exists.
+    pointerBeforeSha256: stablePointerSha256(remote.activePointer),
     pointerBeforeEtag: typeof remote.activePointerEtag === 'string'
       ? remote.activePointerEtag
       : null,
