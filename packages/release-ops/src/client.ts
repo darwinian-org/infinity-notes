@@ -19,6 +19,10 @@ export interface ReleaseRemote {
   /** Upload object bytes (the apply phase). Binary content is passed through
    * unchanged; re-encoding it as text would corrupt non-UTF-8 assets. */
   put(key: string, value: string | Uint8Array): Promise<void>;
+  /** Keys under a prefix, so a mutation count is measured rather than asserted. */
+  listKeys(prefix: string): Promise<string[]>;
+  /** A pointer read that also yields its etag, for restored-pointer evidence. */
+  getWithEtag(key: string): Promise<{body: string; etag: string} | null>;
 }
 
 export interface ReleaseOpsError extends Error {
@@ -35,6 +39,7 @@ export interface ReleaseOperationContext {
   remote: ReleaseRemote;
   releasesRoot: string;
   activeLockKey: string;
+  pointerKey: string;
   releaseId: string;
   bookId: string;
   now: () => string;
@@ -70,6 +75,51 @@ async function appendRecord(context: ReleaseOperationContext, kind: string, pred
 export interface PersistedPlan {
   planSha256: string;
   recordSha256: string;
+}
+
+export interface LocalReleasePlan {
+  status: "planned";
+  planSha256: string;
+  entries: InventoryEntry[];
+  identity: ReleaseIdentityFields;
+  pointerKey: string;
+  expectedPointer: string | null;
+}
+
+// Phase 0: plan locally and purely. Nothing is written; the observation of
+// the pointer is carried forward so begin can refuse on drift.
+export async function planRelease(
+  _context: ReleaseOperationContext,
+  entries: InventoryEntry[],
+  identity: ReleaseIdentityFields,
+  observation: {pointerKey: string; expectedPointer: string | null},
+): Promise<LocalReleasePlan> {
+  return {
+    status: "planned",
+    planSha256: planSha256For(entries),
+    entries: [...entries],
+    identity,
+    pointerKey: observation.pointerKey,
+    expectedPointer: observation.expectedPointer,
+  };
+}
+
+// Begin: re-observe the pointer, refuse if it moved since planning, then
+// persist the plan and take the lock. A refusal leaves no record behind.
+export async function beginRelease(
+  context: ReleaseOperationContext,
+  local: LocalReleasePlan,
+): Promise<{local: LocalReleasePlan; plan: PersistedPlan; lock: AcquiredLock}> {
+  const current = await context.remote.get(local.pointerKey);
+  if (current !== local.expectedPointer) {
+    fail("remote-drift", "release begin refused: active pointer drifted after planning");
+  }
+  const plan = await persistPlan(context, local.entries, local.identity);
+  if (plan.planSha256 !== local.planSha256) {
+    fail("plan-drift", "persisted plan differs from reviewed local plan");
+  }
+  const lock = await acquireLock(context, plan);
+  return {local, plan, lock};
 }
 
 // Phase 1: persist the immutable plan and read it back through protected
@@ -340,6 +390,121 @@ export async function closeRelease(
   return closureReference;
 }
 
+// Only this run's own lock may be freed; the swap compares against the
+// verified held value so a lock another run has since taken survives.
+async function releaseOwnLock(context: ReleaseOperationContext, planSha256: string): Promise<void> {
+  const heldLock = await context.remote.get(context.activeLockKey);
+  if (heldLock === null || !lockHeldBy(heldLock, context.releaseId, planSha256)) {
+    fail("lock-not-held", "this release does not hold the active lock");
+  }
+  const released = await context.remote.compareAndSwapPointer(
+    context.activeLockKey,
+    heldLock,
+    serialize({state: "free", last_closed_release: context.releaseId}),
+  );
+  if (!released) fail("lock-release-failed", "could not release the active lock pointer");
+}
+
+async function storedPlanRecord(context: ReleaseOperationContext, plan: PersistedPlan): Promise<Record<string, unknown>> {
+  const body = await context.remote.get(recordKey(context.releasesRoot, context.releaseId, "release/plan"));
+  if (body === null || sha256(body) !== plan.recordSha256) {
+    fail("plan-missing", "the persisted plan record is missing or does not match");
+  }
+  const {record} = validateReleaseRecord(JSON.parse(body));
+  if (record === null) fail("plan-invalid", "the persisted plan record is invalid");
+  return record;
+}
+
+const rollbackClosure = (
+  context: ReleaseOperationContext,
+  planSha256: string,
+  rollbackRecordSha256: string,
+  closureRecordSha256: string,
+  topology: "abort-before-apply" | "post-activation",
+): ClosedRelease => ({
+  releaseId: context.releaseId,
+  planSha256,
+  targetVerificationSha256: "",
+  activationSha256: "",
+  resolvedRoutingSha256: "",
+  resolvedCatalogSha256: "",
+  pagesVerificationSha256: "",
+  liveOrRollbackVerificationSha256: rollbackRecordSha256,
+  closureSha256: closureRecordSha256,
+  disposition: "rollback-verified",
+  topology,
+});
+
+// Rollback topology 1: nothing was applied. The mutation count is measured
+// against the plan's target prefix on the remote; a non-zero count means this
+// topology does not describe what happened and the abort is refused.
+export async function abortBeforeApply(
+  context: ReleaseOperationContext,
+  begun: {plan: PersistedPlan; lock: AcquiredLock},
+): Promise<ClosedRelease> {
+  const planRecord = await storedPlanRecord(context, begun.plan);
+  const targetPrefix = String(planRecord.target_prefix);
+  const mutated = await context.remote.listKeys(`${targetPrefix}/`);
+  if (mutated.length !== 0) {
+    fail("abort-after-mutation", `abort-before-apply requires zero target mutation; found ${mutated.length} object(s)`);
+  }
+  const pointer = await context.remote.get(context.pointerKey);
+  if (pointer === null) fail("pointer-missing", "cannot abort without observing the active pointer");
+  const rollback = await appendRecord(context, "release/rollback-verification", [begun.plan.recordSha256], {
+    topology: "abort-before-apply",
+    plan_sha256: begun.plan.planSha256,
+    restored_pointer_sha256: sha256(pointer),
+    target_mutation_count: 0,
+  });
+  const closure = await appendRecord(context, "release/closure", [rollback.recordSha256], {
+    plan_sha256: begun.plan.planSha256,
+    rollback_verification_sha256: rollback.recordSha256,
+    disposition: "rollback-verified",
+    topology: "abort-before-apply",
+  });
+  await releaseOwnLock(context, begun.plan.planSha256);
+  return rollbackClosure(context, begun.plan.planSha256, rollback.recordSha256, closure.recordSha256, "abort-before-apply");
+}
+
+// Rollback topology 2: the layer was activated. Ownership is checked before
+// the pointer is touched; the previous pointer is restored by conditional
+// swap; uploaded objects are retained. The restored pointer's digest and etag
+// are recorded so a resume can verify exactly what routing is live.
+export async function rollbackAfterActivation(
+  context: ReleaseOperationContext,
+  state: {plan: PersistedPlan; activation: Activated; previousPointer: string},
+): Promise<ClosedRelease> {
+  const heldLock = await context.remote.get(context.activeLockKey);
+  if (heldLock === null || !lockHeldBy(heldLock, context.releaseId, state.plan.planSha256)) {
+    fail("lock-not-held", "rollback requires this release to hold the active lock");
+  }
+  const current = await context.remote.getWithEtag(context.pointerKey);
+  if (current === null) fail("pointer-missing", "cannot roll back without observing the active pointer");
+  if (current.body !== state.previousPointer) {
+    const restored = await context.remote.compareAndSwapPointer(context.pointerKey, current.body, state.previousPointer);
+    if (!restored) fail("pointer-drift", "active pointer changed while rolling back");
+  }
+  const after = await context.remote.getWithEtag(context.pointerKey);
+  if (after === null || after.body !== state.previousPointer) {
+    fail("rollback-unverified", "the restored pointer could not be read back");
+  }
+  const rollback = await appendRecord(context, "release/rollback-verification", [state.activation.activationRecordSha256], {
+    topology: "post-activation",
+    plan_sha256: state.plan.planSha256,
+    activation_sha256: state.activation.activationRecordSha256,
+    restored_pointer_sha256: sha256(state.previousPointer),
+    restored_pointer_etag: after.etag,
+  });
+  const closure = await appendRecord(context, "release/closure", [rollback.recordSha256], {
+    plan_sha256: state.plan.planSha256,
+    rollback_verification_sha256: rollback.recordSha256,
+    disposition: "rollback-verified",
+    topology: "post-activation",
+  });
+  await releaseOwnLock(context, state.plan.planSha256);
+  return rollbackClosure(context, state.plan.planSha256, rollback.recordSha256, closure.recordSha256, "post-activation");
+}
+
 // Reconstruct the exact closure from immutable remote records — the only
 // basis on which BookOps may project a terminal publication state.
 export async function reconstructClosure(
@@ -347,15 +512,12 @@ export async function reconstructClosure(
   releasesRoot: string,
   releaseId: string,
 ): Promise<ReleaseClosureReference> {
-  const kinds = ["release/plan", "release/target-verification", "release/activation", "release/pages-verification", "release/live-verification", "release/closure"];
-  const records: Record<string, Record<string, unknown>> = {};
-  // The digest of each record's exact stored bytes. Every later check compares
-  // against these, so a record cannot claim a lineage it does not have.
-  const recordSha256s: Record<string, string> = {};
-  for (const kind of kinds) {
+  type Loaded = {record: Record<string, unknown>; sha256: string};
+  const load = async (kind: string, required: boolean): Promise<Loaded | null> => {
     const body = await remote.get(recordKey(releasesRoot, releaseId, kind));
     if (body === null) {
-      fail("chain-incomplete", `release ${releaseId} is missing ${kind}`);
+      if (required) fail("chain-incomplete", `release ${releaseId} is missing ${kind}`);
+      return null;
     }
     const {problems, record} = validateReleaseRecord(JSON.parse(body));
     if (problems.length > 0 || record === null) {
@@ -367,51 +529,120 @@ export async function reconstructClosure(
     if (record.kind !== kind) {
       fail("chain-kind-mismatch", `release ${releaseId} ${kind} is stored under the wrong kind: ${String(record.kind)}`);
     }
-    records[kind] = record;
-    recordSha256s[kind] = sha256(body);
+    return {record, sha256: sha256(body)};
+  };
+
+  // The terminal record decides which chain shape is required.
+  const closure = await load("release/closure", false);
+  if (closure === null) {
+    const preChain = await load("release/pre-chain", false);
+    if (preChain === null) {
+      // No terminal record: name the first missing link of the live chain so
+      // an operator sees exactly where the release stopped.
+      for (const kind of ["release/plan", "release/target-verification", "release/activation", "release/pages-verification", "release/live-verification"]) {
+        if (await remote.get(recordKey(releasesRoot, releaseId, kind)) === null) {
+          fail("chain-incomplete", `release ${releaseId} is missing ${kind}`);
+        }
+      }
+      fail("chain-incomplete", `release ${releaseId} is missing release/closure`);
+    }
+    if (preChain.record.predecessor_sha256s && (preChain.record.predecessor_sha256s as unknown[]).length !== 0) {
+      fail("chain-predecessor", `release ${releaseId} pre-chain record must not claim predecessors`);
+    }
+    // Grandfathered: recognized history, never a verified closure.
+    return {
+      releaseId, planSha256: "", targetVerificationSha256: "", activationSha256: "",
+      resolvedRoutingSha256: "", resolvedCatalogSha256: "", pagesVerificationSha256: "",
+      liveOrRollbackVerificationSha256: "", closureSha256: preChain.sha256, disposition: "pre-chain",
+    };
   }
 
-  // Recompute the hash graph rather than trusting the recorded links.
-  const expectedPredecessors: Record<string, string[]> = {
-    "release/plan": [],
-    "release/target-verification": [recordSha256s["release/plan"]!],
-    "release/activation": [recordSha256s["release/target-verification"]!],
-    "release/pages-verification": [recordSha256s["release/activation"]!],
-    "release/live-verification": [recordSha256s["release/activation"]!],
-    "release/closure": [recordSha256s["release/pages-verification"]!, recordSha256s["release/live-verification"]!],
-  };
-  for (const kind of kinds) {
-    const recorded = records[kind]!.predecessor_sha256s;
-    if (JSON.stringify(recorded) !== JSON.stringify(expectedPredecessors[kind])) {
+  const disposition = closure.record.disposition;
+  const topology = closure.record.topology as "abort-before-apply" | "post-activation" | undefined;
+  const kinds: string[] = disposition === "live-verified"
+    ? ["release/plan", "release/target-verification", "release/activation", "release/pages-verification", "release/live-verification"]
+    : topology === "abort-before-apply"
+      ? ["release/plan", "release/rollback-verification"]
+      : ["release/plan", "release/target-verification", "release/activation", "release/rollback-verification"];
+  const loaded: Record<string, Loaded> = {"release/closure": closure};
+  for (const kind of kinds) loaded[kind] = (await load(kind, true))!;
+  const digest = (kind: string) => loaded[kind]!.sha256;
+  const record = (kind: string) => loaded[kind]!.record;
+
+  // Recompute the hash graph for this topology rather than trusting the links.
+  const expectedPredecessors: Record<string, string[]> = disposition === "live-verified"
+    ? {
+        "release/plan": [],
+        "release/target-verification": [digest("release/plan")],
+        "release/activation": [digest("release/target-verification")],
+        "release/pages-verification": [digest("release/activation")],
+        "release/live-verification": [digest("release/activation")],
+        "release/closure": [digest("release/pages-verification"), digest("release/live-verification")],
+      }
+    : topology === "abort-before-apply"
+      ? {
+          "release/plan": [],
+          "release/rollback-verification": [digest("release/plan")],
+          "release/closure": [digest("release/rollback-verification")],
+        }
+      : {
+          "release/plan": [],
+          "release/target-verification": [digest("release/plan")],
+          "release/activation": [digest("release/target-verification")],
+          "release/rollback-verification": [digest("release/activation")],
+          "release/closure": [digest("release/rollback-verification")],
+        };
+  for (const kind of Object.keys(expectedPredecessors)) {
+    if (JSON.stringify(record(kind).predecessor_sha256s) !== JSON.stringify(expectedPredecessors[kind])) {
       fail("chain-predecessor", `release ${releaseId} ${kind} does not follow the records it claims`);
     }
   }
 
-  const closure = records["release/closure"]!;
   // The closure names the digests it closes over; each must match the record
   // actually present in this chain.
-  const closureBindings: [string, unknown, string][] = [
-    ["plan_sha256", closure.plan_sha256, String(records["release/plan"]!.plan_sha256)],
-    ["target_verification_sha256", closure.target_verification_sha256, recordSha256s["release/target-verification"]!],
-    ["activation_sha256", closure.activation_sha256, recordSha256s["release/activation"]!],
-    ["pages_verification_sha256", closure.pages_verification_sha256, recordSha256s["release/pages-verification"]!],
-    ["live_verification_sha256", closure.live_verification_sha256, recordSha256s["release/live-verification"]!],
-  ];
-  for (const [field, recorded, expected] of closureBindings) {
+  const bindings: [string, unknown, string][] = [["plan_sha256", closure.record.plan_sha256, String(record("release/plan").plan_sha256)]];
+  if (disposition === "live-verified") {
+    bindings.push(
+      ["target_verification_sha256", closure.record.target_verification_sha256, digest("release/target-verification")],
+      ["activation_sha256", closure.record.activation_sha256, digest("release/activation")],
+      ["pages_verification_sha256", closure.record.pages_verification_sha256, digest("release/pages-verification")],
+      ["live_verification_sha256", closure.record.live_verification_sha256, digest("release/live-verification")],
+    );
+  } else {
+    const rollback = record("release/rollback-verification");
+    bindings.push(
+      ["rollback_verification_sha256", closure.record.rollback_verification_sha256, digest("release/rollback-verification")],
+      ["rollback.plan_sha256", rollback.plan_sha256, String(record("release/plan").plan_sha256)],
+    );
+    if (rollback.topology !== topology) {
+      fail("chain-topology", `release ${releaseId} closure topology does not match its rollback record`);
+    }
+    if (topology === "post-activation") {
+      bindings.push(["rollback.activation_sha256", rollback.activation_sha256, digest("release/activation")]);
+    }
+  }
+  for (const [field, recorded, expected] of bindings) {
     if (String(recorded) !== expected) {
       fail("chain-closure-binding", `release ${releaseId} closure ${field} does not match the stored record`);
     }
   }
-  return {
+
+  const c = closure.record;
+  const str = (v: unknown) => (typeof v === "string" ? v : "");
+  const reference: ReleaseClosureReference = {
     releaseId,
-    planSha256: String(closure.plan_sha256),
-    targetVerificationSha256: String(closure.target_verification_sha256),
-    activationSha256: String(closure.activation_sha256),
-    resolvedRoutingSha256: String(closure.resolved_routing_sha256),
-    resolvedCatalogSha256: String(closure.resolved_catalog_sha256),
-    pagesVerificationSha256: String(closure.pages_verification_sha256),
-    liveOrRollbackVerificationSha256: String(closure.live_verification_sha256),
-    closureSha256: sha256(serialize(closure)),
-    disposition: closure.disposition as "live-verified" | "rollback-verified",
+    planSha256: str(c.plan_sha256),
+    targetVerificationSha256: str(c.target_verification_sha256),
+    activationSha256: str(c.activation_sha256),
+    resolvedRoutingSha256: str(c.resolved_routing_sha256),
+    resolvedCatalogSha256: str(c.resolved_catalog_sha256),
+    pagesVerificationSha256: str(c.pages_verification_sha256),
+    liveOrRollbackVerificationSha256: disposition === "live-verified" ? str(c.live_verification_sha256) : str(c.rollback_verification_sha256),
+    closureSha256: closure.sha256,
+    disposition: disposition as "live-verified" | "rollback-verified",
   };
+  // The topology is only present on a rollback closure; an optional property
+  // must be absent rather than explicitly undefined.
+  if (disposition === "rollback-verified" && topology !== undefined) reference.topology = topology;
+  return reference;
 }

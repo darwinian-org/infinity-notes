@@ -40,6 +40,15 @@ class MemoryRemote implements ReleaseRemote {
     this.written.set(key, value);
     this.store.set(key, typeof value === "string" ? value : new TextDecoder().decode(value));
   }
+
+  async listKeys(prefix: string): Promise<string[]> {
+    return [...this.store.keys()].filter((k) => k.startsWith(prefix)).sort();
+  }
+
+  async getWithEtag(key: string): Promise<{body: string; etag: string} | null> {
+    const body = this.store.get(key);
+    return body === undefined ? null : {body, etag: `etag-${body.length}`};
+  }
 }
 
 const NOW = "2026-08-18T00:00:00.000Z";
@@ -49,6 +58,7 @@ function context(remote: ReleaseRemote, releaseId = "release-1", bookId = "book-
     remote,
     releasesRoot: "books/_releases",
     activeLockKey: "books/_releases/_private/active-release.lock.json",
+    pointerKey: "books/_releases/active-release.json",
     releaseId,
     bookId,
     now: () => NOW,
