@@ -767,10 +767,13 @@ preservation record reconciles to a recorded snapshot or names its drift. No
 preservation record can produce a dossier. No source, rights, or coverage
 claim is asserted anywhere in the tier, and no existing object is deleted.
 
-**Readiness:** owned by I360 with the `preserved/` namespace accepted
-(2026-09-03); not yet execution-ready. I360's G1 must specify the
-`PRESERVATION.json` schema, the reconciliation report format, and the drift
-policy.
+**Readiness:** **executed and verified on 2026-09-03** under issue I360. G1
+(`cl0360_..._target_architecture.md`) and G2 (`cl0360_..._task_plan.md`) are
+written and owner-approved; the tool landed test-first over 12 commits with
+`pnpm verify` green. All 60 books are registered in production `preserved/`
+(census 60/60 present, 0 in `books/`, all reconcile to the 2026-09-01
+snapshot); the canary was cloned back and its tree proven refused by the
+packet contract. No object deleted, no serving disposition changed.
 
 ## 9. Secondary gaps and bounded strategies
 
@@ -896,7 +899,7 @@ catalog-owner decision, not a technical one.
 | 2 ✅ | Inventory/disposition refresh — **done 2026-09-02** | Snapshot taken; §7 commands used verbatim | Met: fresh matched pair on `fb505f32…`; zero undispositioned; same 60-ID incomplete set; exact rerun reproduced the digest |
 | 3 ✅ | I352 release runner — **built and proven on staging 2026-09-03** (i332 ported not merged; G1 passed; G2 submitted) | Met: staging release-configured and deployed; the staging proof passed a full release, a no-op rerun, a `SIGKILL`-and-resume, a post-activation rollback and an abandonment after partial upload | Met for the staging scope the owner set on 2026-09-03. Production checkpoints (pre-chain backfill, canary) are deferred by that decision; the wave remains the production path |
 | 4 | I351 recovery | Per-book source/authorization/evidence available | Each recovered book individually live-verified; missing-input books remain explicitly frozen |
-| 5 | GAP-05 preservation registration (I360) | Owning issue (I360) and namespace (`preserved/`) decided 2026-09-03; awaiting a reviewed G1 specifying the `PRESERVATION.json` schema, reconciliation report and drift policy | Every published book is a packet or a preservation record; every record reconciles to a snapshot or names its drift; no record can produce a dossier; no object deleted |
+| 5 ✅ | GAP-05 preservation registration (I360) — **done 2026-09-03** | Owning issue, namespace, G1 and G2 all decided/approved 2026-09-03 | Met: all 60 books registered in `preserved/` (census 60/60, 0 in `books/`); every record reconciles to the 2026-09-01 snapshot; a preservation tree is refused by the packet contract so no dossier is derivable; no object deleted, no serving disposition changed |
 | As justified | Contributor scale, read cost (perf-branch merge, then tasks/22 Phases 2–3), typed resolution, source handoff | Measured need or delegation requirement | Focused contract tests and non-destructive operational proof |
 
 The order prioritizes security containment and dependable release machinery.
