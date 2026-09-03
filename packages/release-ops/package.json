@@ -30,5 +30,15 @@
   },
   "files": [
     "dist"
-  ]
+  ],
+  "typesVersions": {
+    "*": {
+      "contracts": [
+        "dist/contracts.d.ts"
+      ],
+      "curation": [
+        "dist/curation.d.ts"
+      ]
+    }
+  }
 }

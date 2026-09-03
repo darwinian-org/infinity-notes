@@ -6,7 +6,7 @@ import {clearContextCache} from './chat/context'
 import {chatRoute} from './chat/route'
 import {missingConfig} from './config'
 import {rebuildBook, rebuildCatalog} from './indexer'
-import {isReleaseConfigured, readActiveLock, readReleaseRecord, releaseLockKey} from './release-records'
+import {isReleaseConfigured, persistReleaseRecord, readActiveLock, readReleaseRecord, releaseLockKey} from './release-records'
 import {
   activePointerEtag,
   basePrefixFor,
@@ -20,6 +20,7 @@ import {
   releaseTargetPrefix,
   withR2Prefix,
 } from './releases'
+import {validateReleaseRecord} from '@infinity-notes/release-ops/contracts'
 import {getObject, listAllKeys, r2Key, readJson} from './storage/r2'
 import {Env} from './types'
 
@@ -829,6 +830,75 @@ app.get('/api/releases/status', async (c) => {
       plan_sha256: lock.plan_sha256 ?? null,
     },
     holder_has_immutable_closure: closurePresent,
+  })
+})
+
+// Immutable release records are written only here: the key is derived from
+// the record's own release id and kind, the body is serialized exactly as
+// the release-ops client serializes it, and the write is conditional. An
+// identical retry is idempotent; a conflicting retry is refused.
+const serializeRecord = (record: Record<string, unknown>) => `${JSON.stringify(record, null, 2)}\n`
+const textDigest = (text: string) => sha256(new TextEncoder().encode(text).buffer as ArrayBuffer)
+const recordKindPattern = /^release\/[a-z-]+$/
+
+app.post('/api/releases/record', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  const releasesRoot = c.env.RELEASES_ROOT
+  if (!releasesRoot) return c.json({error: {message: 'release records require RELEASES_ROOT'}}, 503)
+  const body = await c.req.json().catch(() => null)
+  const candidate = body && typeof body === 'object' ? (body as {record?: unknown}).record : null
+  const {problems, record} = validateReleaseRecord(candidate)
+  if (problems.length > 0 || record === null) {
+    return c.json({error: {message: 'release record is invalid', problems}}, 400)
+  }
+  const releaseId = String(record.release_id)
+  const kind = String(record.kind)
+  if (!recordKindPattern.test(kind)) return c.json({error: {message: 'release record kind is invalid'}}, 400)
+  const backfill = c.req.query('backfill') === '1'
+
+  if (kind === 'release/pre-chain') {
+    if (!backfill) return c.json({error: {message: 'pre-chain records are written only by an explicit backfill'}}, 400)
+    // A grandfathered release is one with no chain at all; any existing
+    // record means this id is not pre-chain.
+    const existing = await listAllKeys(c.env.NOTES_BUCKET, `${releasesRoot}/_private/releases/${releaseId}/`)
+    const foreign = existing.filter((key) => !key.endsWith('/release/pre-chain.json'))
+    if (foreign.length > 0) {
+      return c.json({error: {message: 'release already has records; it is not pre-chain'}}, 409)
+    }
+  } else {
+    if (backfill) return c.json({error: {message: 'backfill applies only to pre-chain records'}}, 400)
+    const lock = await readActiveLock(c.env)
+    if (!lock || lock.state !== 'held' || lock.release_id !== releaseId) {
+      return c.json({error: {message: 'release lock is not held by this release'}}, 409)
+    }
+    if (kind === 'release/plan' && record.plan_sha256 !== lock.plan_sha256) {
+      return c.json({error: {message: 'plan record does not match the plan the lock was taken for'}}, 409)
+    }
+  }
+
+  const serialized = serializeRecord(record)
+  const created = await persistReleaseRecord(c.env, releaseId, kind, serialized)
+  if (created) return c.json({created: true, record_sha256: await textDigest(serialized)})
+  const stored = await readReleaseRecord(c.env, releaseId, kind)
+  if (stored === serialized) return c.json({created: false, record_sha256: await textDigest(stored)})
+  return c.json({error: {message: 'a different record already exists for this release and kind'}}, 409)
+})
+
+app.get('/api/releases/record/:releaseId/:namespace/:name', async (c) => {
+  const unauthorized = releaseUnauthorized(c)
+  if (unauthorized) return unauthorized
+  if (!c.env.RELEASES_ROOT) return c.json({error: {message: 'release records require RELEASES_ROOT'}}, 503)
+  const releaseId = c.req.param('releaseId')
+  const kind = `${c.req.param('namespace')}/${c.req.param('name')}`
+  if (!releaseIdPattern.test(releaseId) || !recordKindPattern.test(kind)) {
+    return c.json({error: {message: 'release record reference is invalid'}}, 400)
+  }
+  const stored = await readReleaseRecord(c.env, releaseId, kind)
+  if (stored === null) return c.json({error: {message: 'release record not found'}}, 404)
+  return new Response(stored, {
+    status: 200,
+    headers: {'content-type': 'application/json; charset=utf-8', 'x-record-sha256': await textDigest(stored), ...noStoreHeaders},
   })
 })
 
