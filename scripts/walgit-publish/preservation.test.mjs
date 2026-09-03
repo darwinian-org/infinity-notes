@@ -7,6 +7,8 @@ import test from "node:test";
 
 import {buildLiveSnapshot, capturePublishedContent, captureLiveSnapshot} from "./migration-evidence.mjs";
 import {buildPreservationRecord, buildPreservationTree} from "./preservation.mjs";
+import {validatePacketTree} from "./packet-contract.mjs";
+import {existsSync} from "node:fs";
 import {packetInventory} from "./packet-inventory.mjs";
 
 const sha256 = (v) => createHash("sha256").update(v).digest("hex");
@@ -117,6 +119,22 @@ test("buildPreservationRecord records drift when the live bytes changed since th
     assert.deepEqual(record.drift.notes.changed, ["Welcome"]);
     assert.deepEqual(record.drift.notes.removed, ["concepts/Prior"]);
     assert.deepEqual(record.drift.notes.added, ["threads/New"]);
+  } finally {
+    rmSync(root, {recursive: true, force: true});
+  }
+});
+
+test("a preservation tree can never pass the packet contract (enforcement by absence of a path)", () => {
+  const root = mkdtempSync(join(tmpdir(), "pres-guard-"));
+  try {
+    buildPreservationTree(content(), root);
+    // Structural guarantee: no book-build/ and no rights/, so it is not a packet.
+    assert.equal(existsSync(join(root, "book-build")), false);
+    assert.equal(existsSync(join(root, "rights")), false);
+    // Both packet modes refuse it, so the intake job stops at packet-lint and
+    // emits no dossier; the release runner can never start for this tree.
+    assert.throws(() => validatePacketTree({root, slug: "book-x", mode: "operator"}), /image-manifest|book-build|source-manifest|rights|assetless/i);
+    assert.throws(() => validatePacketTree({root, slug: "book-x", mode: "contributor"}), /assetless|author|book-build|source-manifest|rights|meta/i);
   } finally {
     rmSync(root, {recursive: true, force: true});
   }
