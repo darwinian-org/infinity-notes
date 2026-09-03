@@ -1,8 +1,6 @@
 // ABOUTME: Tests for custody — from an approved packet dossier to the exact bytes and identity a release binds (I352 T6).
 // ABOUTME: Proves the gated packet is the built packet, evidence digests are bound, and the identity survives a re-fetch.
-import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
-import { tmpdir } from "node:os";
+import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateReleaseRecord } from "../src/contracts.ts";
@@ -16,31 +14,7 @@ import {
 } from "../src/custody.ts";
 import { packetInventory } from "../../../scripts/walgit-publish/packet-inventory.mjs";
 
-const sha256 = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
-const SLUG = "bayesians-versus-frequentists";
-const SHA = "c".repeat(40);
-const JPEG = Buffer.from([0xff, 0xd8, 0xff, 0x00, 0x80, 0xfe]);
-
-const makePacket = (withAsset = true) => {
-  const dir = mkdtempSync(join(tmpdir(), "custody-packet-"));
-  mkdirSync(join(dir, "notes", "concepts"), {recursive: true});
-  mkdirSync(join(dir, "book-build"), {recursive: true});
-  mkdirSync(join(dir, "rights"), {recursive: true});
-  writeFileSync(join(dir, "meta.json"), JSON.stringify({id: SLUG, title: "Bayesians Versus Frequentists", authors: [], description: "A pilot"}));
-  writeFileSync(join(dir, "notes", "About.md"), "# About\n");
-  writeFileSync(join(dir, "notes", "Welcome.md"), "# Welcome\n");
-  writeFileSync(join(dir, "notes", "concepts", "Prior.md"), "# Prior\n");
-  const files = withAsset ? [{path: "cover.jpg", publishable: true, sha256: sha256(JPEG), mime: "image/jpeg"}] : [];
-  if (withAsset) { mkdirSync(join(dir, "assets")); writeFileSync(join(dir, "assets", "cover.jpg"), JPEG); }
-  writeFileSync(join(dir, "book-build", "image-manifest.json"), JSON.stringify({schema_version: 1, files}));
-  writeFileSync(join(dir, "image-manifest.json"), JSON.stringify({schema_version: 1, files: []}));
-  writeFileSync(join(dir, "book-build", "source-manifest.json"), JSON.stringify({presentation_id: SLUG}));
-  writeFileSync(join(dir, "book-build", "source-unit-map.json"), JSON.stringify({units: []}));
-  writeFileSync(join(dir, "book-build", "coverage-ledger.json"), JSON.stringify({schema_version: 1}));
-  writeFileSync(join(dir, "book-build", "handoff.json"), JSON.stringify({kind: "handoff", milestone: "release-eligible"}));
-  writeFileSync(join(dir, "rights", "grants.json"), JSON.stringify({schema_version: 1, grants: []}));
-  return dir;
-};
+import { JPEG, SHA, SLUG, makePacket, sha256 } from "./helpers/packet.ts";
 
 const dossierFor = (packet: string) => ({
   milestone: "release-eligible",

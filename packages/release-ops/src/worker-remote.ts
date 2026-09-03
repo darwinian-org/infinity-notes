@@ -126,6 +126,15 @@ export class WorkerRemote implements ReleaseRemote {
     return ((await response.json()) as {entries: Array<{key: string; bytes: number; sha256: string}>}).entries;
   }
 
+  /** The ids in the live catalog, from the public books route. */
+  async activeCatalogIds(): Promise<string[]> {
+    const response = await this.call("/api/books");
+    if (response.status !== 200) return WorkerRemote.refuse(response, "catalog read");
+    const catalog = (await response.json()) as {books?: Array<{id: string}>} | Array<{id: string}>;
+    const books = Array.isArray(catalog) ? catalog : catalog.books ?? [];
+    return books.map((book) => book.id);
+  }
+
   async listKeys(prefix: string): Promise<string[]> {
     return (await this.inventory(prefix)).map((entry) => entry.key).sort();
   }

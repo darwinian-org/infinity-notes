@@ -101,6 +101,12 @@ describe("WorkerRemote", () => {
     expect(s.calls[0]!.url).toBe("https://worker.test/api/releases/inventory?prefix=infinity-notes%2Freleases%2Fr-1%2Fbooks");
   });
 
+  it("reads the active catalog ids from the public books route", async () => {
+    const s = stub(() => json({books: [{id: "power-law", title: "Power Law"}, {id: "book-a"}]}));
+    expect(await make(s.fetchImpl).activeCatalogIds()).toEqual(["power-law", "book-a"]);
+    expect(s.calls[0]!.url).toBe("https://worker.test/api/books");
+  });
+
   it("maps lock, activate, restore, and upload to their routes", async () => {
     const s = stub(({url}) => url.includes("/lock/acquire") || url.includes("/lock/release")
       ? json({success: true})
