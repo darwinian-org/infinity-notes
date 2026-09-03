@@ -473,7 +473,7 @@ const rollbackClosure = (
   planSha256: string,
   rollbackRecordSha256: string,
   closureRecordSha256: string,
-  topology: "abort-before-apply" | "post-activation",
+  topology: "abort-before-apply" | "post-activation" | "abandon-after-partial-apply",
 ): ClosedRelease => ({
   releaseId: context.releaseId,
   planSha256,
@@ -517,6 +517,42 @@ export async function abortBeforeApply(
   });
   await releaseOwnLock(context, begun.plan, "rollback-verified");
   return rollbackClosure(context, begun.plan.planSha256, rollback.recordSha256, closure.recordSha256, "abort-before-apply");
+}
+
+// Rollback topology 3: uploads started, the release never went live, and the
+// operator stops. The count is measured, never asserted; the objects stay
+// because release layers are never deleted.
+export async function abandonAfterPartialApply(
+  context: ReleaseOperationContext,
+  begun: {plan: PersistedPlan; lock: AcquiredLock},
+): Promise<ClosedRelease> {
+  const planRecord = await storedPlanRecord(context, begun.plan);
+  const targetPrefix = String(planRecord.target_prefix);
+  const held = await context.remote.get(context.activeLockKey);
+  if (held === null || !lockHeldBy(held, context.releaseId, begun.plan.planSha256)) {
+    fail("lock-not-held", "abandonment requires this release to hold the active lock");
+  }
+  const mutated = await context.remote.listKeys(`${targetPrefix}/`);
+  if (mutated.length === 0) {
+    fail("abandon-nothing-applied", "no object exists under the target prefix; this is an abort-before-apply");
+  }
+  const pointer = await context.remote.get(context.pointerKey);
+  if (pointer === null) fail("pointer-missing", "cannot abandon without observing the active pointer");
+  const rollback = await appendRecord(context, "release/rollback-verification", [begun.plan.recordSha256], {
+    topology: "abandon-after-partial-apply",
+    plan_sha256: begun.plan.planSha256,
+    restored_pointer_sha256: sha256(pointer),
+    target_mutation_count: mutated.length,
+    objects_retained: true,
+  });
+  const closure = await appendRecord(context, "release/closure", [rollback.recordSha256], {
+    plan_sha256: begun.plan.planSha256,
+    rollback_verification_sha256: rollback.recordSha256,
+    disposition: "rollback-verified",
+    topology: "abandon-after-partial-apply",
+  });
+  await releaseOwnLock(context, begun.plan, "rollback-verified");
+  return rollbackClosure(context, begun.plan.planSha256, rollback.recordSha256, closure.recordSha256, "abandon-after-partial-apply");
 }
 
 // Rollback topology 2: the layer was activated. Ownership is checked before
@@ -608,10 +644,12 @@ export async function reconstructClosure(
   }
 
   const disposition = closure.record.disposition;
-  const topology = closure.record.topology as "abort-before-apply" | "post-activation" | undefined;
+  const topology = closure.record.topology as "abort-before-apply" | "post-activation" | "abandon-after-partial-apply" | undefined;
+  // Abandonment shares the abort graph: plan → rollback → closure, nothing activated.
+  const abortShaped = topology === "abort-before-apply" || topology === "abandon-after-partial-apply";
   const kinds: string[] = disposition === "live-verified"
     ? ["release/plan", "release/target-verification", "release/activation", "release/pages-verification", "release/live-verification"]
-    : topology === "abort-before-apply"
+    : abortShaped
       ? ["release/plan", "release/rollback-verification"]
       : ["release/plan", "release/target-verification", "release/activation", "release/rollback-verification"];
   const loaded: Record<string, Loaded> = {"release/closure": closure};
@@ -629,7 +667,7 @@ export async function reconstructClosure(
         "release/live-verification": [digest("release/activation")],
         "release/closure": [digest("release/pages-verification"), digest("release/live-verification")],
       }
-    : topology === "abort-before-apply"
+    : abortShaped
       ? {
           "release/plan": [],
           "release/rollback-verification": [digest("release/plan")],

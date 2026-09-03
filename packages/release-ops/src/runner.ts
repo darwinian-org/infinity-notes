@@ -3,6 +3,7 @@
 import { createHash } from "node:crypto";
 import { recordReleaseIncident } from "../../../scripts/walgit-publish/bookops-events.mjs";
 import {
+  abandonAfterPartialApply,
   abortBeforeApply,
   acquireLock,
   activate,
@@ -186,7 +187,7 @@ export async function runRelease(input: RunnerInput): Promise<RunnerOutcome> {
   const log = input.log ?? (() => {});
   const {remote, releasesRoot, pointerKey, releaseId} = input;
   const slug = input.dossier.release_source.slug;
-  const targetPrefix = `infinity-notes/releases/${releaseId}/books`;
+  const targetPrefix = `${releasesRoot}/${releaseId}/books`;
   const context: ReleaseOperationContext = {
     remote, releasesRoot, activeLockKey: `${releasesRoot}/_private/active-release.lock.json`, pointerKey, releaseId, bookId: slug, now,
   };
@@ -209,7 +210,7 @@ export async function runRelease(input: RunnerInput): Promise<RunnerOutcome> {
     const evidence = chain.plan ? evidenceFromRecord(chain.plan) : await observeRemote(remote, pointerKey, targetPrefix);
     custodyPlan = planFromCustody({
       checkout: packet.checkout, dossier: input.dossier, releaseId,
-      frontendCommit: input.frontendCommit, validatorCommit: input.validatorCommit, remote: evidence,
+      frontendCommit: input.frontendCommit, validatorCommit: input.validatorCommit, remote: evidence, releasesRoot,
     });
     if (chain.plan) {
       if (custodyPlan.plan.planSha256 !== chain.plan.json.plan_sha256) {
@@ -396,6 +397,8 @@ export interface VerbInput {
   releaseId: string;
   now?: () => string;
   log?: (line: string) => void;
+  /** abort only: record an explicit abandonment when objects already exist under the target prefix. */
+  abandonPartial?: boolean;
 }
 
 const verbContext = (input: VerbInput, plan: StoredRecord): ReleaseOperationContext => ({
@@ -420,9 +423,10 @@ export async function abortRelease(input: VerbInput): Promise<ReleaseClosureRefe
   const targetPrefix = String(chain.plan.json.target_prefix);
   const present = await input.remote.inventory(targetPrefix);
   if (present.length > 0) {
+    if (input.abandonPartial) return abandonAfterPartialApply(context, {plan, lock});
     throw new RunnerError("abort-refused",
       `${present.length} object(s) already uploaded under ${targetPrefix}; abort-before-apply requires zero. ` +
-      "Complete the release with resume; the layer is immutable and retained");
+      "Complete the release with resume, or record an explicit abandonment with --abandon-partial (the layer is immutable and retained)");
   }
   return abortBeforeApply(context, {plan, lock});
 }

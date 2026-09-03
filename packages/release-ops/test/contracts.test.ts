@@ -236,3 +236,20 @@ describe("activation carries the routing and catalog it resolved", () => {
     expect(validateReleaseRecord(record).problems).toEqual([]);
   });
 });
+
+describe("abandon-after-partial-apply (G1 decision 2026-09-03)", () => {
+  const rollback = (extra: Record<string, unknown>) =>
+    base("release/rollback-verification", {topology: "abandon-after-partial-apply", plan_sha256: SHA, restored_pointer_sha256: SHA, ...extra});
+
+  it("accepts a measured non-zero count with retention stated; rejects a zero count or an unstated retention", () => {
+    expect(validateReleaseRecord(rollback({target_mutation_count: 3, objects_retained: true})).problems).toEqual([]);
+    expect(validateReleaseRecord(rollback({target_mutation_count: 0, objects_retained: true})).problems.map((p) => p.rule)).toContain("target_mutation_count");
+    expect(validateReleaseRecord(rollback({target_mutation_count: 3})).problems.map((p) => p.rule)).toContain("objects_retained");
+  });
+
+  it("closes with the rollback-verified disposition and carries its topology into the reference", () => {
+    const closure = base("release/closure", {plan_sha256: SHA, rollback_verification_sha256: SHA, disposition: "rollback-verified", topology: "abandon-after-partial-apply"});
+    expect(validateReleaseRecord(closure).problems).toEqual([]);
+    expect(closureReference(closure).topology).toBe("abandon-after-partial-apply");
+  });
+});

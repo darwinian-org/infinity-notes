@@ -33,9 +33,10 @@ export interface CliArgs {
   deploymentUrl?: string;
   dryRun: boolean;
   apply: boolean;
+  abandonPartial: boolean;
 }
 
-const BOOLEAN_FLAGS = new Set(["--dry-run", "--apply"]);
+const BOOLEAN_FLAGS = new Set(["--dry-run", "--apply", "--abandon-partial"]);
 const FLAGS = new Set([
   "--dossier", "--release", "--worker", "--token-file", "--walgit", "--walgit-token-file",
   "--frontend-commit", "--validator-commit", "--deployment-url", "--bookops-root", "--releases-root", "--pointer-key",
@@ -44,7 +45,7 @@ const FLAGS = new Set([
 export const usage = `usage: release-runner <verb> [flags]
   run|resume  --dossier <path> --release <id> --worker <url> --token-file <path> --walgit <url> --walgit-token-file <path>
               --frontend-commit <sha> --deployment-url <url> [--validator-commit <sha>]
-  abort       --release <id> --worker <url> --token-file <path>
+  abort       --release <id> --worker <url> --token-file <path> [--abandon-partial]
   rollback    --release <id> --worker <url> --token-file <path>
   reconstruct --release <id> --worker <url> --token-file <path>
   backfill-pre-chain --dry-run|--apply --worker <url> --token-file <path>
@@ -73,11 +74,13 @@ export function parseArgs(argv: string[]): CliArgs {
   const release = backfill ? "" : required("--release");
   if (!backfill && !RELEASE_ID.test(release)) throw new Error("--release must be a lowercase release id");
   if (backfill && switches.has("--dry-run") === switches.has("--apply")) throw new Error("backfill-pre-chain requires exactly one of --dry-run or --apply");
+  if (switches.has("--abandon-partial") && verb !== "abort") throw new Error("--abandon-partial applies to abort only");
   const args: CliArgs = {
     verb: verb as Verb,
     release,
     dryRun: switches.has("--dry-run"),
     apply: switches.has("--apply"),
+    abandonPartial: switches.has("--abandon-partial"),
     worker: required("--worker").replace(/\/$/, ""),
     tokenFile: required("--token-file"),
     releasesRoot: values.get("--releases-root") ?? "infinity-notes/releases",
@@ -117,7 +120,7 @@ export async function main(argv: string[]): Promise<number> {
     const remote = new WorkerRemote({baseUrl: args.worker, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey, tokenFile: args.tokenFile});
     const verb = {remote, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey, releaseId: args.release, log: (line: string) => process.stderr.write(`${line}\n`)};
     switch (args.verb) {
-      case "abort": process.stdout.write(`${JSON.stringify(await abortRelease(verb), null, 2)}\n`); return 0;
+      case "abort": process.stdout.write(`${JSON.stringify(await abortRelease({...verb, abandonPartial: args.abandonPartial}), null, 2)}\n`); return 0;
       case "rollback": process.stdout.write(`${JSON.stringify(await rollbackRelease(verb), null, 2)}\n`); return 0;
       case "reconstruct": process.stdout.write(`${JSON.stringify(await reconstructRelease(verb), null, 2)}\n`); return 0;
       case "backfill-pre-chain": {

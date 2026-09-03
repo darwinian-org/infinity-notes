@@ -93,6 +93,12 @@ every task boundary.
 - Verify: `pnpm test:release-ops`; build produces `dist/cli.js`.
 - Landed 834a445 (runner) + c83966b (CLI). `run`/`resume` were gated until T9 (9308bb0) and T10 wired their seams; the gate is now lifted and the live matrix targets the Worker URL (`--worker`), since Pages serves only the compiled frontend and every probed route is `/api/...`. Flags: `--walgit`/`--walgit-token-file` for custody in addition to the Worker token.
 
+### T7b — Abandon-after-partial-apply topology (G1 decision 2026-09-03)
+- Files: `packages/release-ops/src/contracts.ts`, `client.ts` (`abandonAfterPartialApply`), `runner.ts` (`abort --abandon-partial`), `cli.ts`, tests
+- RED: the validator rejects the topology; the abort verb refuses after a partial upload with no legitimate exit.
+- GREEN: validator branch (count ≥ 1 measured, `objects_retained: true`), abort-shaped reconstruction graph, explicit `--abandon-partial`, lock released with the rollback-verified disposition; the Worker needs no change.
+- Verify: `pnpm test:release-ops`.
+
 ### T8 — Pre-chain backfill tool
 - Files: `packages/release-ops/src/pre-chain.ts` (new), CLI verb `backfill-pre-chain --dry-run|--apply`, tests
 - RED: no tool; reconstruct on an existing release id throws chain-incomplete.
@@ -165,6 +171,7 @@ Every task below was seen RED before its change and left `pnpm verify` at exit 0
 | T5 | 6685992 | Worker-backed ReleaseRemote; client speaks the Worker's lock contract; integration through the real Worker app |
 | T6 | d5b359f | custody from dossier to bytes and identity; one plan digest by construction |
 | T7 | aae17e9, 834a445, c83966b | release-incident blocker; runner with resume and the crash matrix; CLI and built entries |
+| T7b | (this commit) | abandon-after-partial-apply topology; custody derives the target prefix from the configured releases root |
 | T8 | 9b0f917 | pre-chain backfill with dry-run/apply; production pointer verified read-only: 47 layers, released lock on the last |
 | T9 | 9308bb0, 5d5304f | build-commit marker stamped and asserted at build; Pages verification; runbook prerequisite |
 | T10 | ad1346d | live matrix and chat digests; CLI run/resume enabled |

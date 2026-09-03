@@ -141,6 +141,7 @@ by conditional put; never overwritten.
 | `release/live-verification` | activation | `activation_sha256`, `live_matrix_sha256`, `chat_probe_book_id`, `chat_response_sha256` |
 | `release/rollback-verification` (abort) | plan | `plan_sha256`, `restored_pointer_sha256`, `target_mutation_count: 0`, `topology: "abort-before-apply"` |
 | `release/rollback-verification` (post-activation) | activation | `plan_sha256`, `activation_sha256`, `restored_pointer_sha256`, `restored_pointer_etag`, `topology: "post-activation"` |
+| `release/rollback-verification` (abandon) | plan | `plan_sha256`, `restored_pointer_sha256` (the untouched pointer), `target_mutation_count ≥ 1` (measured), `objects_retained: true`, `topology: "abandon-after-partial-apply"` — decided at the G1 pass, 2026-09-03 |
 | `release/closure` (live) | pages-verification, live-verification | the seven digests as today; `disposition: "live-verified"` |
 | `release/closure` (rollback) | rollback-verification | `plan_sha256`, `rollback_verification_sha256`, `disposition: "rollback-verified"`, `topology` |
 | `release/pre-chain` | — | `layer_prefix`, `manifest_sha256`, `evidence_scope: "pointer-layer" \| "pointer-layer+released-lock"`, `released_lock_sha256?` (digest of the lock document the Worker serves), `recorded_from_pointer_sha256` (stable-pointer digest of the pointer the backfill read) |
@@ -266,9 +267,11 @@ apply`, with the measured count and the retained-objects statement — truthful
 and explicit, one more validator branch; (b) widen `abort-before-apply` to any
 count — cheaper, but the name would lie; (c) require such releases to complete
 apply and then activate-and-rollback — no new record, but it activates a
-release nobody wants live. The runner today takes none of these: `abort` is
-refused with the count and the resume instruction (T7), and this decision is
-left to G1 review. Related follow-up: a crash between the rollback record and
+release nobody wants live. **Decided (a) at the G1 pass, 2026-09-03.** The
+topology shares the abort graph (plan → rollback → closure); the runner's
+`abort` verb still refuses by default once objects exist and records the
+abandonment only with an explicit `--abandon-partial`, so a mistaken abort
+cannot silently retire a release id. Related follow-up: a crash between the rollback record and
 its closure record leaves a chain the runner refuses (`rollback-incomplete`);
 the verbs should complete such a chain rather than refuse.
 
@@ -348,6 +351,15 @@ Plus `pnpm verify` green throughout.
   local file.
 
 ## Change log
+
+**2026-09-03 (G1 pass)**: G1 passed by the owner, who reviews as both Owner
+and Reviewer by explicit decision (program D5 superseded for this program).
+The §8 gap is decided: a third rollback topology, `abandon-after-partial-apply`,
+with the measured count and retention stated (§7.1 row added). Staging storage:
+the existing bucket with `RELEASES_ROOT = infinity-notes/releases/staging` and
+its own pointer key, because the wave's planner and the Worker both require
+release layers under `infinity-notes/releases/`; custody therefore derives the
+target prefix from the configured root.
 
 **2026-09-03 (amendments during T5–T10, each recorded inline where it applies)**:
 §7.3 — the Worker admits a `release/plan` record only under a held lock for

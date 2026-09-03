@@ -25,6 +25,8 @@ describe("parseArgs", () => {
     expect(() => parseArgs(["abort", "--release", "r-1", "--worker", "https://w.test", "--token-file", "/t", "--bogus", "1"])).toThrow(/--bogus/);
     expect(() => parseArgs(RUN_ARGS.map((arg) => (arg === "a".repeat(40) ? "abc" : arg)))).toThrow(/--frontend-commit/);
     expect(() => parseArgs(["run", "--dossier", "d.json", "--release", "bad_id", "--worker", "https://w.test", "--token-file", "/t"])).toThrow(/--release/);
+    expect(parseArgs(["abort", "--abandon-partial", "--release", "r-1", "--worker", "https://w.test", "--token-file", "/t"])).toMatchObject({verb: "abort", abandonPartial: true});
+    expect(() => parseArgs(["rollback", "--abandon-partial", "--release", "r-1", "--worker", "https://w.test", "--token-file", "/t"])).toThrow(/--abandon-partial/);
   });
 });
 

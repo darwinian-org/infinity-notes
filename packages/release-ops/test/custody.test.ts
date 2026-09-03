@@ -137,6 +137,14 @@ describe("planFromCustody", () => {
     expect(JSON.stringify(a.identity.upload_plan)).not.toContain(first.checkout);
   });
 
+  it("derives the target prefix from the configured releases root (staging lives under infinity-notes/releases/staging)", async () => {
+    const packet = makePacket();
+    const custody = await materializeApprovedPacket({dossier: dossierFor(packet), baseUrl: "https://walgit.test", tokenSource: () => "t", fetchPacket: fetcherFor(packet)});
+    const {plan, identity} = planFromCustody({...inputs(custody.checkout, packet), releasesRoot: "infinity-notes/releases/staging"});
+    expect(plan.targetPrefix).toBe("infinity-notes/releases/staging/i999-bayes-cccccccc-r1/books");
+    expect(identity.target_prefix).toBe(plan.targetPrefix);
+  });
+
   it("derives replacement when the book is already active", async () => {
     const packet = makePacket();
     const custody = await materializeApprovedPacket({dossier: dossierFor(packet), baseUrl: "https://walgit.test", tokenSource: () => "t", fetchPacket: fetcherFor(packet)});

@@ -144,7 +144,7 @@ export interface CustodyPlan {
  * is the exact object the Worker digests.
  */
 export function planFromCustody({
-  checkout, dossier, releaseId, frontendCommit, validatorCommit, remote,
+  checkout, dossier, releaseId, frontendCommit, validatorCommit, remote, releasesRoot = "infinity-notes/releases",
 }: {
   checkout: string;
   dossier: Dossier;
@@ -152,10 +152,12 @@ export function planFromCustody({
   frontendCommit: string;
   validatorCommit: string;
   remote: RemoteEvidence;
+  /** The Worker's RELEASES_ROOT; staging lives under infinity-notes/releases/staging. */
+  releasesRoot?: string;
 }): CustodyPlan {
   validateDossier(dossier);
   const {slug, sha} = dossier.release_source;
-  const targetPrefix = `infinity-notes/releases/${releaseId}/books`;
+  const targetPrefix = `${releasesRoot}/${releaseId}/books`;
   const provenance: SourceProvenance = {kind: "walgit", slug, sha, packet_sha256: dossier.packet_sha256};
   const manifest = {
     schema_version: 1,

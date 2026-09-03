@@ -11,7 +11,7 @@ export type ReleaseRecordKind =
   | "release/closure"
   | "release/pre-chain";
 
-export type RollbackTopology = "abort-before-apply" | "post-activation";
+export type RollbackTopology = "abort-before-apply" | "post-activation" | "abandon-after-partial-apply";
 export type ClosureDisposition = "live-verified" | "rollback-verified" | "pre-chain";
 export type PreChainEvidenceScope = "pointer-layer" | "pointer-layer+released-lock";
 
@@ -300,8 +300,17 @@ export function validateReleaseRecord(value: unknown, options: ValidateOptions =
       } else if (record.topology === "post-activation") {
         requireSha("activation_sha256");
         requireString("restored_pointer_etag");
+      } else if (record.topology === "abandon-after-partial-apply") {
+        // Uploads started and the release never went live: the count is
+        // measured, and the objects stay because layers are never deleted.
+        if (!Number.isInteger(record.target_mutation_count) || (record.target_mutation_count as number) < 1) {
+          problems.push({rule: "target_mutation_count", detail: "abandon-after-partial-apply requires a measured mutation count of at least 1"});
+        }
+        if (record.objects_retained !== true) {
+          problems.push({rule: "objects_retained", detail: "abandoned uploads are retained, never deleted; the record must state it"});
+        }
       } else {
-        problems.push({rule: "topology", detail: "must be abort-before-apply or post-activation"});
+        problems.push({rule: "topology", detail: "must be abort-before-apply, post-activation, or abandon-after-partial-apply"});
       }
       break;
     case "release/closure":
@@ -315,7 +324,7 @@ export function validateReleaseRecord(value: unknown, options: ValidateOptions =
         requireSha("live_verification_sha256");
       } else if (record.disposition === "rollback-verified") {
         requireSha("rollback_verification_sha256");
-        if (record.topology !== "abort-before-apply" && record.topology !== "post-activation") {
+        if (record.topology !== "abort-before-apply" && record.topology !== "post-activation" && record.topology !== "abandon-after-partial-apply") {
           problems.push({rule: "topology", detail: "a rollback closure must name its topology"});
         }
       } else {

@@ -333,3 +333,30 @@ describe("rollbacks speak the Worker's lock and restore contract", () => {
     expect(JSON.parse(remote.store.get(LOCK_KEY)!)).toMatchObject({state: "released", closure: {disposition: "rollback-verified"}});
   });
 });
+
+describe("abandon after partial apply (third topology)", () => {
+  it("records the measured count with objects retained, closes, releases the lock, and reconstructs", async () => {
+    const remote = new MemoryRemote();
+    remote.store.set(POINTER_KEY, previousPointer);
+    const ctx = context(remote);
+    const plan = await persistPlan(ctx, entries(), identity());
+    const lock = await acquireLock(ctx, plan);
+    await applyInventory(ctx, plan, entries());
+    const closed = await phases.abandonAfterPartialApply(ctx, {plan, lock});
+    expect(closed).toMatchObject({disposition: "rollback-verified", topology: "abandon-after-partial-apply"});
+    const rollback = JSON.parse(remote.store.get(`${ctx.releasesRoot}/_private/releases/${ctx.releaseId}/release/rollback-verification.json`)!);
+    expect(rollback).toMatchObject({topology: "abandon-after-partial-apply", target_mutation_count: 2, objects_retained: true, restored_pointer_sha256: sha256(previousPointer)});
+    expect(remote.store.get(POINTER_KEY)).toBe(previousPointer);
+    expect(JSON.parse(remote.store.get(LOCK_KEY)!)).toMatchObject({state: "released", closure: {disposition: "rollback-verified"}});
+    expect((await phases.reconstructClosure(remote, ctx.releasesRoot, ctx.releaseId)).topology).toBe("abandon-after-partial-apply");
+  });
+
+  it("refuses when nothing was uploaded: that is an abort-before-apply", async () => {
+    const remote = new MemoryRemote();
+    remote.store.set(POINTER_KEY, previousPointer);
+    const ctx = context(remote);
+    const plan = await persistPlan(ctx, entries(), identity());
+    const lock = await acquireLock(ctx, plan);
+    await expect(phases.abandonAfterPartialApply(ctx, {plan, lock})).rejects.toThrow(/abort-before-apply/);
+  });
+});

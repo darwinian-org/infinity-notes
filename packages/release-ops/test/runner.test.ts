@@ -160,9 +160,16 @@ describe("the verbs", () => {
 
     const p = harness();
     await expect(runRelease(p.input({crashAfter: "apply-partial"}))).rejects.toBeInstanceOf(CrashInjected);
-    await expect(abortRelease({remote: p.remote, releasesRoot: env.RELEASES_ROOT, pointerKey: env.ACTIVE_RELEASE_POINTER_KEY, releaseId: RELEASE_ID, now: () => "2026-09-03T00:00:00.000Z"}))
-      .rejects.toThrow(/1 object.*resume/);
+    const verb = {remote: p.remote, releasesRoot: env.RELEASES_ROOT, pointerKey: env.ACTIVE_RELEASE_POINTER_KEY, releaseId: RELEASE_ID, now: () => "2026-09-03T00:00:00.000Z"};
+    await expect(abortRelease(verb)).rejects.toThrow(/1 object.*--abandon-partial/);
     expect(p.lock()).toMatchObject({state: "held"});
+    // The decided third topology: an explicit abandonment records the measured count and retains the objects.
+    const abandoned = await abortRelease({...verb, abandonPartial: true});
+    expect(abandoned).toMatchObject({disposition: "rollback-verified", topology: "abandon-after-partial-apply"});
+    expect(p.lock()).toMatchObject({state: "released", closure: {disposition: "rollback-verified"}});
+    expect(await p.remote.inventory(`infinity-notes/releases/${RELEASE_ID}/books`)).toHaveLength(1);
+    expect(p.pointer().layers).toEqual([]);
+    expect((await reconstructClosure(p.remote, env.RELEASES_ROOT, RELEASE_ID)).topology).toBe("abandon-after-partial-apply");
   });
 
   it("rollback after activation restores the pointer through the Worker", async () => {
