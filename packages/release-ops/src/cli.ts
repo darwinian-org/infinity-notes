@@ -6,11 +6,12 @@ import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { tokenSourceFromFile } from "../../../scripts/walgit-publish/publish-from-walgit.mjs";
 import type { Dossier } from "./custody.ts";
+import { applyPreChainBackfill, planPreChainBackfill } from "./pre-chain.ts";
 import { RunnerError, abortRelease, reconstructRelease, rollbackRelease, runRelease } from "./runner.ts";
 import { WorkerRemote } from "./worker-remote.ts";
 
-export type Verb = "run" | "resume" | "abort" | "rollback" | "reconstruct";
-const VERBS: Verb[] = ["run", "resume", "abort", "rollback", "reconstruct"];
+export type Verb = "run" | "resume" | "abort" | "rollback" | "reconstruct" | "backfill-pre-chain";
+const VERBS: Verb[] = ["run", "resume", "abort", "rollback", "reconstruct", "backfill-pre-chain"];
 const RELEASE_ID = /^[a-z0-9][a-z0-9-]{0,127}$/;
 const SHA1 = /^[a-f0-9]{40}$/;
 
@@ -28,8 +29,11 @@ export interface CliArgs {
   frontendCommit?: string;
   validatorCommit?: string;
   deploymentUrl?: string;
+  dryRun: boolean;
+  apply: boolean;
 }
 
+const BOOLEAN_FLAGS = new Set(["--dry-run", "--apply"]);
 const FLAGS = new Set([
   "--dossier", "--release", "--worker", "--token-file", "--walgit", "--walgit-token-file",
   "--frontend-commit", "--validator-commit", "--deployment-url", "--bookops-root", "--releases-root", "--pointer-key",
@@ -41,29 +45,37 @@ export const usage = `usage: release-runner <verb> [flags]
   abort       --release <id> --worker <url> --token-file <path>
   rollback    --release <id> --worker <url> --token-file <path>
   reconstruct --release <id> --worker <url> --token-file <path>
+  backfill-pre-chain --dry-run|--apply --worker <url> --token-file <path>
   common      [--bookops-root <dir>] [--releases-root <prefix>] [--pointer-key <key>]`;
 
 export function parseArgs(argv: string[]): CliArgs {
   const [verb, ...rest] = argv;
   if (!verb || !VERBS.includes(verb as Verb)) throw new Error(`a verb is required: ${VERBS.join(", ")}`);
   const values = new Map<string, string>();
-  for (let i = 0; i < rest.length; i += 2) {
+  const switches = new Set<string>();
+  for (let i = 0; i < rest.length; i += 1) {
     const flag = rest[i]!;
+    if (BOOLEAN_FLAGS.has(flag)) { switches.add(flag); continue; }
     const value = rest[i + 1];
     if (!FLAGS.has(flag)) throw new Error(`unknown flag ${flag}`);
     if (value === undefined || value.startsWith("--")) throw new Error(`${flag} requires a value`);
     values.set(flag, value);
+    i += 1;
   }
   const required = (flag: string): string => {
     const value = values.get(flag);
     if (!value) throw new Error(`${flag} is required for ${verb}`);
     return value;
   };
-  const release = required("--release");
-  if (!RELEASE_ID.test(release)) throw new Error("--release must be a lowercase release id");
+  const backfill = verb === "backfill-pre-chain";
+  const release = backfill ? "" : required("--release");
+  if (!backfill && !RELEASE_ID.test(release)) throw new Error("--release must be a lowercase release id");
+  if (backfill && switches.has("--dry-run") === switches.has("--apply")) throw new Error("backfill-pre-chain requires exactly one of --dry-run or --apply");
   const args: CliArgs = {
     verb: verb as Verb,
     release,
+    dryRun: switches.has("--dry-run"),
+    apply: switches.has("--apply"),
     worker: required("--worker").replace(/\/$/, ""),
     tokenFile: required("--token-file"),
     releasesRoot: values.get("--releases-root") ?? "infinity-notes/releases",
@@ -114,6 +126,14 @@ export async function main(argv: string[]): Promise<number> {
       case "abort": process.stdout.write(`${JSON.stringify(await abortRelease(verb), null, 2)}\n`); return 0;
       case "rollback": process.stdout.write(`${JSON.stringify(await rollbackRelease(verb), null, 2)}\n`); return 0;
       case "reconstruct": process.stdout.write(`${JSON.stringify(await reconstructRelease(verb), null, 2)}\n`); return 0;
+      case "backfill-pre-chain": {
+        const plan = await planPreChainBackfill({remote, releasesRoot: args.releasesRoot, pointerKey: args.pointerKey, now: () => new Date().toISOString()});
+        const summary = {pointer_sha256: plan.pointerSha256, layers: plan.layers, records: plan.records.map(({releaseId, status, sha256}) => ({release_id: releaseId, status, sha256}))};
+        if (args.dryRun) { process.stdout.write(`${JSON.stringify(summary, null, 2)}\n`); return 0; }
+        const applied = await applyPreChainBackfill(plan, {remote, releasesRoot: args.releasesRoot});
+        process.stdout.write(`${JSON.stringify({...summary, ...applied}, null, 2)}\n`);
+        return 0;
+      }
       case "run": case "resume": {
         const dossier = JSON.parse(readFileSync(resolve(args.dossier!), "utf8")) as Dossier;
         const outcome = await runRelease({

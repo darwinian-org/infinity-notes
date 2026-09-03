@@ -143,7 +143,7 @@ by conditional put; never overwritten.
 | `release/rollback-verification` (post-activation) | activation | `plan_sha256`, `activation_sha256`, `restored_pointer_sha256`, `restored_pointer_etag`, `topology: "post-activation"` |
 | `release/closure` (live) | pages-verification, live-verification | the seven digests as today; `disposition: "live-verified"` |
 | `release/closure` (rollback) | rollback-verification | `plan_sha256`, `rollback_verification_sha256`, `disposition: "rollback-verified"`, `topology` |
-| `release/pre-chain` | — | `layer_prefix`, `manifest_sha256`, `evidence_scope: "pointer-layer" \| "pointer-layer+released-lock"`, `released_lock_sha256?`, `recorded_from_pointer_sha256` |
+| `release/pre-chain` | — | `layer_prefix`, `manifest_sha256`, `evidence_scope: "pointer-layer" \| "pointer-layer+released-lock"`, `released_lock_sha256?` (digest of the lock document the Worker serves), `recorded_from_pointer_sha256` (stable-pointer digest of the pointer the backfill read) |
 
 `validateReleaseRecord` gains the `pre-chain` kind, the `topology` field on
 rollback records, and per-topology required fields. `closureReference`
