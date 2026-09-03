@@ -848,7 +848,14 @@ app.post('/api/releases/record', async (c) => {
   if (!releasesRoot) return c.json({error: {message: 'release records require RELEASES_ROOT'}}, 503)
   const body = await c.req.json().catch(() => null)
   const candidate = body && typeof body === 'object' ? (body as {record?: unknown}).record : null
-  const {problems, record} = validateReleaseRecord(candidate)
+  // Plans bind the Worker's digest of their upload plan; compute it here so
+  // the contract can check the binding without carrying a hasher.
+  const uploadPlan = candidate && typeof candidate === 'object' && (candidate as {kind?: unknown}).kind === 'release/plan'
+    ? (candidate as {upload_plan?: unknown}).upload_plan
+    : undefined
+  const {problems, record} = validateReleaseRecord(candidate, uploadPlan !== undefined
+    ? {uploadPlanDigest: await sha256Json(uploadPlan)}
+    : {})
   if (problems.length > 0 || record === null) {
     return c.json({error: {message: 'release record is invalid', problems}}, 400)
   }
