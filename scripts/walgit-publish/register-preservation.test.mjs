@@ -105,3 +105,23 @@ test("apply refuses a book that already has a books/ packet", async () => {
     rmSync(h.root, {recursive: true, force: true});
   }
 });
+
+test("a per-book failure is isolated: the batch completes and reports the failure", async () => {
+  const h = harness(["book-a", "book-b"]);
+  const captureImpl = async ({id}) => {
+    if (id === "book-b") throw new Error("The operation was aborted due to timeout");
+    return contentFor(id);
+  };
+  try {
+    const out = await registerPreservation({...h.base, captureImpl, apply: false});
+    assert.equal(out.count, 2);
+    assert.equal(out.reconciled, 1);
+    assert.equal(out.failed, 1);
+    const bad = out.results.find((r) => r.id === "book-b");
+    assert.equal(bad.status, "failed");
+    assert.match(bad.error, /timeout/i);
+    assert.equal(out.results.find((r) => r.id === "book-a").status, "reconciled");
+  } finally {
+    rmSync(h.root, {recursive: true, force: true});
+  }
+});

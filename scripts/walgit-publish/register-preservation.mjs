@@ -39,9 +39,28 @@ export async function registerPreservation({
     throw new Error("apply requires walgitBaseUrl, tokenSource, and bookopsRoot");
   }
   const results = await mapConcurrent(ids, Math.max(1, concurrency), async (id) => {
+    // A book that already has a packet is a caller error, not a per-book
+    // transient, so it is not isolated.
     if (alreadyStaged.has(id)) {
       throw new Error(`${id} already has a books/ packet and is already managed; preservation refused`);
     }
+    try {
+      return await registerOne(id);
+    } catch (error) {
+      return {id, reconciles: false, status: "failed", error: error instanceof Error ? error.message : String(error)};
+    }
+  });
+  return {
+    mode: apply ? "apply" : "reconcile",
+    worker,
+    count: results.length,
+    reconciled: results.filter((result) => result.status !== "failed" && result.reconciles).length,
+    drifted: results.filter((result) => result.status !== "failed" && !result.reconciles).length,
+    failed: results.filter((result) => result.status === "failed").length,
+    results,
+  };
+
+  async function registerOne(id) {
     const recordedSnapshot = recordedById.get(id);
     const catalogRow = catalogById.get(id);
     if (!recordedSnapshot) throw new Error(`no recorded snapshot for ${id}`);
@@ -81,15 +100,7 @@ export async function registerPreservation({
     } finally {
       rmSync(treeRoot, {recursive: true, force: true});
     }
-  });
-  return {
-    mode: apply ? "apply" : "reconcile",
-    worker,
-    count: results.length,
-    reconciled: results.filter((result) => result.reconciles).length,
-    drifted: results.filter((result) => !result.reconciles).length,
-    results,
-  };
+  }
 }
 
 function loadInputs({inventoryPath, evidencePath}) {
