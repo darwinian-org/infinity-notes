@@ -46,6 +46,10 @@ export interface ReleaseIdentityFields {
   frontend_commit: string;
   target_prefix: string;
   pointer_before_sha256: string;
+  /** Digest of the derived release manifest; the Worker's lock binds it. */
+  manifest_sha256: string;
+  /** Etag of the pointer the plan was made against; the Worker's lock binds it. */
+  pointer_before_etag: string;
 }
 
 export interface ReleaseRecordProblem {
@@ -164,6 +168,10 @@ export function validateReleaseRecord(value: unknown): {problems: ReleaseRecordP
       requireSha1("frontend_commit");
       requireSafePrefix("target_prefix");
       requireSha("pointer_before_sha256");
+      // The lock the Worker parses is composed from the plan, so the plan
+      // must carry everything that lock binds.
+      requireSha("manifest_sha256");
+      requireString("pointer_before_etag");
       break;
     case "release/target-verification":
       requireSha("plan_sha256");

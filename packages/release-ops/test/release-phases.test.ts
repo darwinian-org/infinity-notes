@@ -64,6 +64,8 @@ const identity = () => ({
   frontend_commit: COMMIT,
   target_prefix: "books/_releases/release-1/books",
   pointer_before_sha256: SHA,
+  manifest_sha256: SHA,
+  pointer_before_etag: "etag-before",
 });
 
 const entries = () => [

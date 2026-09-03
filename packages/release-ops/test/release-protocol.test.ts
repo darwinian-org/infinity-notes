@@ -82,6 +82,8 @@ function identity() {
     frontend_commit: commit,
     target_prefix: "books/_releases/release-1",
     pointer_before_sha256: sha,
+    manifest_sha256: sha,
+    pointer_before_etag: "etag-before",
   };
 }
 

@@ -30,6 +30,8 @@ const identity = {
   frontend_commit: SHA1,
   target_prefix: "books/_releases/release-1",
   pointer_before_sha256: SHA,
+  manifest_sha256: SHA,
+  pointer_before_etag: "etag-before",
 };
 
 describe("release/pre-chain records (D3)", () => {
@@ -139,6 +141,13 @@ describe("plan identity (custody)", () => {
 
   it("accepts a plan that binds its full release identity", () => {
     expect(validateReleaseRecord(plan(identity)).problems).toEqual([]);
+  });
+
+  it("requires the lock-composition fields the Worker's lock needs: manifest_sha256 and pointer_before_etag", () => {
+    const {manifest_sha256: _m, pointer_before_etag: _e, ...withoutLockFields} = identity;
+    const rules = validateReleaseRecord(plan(withoutLockFields)).problems.map((p) => p.rule);
+    expect(rules).toContain("manifest_sha256");
+    expect(rules).toContain("pointer_before_etag");
   });
 
   it("rejects a plan with no release identity", () => {
