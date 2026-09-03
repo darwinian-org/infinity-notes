@@ -38,8 +38,10 @@ Execution must not treat the primary worktree as the only code truth.
 **Issue ownership:** I351 owns legacy source recovery; I352 owns production
 release-chain wiring (both re-verified `Created / Before G1` in the tracker on
 2026-09-02). The storage exposure gap is owned by **I356**, created on
-2026-09-02 via the generated-ID convention. Tracker integrity note: I351 and I352 currently record the same person as Owner and Reviewer;
-assign an independent reviewer before their gates are exercised.
+2026-09-02 via the generated-ID convention. Tracker integrity note: I351 and I352 record the same person as Owner and Reviewer. Resolved by
+program decision D5 (2026-09-02): an independent Reviewer is required for
+any issue whose G3 mutates production state (I352, I356 Phase B, I351);
+docs and bookkeeping issues may be self-reviewed.
 
 ## 1. Executive summary
 
@@ -278,8 +280,10 @@ approved this amended strategy.
 issue I356 (see the execution record in the evidence register). Public
 delivery is disabled; the three known probe keys return HTTP 401 with no
 object content; reader, asset, Pages, chat, and edge paths verified
-unaffected; no object was deleted. Phase B still needs its exact store target
-decision and an issue-bound plan; it is owned by the same issue.
+unaffected; no object was deleted. Phase B's store target is decided (program
+architecture D2: dedicated private bucket, bucket-scoped token minted by the
+owner, old copy retained); it still needs its issue-bound plan under the same
+issue.
 
 ## 5. GAP-02 — Production orchestration and provenance enforcement
 
@@ -438,9 +442,12 @@ and an authorized canary.
   the suite can actually catch the `readActiveLock` class of defect.
 
 **Readiness:** the strategy, the named reconciliation entry gate, and the
-deployed-Worker compatibility baseline are now exact. Still issue-bound: I352's
-reviewed G1 architecture, exact schemas/compatibility decisions, and G2
-test-first implementation/rollout plan. Its issue objectives are not a finished
+deployed-Worker compatibility baseline are now exact, and the two design
+decisions this gap waited on are made (program architecture D3: grandfather
+the 47 existing releases through explicit `release/pre-chain` records; D4: two
+rollback topologies, abort-before-apply and post-activation). Still
+issue-bound: I352's reviewed G1 architecture implementing them, exact
+schemas, and G2 test-first implementation/rollout plan. Its issue objectives are not a finished
 execution plan.
 
 ## 6. GAP-03 — Recover and migrate the 60 frozen books
@@ -515,9 +522,14 @@ gates, a verified Walgit packet, and a live-verified replacement. A book still
 missing source remains explicitly frozen and is **not counted as recovered or
 fully migrated**. Preservation can be complete while source recovery is not.
 
-**Readiness:** the recovery workflow and cohorts are concrete. Exact source
-inputs, candidate-bound authorization, reviewer work, and per-book plans remain
-necessary. I351 is not yet an execution-ready plan for all 60 books.
+**Readiness:** the recovery workflow and cohorts are concrete, and the
+end-state question for the 42 books without a source candidate is decided
+(program architecture D1: terminally frozen by default, with a defined unfreeze
+path that re-enters a book through the standard per-book sequence when a
+lawful source and authorization appear). Exact source inputs,
+candidate-bound authorization, reviewer work, per-book plans, and the
+registry's terminal/pending distinction remain necessary. I351 is not yet an
+execution-ready plan for all 60 books.
 
 ## 7. GAP-04 — Stale inventory and disposition bindings
 
@@ -944,6 +956,16 @@ may change.
 non-destructive strategy, alternatives, test/rollback gates, and unresolved
 prerequisites. No source recovery, production fix, new issue, status transition,
 commit, merge, or push is implied by this record.
+
+**2026-09-02 (decisions):** the program-level target architecture
+(`13_walgit_migration_program_target_architecture.md`) ratified six decisions
+that this strategy had left open: the 42 unsourced books are terminally
+frozen with an unfreeze path (D1), Phase B uses a dedicated private bucket
+(D2), existing releases are grandfathered through `release/pre-chain` records
+(D3), rollback has two topologies (D4), review independence is proportional
+to production risk (D5), and `main` is backed up off-machine by git bundle before
+any public push (D6; origin verified public). Readiness lines for GAP-01, GAP-02, GAP-03 and the tracker note
+updated accordingly.
 
 **2026-09-02 (execution):** executed workstreams 1 and 2 under owner
 direction. GAP-01 Phase A contained the public bucket exposure (one mutation:
