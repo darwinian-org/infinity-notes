@@ -20,6 +20,7 @@ import {
   listActiveWalgitBlockers,
   listBookOpsEvents,
   recordGateRefusal,
+  recordPreservationRegistration,
   recordReleaseIncident,
 } from "./bookops-events.mjs";
 
@@ -250,4 +251,48 @@ test("recordReleaseIncident writes an event and an active blocker naming the res
   assert.equal(incident.payload.resume_command, input.resumeCommand);
   assert.equal(incident.payload.release_id, "i999-x-r1");
   assert.throws(() => recordReleaseIncident({...input, error: "  "}), /exact error/u);
+});
+
+test("recordPreservationRegistration writes a content-addressed event, genesis for a fresh scope, idempotently", () => {
+  const f = fixture();
+  const input = {
+    runtimeRoot: f.runtimeRoot,
+    slug: f.slug,
+    walgitSha: "a".repeat(40),
+    preservationRecordSha256: "b".repeat(64),
+    liveSnapshotSha256: "c".repeat(64),
+    reconciles: true,
+  };
+  const first = recordPreservationRegistration(input);
+  const second = recordPreservationRegistration(input);
+  assert.equal(second.eventId, first.eventId);
+  assert.equal(second.status, "existing");
+  assert.match(first.eventId, /^[a-f0-9]{64}$/u);
+  const events = listBookOpsEvents(f.runtimeRoot, f.slug);
+  const event = events.find((e) => e.payload_type === "walgit-preservation-registered");
+  assert.ok(event);
+  assert.equal(event.predecessor_id, null);
+  assert.equal(event.payload.kind, "walgit/preservation-registered");
+  assert.equal(event.payload.id, f.slug);
+  assert.equal(event.payload.walgit_sha, "a".repeat(40));
+  assert.equal(event.payload.reconciles, true);
+  // The verdict is part of the content-addressed identity, so a different
+  // verdict is a distinct registration, never a silent overwrite.
+  const drifted = recordPreservationRegistration({...input, reconciles: false});
+  assert.notEqual(drifted.eventId, first.eventId);
+});
+
+test("recordPreservationRegistration chains onto an existing scope genesis", () => {
+  const f = fixture();
+  appendBookOpsEvent({
+    runtimeRoot: f.runtimeRoot, slug: f.slug, eventId: "d".repeat(64),
+    payloadType: "baseline-adopted", payload: {presentation_id: f.slug}, recordedAt: "2026-08-17T00:00:00.000Z",
+  });
+  const result = recordPreservationRegistration({
+    runtimeRoot: f.runtimeRoot, slug: f.slug, walgitSha: "a".repeat(40),
+    preservationRecordSha256: "b".repeat(64), liveSnapshotSha256: "c".repeat(64), reconciles: false,
+  });
+  const events = listBookOpsEvents(f.runtimeRoot, f.slug);
+  const event = events.find((e) => e.event_id === result.eventId);
+  assert.equal(event.predecessor_id, "d".repeat(64));
 });

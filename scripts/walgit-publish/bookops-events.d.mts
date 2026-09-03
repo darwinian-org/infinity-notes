@@ -10,3 +10,21 @@ export function recordReleaseIncident(input: {
   now?: () => Date;
 }): {blockerId: string; eventId: string; status: string};
 export function listActiveWalgitBlockers(runtimeRoot: string, slug: string): Array<Record<string, unknown>>;
+export function recordPreservationRegistration(input: {
+  runtimeRoot: string;
+  slug: string;
+  walgitSha: string;
+  preservationRecordSha256: string;
+  liveSnapshotSha256: string;
+  reconciles: boolean;
+  now?: () => Date;
+}): {eventId: string; status: string};
+export function appendBookOpsEvent(input: {
+  runtimeRoot: string;
+  slug: string;
+  eventId: string;
+  payloadType: string;
+  payload: Record<string, unknown>;
+  recordedAt: string;
+}): {eventId: string; record: Record<string, unknown>; status: string};
+export function listBookOpsEvents(runtimeRoot: string, slug: string): Array<Record<string, unknown>>;

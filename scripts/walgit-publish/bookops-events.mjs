@@ -343,6 +343,47 @@ function observationIds(runtimeRoot, slug) {
  * incident: nothing further is recorded, the Worker lock stays held, and this
  * blocker names the exact resume command. Idempotent for identical evidence.
  */
+/**
+ * Records that a published book was registered as a Walgit preservation
+ * record. Content-addressed and idempotent for identical evidence; the scope
+ * genesis for a book that has none.
+ */
+export function recordPreservationRegistration({
+  runtimeRoot,
+  slug,
+  walgitSha,
+  preservationRecordSha256,
+  liveSnapshotSha256,
+  reconciles,
+  now = () => new Date(),
+}) {
+  validateSlug(slug);
+  if (!SHA1.test(walgitSha)) throw new Error("preservation registration requires a full lowercase Git commit SHA");
+  if (!SHA256.test(preservationRecordSha256) || !SHA256.test(liveSnapshotSha256)) {
+    throw new Error("preservation registration requires the record and live-snapshot SHA-256 digests");
+  }
+  if (typeof reconciles !== "boolean") throw new Error("preservation registration requires a boolean reconciles verdict");
+  const payload = {
+    id: slug,
+    kind: "walgit/preservation-registered",
+    live_snapshot_current_sha256: liveSnapshotSha256,
+    preservation_record_sha256: preservationRecordSha256,
+    reconciles,
+    schema_version: 1,
+    walgit_sha: walgitSha,
+  };
+  const eventId = sha256(canonicalJson(payload));
+  const event = appendBookOpsEvent({
+    eventId,
+    payload,
+    payloadType: "walgit-preservation-registered",
+    recordedAt: now().toISOString(),
+    runtimeRoot,
+    slug,
+  });
+  return {eventId, status: event.status};
+}
+
 export function recordReleaseIncident({
   runtimeRoot,
   slug,
