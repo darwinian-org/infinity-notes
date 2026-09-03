@@ -55,6 +55,26 @@ function context(remote: ReleaseRemote, releaseId = "release-1", bookId = "book-
   };
 }
 
+const POINTER_AFTER = {sha256: "9".repeat(64), etag: "etag-after"};
+
+function identity() {
+  const sha = "a".repeat(64);
+  const commit = "b".repeat(40);
+  return {
+    release_identity_sha256: sha,
+    packet_sha256: sha,
+    walgit_sha: commit,
+    source_provenance: {kind: "walgit" as const, slug: "book-a", sha: commit, packet_sha256: sha},
+    evidence_sha256s: {
+      rights_grants: sha, source_manifest: sha, source_unit_map: sha, coverage_ledger: sha, handoff_record: sha,
+    },
+    validator_commit: commit,
+    frontend_commit: commit,
+    target_prefix: "books/_releases/release-1",
+    pointer_before_sha256: sha,
+  };
+}
+
 function entries() {
   return [
     inventoryEntry("books/book-a/notes/Welcome.md", "# Welcome\n"),
@@ -66,14 +86,14 @@ describe("release protocol", () => {
   it("runs the complete chain and reconstructs the exact closure from immutable records", async () => {
     const remote = new MemoryRemote();
     const ctx = context(remote);
-    const plan = await persistPlan(ctx, entries());
+    const plan = await persistPlan(ctx, entries(), identity());
     await acquireLock(ctx, plan);
     await applyInventory(ctx, plan, entries());
     const target = await recordTargetVerification(ctx, {targetInventorySha256: "a".repeat(64)}, plan);
     const activation = await activate(ctx, plan, target, {
       routing: {"book-a": "books/_releases/release-1"},
       catalog: {books: [{id: "book-a"}]},
-    });
+    }, POINTER_AFTER);
     const pages = await verifyPages(ctx, activation, {
       deploymentUrl: "https://pages.example.com",
       frontendCommitSha256: "c".repeat(64),
@@ -100,15 +120,15 @@ describe("release protocol", () => {
   it("a second book cannot begin before the prior release's immutable closure", async () => {
     const remote = new MemoryRemote();
     const first = context(remote, "release-1", "book-a");
-    const plan = await persistPlan(first, entries());
+    const plan = await persistPlan(first, entries(), identity());
     await acquireLock(first, plan);
     // The lock is held without closure: a second release must refuse.
     const second = context(remote, "release-2", "book-b");
-    const plan2 = await persistPlan(second, entries());
+    const plan2 = await persistPlan(second, entries(), identity());
     await expect(acquireLock(second, plan2)).rejects.toThrow(/without an immutable closure/);
     // After a full closure, the pointer frees and the second may acquire.
     const target = await recordTargetVerification(first, {targetInventorySha256: "a".repeat(64)}, plan);
-    const activation = await activate(first, plan, target, {routing: {}, catalog: {books: []}});
+    const activation = await activate(first, plan, target, {routing: {}, catalog: {books: []}}, POINTER_AFTER);
     const pages = await verifyPages(first, activation, {deploymentUrl: "https://x", frontendCommitSha256: "f".repeat(64)});
     const live = await verifyLive(first, activation, {liveMatrixSha256: "d".repeat(64), chatProbeBookId: "book-a", chatResponseSha256: "e".repeat(64)});
     await closeRelease(first, {plan, target, activation, pages, live});
@@ -118,8 +138,8 @@ describe("release protocol", () => {
   it("historical records are immutable: duplicate appends refuse; apply requires the exact held lock", async () => {
     const remote = new MemoryRemote();
     const ctx = context(remote);
-    const plan = await persistPlan(ctx, entries());
-    await expect(persistPlan(ctx, entries())).rejects.toThrow(/already exists/);
+    const plan = await persistPlan(ctx, entries(), identity());
+    await expect(persistPlan(ctx, entries(), identity())).rejects.toThrow(/already exists/);
     // Apply without the lock (never acquired) refuses.
     await expect(applyInventory(ctx, plan, entries())).rejects.toThrow(/exact held lock/);
     await acquireLock(ctx, plan);
@@ -129,7 +149,7 @@ describe("release protocol", () => {
   it("an incomplete chain cannot be reconstructed: upload success alone is never terminal", async () => {
     const remote = new MemoryRemote();
     const ctx = context(remote);
-    const plan = await persistPlan(ctx, entries());
+    const plan = await persistPlan(ctx, entries(), identity());
     await acquireLock(ctx, plan);
     await applyInventory(ctx, plan, entries());
     // Objects uploaded, pointer mutated, but no verification chain exists.
@@ -141,7 +161,7 @@ describe("release protocol", () => {
   it("target verification must be Worker-computed from actual bytes", async () => {
     const remote = new MemoryRemote();
     const ctx = context(remote);
-    const plan = await persistPlan(ctx, entries());
+    const plan = await persistPlan(ctx, entries(), identity());
     // A client-claimed verification with the wrong source refuses validation.
     const record = {
       schema_version: 1, kind: "release/target-verification",
@@ -161,14 +181,14 @@ describe("release protocol", () => {
 async function completeChain(releaseId = "release-1") {
   const remote = new MemoryRemote();
   const ctx = context(remote, releaseId);
-  const plan = await persistPlan(ctx, entries());
+  const plan = await persistPlan(ctx, entries(), identity());
   await acquireLock(ctx, plan);
   await applyInventory(ctx, plan, entries());
   const target = await recordTargetVerification(ctx, {targetInventorySha256: "a".repeat(64)}, plan);
   const activation = await activate(ctx, plan, target, {
     routing: {"book-a": `books/_releases/${releaseId}`},
     catalog: {books: [{id: "book-a"}]},
-  });
+  }, POINTER_AFTER);
   const pages = await verifyPages(ctx, activation, {
     deploymentUrl: "https://pages.example.com",
     frontendCommitSha256: "c".repeat(64),
@@ -230,14 +250,14 @@ describe("release protocol guards its own lock and bytes", () => {
   it("refuses to release a lock held by a different release", async () => {
     const remote = new MemoryRemote();
     const ctx = context(remote);
-    const plan = await persistPlan(ctx, entries());
+    const plan = await persistPlan(ctx, entries(), identity());
     await acquireLock(ctx, plan);
     await applyInventory(ctx, plan, entries());
     const target = await recordTargetVerification(ctx, {targetInventorySha256: "a".repeat(64)}, plan);
     const activation = await activate(ctx, plan, target, {
       routing: {"book-a": "books/_releases/release-1"},
       catalog: {books: [{id: "book-a"}]},
-    });
+    }, POINTER_AFTER);
     const pages = await verifyPages(ctx, activation, {
       deploymentUrl: "https://pages.example.com",
       frontendCommitSha256: "c".repeat(64),
@@ -263,7 +283,7 @@ describe("release protocol guards its own lock and bytes", () => {
   it("refuses to apply against a foreign lock that merely mentions the plan hash", async () => {
     const remote = new MemoryRemote();
     const ctx = context(remote);
-    const plan = await persistPlan(ctx, entries());
+    const plan = await persistPlan(ctx, entries(), identity());
     remote.store.set(
       ctx.activeLockKey,
       `${JSON.stringify({
@@ -288,7 +308,7 @@ describe("release protocol guards its own lock and bytes", () => {
       sha256: "0".repeat(64),
       bytes: bytes.length,
     };
-    const plan = await persistPlan(ctx, [binaryEntry]);
+    const plan = await persistPlan(ctx, [binaryEntry], identity());
     await acquireLock(ctx, plan);
     await applyInventory(ctx, plan, [binaryEntry]);
     const written = remote.written.get("books/book-a/assets/cover.png");

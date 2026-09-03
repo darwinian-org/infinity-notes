@@ -5,7 +5,7 @@
 // HTTP 200, pointer mutation, a local event, or a client status field can
 // never produce one.
 import { createHash } from "node:crypto";
-import { validateReleaseRecord, type ReleaseClosureReference } from "./contracts.ts";
+import { validateReleaseRecord, type ReleaseClosureReference, type ReleaseIdentityFields } from "./contracts.ts";
 import { type InventoryEntry, planSha256For } from "./artifact-builder.ts";
 
 const sha256 = (input: string) => createHash("sha256").update(input, "utf8").digest("hex");
@@ -25,7 +25,7 @@ export interface ReleaseOpsError extends Error {
   code: string;
 }
 
-const fail = (code: string, message: string): never => {
+const fail: (code: string, message: string) => never = (code, message) => {
   const error = new Error(message) as ReleaseOpsError;
   error.code = code;
   throw error;
@@ -77,12 +77,16 @@ export interface PersistedPlan {
 export async function persistPlan(
   context: ReleaseOperationContext,
   entries: InventoryEntry[],
+  identity: ReleaseIdentityFields,
 ): Promise<PersistedPlan> {
   const planSha256 = planSha256For(entries);
+  // The identity binds the human decision to the exact packet, evidence,
+  // toolchain, frontend, and inventory it was made over.
   const {record, recordSha256} = await appendRecord(context, "release/plan", [], {
     plan_sha256: planSha256,
     book_id: context.bookId,
     entries: entries.map(({key, sha256: digest, bytes}) => ({key, sha256: digest, bytes})),
+    ...identity,
   });
   // Protected read-back: the persisted plan must be exactly what we wrote.
   const stored = await context.remote.get(recordKey(context.releasesRoot, context.releaseId, "release/plan"));
@@ -216,8 +220,11 @@ export async function activate(
   plan: PersistedPlan,
   target: VerifiedTarget,
   resolved: {routing: Record<string, string>; catalog: {books: unknown[]}},
+  pointerAfter: {sha256: string; etag: string},
 ): Promise<Activated> {
   const {recordSha256: activationRecordSha256} = await appendRecord(context, "release/activation", [target.recordSha256], {
+    pointer_after_sha256: pointerAfter.sha256,
+    pointer_after_etag: pointerAfter.etag,
     plan_sha256: plan.planSha256,
     target_verification_sha256: target.recordSha256,
   });

@@ -1,0 +1,174 @@
+// ABOUTME: Contract tests for immutable release-record validation.
+// ABOUTME: Covers the pre-chain kind, rollback topologies, plan identity fields, and closure references.
+import { describe, expect, it } from "vitest";
+import { closureReference, validateReleaseRecord } from "../src/contracts.ts";
+
+const SHA = "a".repeat(64);
+const SHA1 = "b".repeat(40);
+const base = (kind: string, extra: Record<string, unknown>) => ({
+  schema_version: 1,
+  kind,
+  release_id: "release-1",
+  recorded_at: "2026-09-03T00:00:00.000Z",
+  predecessor_sha256s: [],
+  ...extra,
+});
+
+const identity = {
+  release_identity_sha256: SHA,
+  packet_sha256: SHA,
+  walgit_sha: SHA1,
+  source_provenance: {kind: "walgit", slug: "book-a", sha: SHA1, packet_sha256: SHA},
+  evidence_sha256s: {
+    rights_grants: SHA,
+    source_manifest: SHA,
+    source_unit_map: SHA,
+    coverage_ledger: SHA,
+    handoff_record: SHA,
+  },
+  validator_commit: SHA1,
+  frontend_commit: SHA1,
+  target_prefix: "books/_releases/release-1",
+  pointer_before_sha256: SHA,
+};
+
+describe("release/pre-chain records (D3)", () => {
+  it("accepts a well-formed pre-chain record and references it with the pre-chain disposition", () => {
+    const record = base("release/pre-chain", {
+      layer_prefix: "infinity-notes/releases/old-1/books",
+      manifest_sha256: SHA,
+      evidence_scope: "pointer-layer",
+      recorded_from_pointer_sha256: SHA,
+    });
+    const {problems} = validateReleaseRecord(record);
+    expect(problems).toEqual([]);
+    expect(closureReference(record).disposition).toBe("pre-chain");
+  });
+
+  it("requires a released-lock digest when the evidence scope claims one", () => {
+    const record = base("release/pre-chain", {
+      layer_prefix: "infinity-notes/releases/old-1/books",
+      manifest_sha256: SHA,
+      evidence_scope: "pointer-layer+released-lock",
+      recorded_from_pointer_sha256: SHA,
+    });
+    expect(validateReleaseRecord(record).problems.map((p) => p.rule)).toContain("released_lock_sha256");
+  });
+
+  it("rejects an unknown evidence scope and an unsafe layer prefix", () => {
+    const bad = base("release/pre-chain", {
+      layer_prefix: "../escape",
+      manifest_sha256: SHA,
+      evidence_scope: "everything",
+      recorded_from_pointer_sha256: SHA,
+    });
+    const rules = validateReleaseRecord(bad).problems.map((p) => p.rule);
+    expect(rules).toContain("evidence_scope");
+    expect(rules).toContain("layer_prefix");
+  });
+});
+
+describe("rollback-verification topologies (D4)", () => {
+  it("requires a topology", () => {
+    const record = base("release/rollback-verification", {
+      plan_sha256: SHA,
+      restored_pointer_sha256: SHA,
+    });
+    expect(validateReleaseRecord(record).problems.map((p) => p.rule)).toContain("topology");
+  });
+
+  it("abort-before-apply requires a zero measured mutation count", () => {
+    const record = base("release/rollback-verification", {
+      topology: "abort-before-apply",
+      plan_sha256: SHA,
+      restored_pointer_sha256: SHA,
+      target_mutation_count: 3,
+    });
+    expect(validateReleaseRecord(record).problems.map((p) => p.rule)).toContain("target_mutation_count");
+  });
+
+  it("post-activation requires the activation it reverses and the restored pointer etag", () => {
+    const record = base("release/rollback-verification", {
+      topology: "post-activation",
+      plan_sha256: SHA,
+      restored_pointer_sha256: SHA,
+    });
+    const rules = validateReleaseRecord(record).problems.map((p) => p.rule);
+    expect(rules).toContain("activation_sha256");
+    expect(rules).toContain("restored_pointer_etag");
+  });
+
+  it("accepts both well-formed topologies", () => {
+    const abort = base("release/rollback-verification", {
+      topology: "abort-before-apply",
+      plan_sha256: SHA,
+      restored_pointer_sha256: SHA,
+      target_mutation_count: 0,
+    });
+    const post = base("release/rollback-verification", {
+      topology: "post-activation",
+      plan_sha256: SHA,
+      activation_sha256: SHA,
+      restored_pointer_sha256: SHA,
+      restored_pointer_etag: "etag-1",
+    });
+    expect(validateReleaseRecord(abort).problems).toEqual([]);
+    expect(validateReleaseRecord(post).problems).toEqual([]);
+  });
+
+  it("a rollback closure carries its topology and the rollback digest", () => {
+    const closure = base("release/closure", {
+      plan_sha256: SHA,
+      rollback_verification_sha256: SHA,
+      disposition: "rollback-verified",
+      topology: "abort-before-apply",
+    });
+    expect(validateReleaseRecord(closure).problems).toEqual([]);
+    const missingTopology = base("release/closure", {
+      plan_sha256: SHA,
+      rollback_verification_sha256: SHA,
+      disposition: "rollback-verified",
+    });
+    expect(validateReleaseRecord(missingTopology).problems.map((p) => p.rule)).toContain("topology");
+  });
+});
+
+describe("plan identity (custody)", () => {
+  const plan = (extra: Record<string, unknown>) =>
+    base("release/plan", {plan_sha256: SHA, book_id: "book-a", entries: [], ...extra});
+
+  it("accepts a plan that binds its full release identity", () => {
+    expect(validateReleaseRecord(plan(identity)).problems).toEqual([]);
+  });
+
+  it("rejects a plan with no release identity", () => {
+    const rules = validateReleaseRecord(plan({})).problems.map((p) => p.rule);
+    for (const field of [
+      "release_identity_sha256", "packet_sha256", "walgit_sha", "source_provenance",
+      "evidence_sha256s", "validator_commit", "frontend_commit", "target_prefix", "pointer_before_sha256",
+    ]) expect(rules).toContain(field);
+  });
+
+  it("requires the closed evidence set and rejects extra or missing digests", () => {
+    const missing = {...identity, evidence_sha256s: {rights_grants: SHA}};
+    expect(validateReleaseRecord(plan(missing)).problems.map((p) => p.rule)).toContain("evidence_sha256s");
+    const extra = {...identity, evidence_sha256s: {...identity.evidence_sha256s, bonus: SHA}};
+    expect(validateReleaseRecord(plan(extra)).problems.map((p) => p.rule)).toContain("evidence_sha256s");
+  });
+
+  it("validates source provenance with the Worker's exact key set", () => {
+    const wrongKeys = {...identity, source_provenance: {kind: "walgit", slug: "book-a", sha: SHA1}};
+    expect(validateReleaseRecord(plan(wrongKeys)).problems.map((p) => p.rule)).toContain("source_provenance");
+    const breakGlass = {...identity, source_provenance: {kind: "break-glass", reason: "incident", event_id: SHA}};
+    expect(validateReleaseRecord(plan(breakGlass)).problems).toEqual([]);
+  });
+});
+
+describe("activation records the pointer it produced", () => {
+  it("requires pointer_after digest and etag", () => {
+    const record = base("release/activation", {plan_sha256: SHA, target_verification_sha256: SHA});
+    const rules = validateReleaseRecord(record).problems.map((p) => p.rule);
+    expect(rules).toContain("pointer_after_sha256");
+    expect(rules).toContain("pointer_after_etag");
+  });
+});

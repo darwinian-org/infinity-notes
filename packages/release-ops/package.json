@@ -8,7 +8,8 @@
     "build": "tsup src/curation.ts --format esm --dts --clean",
     "release-ops": "node dist/curation.js",
     "pretest": "test -f ../note-processor/dist/index.js || pnpm --filter @infinity-notes/note-processor build --silent",
-    "test": "vitest run"
+    "test": "tsc --noEmit -p tsconfig.typecheck.json && vitest run",
+    "typecheck": "tsc --noEmit -p tsconfig.typecheck.json"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
