@@ -19,6 +19,7 @@ import test from "node:test";
 import {pathToFileURL} from "node:url";
 
 import {
+  ensureWalgitRepository,
   fetchAndMaterializePacket,
   pushPacketToWalgit,
   pushTreeToWalgit,
@@ -454,4 +455,19 @@ test("pushTreeToWalgit refuses a missing tree root and a blank commit message", 
   } finally {
     rmSync(fixture.root, {recursive: true, force: true});
   }
+});
+
+test("ensureWalgitRepository PUTs the repository and maps 200/201/409", async () => {
+  const calls = [];
+  const created = await ensureWalgitRepository({
+    baseUrl: "https://w.test/preserved", slug: "book-x", tokenSource: () => "tok",
+    fetchImpl: async (url, init) => { calls.push({auth: init.headers.authorization, method: init.method, url: String(url)}); return new Response("", {status: 201}); },
+  });
+  assert.equal(created.status, "created");
+  assert.equal(calls[0].method, "PUT");
+  assert.equal(calls[0].url, "https://w.test/preserved/book-x.git");
+  assert.equal(calls[0].auth, "Bearer tok");
+  const existing = await ensureWalgitRepository({baseUrl: "https://w.test/preserved", slug: "book-x", tokenSource: () => "tok", fetchImpl: async () => new Response("", {status: 409})});
+  assert.equal(existing.status, "existing");
+  await assert.rejects(() => ensureWalgitRepository({baseUrl: "https://w.test/preserved", slug: "book-x", tokenSource: () => "tok", fetchImpl: async () => new Response("", {status: 500})}), /HTTP 500/u);
 });

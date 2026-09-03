@@ -6,7 +6,7 @@ import {join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 
 import {recordPreservationRegistration} from "./bookops-events.mjs";
-import {pushTreeToWalgit} from "./git-client.mjs";
+import {ensureWalgitRepository, pushTreeToWalgit} from "./git-client.mjs";
 import {capturePublishedContent, mapConcurrent} from "./migration-evidence.mjs";
 import {buildPreservationRecord, buildPreservationTree} from "./preservation.mjs";
 
@@ -30,6 +30,7 @@ export async function registerPreservation({
   now = () => new Date(),
   concurrency = 4,
   captureImpl = capturePublishedContent,
+  ensureRepo = ensureWalgitRepository,
   pushTree = pushTreeToWalgit,
   appendRegistration = recordPreservationRegistration,
 }) {
@@ -58,6 +59,7 @@ export async function registerPreservation({
       };
       if (!apply) return {...summary, status: "reconciled"};
       writeFileSync(join(treeRoot, "PRESERVATION.json"), `${JSON.stringify(record, null, 2)}\n`, {mode: 0o600});
+      await ensureRepo({baseUrl: walgitBaseUrl, slug: id, tokenSource});
       const pushed = await pushTree({
         baseUrl: walgitBaseUrl,
         slug: id,

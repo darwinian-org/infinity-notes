@@ -47,7 +47,7 @@ function harness(ids) {
     captureImpl,
     base: {
       ids, recordedById, catalogById, worker: "https://w.test",
-      captureImpl, tokenSource: () => "token", concurrency: 2,
+      captureImpl, ensureRepo: async () => ({status: "existing"}), tokenSource: () => "token", concurrency: 2,
       now: () => new Date("2026-09-03T00:00:00Z"),
     },
   };

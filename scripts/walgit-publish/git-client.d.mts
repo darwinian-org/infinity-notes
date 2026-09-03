@@ -29,3 +29,9 @@ export function pushPacketToWalgit(input: {
   tempRoot?: string;
   now?: () => Date;
 }): Promise<{sha: string; slug: string; status: "pushed" | "existing"; verified: true; packetSha256: string}>;
+export function ensureWalgitRepository(input: {
+  baseUrl: string;
+  slug: string;
+  tokenSource: unknown;
+  fetchImpl?: (url: URL | string, init?: RequestInit) => Promise<Response>;
+}): Promise<{status: "created" | "existing"}>;
