@@ -3,7 +3,7 @@
 
 # I360 task plan: preservation registration
 
-**Status**: G2 for I360, stacked beneath G1 (`cl0360_preservation_registration_target_architecture.md`); owner reviews as both. Work in the primary worktree.
+**Status**: G2 for I360, complete 2026-09-03. G1–G3 done, owner-reviewed as both; all 60 books registered in `preserved/` against the deployed Worker and edge. Work in the primary worktree.
 **Created**: 2026-09-03
 
 ## Objective
@@ -12,11 +12,11 @@ Implement G1 exactly: capture each of the 60 unmanaged books from the deployed W
 
 ## Success criteria
 
-- [ ] Every G1 §13 criterion has a test seen RED against the prior code.
-- [ ] `pnpm verify` exit 0 after every task.
-- [ ] Local integration proves the push mechanics before any production write.
-- [ ] Read-only reconciliation dry-run against the deployed Worker covers all 60.
-- [ ] Canary before the full run; the full run leaves all 146 books in Walgit (86 packets, 60 preservation records) with an idempotent re-run.
+- [x] Every G1 §13 criterion has a test seen RED against the prior code.
+- [x] `pnpm verify` exit 0 after every task.
+- [x] Local integration proves the push mechanics before any production write.
+- [x] Read-only reconciliation dry-run against the deployed Worker covers all 60 (all reconcile).
+- [x] Canary before the full run; all 146 books are in Walgit (86 packets, 60 preservation records); re-run is idempotent.
 
 ## Tasks
 
@@ -80,6 +80,7 @@ T1–T6 landed on main 2026-09-03, each RED before GREEN; `pnpm verify` exit 0 a
 | T1b | daeb32a | `ensureWalgitRepository` (PUT create) added test-first after the canary surfaced that the edge does not auto-create on push |
 | T7 | — | read-only reconciliation dry-run against the deployed Worker: **all 60 reconcile exactly** against the 2026-09-01 snapshot, zero drift |
 | T8 | — | canary **done**: `age-of-thinking` pushed to production `preserved/`; cloned back, `tree.files` matches the bytes, the pushed tree (with `PRESERVATION.json`) is refused by the packet contract in both modes, the BookOps genesis event is recorded, and re-apply is a no-op with no duplicate event |
-| T9 | — | full run over all 60 (in progress) |
+| T1c | e16b3f5 | per-book failure isolation (a 15s request timeout during the first full run aborted the batch; each book is now isolated and the summary counts failures) |
+| T9 | done | **all 60 registered in `preserved/`.** First full run pushed 58 before a transient timeout; the last two (`getting-more`, `gifts-of-athena`) completed via targeted re-runs. Serial census against the production edge: 60/60 present in `preserved/`, 0/60 in `books/`. All 60 reconcile to the 2026-09-01 snapshot. |
 
 Testing strategy realized: unit coverage for every builder and the event; a local-integration push proving the git mechanics against a `file://` remote without touching production; then the deployed-version proofs (read-only dry-run, one-book canary, full run).
