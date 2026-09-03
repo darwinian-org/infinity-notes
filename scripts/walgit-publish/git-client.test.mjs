@@ -21,6 +21,7 @@ import {pathToFileURL} from "node:url";
 import {
   fetchAndMaterializePacket,
   pushPacketToWalgit,
+  pushTreeToWalgit,
   validateTreeEntries,
 } from "./git-client.mjs";
 
@@ -405,6 +406,51 @@ test("pushPacketToWalgit keeps the token out of process observations and results
     });
     assert.equal(JSON.stringify({observations, result}).includes(token), false);
     assert.ok(observations.every((observation) => !observation.args.some((argument) => argument.includes(token))));
+  } finally {
+    rmSync(fixture.root, {recursive: true, force: true});
+  }
+});
+
+test("pushTreeToWalgit pushes an arbitrary tree with its own commit message and no-ops an identical tree", async () => {
+  const fixture = makeRemote();
+  const treeRoot = join(fixture.root, "preserved-tree");
+  mkdirSync(join(treeRoot, "notes"), {recursive: true});
+  writeFileSync(join(treeRoot, "meta.json"), '{"id":"book-x"}\n');
+  writeFileSync(join(treeRoot, "notes", "Welcome.md"), "# Welcome\n");
+  writeFileSync(join(treeRoot, "PRESERVATION.json"), '{"kind":"walgit/preservation-record"}\n');
+  const options = {
+    baseUrl: fixture.baseUrl,
+    commitMessage: "Preserve published bytes deadbeef",
+    now: () => new Date("2026-09-03T00:00:00Z"),
+    slug: fixture.slug,
+    tokenSource: () => "tree-token-do-not-leak",
+    treeRoot,
+  };
+  try {
+    const first = await pushTreeToWalgit(options);
+    assert.equal(first.status, "pushed");
+    assert.equal(first.verified, true);
+    assert.match(first.sha, /^[a-f0-9]{40}$/u);
+    assert.equal("packetSha256" in first, false);
+    assert.equal(git(["log", "-1", "--format=%s", "refs/heads/main"], {cwd: fixture.remote}), "Preserve published bytes deadbeef");
+
+    const second = await pushTreeToWalgit(options);
+    assert.deepEqual(second, {...first, status: "existing"});
+
+    writeFileSync(join(treeRoot, "notes", "About.md"), "# About\n");
+    const third = await pushTreeToWalgit(options);
+    assert.equal(third.status, "pushed");
+    assert.notEqual(third.sha, first.sha);
+  } finally {
+    rmSync(fixture.root, {recursive: true, force: true});
+  }
+});
+
+test("pushTreeToWalgit refuses a missing tree root and a blank commit message", async () => {
+  const fixture = makeRemote();
+  try {
+    await assert.rejects(() => pushTreeToWalgit({baseUrl: fixture.baseUrl, commitMessage: "x", slug: fixture.slug, tokenSource: () => "t", treeRoot: join(fixture.root, "absent")}), /tree root/i);
+    await assert.rejects(() => pushTreeToWalgit({baseUrl: fixture.baseUrl, commitMessage: "  ", slug: fixture.slug, tokenSource: () => "t", treeRoot: fixture.root}), /commit message/i);
   } finally {
     rmSync(fixture.root, {recursive: true, force: true});
   }
