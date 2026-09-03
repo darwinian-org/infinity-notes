@@ -22,8 +22,31 @@ namespace_id = "1001"
 limit = 10
 period = 60
 
+# Staging is release-configured on the same bucket under its own prefixes:
+# wrangler inherits neither vars nor bindings per environment, so everything
+# the release routes need is declared here. The releases root sits under
+# infinity-notes/releases/ because the planner and the Worker guard that root.
+[env.staging]
+name = "infinity-notes-api-staging"
+
+[[env.staging.r2_buckets]]
+binding = "NOTES_BUCKET"
+bucket_name = "carto-captures"
+
 [env.staging.vars]
 R2_PREFIX = "infinity-notes/staging/books"
+ACTIVE_RELEASE_POINTER_KEY = "infinity-notes/staging/active-release.json"
+RELEASES_ROOT = "infinity-notes/releases/staging"
+CHAT_API_BASE_URL = "https://api.z.ai/api/anthropic/v1"
+CHAT_MODEL = "glm-4.7"
+ALLOWED_ORIGINS = "https://infinity-notes-96c.pages.dev,*.infinity-notes-96c.pages.dev"
+
+[[env.staging.ratelimits]]
+name = "CHAT_RATE_LIMITER"
+namespace_id = "1002"
+[env.staging.ratelimits.simple]
+limit = 10
+period = 60
 
 [env.production.vars]
 R2_PREFIX = "infinity-notes/prod/books"
