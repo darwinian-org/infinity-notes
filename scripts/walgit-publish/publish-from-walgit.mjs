@@ -287,7 +287,7 @@ export async function runPublishJob(input, providedEffects = null) {
   }
 }
 
-function tokenSourceFromFile(path) {
+export function tokenSourceFromFile(path) {
   const tokenPath = resolve(path);
   const stats = lstatSync(tokenPath, {throwIfNoEntry: false});
   if (!stats?.isFile() || (stats.mode & 0o077) !== 0) {

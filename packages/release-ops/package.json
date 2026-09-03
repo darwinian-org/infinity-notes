@@ -26,6 +26,14 @@
     "./curation": {
       "types": "./dist/curation.d.ts",
       "import": "./dist/curation.js"
+    },
+    "./client": {
+      "types": "./dist/client.d.ts",
+      "import": "./dist/client.js"
+    },
+    "./runner": {
+      "types": "./dist/runner.d.ts",
+      "import": "./dist/runner.js"
     }
   },
   "files": [
@@ -38,7 +46,16 @@
       ],
       "curation": [
         "dist/curation.d.ts"
+      ],
+      "client": [
+        "dist/client.d.ts"
+      ],
+      "runner": [
+        "dist/runner.d.ts"
       ]
     }
+  },
+  "bin": {
+    "release-runner": "./dist/cli.js"
   }
 }

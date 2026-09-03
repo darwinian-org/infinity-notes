@@ -254,6 +254,24 @@ convenience; it is never consulted for truth.
   mutation count recorded (a non-zero count under the abort topology is
   recorded truthfully, not zeroed).
 
+**Gap found implementing T7 (for the Reviewer).** *Situation:* the
+`rollback-verification` validator (§7.1) defines `abort-before-apply` as
+`target_mutation_count === 0`, and `abortBeforeApply` refuses otherwise.
+*Complication:* the sentence above asks for a truthful non-zero count under
+the same topology, which the validator rejects — so a release abandoned after
+a partial upload has no legitimate closure and its lock has no exit.
+*Question:* what record closes a never-activated release whose target prefix
+holds objects? *Answers:* (a) a third topology, e.g. `abandon-after-partial-
+apply`, with the measured count and the retained-objects statement — truthful
+and explicit, one more validator branch; (b) widen `abort-before-apply` to any
+count — cheaper, but the name would lie; (c) require such releases to complete
+apply and then activate-and-rollback — no new record, but it activates a
+release nobody wants live. The runner today takes none of these: `abort` is
+refused with the count and the resume instruction (T7), and this decision is
+left to G1 review. Related follow-up: a crash between the rollback record and
+its closure record leaves a chain the runner refuses (`rollback-incomplete`);
+the verbs should complete such a chain rather than refuse.
+
 ## 9. Compatibility
 
 - **Lock shape.** The runner emits the exact `ReleaseLock` the Worker parses
