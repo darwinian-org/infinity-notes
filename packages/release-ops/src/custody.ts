@@ -1,0 +1,214 @@
+// ABOUTME: Custody — from an approved packet dossier to the exact bytes and identity a release binds.
+// ABOUTME: Re-fetches the gated packet, proves its digest, plans it with the wave's planner, and composes the plan identity.
+import { createHash } from "node:crypto";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { buildBookReleaseInventory, buildReleasePlan, type ReleaseUploadPlan } from "../../../scripts/book-rewrite/release-wave.mjs";
+import { fetchAndMaterializePacket } from "../../../scripts/walgit-publish/git-client.mjs";
+import { packetInventory, type PacketFile } from "../../../scripts/walgit-publish/packet-inventory.mjs";
+import { inventoryEntry, planSha256For, type InventoryEntry } from "./artifact-builder.ts";
+import { PLAN_EVIDENCE_KEYS, type PlanEvidenceKey, type ReleaseIdentityFields, type SourceProvenance, type UploadPlanPayload } from "./contracts.ts";
+
+const SHA256 = /^[a-f0-9]{64}$/;
+const SHA1 = /^[a-f0-9]{40}$/;
+const SLUG = /^[a-z0-9][a-z0-9-]{0,127}$/;
+
+export class CustodyError extends Error {
+  constructor(readonly code: string, detail: string) {
+    super(`${code}: ${detail}`);
+    this.name = "CustodyError";
+  }
+}
+
+/** The intake dossier emitted at awaiting-production-approval. */
+export interface Dossier {
+  milestone: string;
+  packet_sha256: string;
+  release_source: {kind: "walgit"; sha: string; slug: string};
+}
+
+export interface MaterializedPacket {
+  checkout: string;
+  jobRoot: string;
+  packetSha256: string;
+  files: PacketFile[];
+}
+
+type FetchPacket = (input: {baseUrl: string; slug: string; sha: string; tokenSource: unknown; destination: string}) => Promise<unknown>;
+
+function validateDossier(dossier: Dossier): void {
+  if (dossier.milestone !== "release-eligible") {
+    throw new CustodyError("dossier-not-eligible", `dossier milestone must be release-eligible, found ${String(dossier.milestone)}`);
+  }
+  if (!SHA256.test(dossier.packet_sha256)) throw new CustodyError("dossier-invalid", "packet_sha256 must be a sha256");
+  const source = dossier.release_source;
+  if (!source || source.kind !== "walgit" || !SHA1.test(source.sha) || !SLUG.test(source.slug)) {
+    throw new CustodyError("dossier-invalid", "release_source must be a walgit slug at a full commit sha");
+  }
+}
+
+/**
+ * Fetches the packet again at the dossier's sha and proves the checkout is
+ * the gated packet: its recomputed digest must equal the dossier's.
+ */
+export async function materializeApprovedPacket({
+  dossier, baseUrl, tokenSource, fetchPacket = fetchAndMaterializePacket as FetchPacket, tempRoot = tmpdir(),
+}: {
+  dossier: Dossier;
+  baseUrl: string;
+  tokenSource: unknown;
+  fetchPacket?: FetchPacket;
+  tempRoot?: string;
+}): Promise<MaterializedPacket> {
+  validateDossier(dossier);
+  const jobRoot = mkdtempSync(join(tempRoot, "release-custody-"));
+  const checkout = join(jobRoot, "packet");
+  try {
+    await fetchPacket({baseUrl, slug: dossier.release_source.slug, sha: dossier.release_source.sha, tokenSource, destination: checkout});
+    const {files, packetSha256} = packetInventory(checkout);
+    if (packetSha256 !== dossier.packet_sha256) {
+      throw new CustodyError("packet-drift", `fetched packet ${packetSha256} is not the gated packet ${dossier.packet_sha256}`);
+    }
+    return {checkout, jobRoot, packetSha256, files};
+  } catch (error) {
+    rmSync(jobRoot, {recursive: true, force: true});
+    throw error;
+  }
+}
+
+/** The checkout is deleted only after closure or rollback; resume re-fetches. */
+export function deleteCheckout(packet: Pick<MaterializedPacket, "jobRoot">): void {
+  rmSync(packet.jobRoot, {recursive: true, force: true});
+}
+
+const EVIDENCE_FILES: Record<PlanEvidenceKey, string> = {
+  rights_grants: "rights/grants.json",
+  source_manifest: "book-build/source-manifest.json",
+  source_unit_map: "book-build/source-unit-map.json",
+  coverage_ledger: "book-build/coverage-ledger.json",
+  handoff_record: "book-build/handoff.json",
+};
+
+/** Digests of exactly the evidence files the plan binds, read from the checkout. */
+export function packetEvidence(checkout: string): Record<PlanEvidenceKey, string> {
+  const evidence = {} as Record<PlanEvidenceKey, string>;
+  for (const key of PLAN_EVIDENCE_KEYS) {
+    const path = join(checkout, EVIDENCE_FILES[key]);
+    if (!existsSync(path)) throw new CustodyError("evidence-missing", `${key} (${EVIDENCE_FILES[key]})`);
+    evidence[key] = createHash("sha256").update(readFileSync(path)).digest("hex");
+  }
+  return evidence;
+}
+
+const canonical = (value: unknown): string => {
+  if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
+  if (value && typeof value === "object") {
+    const record = value as Record<string, unknown>;
+    return `{${Object.keys(record).sort().map((key) => `${JSON.stringify(key)}:${canonical(record[key])}`).join(",")}}`;
+  }
+  return JSON.stringify(value);
+};
+
+/** One digest over every input the human decision was made over; any change invalidates the plan. */
+export function releaseIdentity(fields: {
+  packet_sha256: string;
+  walgit_sha: string;
+  slug: string;
+  evidence_sha256s: Record<PlanEvidenceKey, string>;
+  validator_commit: string;
+  frontend_commit: string;
+  inventory_sha256: string;
+}): string {
+  return createHash("sha256").update(canonical(fields), "utf8").digest("hex");
+}
+
+export interface RemoteEvidence {
+  activePointer: unknown;
+  activePointerEtag: string | null;
+  activeCatalogIds: string[];
+  targetInventory: unknown[];
+  bookopsEventIds?: string[];
+}
+
+export interface CustodyPlan {
+  plan: ReleaseUploadPlan;
+  entries: InventoryEntry[];
+  identity: ReleaseIdentityFields;
+}
+
+/**
+ * Derives the wave's manifest from the dossier (no local path in it), plans
+ * with the wave's planner, materializes every planned object's bytes from the
+ * checkout, and composes the plan record identity. The record's upload plan
+ * is the exact object the Worker digests.
+ */
+export function planFromCustody({
+  checkout, dossier, releaseId, frontendCommit, validatorCommit, remote,
+}: {
+  checkout: string;
+  dossier: Dossier;
+  releaseId: string;
+  frontendCommit: string;
+  validatorCommit: string;
+  remote: RemoteEvidence;
+}): CustodyPlan {
+  validateDossier(dossier);
+  const {slug, sha} = dossier.release_source;
+  const targetPrefix = `infinity-notes/releases/${releaseId}/books`;
+  const provenance: SourceProvenance = {kind: "walgit", slug, sha, packet_sha256: dossier.packet_sha256};
+  const manifest = {
+    schema_version: 1,
+    release_id: releaseId,
+    target_prefix: targetPrefix,
+    frontend_commit: frontendCommit,
+    release_type: remote.activeCatalogIds.includes(slug) ? "replacement" : "addition",
+    source_provenance: provenance,
+    books: [{id: slug}],
+    curated_catalog_ids: [slug],
+  };
+  const plan = buildReleasePlan(manifest, remote, {resolveDirectory: () => checkout});
+  if (plan.pointerBeforeEtag === null) throw new CustodyError("pointer-etag-missing", "the active pointer must be observed with its etag");
+
+  // The bytes of every planned object, from the same checkout the plan was built from.
+  const built = buildBookReleaseInventory({id: slug, directory: checkout, targetPrefix});
+  const entries = [
+    ...built.payloads.map((payload) => inventoryEntry(payload.key, payload.content)),
+    inventoryEntry(`${targetPrefix}/_catalog.json`, JSON.stringify({books: [built.meta]})),
+  ].sort((left, right) => left.key.localeCompare(right.key));
+  const bySha = new Map(entries.map((entry) => [entry.key, entry.sha256]));
+  for (const expected of plan.expectedInventory) {
+    if (bySha.get(expected.key) !== expected.sha256) {
+      throw new CustodyError("inventory-drift", `planned object ${expected.key} has no matching bytes`);
+    }
+  }
+  if (entries.length !== plan.expectedInventory.length) {
+    throw new CustodyError("inventory-drift", "materialized objects do not match the planned inventory");
+  }
+
+  const {status: _status, planSha256: _planSha256, ...immutable} = plan;
+  const evidence = packetEvidence(checkout);
+  const identity: ReleaseIdentityFields = {
+    release_identity_sha256: releaseIdentity({
+      packet_sha256: dossier.packet_sha256,
+      walgit_sha: sha,
+      slug,
+      evidence_sha256s: evidence,
+      validator_commit: validatorCommit,
+      frontend_commit: frontendCommit,
+      inventory_sha256: planSha256For(entries),
+    }),
+    packet_sha256: dossier.packet_sha256,
+    walgit_sha: sha,
+    source_provenance: provenance,
+    evidence_sha256s: evidence,
+    validator_commit: validatorCommit,
+    frontend_commit: frontendCommit,
+    target_prefix: targetPrefix,
+    pointer_before_sha256: plan.pointerBeforeSha256,
+    manifest_sha256: plan.manifestSha256,
+    pointer_before_etag: plan.pointerBeforeEtag,
+    upload_plan: immutable as unknown as UploadPlanPayload,
+  };
+  return {plan, entries, identity};
+}

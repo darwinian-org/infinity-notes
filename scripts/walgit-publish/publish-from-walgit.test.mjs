@@ -440,3 +440,11 @@ function writeJson(path, value) {
   mkdirSync(dirname(path), {recursive: true});
   writeFileSync(path, `${JSON.stringify(value, null, 2)}\n`);
 }
+
+test("packetInventory is the single canonical packet digest shared by intake, staging, and custody", async () => {
+  const {packetInventory} = await import("./packet-inventory.mjs");
+  const built = packetInventory(FIXTURE);
+  assert.equal(built.packetSha256, canonicalPacketDigest(FIXTURE));
+  assert.deepEqual(built.files.map((file) => file.path), [...built.files.map((file) => file.path)].sort());
+  assert.ok(built.files.every((file) => /^[a-f0-9]{64}$/.test(file.sha256) && Number.isInteger(file.bytes)));
+});

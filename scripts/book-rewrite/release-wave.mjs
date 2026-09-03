@@ -168,7 +168,7 @@ const sourceProvenance = (value, bookIds, bookopsEventIds = []) => {
   throw new Error('release manifest has invalid source provenance kind')
 }
 
-export const buildReleasePlan = (manifest, remote) => {
+export const buildReleasePlan = (manifest, remote, options = {}) => {
   if (!manifest || typeof manifest !== 'object' || manifest.schema_version !== 1) {
     throw new Error('release manifest must use schema version 1')
   }
@@ -214,8 +214,15 @@ export const buildReleasePlan = (manifest, remote) => {
     throw new Error('replacement release type requires an already active catalog ID')
   }
 
+  // A caller that materializes books outside the manifest (release custody)
+  // resolves their directories here, so no local path enters the manifest
+  // digest and the plan survives a re-fetch into a different checkout.
   const plannedBooks = manifest.books.map((book) =>
-    buildBookReleaseInventory({...book, targetPrefix: manifest.target_prefix}),
+    buildBookReleaseInventory({
+      ...book,
+      directory: options.resolveDirectory ? options.resolveDirectory(book) : book.directory,
+      targetPrefix: manifest.target_prefix,
+    }),
   )
   const finalCatalog = plannedBooks.map((book) => book.meta).sort((left, right) =>
     left.title.localeCompare(right.title),

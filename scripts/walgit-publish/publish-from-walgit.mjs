@@ -1,5 +1,4 @@
 #!/usr/bin/env node
-import {createHash} from "node:crypto";
 import {
   existsSync,
   lstatSync,
@@ -22,6 +21,7 @@ import {
   recordGateRefusal,
 } from "./bookops-events.mjs";
 import {fetchAndMaterializePacket} from "./git-client.mjs";
+import {packetInventory} from "./packet-inventory.mjs";
 import {assertNoContributorAuthority, validatePacketTree} from "./packet-contract.mjs";
 import {runOwnerQuoteAudit} from "./quote-audit.mjs";
 import {bindSourcePrivate} from "./source-cache.mjs";
@@ -30,36 +30,6 @@ const PRINCIPAL_CLASSES = new Set(["contributor", "operator"]);
 const PACKET_MODES = new Set(["contributor", "operator"]);
 const PRIVATE_PATH = /(?:file:\/\/|\/(?:Users|home|private|tmp)\/[^\s),;]*)/giu;
 const BEARER = /(Authorization:\s*Bearer\s+)[^\s]+/giu;
-
-function sha256(value) {
-  return createHash("sha256").update(value).digest("hex");
-}
-
-function packetInventory(root) {
-  const files = [];
-  const hash = createHash("sha256");
-  const walk = (directory, prefix = "") => {
-    for (const entry of readdirSync(directory, {withFileTypes: true})
-      .sort((left, right) => left.name < right.name ? -1 : left.name > right.name ? 1 : 0)) {
-      const path = prefix ? `${prefix}/${entry.name}` : entry.name;
-      const absolute = join(directory, entry.name);
-      if (entry.isSymbolicLink()) throw new Error(`packet inventory refuses symlink: ${path}`);
-      if (entry.isDirectory()) walk(absolute, path);
-      else if (entry.isFile()) {
-        const bytes = readFileSync(absolute);
-        files.push({bytes: bytes.byteLength, path, sha256: sha256(bytes)});
-        hash.update(path);
-        hash.update("\0");
-        hash.update(bytes);
-        hash.update("\0");
-      } else {
-        throw new Error(`packet inventory refuses non-regular entry: ${path}`);
-      }
-    }
-  };
-  walk(root);
-  return {files, packetSha256: hash.digest("hex")};
-}
 
 function redactMessage(value, sensitiveValues = []) {
   let message = String(value ?? "unknown failure").replace(BEARER, "$1[REDACTED]");

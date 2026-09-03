@@ -22,6 +22,7 @@ import {verifySourcePrivateAgainstManifest} from "../booklib/source-fingerprint.
 import {appendOperatorStagingEvent} from "./bookops-events.mjs";
 import {validateGrantMirror} from "./owner-rights.mjs";
 import {validatePacketTree} from "./packet-contract.mjs";
+import {packetInventory} from "./packet-inventory.mjs";
 import {seedSourceCacheFromOperator} from "./source-cache.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,127}$/u;
@@ -459,33 +460,6 @@ function stageTree({book, slug, stage, grantDocument}) {
   validatePacketTree({mode: "operator", root: stage, slug});
 }
 
-function packetInventory(root) {
-  const inventory = [];
-  const hash = createHash("sha256");
-  const walk = (directory, prefix = "") => {
-    for (const entry of readdirSync(directory, {withFileTypes: true})
-      .sort((left, right) => left.name < right.name ? -1 : left.name > right.name ? 1 : 0)) {
-      const path = prefix ? `${prefix}/${entry.name}` : entry.name;
-      const absolute = join(directory, entry.name);
-      if (entry.isSymbolicLink()) throw new Error(`packet inventory refuses symlink: ${path}`);
-      if (entry.isDirectory()) walk(absolute, path);
-      else if (entry.isFile()) {
-        const bytes = readFileSync(absolute);
-        const digest = sha256(bytes);
-        inventory.push({bytes: bytes.byteLength, path, sha256: digest});
-        hash.update(path);
-        hash.update("\0");
-        hash.update(bytes);
-        hash.update("\0");
-      } else {
-        throw new Error(`packet inventory refuses non-regular entry: ${path}`);
-      }
-    }
-  };
-  walk(root);
-  return {inventory, packetSha256: hash.digest("hex")};
-}
-
 function assertNoSensitiveText(root) {
   const walk = (directory, prefix = "") => {
     for (const entry of readdirSync(directory, {withFileTypes: true})) {
@@ -573,9 +547,9 @@ export function stageOperatorPacket({
     stageTree({book: canonicalBook, grantDocument, slug, stage});
     const built = packetInventory(stage);
     const result = {
-      assetCount: built.inventory.filter((file) => file.path.startsWith("assets/")).length,
-      fileCount: built.inventory.length,
-      inventory: built.inventory,
+      assetCount: built.files.filter((file) => file.path.startsWith("assets/")).length,
+      fileCount: built.files.length,
+      inventory: built.files,
       mode: apply ? "apply" : "dry-run",
       packetSha256: built.packetSha256,
       privateSourceFiles: 0,

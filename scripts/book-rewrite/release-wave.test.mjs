@@ -467,3 +467,16 @@ test('releaseLockForPlan rejects a persisted plan whose immutable payload was ch
     /immutable lock binding/,
   )
 })
+
+test('buildReleasePlan resolves book directories outside the manifest so the plan digest survives a re-fetch', () => {
+  const first = makeBook()
+  const second = makeBook()
+  const manifest = {...manifestFor(first), books: [{id: 'bayesians-versus-frequentists'}]}
+  const remote = {activePointer: pointer, activeCatalogIds: ['power-law'], targetInventory: []}
+  const planFirst = buildReleasePlan(manifest, remote, {resolveDirectory: () => first})
+  const planSecond = buildReleasePlan(manifest, remote, {resolveDirectory: () => second})
+  assert.equal(planFirst.planSha256, planSecond.planSha256)
+  assert.equal(planFirst.manifestSha256, planSecond.manifestSha256)
+  assert.ok(planFirst.expectedInventory.some((entry) => entry.key.endsWith('/notes/Welcome.md')))
+  assert.throws(() => buildReleasePlan(manifest, remote), /invalid book/)
+})

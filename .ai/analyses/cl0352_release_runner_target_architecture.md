@@ -109,6 +109,16 @@ Input to the runner is the intake **dossier** emitted at
 5. **Delete the checkout only after closure or rollback**, never at the
    handoff. Resume re-fetches and re-proves the digest.
 
+Two facts settled while implementing custody (T6): `packetInventory` lives in
+its own module, `scripts/walgit-publish/packet-inventory.mjs`, because it has
+three consumers (intake, staging, custody) and the intake module is heavy;
+and `buildReleasePlan` accepts `{resolveDirectory}` so the derived manifest
+carries **no local path** — the wave's `manifestSha256` hashes the whole
+manifest, and a checkout path inside it would change the lock on every
+re-fetch. The derived manifest is `books: [{id: slug}]` with the checkout
+supplied separately; `release_type` is derived from whether the slug is
+already in the active catalog.
+
 The hand-authored manifest disappears: the runner derives every field the
 wave's plan shape needs from the dossier and the checkout, and writes the
 same `ReleaseUploadPlan` shape the Worker's upload route validates today.
