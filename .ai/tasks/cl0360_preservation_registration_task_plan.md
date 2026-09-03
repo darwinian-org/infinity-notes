@@ -67,4 +67,18 @@ Implement G1 exactly: capture each of the 60 unmanaged books from the deployed W
 
 ## Execution record
 
-(To be filled per task with commits and evidence.)
+T1–T6 landed on main 2026-09-03, each RED before GREEN; `pnpm verify` exit 0 at the end (809 node tests, 10 vitest suites).
+
+| Task | Commit | Note |
+| --- | --- | --- |
+| T1 | 865e03e | `pushTreeToWalgit` extracted from `pushPacketToWalgit`; local bare-repo push, idempotent re-push, and token hygiene proven |
+| T2/T3 | 8856d98 | `capturePublishedContent` extracted from `captureLiveSnapshot`; `buildPreservationTree`/`buildPreservationRecord` with reconciliation and per-note/asset drift |
+| T2b | 3631076 | record made deterministic (no wall-clock field) so an unchanged book re-registers to an identical tree |
+| T4 | a55a163 | `recordPreservationRegistration` content-addressed BookOps event, genesis or chained, idempotent |
+| T5 | 94a6126 | regression guard: `validatePacketTree` refuses a preservation tree in both modes (no `book-build/`, no `rights/`) |
+| T6 | a15606b | `register-preservation` driver: reconcile dry-run and apply; local-integration apply pushes to a file:// remote, records the event, idempotent; refuses a `books/`-managed slug |
+| T7 | — | read-only reconciliation dry-run against the deployed Worker (in progress) |
+| T8 | — | canary (first production Walgit write) — pending T7 |
+| T9 | — | full run — pending canary |
+
+Testing strategy realized: unit coverage for every builder and the event; a local-integration push proving the git mechanics against a `file://` remote without touching production; then the deployed-version proofs (read-only dry-run, one-book canary, full run).
