@@ -216,3 +216,23 @@ describe("activation records the pointer it produced", () => {
     expect(rules).toContain("pointer_after_etag");
   });
 });
+
+describe("activation carries the routing and catalog it resolved", () => {
+  const activation = (extra: Record<string, unknown>) =>
+    base("release/activation", {plan_sha256: SHA, target_verification_sha256: SHA, pointer_after_sha256: SHA, pointer_after_etag: "etag-1", ...extra});
+
+  it("requires the inline resolved routing and catalog with their digests", () => {
+    const rules = validateReleaseRecord(activation({})).problems.map((p) => p.rule);
+    for (const field of ["resolved_routing", "resolved_routing_sha256", "resolved_catalog", "resolved_catalog_sha256"]) expect(rules).toContain(field);
+  });
+
+  it("accepts a well-formed activation", () => {
+    const record = activation({
+      resolved_routing: {schema_version: 1, book_to_prefix: {"book-a": "books/_releases/release-1"}},
+      resolved_routing_sha256: SHA,
+      resolved_catalog: {schema_version: 1, books: [{id: "book-a"}]},
+      resolved_catalog_sha256: SHA,
+    });
+    expect(validateReleaseRecord(record).problems).toEqual([]);
+  });
+});

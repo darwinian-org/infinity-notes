@@ -52,6 +52,54 @@ class MemoryRemote implements ReleaseRemote {
   async listKeys(prefix: string) {
     return [...this.store.keys(), ...this.binary.keys()].filter((k) => k.startsWith(prefix)).sort();
   }
+
+  // Worker-shaped operations (G1 §7.3): the lock record carries the full lock
+  // and its state; activation and restore return the pointer's etag.
+  calls: string[] = [];
+  async inventory(prefix: string): Promise<Array<{key: string; bytes: number; sha256: string}>> {
+    const clean = prefix.replace(/\/+$/, "") + "/";
+    return [...this.binary.entries()].filter(([k]) => k.startsWith(clean))
+      .map(([key, bytes]) => ({key, bytes: bytes.length, sha256: sha256(new TextDecoder().decode(bytes))}));
+  }
+  async acquireLock(lock: Record<string, unknown>): Promise<boolean> {
+    this.calls.push(`acquire:${String(lock.release_id)}`);
+    const current = this.store.get("books/_releases/_private/active-release.lock.json");
+    if (current !== undefined) {
+      const parsed = JSON.parse(current) as {state?: string; release_id?: string; plan_sha256?: string};
+      if (parsed.state === "held") {
+        return parsed.release_id === lock.release_id && parsed.plan_sha256 === lock.plan_sha256;
+      }
+    }
+    this.store.set("books/_releases/_private/active-release.lock.json", JSON.stringify({...lock, state: "held"}));
+    return true;
+  }
+  async releaseLock(lock: Record<string, unknown>, closure: {disposition: string; plan_sha256: string}): Promise<boolean> {
+    this.calls.push(`release:${String(lock.release_id)}:${closure.disposition}`);
+    const current = this.store.get("books/_releases/_private/active-release.lock.json");
+    if (current === undefined) return false;
+    const parsed = JSON.parse(current) as {state?: string; release_id?: string; plan_sha256?: string};
+    if (parsed.state !== "held" || parsed.release_id !== lock.release_id || parsed.plan_sha256 !== lock.plan_sha256) return false;
+    this.store.set("books/_releases/_private/active-release.lock.json", JSON.stringify({...lock, state: "released", closure}));
+    return true;
+  }
+  async activate(pointer: unknown, lock: Record<string, unknown>): Promise<{etag: string}> {
+    this.calls.push(`activate:${String(lock.release_id)}`);
+    const body = JSON.stringify(pointer);
+    this.store.set("books/_releases/active-release.json", body);
+    return {etag: `etag-${body.length}`};
+  }
+  async restorePointer(previousPointer: string, lock: Record<string, unknown>): Promise<{etag: string}> {
+    this.calls.push(`restore:${String(lock.release_id)}`);
+    this.store.set("books/_releases/active-release.json", previousPointer);
+    return {etag: `etag-${previousPointer.length}`};
+  }
+  async upload(plan: {upload_plan: unknown; plan_sha256: string}, files: Array<{key: string; bytes: Uint8Array}>): Promise<{uploaded: number; remaining: number}> {
+    this.calls.push(`upload:${plan.plan_sha256.slice(0, 8)}:${files.length}`);
+    for (const file of files) {
+      this.binary.set(file.key, file.bytes);
+    }
+    return {uploaded: files.length, remaining: 0};
+  }
 }
 
 const entries = () => [
@@ -165,7 +213,7 @@ describe("abort-before-apply (D4, topology 1)", () => {
     expect(rollback.predecessor_sha256s).toEqual([plan.recordSha256]);
     const closure = JSON.parse(remote.store.get(key("release-1", "release/closure"))!);
     expect(closure).toMatchObject({disposition: "rollback-verified", topology: "abort-before-apply"});
-    expect(JSON.parse(remote.store.get(LOCK_KEY)!)).toMatchObject({state: "free"});
+    expect(JSON.parse(remote.store.get(LOCK_KEY)!)).toMatchObject({state: "released"});
   });
 
   it("refuses when the target prefix already holds objects: the count is measured, not asserted", async () => {
@@ -219,7 +267,7 @@ describe("post-activation rollback (D4, topology 2)", () => {
     expect(typeof rollback.restored_pointer_etag).toBe("string");
     expect(rollback.restored_pointer_etag.length).toBeGreaterThan(0);
     expect(rollback.predecessor_sha256s).toEqual([activation.activationRecordSha256]);
-    expect(JSON.parse(remote.store.get(LOCK_KEY)!)).toMatchObject({state: "free"});
+    expect(JSON.parse(remote.store.get(LOCK_KEY)!)).toMatchObject({state: "released"});
     // Uploaded layer objects are retained: rollback never deletes.
     expect(await remote.listKeys("books/_releases/release-1/books/")).toHaveLength(2);
   });
@@ -264,5 +312,24 @@ describe("pre-chain reconstruction (D3)", () => {
     };
     remote.store.set(key("old-1", "release/pre-chain"), `${JSON.stringify(record, null, 2)}\n`);
     await expect(reconstructClosure(remote, ROOT, "old-1")).rejects.toMatchObject({code: "chain-foreign-record"});
+  });
+});
+
+describe("rollbacks speak the Worker's lock and restore contract", () => {
+  it("post-activation rollback restores through restorePointer and releases with the rollback disposition", async () => {
+    const remote = new MemoryRemote();
+    remote.store.set(POINTER_KEY, previousPointer);
+    const ctx = context(remote);
+    const plan = await persistPlan(ctx, entries(), identity());
+    await acquireLock(ctx, plan);
+    await applyInventory(ctx, plan, entries());
+    const target = await recordTargetVerification(ctx, {targetInventorySha256: SHA}, plan);
+    const nextPointer = JSON.stringify({schema_version: 1, base_prefix: "books", layers: [{release_id: "release-1", prefix: "books/_releases/release-1/books"}]});
+    remote.store.set(POINTER_KEY, nextPointer);
+    const activation = await activate(ctx, plan, target, {routing: {}, catalog: {books: []}}, POINTER_AFTER);
+    await phases.rollbackAfterActivation(ctx, {plan, activation, previousPointer});
+    expect(remote.calls).toContain("restore:release-1");
+    expect(remote.calls).toContain("release:release-1:rollback-verified");
+    expect(JSON.parse(remote.store.get(LOCK_KEY)!)).toMatchObject({state: "released", closure: {disposition: "rollback-verified"}});
   });
 });

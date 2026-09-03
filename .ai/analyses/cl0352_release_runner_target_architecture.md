@@ -177,7 +177,10 @@ restoring one is new capability and gets its own lock-bound route.
 | `get(key)` | records → `GET /api/releases/record/…`; the pointer key → `GET /api/releases/active`; the lock key → `GET /api/releases/lock` (its `lock` object, serialized, when present) |
 | `getWithEtag(pointerKey)` | `GET /api/releases/active` with its `X-Infinity-Notes-Release-Pointer-Etag` header |
 | `listKeys(prefix)` | `GET /api/releases/inventory?prefix=` (keys only) |
-| `put(key, bytes)` | `POST /api/releases/upload/:bookId` with `{plan, files:[{key, content_base64}]}` |
+| `upload(plan, files)` | `POST /api/releases/upload/:bookId` with `{plan, files:[{key, content_base64}]}` — the upload route requires the upload plan alongside the files, which a bare `put(key, bytes)` cannot carry; `applyInventory` supplies the plan it reads from the stored plan record |
+| `inventory(prefix)` | `GET /api/releases/inventory?prefix=` — the Worker's per-object digests of actual R2 bytes, from which the runner derives `target_inventory_sha256` |
+
+**Ordering fact settled by the T5 integration test:** the Worker admits a `release/plan` record only under a held lock whose `plan_sha256` matches it (a deliberate invariant — no plan records for releases that never begin). Therefore `beginRelease` takes the lock **first**, composed from the local plan identity, and persists the plan record the lock names **second**; every later phase composes the same lock from the stored record. A failure between the two leaves the lock held for this plan; a rerun with the same plan re-acquires it idempotently and persists the record.
 | `acquireLock(lock)` | `POST /api/releases/lock/acquire` with the full `ReleaseLock`; 200 → true, 409 → false |
 | `releaseLock(lock, closure)` | `POST /api/releases/lock/release` with `{lock, closure:{disposition, plan_sha256}}` |
 | `activate(pointer, lock)` | `POST /api/releases/activate` with `{pointer, lock}`; returns the new pointer etag |

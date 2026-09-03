@@ -267,6 +267,16 @@ export function validateReleaseRecord(value: unknown, options: ValidateOptions =
       requireSha("target_verification_sha256");
       requireSha("pointer_after_sha256");
       requireString("pointer_after_etag");
+      // The routing and catalog the activation resolved travel inside the
+      // record, so the immutable chain is self-contained and reconstructable.
+      for (const [key, member] of [["resolved_routing", "book_to_prefix"], ["resolved_catalog", "books"]] as const) {
+        const value = record[key];
+        if (typeof value !== "object" || value === null || !(member in value)) {
+          problems.push({rule: key, detail: `activation must carry the ${key} it produced, with ${member}`});
+        }
+      }
+      requireSha("resolved_routing_sha256");
+      requireSha("resolved_catalog_sha256");
       break;
     case "release/pages-verification":
       requireSha("activation_sha256");

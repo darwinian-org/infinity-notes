@@ -49,6 +49,55 @@ class MemoryRemote implements ReleaseRemote {
     const body = this.store.get(key);
     return body === undefined ? null : {body, etag: `etag-${body.length}`};
   }
+
+  // Worker-shaped operations (G1 §7.3): the lock record carries the full lock
+  // and its state; activation and restore return the pointer's etag.
+  calls: string[] = [];
+  async inventory(prefix: string): Promise<Array<{key: string; bytes: number; sha256: string}>> {
+    const {createHash} = await import("node:crypto");
+    return [...this.store.entries()].filter(([k]) => k.startsWith(prefix.replace(/\/+$/, "") + "/"))
+      .map(([key, value]) => ({key, bytes: Buffer.byteLength(value), sha256: createHash("sha256").update(value).digest("hex")}));
+  }
+  async acquireLock(lock: Record<string, unknown>): Promise<boolean> {
+    this.calls.push(`acquire:${String(lock.release_id)}`);
+    const current = this.store.get("books/_releases/_private/active-release.lock.json");
+    if (current !== undefined) {
+      const parsed = JSON.parse(current) as {state?: string; release_id?: string; plan_sha256?: string};
+      if (parsed.state === "held") {
+        return parsed.release_id === lock.release_id && parsed.plan_sha256 === lock.plan_sha256;
+      }
+    }
+    this.store.set("books/_releases/_private/active-release.lock.json", JSON.stringify({...lock, state: "held"}));
+    return true;
+  }
+  async releaseLock(lock: Record<string, unknown>, closure: {disposition: string; plan_sha256: string}): Promise<boolean> {
+    this.calls.push(`release:${String(lock.release_id)}:${closure.disposition}`);
+    const current = this.store.get("books/_releases/_private/active-release.lock.json");
+    if (current === undefined) return false;
+    const parsed = JSON.parse(current) as {state?: string; release_id?: string; plan_sha256?: string};
+    if (parsed.state !== "held" || parsed.release_id !== lock.release_id || parsed.plan_sha256 !== lock.plan_sha256) return false;
+    this.store.set("books/_releases/_private/active-release.lock.json", JSON.stringify({...lock, state: "released", closure}));
+    return true;
+  }
+  async activate(pointer: unknown, lock: Record<string, unknown>): Promise<{etag: string}> {
+    this.calls.push(`activate:${String(lock.release_id)}`);
+    const body = JSON.stringify(pointer);
+    this.store.set("books/_releases/active-release.json", body);
+    return {etag: `etag-${body.length}`};
+  }
+  async restorePointer(previousPointer: string, lock: Record<string, unknown>): Promise<{etag: string}> {
+    this.calls.push(`restore:${String(lock.release_id)}`);
+    this.store.set("books/_releases/active-release.json", previousPointer);
+    return {etag: `etag-${previousPointer.length}`};
+  }
+  async upload(plan: {upload_plan: unknown; plan_sha256: string}, files: Array<{key: string; bytes: Uint8Array}>): Promise<{uploaded: number; remaining: number}> {
+    this.calls.push(`upload:${plan.plan_sha256.slice(0, 8)}:${files.length}`);
+    for (const file of files) {
+      this.written.set(file.key, file.bytes);
+      this.store.set(file.key, new TextDecoder().decode(file.bytes));
+    }
+    return {uploaded: files.length, remaining: 0};
+  }
 }
 
 const NOW = "2026-08-18T00:00:00.000Z";
@@ -138,7 +187,7 @@ describe("release protocol", () => {
     expect(reconstructed.disposition).toBe("live-verified");
     // Lock released.
     const pointer = JSON.parse((await remote.get(ctx.activeLockKey))!);
-    expect(pointer.state).toBe("free");
+    expect(pointer.state).toBe("released");
   });
 
   it("a second book cannot begin before the prior release's immutable closure", async () => {
@@ -338,5 +387,47 @@ describe("release protocol guards its own lock and bytes", () => {
     const written = remote.written.get("books/book-a/assets/cover.png");
     expect(written).toBeInstanceOf(Uint8Array);
     expect(Array.from(written as Uint8Array)).toEqual(Array.from(bytes));
+  });
+});
+
+describe("release protocol speaks the Worker's lock and upload contract", () => {
+  it("acquires with the full Worker lock composed from the stored plan, and releases with a closure disposition", async () => {
+    const remote = new MemoryRemote();
+    const ctx = context(remote);
+    const plan = await persistPlan(ctx, entries(), identity());
+    await acquireLock(ctx, plan);
+    const held = JSON.parse(remote.store.get(ctx.activeLockKey)!);
+    expect(held).toMatchObject({
+      state: "held",
+      schema_version: 1,
+      release_id: "release-1",
+      target_prefix: "books/_releases/release-1",
+      manifest_sha256: "a".repeat(64),
+      pointer_before_sha256: "a".repeat(64),
+      pointer_before_etag: "etag-before",
+      plan_sha256: plan.planSha256,
+      source_provenance: {kind: "walgit", slug: "book-a"},
+    });
+    await applyInventory(ctx, plan, entries());
+    const target = await recordTargetVerification(ctx, {targetInventorySha256: "a".repeat(64)}, plan);
+    const activation = await activate(ctx, plan, target, {routing: {"book-a": "books/_releases/release-1"}, catalog: {books: [{id: "book-a"}]}}, POINTER_AFTER);
+    const pages = await verifyPages(ctx, activation, {deploymentUrl: "https://pages.example.com", frontendCommitSha256: "c".repeat(64)});
+    const live = await verifyLive(ctx, activation, {liveMatrixSha256: "d".repeat(64), chatProbeBookId: "book-a", chatResponseSha256: "e".repeat(64)});
+    await closeRelease(ctx, {plan, target, activation, pages, live});
+    expect(JSON.parse(remote.store.get(ctx.activeLockKey)!)).toMatchObject({
+      state: "released",
+      release_id: "release-1",
+      closure: {disposition: "live-verified", plan_sha256: plan.planSha256},
+    });
+    expect(remote.calls).toContain("release:release-1:live-verified");
+  });
+
+  it("uploads through the Worker upload contract, carrying the plan the lock was taken for", async () => {
+    const remote = new MemoryRemote();
+    const ctx = context(remote);
+    const plan = await persistPlan(ctx, entries(), identity());
+    await acquireLock(ctx, plan);
+    await applyInventory(ctx, plan, entries());
+    expect(remote.calls).toContain(`upload:${plan.planSha256.slice(0, 8)}:2`);
   });
 });

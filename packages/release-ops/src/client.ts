@@ -19,13 +19,34 @@ export interface ReleaseRemote {
   /** Conditional pointer replace: resolves false when the expected value mismatches. */
   compareAndSwapPointer(key: string, expected: string | null, next: string): Promise<boolean>;
   get(key: string): Promise<string | null>;
-  /** Upload object bytes (the apply phase). Binary content is passed through
-   * unchanged; re-encoding it as text would corrupt non-UTF-8 assets. */
-  put(key: string, value: string | Uint8Array): Promise<void>;
   /** Keys under a prefix, so a mutation count is measured rather than asserted. */
   listKeys(prefix: string): Promise<string[]>;
   /** A pointer read that also yields its etag, for restored-pointer evidence. */
   getWithEtag(key: string): Promise<{body: string; etag: string} | null>;
+  /** Per-object digests of actual stored bytes under a prefix (the Worker's own read). */
+  inventory(prefix: string): Promise<Array<{key: string; bytes: number; sha256: string}>>;
+  /** The apply phase: bytes are passed through unchanged with the plan they belong to. */
+  upload(plan: {upload_plan: unknown; plan_sha256: string}, files: Array<{key: string; bytes: Uint8Array}>): Promise<{uploaded: number; remaining: number}>;
+  /** Takes the Worker's lock for this exact plan; false when another plan holds it. */
+  acquireLock(lock: WorkerLock): Promise<boolean>;
+  /** Releases this run's lock with its closure disposition; false when not held by this plan. */
+  releaseLock(lock: WorkerLock, closure: {disposition: string; plan_sha256: string}): Promise<boolean>;
+  /** Activates a pointer under the held lock; yields the new pointer etag. */
+  activate(pointer: unknown, lock: WorkerLock): Promise<{etag: string}>;
+  /** Restores the pointer the lock was taken against; yields its etag. */
+  restorePointer(previousPointer: string, lock: WorkerLock): Promise<{etag: string}>;
+}
+
+/** The exact lock the Worker parses; composed from the persisted plan record. */
+export interface WorkerLock {
+  schema_version: 1;
+  release_id: string;
+  target_prefix: string;
+  manifest_sha256: string;
+  pointer_before_sha256: string;
+  pointer_before_etag: string;
+  plan_sha256: string;
+  source_provenance: unknown;
 }
 
 export interface ReleaseOpsError extends Error {
@@ -120,11 +141,15 @@ export async function beginRelease(
   if (current !== local.expectedPointer) {
     fail("remote-drift", "release begin refused: active pointer drifted after planning");
   }
+  // The Worker admits a plan record only under the lock for that exact plan,
+  // so the lock is taken first from the local identity; the record persisted
+  // next is the one the lock names. A persist failure leaves the lock held for
+  // this plan; a rerun with the same plan re-acquires it idempotently.
+  const lock = await acquireWorkerLock(context, lockFromIdentity(context, local.identity, local.planSha256));
   const plan = await persistPlan(context, local.entries, local.identity);
   if (plan.planSha256 !== local.planSha256) {
     fail("plan-drift", "persisted plan differs from reviewed local plan");
   }
-  const lock = await acquireLock(context, plan);
   return {local, plan, lock};
 }
 
@@ -164,27 +189,12 @@ export async function acquireLock(
   context: ReleaseOperationContext,
   plan: PersistedPlan,
 ): Promise<AcquiredLock> {
-  const lockBody = serialize({
-    schema_version: 1,
-    release_id: context.releaseId,
-    plan_sha256: plan.planSha256,
-    acquired_at: context.now(),
-  });
-  const pointer = serialize({release_id: context.releaseId, plan_sha256: plan.planSha256, state: "held"});
+  return acquireWorkerLock(context, await lockForPlan(context, plan));
+}
+
+async function acquireWorkerLock(context: ReleaseOperationContext, lock: WorkerLock): Promise<AcquiredLock> {
   const current = await context.remote.get(context.activeLockKey);
-  let acquired = false;
-  if (current === null) {
-    acquired = await context.remote.compareAndSwapPointer(context.activeLockKey, null, pointer);
-  } else {
-    try {
-      const parsedCurrent = JSON.parse(current) as {state?: string};
-      if (parsedCurrent.state === "free") {
-        acquired = await context.remote.compareAndSwapPointer(context.activeLockKey, current, pointer);
-      }
-    } catch {
-      acquired = false;
-    }
-  }
+  const acquired = await context.remote.acquireLock(lock);
   if (!acquired) {
     let detail = "unknown holder";
     if (current !== null) {
@@ -203,8 +213,49 @@ export async function acquireLock(
     }
     fail("lock-held", `cannot begin release ${context.releaseId}: ${detail}`);
   }
-  void lockBody;
-  return {lockPointer: pointer};
+  return {lockPointer: serialize({...lock, state: "held"})};
+}
+
+/**
+ * The Worker's lock is composed from what was persisted, never from local
+ * state, so the lock always describes the plan record the chain binds.
+ */
+export async function lockForPlan(context: ReleaseOperationContext, plan: PersistedPlan): Promise<WorkerLock> {
+  const record = await storedPlanRecord(context, plan);
+  return lockFromIdentity(context, {
+    target_prefix: String(record.target_prefix),
+    manifest_sha256: String(record.manifest_sha256),
+    pointer_before_sha256: String(record.pointer_before_sha256),
+    pointer_before_etag: String(record.pointer_before_etag),
+    source_provenance: record.source_provenance,
+  }, plan.planSha256);
+}
+
+function lockFromIdentity(
+  context: ReleaseOperationContext,
+  identity: {target_prefix: string; manifest_sha256: string; pointer_before_sha256: string; pointer_before_etag: string; source_provenance: unknown},
+  planSha256: string,
+): WorkerLock {
+  return {
+    schema_version: 1,
+    release_id: context.releaseId,
+    target_prefix: identity.target_prefix,
+    manifest_sha256: identity.manifest_sha256,
+    pointer_before_sha256: identity.pointer_before_sha256,
+    pointer_before_etag: identity.pointer_before_etag,
+    plan_sha256: planSha256,
+    source_provenance: identity.source_provenance,
+  };
+}
+
+/** The runner's target-verification digest over the Worker's per-object digests. */
+export function targetInventorySha256(entries: Array<{key: string; sha256: string}>): string {
+  const hash = createHash("sha256");
+  for (const entry of [...entries].sort((a, b) => a.key.localeCompare(b.key))) {
+    hash.update(entry.key, "utf8"); hash.update("\0");
+    hash.update(entry.sha256, "utf8"); hash.update("\0");
+  }
+  return hash.digest("hex");
 }
 
 /**
@@ -233,13 +284,16 @@ export async function applyInventory(
   if (held === null || !lockHeldBy(held, context.releaseId, plan.planSha256)) {
     fail("lock-mismatch", "apply requires the exact held lock and plan hash");
   }
-  for (const entry of entries) {
-    // Buffers are passed through as bytes; converting them to a string would
-    // re-encode every byte above 0x7F and corrupt the asset.
-    await context.remote.put(
-      entry.key,
-      typeof entry.content === "string" ? entry.content : new Uint8Array(entry.content),
-    );
+  const record = await storedPlanRecord(context, plan);
+  // Buffers are passed through as bytes; converting them to a string would
+  // re-encode every byte above 0x7F and corrupt the asset.
+  const files = entries.map((entry) => ({
+    key: entry.key,
+    bytes: typeof entry.content === "string" ? new TextEncoder().encode(entry.content) : new Uint8Array(entry.content),
+  }));
+  const result = await context.remote.upload({upload_plan: record.upload_plan, plan_sha256: plan.planSha256}, files);
+  if (result.remaining !== 0) {
+    fail("apply-incomplete", `${result.remaining} planned object(s) are still missing after upload`);
   }
 }
 
@@ -279,18 +333,20 @@ export async function activate(
   resolved: {routing: Record<string, string>; catalog: {books: unknown[]}},
   pointerAfter: {sha256: string; etag: string},
 ): Promise<Activated> {
+  const resolvedRouting = {schema_version: 1, book_to_prefix: resolved.routing};
+  const resolvedCatalog = {schema_version: 1, books: resolved.catalog.books};
+  const routingBody = serialize(resolvedRouting);
+  const catalogBody = serialize(resolvedCatalog);
   const {recordSha256: activationRecordSha256} = await appendRecord(context, "release/activation", [target.recordSha256], {
     pointer_after_sha256: pointerAfter.sha256,
     pointer_after_etag: pointerAfter.etag,
     plan_sha256: plan.planSha256,
     target_verification_sha256: target.recordSha256,
+    resolved_routing: resolvedRouting,
+    resolved_routing_sha256: sha256(routingBody),
+    resolved_catalog: resolvedCatalog,
+    resolved_catalog_sha256: sha256(catalogBody),
   });
-  const routingBody = serialize({schema_version: 1, book_to_prefix: resolved.routing});
-  const catalogBody = serialize({schema_version: 1, books: resolved.catalog.books});
-  await context.remote.putIfAbsent(
-    `${context.releasesRoot}/_private/releases/${context.releaseId}/resolved-routing.json`, routingBody);
-  await context.remote.putIfAbsent(
-    `${context.releasesRoot}/_private/releases/${context.releaseId}/resolved-catalog.json`, catalogBody);
   return {
     activationRecordSha256,
     resolvedRoutingSha256: sha256(routingBody),
@@ -382,34 +438,24 @@ export async function closeRelease(
   // Only this run's own lock may be freed. Reading the expected value inside
   // the swap would make the comparison vacuous and could release a lock that
   // another run has since taken.
-  const heldLock = await context.remote.get(context.activeLockKey);
-  if (heldLock === null || !lockHeldBy(heldLock, context.releaseId, chain.plan.planSha256)) {
-    fail("lock-not-held", "closure requires this release to still hold the active lock");
-  }
-  const released = await context.remote.compareAndSwapPointer(
-    context.activeLockKey,
-    heldLock,
-    serialize({state: "free", last_closed_release: context.releaseId}),
-  );
-  if (!released) {
-    fail("lock-release-failed", "closure could not release the active lock pointer");
-  }
+  await releaseOwnLock(context, chain.plan, "live-verified");
   return closureReference;
 }
 
 // Only this run's own lock may be freed; the swap compares against the
 // verified held value so a lock another run has since taken survives.
-async function releaseOwnLock(context: ReleaseOperationContext, planSha256: string): Promise<void> {
+async function releaseOwnLock(
+  context: ReleaseOperationContext,
+  plan: PersistedPlan,
+  disposition: "live-verified" | "rollback-verified",
+): Promise<void> {
   const heldLock = await context.remote.get(context.activeLockKey);
-  if (heldLock === null || !lockHeldBy(heldLock, context.releaseId, planSha256)) {
+  if (heldLock === null || !lockHeldBy(heldLock, context.releaseId, plan.planSha256)) {
     fail("lock-not-held", "this release does not hold the active lock");
   }
-  const released = await context.remote.compareAndSwapPointer(
-    context.activeLockKey,
-    heldLock,
-    serialize({state: "free", last_closed_release: context.releaseId}),
-  );
-  if (!released) fail("lock-release-failed", "could not release the active lock pointer");
+  const lock = await lockForPlan(context, plan);
+  const released = await context.remote.releaseLock(lock, {disposition, plan_sha256: plan.planSha256});
+  if (!released) fail("lock-release-failed", "could not release the active lock");
 }
 
 async function storedPlanRecord(context: ReleaseOperationContext, plan: PersistedPlan): Promise<Record<string, unknown>> {
@@ -469,7 +515,7 @@ export async function abortBeforeApply(
     disposition: "rollback-verified",
     topology: "abort-before-apply",
   });
-  await releaseOwnLock(context, begun.plan.planSha256);
+  await releaseOwnLock(context, begun.plan, "rollback-verified");
   return rollbackClosure(context, begun.plan.planSha256, rollback.recordSha256, closure.recordSha256, "abort-before-apply");
 }
 
@@ -485,12 +531,9 @@ export async function rollbackAfterActivation(
   if (heldLock === null || !lockHeldBy(heldLock, context.releaseId, state.plan.planSha256)) {
     fail("lock-not-held", "rollback requires this release to hold the active lock");
   }
-  const current = await context.remote.getWithEtag(context.pointerKey);
-  if (current === null) fail("pointer-missing", "cannot roll back without observing the active pointer");
-  if (current.body !== state.previousPointer) {
-    const restored = await context.remote.compareAndSwapPointer(context.pointerKey, current.body, state.previousPointer);
-    if (!restored) fail("pointer-drift", "active pointer changed while rolling back");
-  }
+  const lock = await lockForPlan(context, state.plan);
+  await context.remote.restorePointer(state.previousPointer, lock);
+  // Read it back: the record binds what is actually live, not what was asked for.
   const after = await context.remote.getWithEtag(context.pointerKey);
   if (after === null || after.body !== state.previousPointer) {
     fail("rollback-unverified", "the restored pointer could not be read back");
@@ -508,7 +551,7 @@ export async function rollbackAfterActivation(
     disposition: "rollback-verified",
     topology: "post-activation",
   });
-  await releaseOwnLock(context, state.plan.planSha256);
+  await releaseOwnLock(context, state.plan, "rollback-verified");
   return rollbackClosure(context, state.plan.planSha256, rollback.recordSha256, closure.recordSha256, "post-activation");
 }
 

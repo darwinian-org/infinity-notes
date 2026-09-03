@@ -7,7 +7,7 @@
   "scripts": {
     "build": "tsup --format esm --dts --clean",
     "release-ops": "node dist/curation.js",
-    "pretest": "test -f ../note-processor/dist/index.js || pnpm --filter @infinity-notes/note-processor build --silent",
+    "pretest": "(test -f ../note-processor/dist/index.js || pnpm --filter @infinity-notes/note-processor build --silent) && pnpm run build --silent",
     "test": "tsc --noEmit -p tsconfig.typecheck.json && vitest run",
     "typecheck": "tsc --noEmit -p tsconfig.typecheck.json"
   },
