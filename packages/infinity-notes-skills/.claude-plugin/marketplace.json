@@ -5,14 +5,14 @@
   },
   "metadata": {
     "description": "Infinity Notes agent skills marketplace.",
-    "version": "0.1.0",
+    "version": "0.1.7",
     "pluginRoot": "."
   },
   "plugins": [
     {
       "name": "infinity-notes",
       "description": "Infinity Notes skills: scaffold the platform, create and author books, and deploy interconnected note content to Cloudflare.",
-      "version": "0.1.0",
+      "version": "0.1.7",
       "source": "./",
       "author": {
         "name": "Remy Kim"

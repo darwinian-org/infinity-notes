@@ -1,6 +1,6 @@
 {
   "name": "infinity-notes",
-  "version": "0.1.0",
+  "version": "0.1.7",
   "description": "Agent skills for creating, authoring, and deploying Infinity Notes projects and books for Codex.",
   "author": {
     "name": "Remy Kim"

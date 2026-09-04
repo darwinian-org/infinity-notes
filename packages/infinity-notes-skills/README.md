@@ -40,7 +40,7 @@ current project-authoring, audit, and publication contract.
 
 This repo also ships a Darwinian Minds card source under [cards](./cards):
 
-- `@infinity-notes/notes-skills` — a tools card bundling the five compatibility skills
+- `@darwinian-org/infinity-notes` — a capability card bundling the four Infinity Notes skills
   for use through the `drwn` CLI.
 
 The canonical skill sources live under [`skills`](./skills); the card bundles
@@ -49,7 +49,7 @@ self-contained card source. During local development, apply it with a `file:`
 ref:
 
 ```bash
-drwn card apply file:/path/to/infinity-notes-skills/cards/notes-skills
+drwn card apply file:/path/to/infinity-notes-skills/cards/infinity-notes
 ```
 
 After editing canonical skills under `skills/`, re-sync the card copies:

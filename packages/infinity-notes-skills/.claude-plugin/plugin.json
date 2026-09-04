@@ -1,6 +1,6 @@
 {
   "name": "infinity-notes",
-  "version": "0.1.0",
+  "version": "0.1.7",
   "description": "Agent skills for Infinity Notes: scaffold the platform, create and author books, and deploy interconnected note content to Cloudflare.",
   "author": {
     "name": "Remy Kim"

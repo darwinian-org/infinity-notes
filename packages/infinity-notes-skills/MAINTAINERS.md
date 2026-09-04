@@ -12,8 +12,7 @@ Releases are SemVer and keyed off the root `VERSION` file.
 1. Update `VERSION`.
 2. Update version fields in `.claude-plugin/plugin.json`,
    `.claude-plugin/marketplace.json`, `.codex-plugin/plugin.json`,
-   `bundle.json`, `cards/notes-skills/card.json`,
-   `cards/notes-skills/package.json`, and `package.json`.
+   `bundle.json`, `cards/infinity-notes/card.json`, and `package.json`.
 3. Run `npm install --package-lock-only --ignore-scripts`.
 4. Confirm `bundle.json` `bundleName`, `version`, and skill entries match the
    package.
@@ -48,7 +47,7 @@ Releases are SemVer and keyed off the root `VERSION` file.
 1. Create `skills/<new-name>/SKILL.md` with `name` and `description`
    frontmatter.
 2. Add the entry to `bundle.json` under `skills`.
-3. To bundle it into the card, add the name to `cards/notes-skills/card.json`
+3. To bundle it into the card, add the name to `cards/infinity-notes/card.json`
    `skills.include` and to `scripts/card-map.mjs`, then run
    `npm run sync:cards`.
 4. Add a row to the README "What's In This Repo" table.
