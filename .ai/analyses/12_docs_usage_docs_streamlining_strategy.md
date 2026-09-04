@@ -10,7 +10,7 @@ everything under `.ai/`), Q2 (option C — demote the publication procedure,
 keep the BookOps seam contract), Q3 (skills version governance is its own
 follow-up issue). Execution awaits tracker issue creation per the CL
 convention.
-**References**: [analyses/cl0347_walgit_migration_gaps_remediation_strategy.md, rules/00_docs_usage.md, README.md, docs/bookops.md, docs/book-rewrite-authoring.md, knowledges/01_platform_architecture.md, knowledges/03_deployment_book_operations.md, packages/infinity-notes-skills/MIRROR_POLICY.md]
+**References**: [analyses/14_walgit_migration_gaps_remediation_strategy.md, rules/00_docs_usage.md, README.md, docs/bookops.md, docs/book-rewrite-authoring.md, knowledges/01_platform_architecture.md, knowledges/03_deployment_book_operations.md, packages/infinity-notes-skills/MIRROR_POLICY.md]
 
 ---
 

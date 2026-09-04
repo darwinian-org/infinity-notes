@@ -1120,7 +1120,7 @@ integrity defects were fixed test-first. Not the runner itself.
 - [Implemented system architecture](/Users/pureicis/dev/infinity-notes/.ai/analyses/cl0347_walgit_powered_bookops_target_architecture.html)
 - [I347 completion evidence](/Users/pureicis/dev/infinity-notes/.ai/tasks/cl0347_walgit_contributor_ingest_completion.md)
 - [I348 Little Prince checkpoint](/Users/pureicis/dev/infinity-notes/.ai/tasks/cl0348_two_book_epub_bookops_completion.md)
-- [Historical recovery/cohort strategy](/Users/pureicis/dev/infinity-notes/.ai/tasks/cl0347_walgit_completion_gates_strategy.md)
+- [Historical recovery/cohort strategy](/Users/pureicis/dev/infinity-notes/.ai/tasks/00_archive_legacy_plans/cl0347_walgit_completion_gates_strategy.md)
 - [Owner ingest approval seam](/Users/pureicis/dev/infinity-notes/scripts/walgit-publish/publish-from-walgit.mjs:190)
 - [Release planner and inventory builder](/Users/pureicis/dev/infinity-notes/scripts/book-rewrite/release-wave.mjs:168)
 - [Worker release-record helpers](/Users/pureicis/dev/infinity-notes/packages/worker/src/release-records.ts:19)

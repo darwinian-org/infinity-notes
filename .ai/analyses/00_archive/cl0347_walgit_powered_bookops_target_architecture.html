@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>I347 · Walgit-Powered Infinity Notes BookOps · Architecture Handoff</title>
+  <!-- ABOUTME: Source-of-truth architecture and engineering handoff for the implemented Walgit-powered BookOps publication system. -->
+  <!-- ABOUTME: Separates contributor Git custody, private editorial authority, immutable R2 publication, and live reader routing. -->
+  <style>
+    :root{
+      --bg:#090b0e;--grid:rgba(255,255,255,.022);--panel:#11151a;--panel2:#171c23;
+      --line:#2a333e;--line2:#3b4755;--ink:#eef3f8;--dim:#a2adba;--faint:#6f7c8c;
+      --amber:#f2b84b;--green:#72d39a;--blue:#6bb6ff;--purple:#b99cf6;--red:#e67b6c;
+      --display:"Avenir Next Condensed","DIN Condensed","Helvetica Neue",sans-serif;
+      --body:"Avenir Next","Helvetica Neue",sans-serif;
+      --mono:"SFMono-Regular","Cascadia Code",Consolas,monospace
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font:15px/1.58 var(--body);background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+    a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}code,pre{font-family:var(--mono)}code{color:#d7e8f8;overflow-wrap:anywhere}
+    nav{position:sticky;top:0;z-index:20;border-bottom:1px solid rgba(255,255,255,.08);background:rgba(9,11,14,.95);backdrop-filter:blur(16px)}
+    nav .inner{max-width:1580px;margin:auto;padding:10px 24px;display:flex;align-items:center;gap:6px;overflow-x:auto}.brand{margin-right:14px;color:var(--amber);font:700 10px var(--mono);letter-spacing:.14em;white-space:nowrap}nav a{color:var(--faint);font:600 10.5px var(--mono);padding:5px 8px;white-space:nowrap}
+    main{max-width:1580px;min-width:0;margin:auto;padding:38px 28px 100px}section{min-width:0;margin-top:72px;scroll-margin-top:62px}
+    .titleblock{display:grid;grid-template-columns:minmax(420px,1.7fr) repeat(3,minmax(120px,.5fr));border:1px solid var(--line2);background:linear-gradient(135deg,rgba(242,184,75,.08),transparent 43%),var(--panel)}.titleblock>div{padding:18px 20px;border-right:1px solid var(--line)}.titleblock>div:last-child{border-right:0}h1{margin:2px 0 8px;font:700 clamp(32px,4.1vw,59px)/.96 var(--display);letter-spacing:-.025em;text-transform:uppercase}.deck{max-width:860px;color:var(--dim)}.tb-label,.sec-num{color:var(--faint);font:700 9.5px var(--mono);letter-spacing:.12em;text-transform:uppercase}.tb-value{margin-top:8px;font:600 11.5px/1.45 var(--mono)}
+    .sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:17px}.sec-num{color:var(--amber)}h2{margin:0;font:700 25px/1 var(--display);text-transform:uppercase}h3{margin:0 0 9px;font:700 13px var(--mono)}h4{margin:18px 0 8px;font:700 11px var(--mono);color:var(--amber);text-transform:uppercase;letter-spacing:.08em}.glyph{color:var(--amber);margin-right:8px}
+    .grid2,.grid3,.grid4{display:grid;gap:12px;min-width:0}.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(3,minmax(0,1fr))}.grid4{grid-template-columns:repeat(4,minmax(0,1fr))}.panel,.card{min-width:0;border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.018),transparent),var(--panel);padding:16px 18px}.panel p,.card p,.panel li,.card li{color:var(--dim);overflow-wrap:anywhere}.panel ul,.card ul{padding-left:18px;margin:8px 0}.kicker{color:var(--amber);font:700 9.5px var(--mono);letter-spacing:.1em;text-transform:uppercase}.card b{display:block;margin:6px 0 4px;font:700 12.5px var(--mono)}
+    .callout{margin-top:17px;border-left:3px solid var(--amber);background:linear-gradient(90deg,rgba(242,184,75,.1),transparent 75%);padding:15px 18px;color:var(--dim)}.callout strong{color:var(--ink)}.callout.green{border-left-color:var(--green);background:linear-gradient(90deg,rgba(114,211,154,.09),transparent 75%)}.callout.blue{border-left-color:var(--blue);background:linear-gradient(90deg,rgba(107,182,255,.09),transparent 75%)}.callout.red{border-left-color:var(--red);background:linear-gradient(90deg,rgba(230,123,108,.09),transparent 75%)}
+    .diagram{margin:0;border:1px solid var(--line2);background:#0d1014}.scroll,.table-wrap,.edge-key{overflow-x:auto}.diagram svg{display:block;width:1500px;height:auto;margin:auto}.diagram figcaption{padding:12px 17px;border-top:1px solid var(--line);color:var(--faint);font:10.5px var(--mono);text-align:center}.flow-controls{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--line)}.flow-controls button{appearance:none;border:1px solid var(--line2);background:var(--panel2);color:var(--dim);padding:6px 9px;font:700 10px var(--mono);cursor:pointer}.flow-controls button:hover,.flow-controls button.active{border-color:var(--amber);color:var(--ink)}.diagram .el{transition:opacity .18s ease}.diagram.mode-f1 .el:not(.f1),.diagram.mode-f2 .el:not(.f2),.diagram.mode-f3 .el:not(.f3),.diagram.mode-f4 .el:not(.f4){opacity:.1}
+    .table-wrap,.edge-key{margin-top:12px;border:1px solid var(--line);background:var(--panel)}table{width:100%;border-collapse:collapse}th,td{padding:9px 11px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--faint);font:700 9.5px var(--mono);letter-spacing:.09em;text-transform:uppercase}td{color:var(--dim);font-size:12px}td:first-child{color:var(--ink)}tr:last-child td{border-bottom:0}.tag{display:inline-block;border:1px solid var(--line2);padding:2px 6px;margin:1px 2px 1px 0;color:var(--dim);font:700 9px var(--mono);white-space:nowrap}.tag.amber{border-color:rgba(242,184,75,.5);color:var(--amber)}.tag.green{border-color:rgba(114,211,154,.5);color:var(--green)}.tag.blue{border-color:rgba(107,182,255,.5);color:var(--blue)}.tag.red{border-color:rgba(230,123,108,.5);color:var(--red)}
+    pre.code{min-width:0;margin:0;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;background:#080a0d;border:1px solid var(--line);padding:15px 17px;color:#cbd5e1;font:11px/1.65 var(--mono)}.state-chain{display:flex;gap:0;overflow-x:auto;border:1px solid var(--line);background:var(--panel)}.state{min-width:150px;padding:13px 14px;border-right:1px solid var(--line);position:relative}.state:last-child{border-right:0}.state:not(:last-child)::after{content:"→";position:absolute;right:-7px;top:38%;z-index:2;color:var(--amber);background:var(--panel);padding:0 2px}.state b{display:block;font:700 10px var(--mono);color:var(--ink)}.state span{display:block;margin-top:5px;color:var(--faint);font:9.5px/1.45 var(--mono)}.state.approval{box-shadow:inset 0 3px var(--amber)}.state.durable{box-shadow:inset 0 3px var(--blue)}.state.live{box-shadow:inset 0 3px var(--green)}
+    .legend{display:flex;gap:15px;flex-wrap:wrap;margin:11px 0;color:var(--faint);font:10px var(--mono)}.swatch{display:inline-block;width:21px;height:2px;margin:0 6px 3px 0;vertical-align:middle}.swatch.amber{background:var(--amber)}.swatch.green{background:var(--green)}.swatch.blue{background:var(--blue)}
+    .decision{border-left:3px solid var(--line2)}.decision.selected{border-left-color:var(--green)}.decision.rejected{border-left-color:var(--red)}.small{font-size:11px;color:var(--faint)}.nowrap{white-space:nowrap}.ok{color:var(--green)}.warn{color:var(--amber)}.bad{color:var(--red)}
+    footer{margin-top:78px;border-top:1px solid var(--line);padding-top:18px;color:var(--faint);font:10.5px/1.6 var(--mono)}
+    @media(min-width:1100px){.diagram svg{width:100%}}@media(max-width:980px){main{padding:25px 16px 72px}.titleblock{grid-template-columns:1fr 1fr}.titleblock>div:first-child{grid-column:1/-1}.grid2,.grid3,.grid4{grid-template-columns:1fr}.state{min-width:138px}}@media(max-width:600px){.titleblock{grid-template-columns:1fr}.titleblock>div:first-child{grid-column:auto}.titleblock>div{border-right:0;border-bottom:1px solid var(--line)}h2{font-size:21px}.panel,.card{padding:14px}.diagram svg{width:1280px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.diagram .el{transition:none}}@media print{body{background:#fff;color:#111}nav,.flow-controls{display:none}main{max-width:none;padding:0}.titleblock,.panel,.card,.diagram,.edge-key,.table-wrap,.state-chain{background:#fff;border-color:#bbb}.diagram svg{width:100%}section{break-inside:avoid}.state span,.panel p,.card p,td{color:#333}}
+  </style>
+</head>
+<body>
+<nav aria-label="Architecture sections"><div class="inner"><span class="brand">I347 / WALGIT-BOOKOPS / V1.0</span><a href="#orientation">Start</a><a href="#authority">Authority</a><a href="#system">System</a><a href="#write-path">Git lane</a><a href="#bookops">BookOps</a><a href="#release">Release</a><a href="#read-path">Read path</a><a href="#contracts">Contracts</a><a href="#recovery">Recovery</a><a href="#security">Security</a><a href="#verification">Verification</a><a href="#handoff">Handoff</a><a href="#evidence">Evidence</a></div></nav>
+<main>
+  <header class="titleblock">
+    <div><div class="tb-label">Implemented architecture · engineering handoff</div><h1>Walgit-Powered Infinity Notes BookOps</h1><div class="deck">A provenance-bound publication system that lets bounded contributors land Git packets without receiving platform credentials, while preserving private editorial authority, immutable R2 releases, atomic reader activation, and recoverable operations.</div></div>
+    <div><div class="tb-label">Authority</div><div class="tb-value">I347 implementation<br>I348 production proof</div></div>
+    <div><div class="tb-label">Revision</div><div class="tb-value">v1.0<br><span class="warn">Implemented + P0 storage gap</span></div></div>
+    <div><div class="tb-label">Prepared</div><div class="tb-value">2026-09-01<br>Remy / Curation Labs</div></div>
+  </header>
+
+  <section id="orientation">
+    <div class="sec-head"><span class="sec-num">00</span><h2><span class="glyph">◎</span>Orientation</h2></div>
+    <div class="grid3">
+      <div class="panel"><h3>Situation</h3><p>Infinity Notes already had a private BookOps authoring control plane, a Cloudflare Worker backed by R2, immutable release layers, a Pages frontend, and human review gates. Book content is ignored by the platform Git repository, so a normal GitHub pull request cannot carry a complete book.</p></div>
+      <div class="panel"><h3>Complication</h3><p>A contributor Git tree is untrusted and cannot prove source custody, rights, semantic review, or permission to publish. At the same time, owner-only source bytes and review evidence must remain local, while production writes must be serialized, resumable, and reversible.</p></div>
+      <div class="panel"><h3>Implemented outcome</h3><p>Walgit is the only sanctioned future book-write lane. A bounded public edge accepts one contributor credential for one repository. An owner job fetches an exact main SHA, reconstructs private evidence, runs canonical gates, and reaches an explicit production-approval seam. The existing Worker/R2/Pages release path then publishes an immutable layer. The service boundary works; the shared bucket confidentiality boundary still needs hardening.</p></div>
+    </div>
+    <div class="callout"><strong>Primary invariant:</strong> contributor-controlled Git bytes can propose content, but only owner-held evidence and a current BookOps event chain can authorize release. The live Worker never reads <code>walgit/</code>, and contributors never receive the Worker release token, Cloudflare credentials, Railway access, or owner principal <code>me</code>.</div>
+    <div class="callout red"><strong>Current P0 confidentiality gap:</strong> the Walgit service has no direct public Railway domain, but its <code>walgit/</code> backend shares <code>carto-captures</code>, whose r2.dev public access is enabled. On 2026-09-01, the known key <code>walgit/repos/books/the-little-prince/manifest.pb</code> returned HTTP 200. The protobuf manifest enumerates live pack checksums and relative WAL keys, so smart-HTTP authentication does not currently guarantee stored Git-object confidentiality. The target boundary requires a private Walgit bucket or removal of public bucket delivery after auditing any legacy direct-object dependency.</div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="panel"><h3>Read this document as</h3><p>A durable architecture handoff for component ownership, interfaces, failure semantics, and operational sequencing. It describes the implemented baseline in this worktree and labels remaining production wiring explicitly.</p></div>
+      <div class="panel"><h3>Do not read it as</h3><p>Live workflow state, a credential inventory, or permission to bypass a human review. Current issue status stays in Notion; current execution state stays in <code>.infinity-notes/bookops/</code>, R2 release records, Railway, and Cloudflare.</p></div>
+    </div>
+  </section>
+
+  <section id="authority">
+    <div class="sec-head"><span class="sec-num">01</span><h2><span class="glyph">◆</span>Authority, decisions and scope</h2></div>
+    <div class="grid3">
+      <article class="card decision selected"><span class="kicker">Selected</span><b>Git for contribution, R2 for serving</b><p>Walgit owns inbound Git custody. BookOps owns evidence and coordination. The Worker serves only the <code>infinity-notes/</code> content plane selected by the active-release pointer. Walgit object storage must be private even if reader content retains a public delivery binding.</p></article>
+      <article class="card decision rejected"><span class="kicker">Rejected</span><b>Serve directly from Walgit</b><p>This would couple reader availability to Git object traversal, collapse the trust boundary, and bypass the derived indexes, asset manifest, release lock, parity, and rollback contracts.</p></article>
+      <article class="card decision rejected"><span class="kicker">Rejected</span><b>Contributor approval fields as authority</b><p>A packet may mirror grant identifiers, but contributor-supplied handoffs, accepted human fields, quote waivers, or publication claims cannot establish owner authority.</p></article>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <article class="card"><span class="kicker">In scope</span><b>Normal future write lane</b><p>Bounded Git ingress, exact-SHA inspection, packet linting, owner source binding, BookOps gates, immutable release planning, R2 upload, activation, Pages, live checks, and closure.</p></article>
+      <article class="card"><span class="kicker">Non-goal</span><b>Public account platform</b><p>No contributor dashboard, account system, comments, social workflow, or direct browser authoring. Credentials remain an operator-managed edge concern.</p></article>
+      <article class="card"><span class="kicker">Non-goal</span><b>Automatic editorial judgment</b><p>Agents may prepare evidence; they may not self-sign gap, decoder, Welcome, quotation, visual-rights, or release approval.</p></article>
+    </div>
+    <div class="callout green"><strong>Decision status:</strong> I347 proved the contributor refusal, text replacement, asset replacement, credential revocation, and legacy-catalog disposition paths. I348 then published <em>The Little Prince</em> through the owner/operator lane from a verified Walgit SHA. The architectural split held without deleting any legacy layer or source asset.</div>
+
+    <h4>Authority precedence</h4>
+    <div class="table-wrap"><table><thead><tr><th>Fact</th><th>Authoritative source and writer</th><th>Not equivalent to</th></tr></thead><tbody>
+      <tr><td>Book identity</td><td><code>meta.json.id</code>, source manifest <code>presentation_id</code>, and repository slug must agree; validated by packet and release code.</td><td>A display title, Git remote name alone, or workspace folder alias.</td></tr>
+      <tr><td>Source custody and rights</td><td>Owner-private source manifest, corpus-keyed source cache, and <code>.infinity-notes/bookops/rights-grants/&lt;slug&gt;.json</code>.</td><td><code>rights/grants.json</code> in a packet; that file is a non-authoritative mirror.</td></tr>
+      <tr><td>Editorial milestone</td><td><code>derive-milestone.mjs</code> and <code>validate-ledgers.mjs</code>; BookOps stores observations but never redefines predicates.</td><td>The <code>milestone</code> field inside a handoff or a contributor assertion.</td></tr>
+      <tr><td>Accepted gate</td><td>Current observation plus lease-bound <code>gate-accepted</code> event on a healthy hash-linked presentation chain.</td><td>A passing local command without a stored observation and event.</td></tr>
+      <tr><td>Release source</td><td>Full Walgit main SHA + canonical packet SHA-256 embedded in the immutable plan and Worker lock.</td><td>Branch name, abbreviated SHA, mutable workspace, or successful Git push.</td></tr>
+      <tr><td>Live content</td><td><code>infinity-notes/active-release.json</code>, resolved by the Worker across immutable layers newest-first.</td><td>Objects merely uploaded beneath an inactive prefix.</td></tr>
+      <tr><td>Workflow state</td><td>Notion Issue Tracker and issue page transaction under workflow v0.4.</td><td>This architecture revision or a Git commit message.</td></tr>
+    </tbody></table></div>
+
+    <h4>Identifier vocabulary</h4>
+    <div class="table-wrap"><table><thead><tr><th>Identifier</th><th>Shape</th><th>Binds</th><th>Changes when</th></tr></thead><tbody>
+      <tr><td><code>slug</code></td><td><code>[a-z0-9-]{1,128}</code></td><td>Presentation, Walgit repository, Worker <code>:bookId</code>.</td><td>Never for the same presentation.</td></tr>
+      <tr><td>Walgit SHA</td><td>Full lowercase 40-hex Git commit</td><td>Exact commit reachable from <code>main</code>.</td><td>Packet tree changes.</td></tr>
+      <tr><td>Packet SHA-256</td><td>64-hex, raw lexical path + NUL + bytes framing</td><td>Exact materialized packet tree.</td><td>Any path or byte changes.</td></tr>
+      <tr><td>Corpus SHA-256</td><td>64-hex</td><td>Exact normalized private source file set.</td><td>Source unit path or bytes change.</td></tr>
+      <tr><td>Observation ID</td><td>Content-addressed 64-hex</td><td>Gate, artifact/validator/authority/environment fingerprints and findings.</td><td>Observed evidence or validator bundle changes.</td></tr>
+      <tr><td>Event ID</td><td>Content-addressed 64-hex</td><td>Accepted observation, refusal, blocker resolution, staging, or closure.</td><td>Event evidence changes.</td></tr>
+      <tr><td>Release ID</td><td>Bounded lowercase slug</td><td>One immutable target prefix and journal.</td><td>Every new addition or replacement attempt.</td></tr>
+      <tr><td>Plan SHA-256</td><td>64-hex</td><td>Manifest, pointer-before identity, Walgit provenance, exact inventory.</td><td>Any immutable plan field changes.</td></tr>
+      <tr><td>Frontend commit</td><td>Full 40-hex Git commit</td><td>Reviewed curation/Pages source.</td><td>Reviewed frontend bytes change.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="system">
+    <div class="sec-head"><span class="sec-num">02</span><h2><span class="glyph">⬡</span>System context and trust boundaries</h2></div>
+    <p class="small">Question answered by this view: where do bytes travel, and where may authority enter? Use the flow controls to isolate one path while preserving component geography.</p>
+    <div class="legend"><span><i class="swatch green"></i>request / runtime bytes</span><span><i class="swatch amber"></i>authority / control</span><span><i class="swatch blue"></i>durable state write</span></div>
+    <figure class="diagram" id="system-figure">
+      <div class="flow-controls" aria-label="System map flow isolation"><button type="button" class="active" data-flow="base">All flows</button><button type="button" data-flow="f1">F1 contributor Git</button><button type="button" data-flow="f2">F2 owner realization</button><button type="button" data-flow="f3">F3 publication</button><button type="button" data-flow="f4">F4 reader</button></div>
+      <div class="scroll"><svg viewBox="0 0 1500 760" role="img" aria-label="Three-lane architecture map separating contributor Git ingress, owner BookOps and release control, and live reader access">
+        <defs>
+          <marker id="arr-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#72d39a"/></marker>
+          <marker id="arr-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f2b84b"/></marker>
+          <marker id="arr-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6bb6ff"/></marker>
+        </defs>
+        <style>
+          .zone{fill:#0f1318;stroke:#26313b}.zone-label{fill:#697687;font:700 10px SFMono-Regular,monospace;letter-spacing:1.4px}.lane{fill:#0b0e12;stroke:#242d37}.node{fill:#151a20;stroke:#43505e;stroke-width:1.2}.node.public{stroke:#72d39a}.node.control{stroke:#f2b84b}.node.state{stroke:#6bb6ff}.node.exposure{stroke:#e67b6c;stroke-width:2}.title{fill:#eef3f8;font:700 12px SFMono-Regular,monospace}.detail{fill:#9aa6b4;font:10px SFMono-Regular,monospace}.risk{fill:#e67b6c;font:700 9px SFMono-Regular,monospace}.lane-title{fill:#c8d1dc;font:700 11px SFMono-Regular,monospace}.green{fill:none;stroke:#72d39a;stroke-width:2;marker-end:url(#arr-green)}.amber{fill:none;stroke:#f2b84b;stroke-width:2;marker-end:url(#arr-amber)}.blue{fill:none;stroke:#6bb6ff;stroke-width:2;marker-end:url(#arr-blue)}.badge{fill:#0d1014;stroke:#cdd6e0}.num{fill:#eef3f8;font:700 9px SFMono-Regular,monospace;text-anchor:middle}.invariant{fill:#f2b84b;font:700 11px SFMono-Regular,monospace}.foot{fill:#798696;font:10px SFMono-Regular,monospace}
+        </style>
+        <rect class="zone" x="28" y="34" width="1444" height="62" rx="6"/><text class="invariant" x="52" y="61">INVARIANT LANE · WALGIT IS WRITE CUSTODY, NOT READER STORAGE · OWNER EVIDENCE IS NEVER INFERRED FROM A PACKET</text><text class="foot" x="52" y="81">No Worker arrow enters walgit/. No contributor arrow enters the protected release API, private source cache, or BookOps authority store.</text>
+        <rect class="zone" x="28" y="120" width="1444" height="190" rx="7"/><text class="zone-label" x="48" y="145">PUBLIC INGRESS → ACCESS-CONTROLLED GIT SERVICE → SHARED PUBLIC-DELIVERY BUCKET (P0)</text>
+        <rect class="zone" x="28" y="330" width="1444" height="210" rx="7"/><text class="zone-label" x="48" y="355">OWNER-ONLY CONTROL PLANE → PROTECTED PUBLICATION</text>
+        <rect class="zone" x="28" y="560" width="1444" height="166" rx="7"/><text class="zone-label" x="48" y="585">LIVE READER DATA PLANE</text>
+
+        <g class="el f1" transform="translate(60 176)"><rect class="node public" width="180" height="86" rx="6"/><text class="title" x="18" y="29">Contributor</text><text class="detail" x="18" y="50">edge-only bearer</text><text class="detail" x="18" y="67">one exact slug</text></g>
+        <g class="el f1" transform="translate(320 176)"><rect class="node public" width="240" height="86" rx="6"/><text class="title" x="18" y="29">Bounded application edge</text><text class="detail" x="18" y="50">ACL + 100 MiB spool</text><text class="detail" x="18" y="67">strips trust headers</text></g>
+        <g class="el f1 f2" transform="translate(650 176)"><rect class="node control" width="220" height="86" rx="6"/><text class="title" x="18" y="29">Private Walgit service</text><text class="detail" x="18" y="50">me + trusted edge-hop</text><text class="detail" x="18" y="67">main / fast-forward policy</text></g>
+        <g class="el f1" transform="translate(1180 176)"><rect class="node exposure" width="250" height="86" rx="6"/><text class="title" x="18" y="25">R2 Git plane · P0</text><text class="detail" x="18" y="45">carto-captures / walgit/</text><text class="detail" x="18" y="62">WAL · packs · manifests</text><text class="risk" x="18" y="78">r2.dev exact-key access enabled</text></g>
+
+        <g class="el f2" transform="translate(60 397)"><rect class="node control" width="180" height="96" rx="6"/><text class="title" x="18" y="29">Owner + reviewer</text><text class="detail" x="18" y="50">source custody</text><text class="detail" x="18" y="67">human decisions</text><text class="detail" x="18" y="84">production approval</text></g>
+        <g class="el f2" transform="translate(320 397)"><rect class="node state" width="240" height="96" rx="6"/><text class="title" x="18" y="29">Private BookOps state</text><text class="detail" x="18" y="50">workspace + source cache</text><text class="detail" x="18" y="67">rights · events · blockers</text><text class="detail" x="18" y="84">0700 / 0600 local custody</text></g>
+        <g class="el f2 f3" transform="translate(650 397)"><rect class="node control" width="220" height="96" rx="6"/><text class="title" x="18" y="29">Owner ingest job</text><text class="detail" x="18" y="50">exact SHA inspection</text><text class="detail" x="18" y="67">bind · audit · validate</text><text class="detail" x="18" y="84">approval seam</text></g>
+        <g class="el f3" transform="translate(950 397)"><rect class="node public" width="220" height="96" rx="6"/><text class="title" x="18" y="29">Worker release API</text><text class="detail" x="18" y="50">plan-bound lock</text><text class="detail" x="18" y="67">upload · verify</text><text class="detail" x="18" y="84">activate · close</text></g>
+        <g class="el f3 f4" transform="translate(1230 397)"><rect class="node state" width="200" height="96" rx="6"/><text class="title" x="18" y="29">R2 content plane</text><text class="detail" x="18" y="50">infinity-notes/</text><text class="detail" x="18" y="67">immutable layers</text><text class="detail" x="18" y="84">active pointer</text></g>
+
+        <g class="el f4" transform="translate(60 617)"><rect class="node public" width="180" height="72" rx="6"/><text class="title" x="18" y="29">Reader</text><text class="detail" x="18" y="51">browser / mobile</text></g>
+        <g class="el f3 f4" transform="translate(320 617)"><rect class="node public" width="240" height="72" rx="6"/><text class="title" x="18" y="29">Cloudflare Pages</text><text class="detail" x="18" y="51">ohmybeliefs.com</text></g>
+        <g class="el f4" transform="translate(950 617)"><rect class="node public" width="220" height="72" rx="6"/><text class="title" x="18" y="29">Worker reader API</text><text class="detail" x="18" y="51">catalog · notes · assets · chat</text></g>
+
+        <path class="el f1 green" d="M240 219H320"/><g class="el f1"><circle class="badge" cx="280" cy="219" r="10"/><text class="num" x="280" y="222">1</text></g>
+        <path class="el f1 green" d="M560 219H650"/><g class="el f1"><circle class="badge" cx="605" cy="219" r="10"/><text class="num" x="605" y="222">2</text></g>
+        <path class="el f1 blue" d="M870 219H1180"/><g class="el f1"><circle class="badge" cx="1025" cy="219" r="10"/><text class="num" x="1025" y="222">3</text></g>
+        <path class="el f2 amber" d="M760 262V397"/><g class="el f2"><circle class="badge" cx="760" cy="330" r="10"/><text class="num" x="760" y="333">4</text></g>
+        <path class="el f2 amber" d="M240 445H320"/><g class="el f2"><circle class="badge" cx="280" cy="445" r="10"/><text class="num" x="280" y="448">5</text></g>
+        <path class="el f2 amber" d="M560 445H650"/><g class="el f2"><circle class="badge" cx="605" cy="445" r="10"/><text class="num" x="605" y="448">6</text></g>
+        <path class="el f3 amber" d="M870 445H950"/><g class="el f3"><circle class="badge" cx="910" cy="445" r="10"/><text class="num" x="910" y="448">7</text></g>
+        <path class="el f3 blue" d="M1170 445H1230"/><g class="el f3"><circle class="badge" cx="1200" cy="445" r="10"/><text class="num" x="1200" y="448">8</text></g>
+        <path class="el f4 green" d="M240 653H320"/><g class="el f4"><circle class="badge" cx="280" cy="653" r="10"/><text class="num" x="280" y="656">9</text></g>
+        <path class="el f4 green" d="M560 653H950"/><g class="el f4"><circle class="badge" cx="755" cy="653" r="10"/><text class="num" x="755" y="656">10</text></g>
+        <path class="el f4 green" d="M1170 653H1330V493"/><g class="el f4"><circle class="badge" cx="1250" cy="653" r="10"/><text class="num" x="1250" y="656">11</text></g>
+      </svg></div>
+      <figcaption>Three isolated flows share identity but not authority. The R2 Git and R2 content planes are separate prefixes, but they currently share one publicly delivered bucket; the red Git-store node marks the unresolved confidentiality boundary.</figcaption>
+    </figure>
+    <div class="edge-key"><table><thead><tr><th>Edge</th><th>Contract / meaning</th></tr></thead><tbody>
+      <tr><td>①</td><td>Contributor authenticates to the edge with an active or next edge-only bearer. The mapping fixes one principal and one <code>books/&lt;slug&gt;.git</code> path.</td></tr>
+      <tr><td>②</td><td>The edge spools the entire bounded request, replaces authorization with the service-only hop token, and sets <code>X-Walgit-Principal</code> only from trusted configuration.</td></tr>
+      <tr><td>③</td><td>Walgit persists repository manifests, WAL, packs, and policy state under <code>walgit/</code>; its Railway volume is a bounded cache, not the sole source of truth. Current exception: the shared bucket has public r2.dev delivery, and a known repository manifest key returns 200. Move this prefix to private storage or remove public bucket access.</td></tr>
+      <tr><td>④</td><td>The owner fetches one full SHA reachable from <code>main</code>. Tree modes, paths, sizes, collisions, Git LFS pointers, and packet digest are checked before checkout.</td></tr>
+      <tr><td>⑤</td><td>Humans establish private-processing rights and semantic decisions outside the contributor tree; BookOps stores content-addressed observations and events.</td></tr>
+      <tr><td>⑥</td><td>The owner job binds corpus-keyed source bytes, restores only owner-held waiver/policy evidence, runs quote audit and canonical release gates, and reconciles the handoff.</td></tr>
+      <tr><td>⑦</td><td>After exact production approval, the plan-bound Worker routes acquire the release lock and accept only inventory bytes whose key, length, and SHA-256 are in the plan.</td></tr>
+      <tr><td>⑧</td><td>Verified objects land under a new immutable release prefix. Activation conditionally appends the layer to the active pointer.</td></tr>
+      <tr><td>⑨</td><td>The reader loads the production Pages bundle. Contributors do not deploy Pages.</td></tr>
+      <tr><td>⑩</td><td>The frontend calls public catalog, note, preview, asset, and chat routes on the Worker.</td></tr>
+      <tr><td>⑪</td><td>The Worker resolves the newest layer containing the book, then reads only <code>infinity-notes/</code>. Assets additionally require the active asset manifest and byte hash.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="write-path">
+    <div class="sec-head"><span class="sec-num">03</span><h2><span class="glyph">⇥</span>Bounded Git and packet lane</h2></div>
+    <div class="grid2">
+      <div class="panel"><h3>Edge contract</h3><ul>
+        <li>Contributor: only four smart-HTTP targets for one exact repository—upload-pack and receive-pack advertisement/body.</li>
+        <li>Owner bearer: maps to reserved principal <code>me</code>; contributor mappings to <code>me</code> or <code>edge-hop</code> are rejected at startup.</li>
+        <li>Request body: fully spooled to a 0600 temporary file, bounded to 100 MiB and at most 16 configured in-flight requests.</li>
+        <li>Trust headers: client authorization, Walgit principal, capability, forwarding, host, length, and hop-by-hop headers are stripped/rebuilt.</li>
+        <li>Receive-pack carries <code>request-buffered</code>, preventing Walgit from returning final success before the complete body is consumed and published.</li>
+      </ul></div>
+      <div class="panel"><h3>Git transport contract</h3><ul>
+        <li>Only a full 40-hex commit reachable from remote <code>main</code> is accepted.</li>
+        <li>Tree inspection precedes checkout; only mode <code>100644</code> blobs are legal.</li>
+        <li>Limits: 10,000 files, 100 MiB packet, 25 MiB single blob.</li>
+        <li>Symlinks, submodules, executable modes, traversal, portable path collisions, source archives, environment files, and Git LFS pointers are refused.</li>
+        <li>The token exists in a mode-0600 Git config, not child arguments; sensitive environment names are removed from the Git process.</li>
+      </ul></div>
+    </div>
+
+    <h4>Canonical packet tree</h4>
+    <div class="grid2">
+      <pre class="code">books/&lt;slug&gt;.git @ main
+├── meta.json
+├── notes/
+│   ├── Welcome.md
+│   ├── About.md
+│   ├── concepts/*.md
+│   └── threads/*.md
+├── assets/**                 # operator packets only in v1
+├── image-manifest.json       # operator packet; mirrors build copy
+├── rights/grants.json        # non-authoritative grant mirror
+└── book-build/
+    ├── source-manifest.json  # hashes/units, never source_root
+    ├── source-unit-map.json
+    ├── coverage-ledger.json
+    ├── claim-ledger.json
+    ├── thread-skeleton.json
+    ├── visual-inventory.json
+    ├── book-profile.json
+    ├── book-config.json
+    ├── sections/*.json
+    ├── chapters.json
+    ├── concept-inventory.json
+    ├── image-manifest.json
+    ├── quote-review.json
+    ├── validation-report.json
+    └── handoff.json</pre>
+      <div class="panel"><h3>Mode-specific authority</h3><p><span class="tag green">contributor</span> must omit handoff, assets, and approved human fields. Even a structurally valid contributor packet deterministically stops at <code>owner-evidence-missing</code> before private source binding.</p><p><span class="tag amber">operator</span> is staged from the trusted owner workspace. It carries byte-identical image manifests, only manifest-approved assets, sanitized path-free JSON, a current coordinator handoff, and a packet-matched private grant record in the owner runtime.</p><p><span class="tag red">always forbidden</span> <code>source-private/</code>, <code>visual-private/</code>, <code>notes/source/</code>, EPUB/PDF/MOBI/AZW, secrets, local paths, arbitrary book-build files, symlinks, and credential markers.</p></div>
+    </div>
+    <div class="callout red"><strong>Important v1 behavior:</strong> a contributor push is an intake/provenance proof, not a publication request that can succeed on its own. Publication uses a later owner-staged operator packet on the same repository after private authority and current handoff evidence exist.</div>
+  </section>
+
+  <section id="bookops">
+    <div class="sec-head"><span class="sec-num">04</span><h2><span class="glyph">▧</span>Private realization and BookOps authority</h2></div>
+    <div class="state-chain" aria-label="Canonical editorial milestone chain">
+      <div class="state durable"><b>mapped</b><span>source units mapped</span></div>
+      <div class="state approval"><b>gap-accepted</b><span>independent coverage review</span></div>
+      <div class="state approval"><b>graph-approved</b><span>claims, concepts, threads</span></div>
+      <div class="state durable"><b>sections-authored</b><span>source-bound decoder records</span></div>
+      <div class="state durable"><b>rendered</b><span>deterministic public notes</span></div>
+      <div class="state approval"><b>decoder-accepted</b><span>human all-dimension review</span></div>
+      <div class="state approval"><b>private-authoring-complete</b><span>visual, Welcome, identity gates</span></div>
+      <div class="state live"><b>release-eligible</b><span>release closure contract passes</span></div>
+    </div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="panel"><h3>Observe, do not redefine</h3><p>BookOps invokes the canonical booklib predicates. Each observation binds the observed milestone, findings, validator bundle, authority-input set, environment, time, and presentation identity. Validator changes invalidate dependent evidence.</p></div>
+      <div class="panel"><h3>Accept under lease</h3><p>An observation advances only when a fresh scan reproduces its fingerprints and a coordinator-held book lease supplies the exact attempt, epoch, and fencing token. Acceptance appends a <code>gate-accepted</code> event to a healthy predecessor chain.</p></div>
+      <div class="panel"><h3>Project, then reconcile</h3><p><code>handoff.json</code> is a coordinator projection, never original authority. The owner job recomputes its artifact fingerprint and checks every observation and acceptance event, milestone, presentation, and blocker before release.</p></div>
+    </div>
+
+    <h4>Owner job gate order</h4>
+    <div class="table-wrap"><table><thead><tr><th>Order</th><th>Gate</th><th>Evidence consumed</th><th>Failure behavior</th></tr></thead><tbody>
+      <tr><td>1</td><td>Fetch + inspect</td><td>Slug, full SHA, exact main ancestry, safe Git tree, canonical packet digest.</td><td>Temporary checkout removed; no canonical workspace or release write.</td></tr>
+      <tr><td>2</td><td>Packet lint</td><td>Closed packet tree, metadata identity, finalized source manifest, grant mirror.</td><td>Exact named refusal; contributor-controlled authority never enters.</td></tr>
+      <tr><td>3</td><td>Owner authority</td><td>Private grant registry, operator staging event, packet SHA-256.</td><td>Contributor mode stops deterministically at <code>owner-evidence-missing</code>.</td></tr>
+      <tr><td>4</td><td>Source bind</td><td>Corpus SHA-256 + exact manifest file inventory; cache hit or trusted owner workspace seed.</td><td>Miss without owner workspace, byte drift, alias, hard link, extra/missing unit: refuse.</td></tr>
+      <tr><td>5</td><td>Quote audit</td><td>Bound private source, current notes, owner-held waivers and zero-quotation policy.</td><td>Packet waiver/policy is discarded; only private operator evidence may be restored.</td></tr>
+      <tr><td>6</td><td>Ledger validation</td><td>Closed schemas, source evidence, graph, decoder acceptance, Welcome, visual and identity records.</td><td>Structured exact errors; no downstream effect.</td></tr>
+      <tr><td>7</td><td>Milestone derivation</td><td>Canonical validator report in release mode.</td><td>First blocker becomes the refusal gate; anything below <code>release-eligible</code> stops.</td></tr>
+      <tr><td>8</td><td>Handoff + blockers</td><td>Artifact fingerprint, stored observations, accepted events, healthy chain, zero active blockers.</td><td>Stale or fabricated handoff and unresolved blocker history stop publication.</td></tr>
+      <tr><td>9</td><td>Release seam</td><td>Walgit SHA, packet SHA-256, slug, <code>release-eligible</code>.</td><td>Returns <code>awaiting-production-approval</code>; no R2 mutation occurs here.</td></tr>
+    </tbody></table></div>
+
+    <h4>Private runtime stores</h4>
+    <div class="table-wrap"><table><thead><tr><th>Store</th><th>Key / path</th><th>Writer</th><th>Invariant</th></tr></thead><tbody>
+      <tr><td>Registry</td><td><code>.infinity-notes/bookops/registry/{books,external}/&lt;id&gt;.json</code></td><td>BookOps migration/coordinator</td><td>Path-free presentation identity; no private source payload.</td></tr>
+      <tr><td>Observations</td><td><code>observations/&lt;presentation&gt;/&lt;gate&gt;/&lt;observation-id&gt;.json</code></td><td>Coordinator / adoption</td><td>Content-addressed; validator and authority fingerprints make staleness visible.</td></tr>
+      <tr><td>Events</td><td><code>events/&lt;scope-family&gt;/...</code></td><td>BookOps and Walgit owner operations</td><td>One genesis, exact predecessor ID and content hash, no fork or unreachable event.</td></tr>
+      <tr><td>Attempts + epochs</td><td><code>attempts/&lt;id&gt;.json</code>, <code>epochs/.../allocations/&lt;n&gt;.json</code></td><td>Coordinator</td><td>Immutable allocation; epoch numbers never reset after cleanup.</td></tr>
+      <tr><td>Leases</td><td><code>leases/books/&lt;slug&gt;.json</code>, shared and production leases</td><td>Coordinator</td><td>Exclusive resource authority with fencing token and bounded expiry.</td></tr>
+      <tr><td>Blockers</td><td><code>blockers/&lt;blocker-id&gt;.json</code></td><td>BookOps / owner job</td><td>Immutable history; active state is projected by later <code>blocker-resolved</code> events.</td></tr>
+      <tr><td>Recovery checkpoints</td><td><code>recovery/&lt;presentation&gt;/&lt;checkpoint-id&gt;/</code></td><td>Lease-bound checkpoint operation</td><td>Manifest-last, restorable approved roots; private source identity only.</td></tr>
+      <tr><td>Source cache</td><td><code>.infinity-notes/source-cache/&lt;corpus-sha256&gt;/</code></td><td>Trusted operator source bind</td><td>Exact finalized inventory, independent files, sealed 0400 bytes, no aliases.</td></tr>
+      <tr><td>Owner rights</td><td><code>.infinity-notes/bookops/rights-grants/&lt;slug&gt;.json</code></td><td>Owner</td><td>Authoritative grant record must match packet mirror and packet digest.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="release">
+    <div class="sec-head"><span class="sec-num">05</span><h2><span class="glyph">↻</span>Immutable release, activation and closure</h2></div>
+    <p class="small">Question answered here: how does release-eligible Walgit provenance become live without overwriting the current book?</p>
+    <div class="state-chain" aria-label="Durable Walgit release adapter state machine">
+      <div class="state durable"><b>preflighted</b><span>identity + empty target + pointer-before</span></div>
+      <div class="state approval"><b>awaiting-production-approval</b><span>input SHA-256 confirmation</span></div>
+      <div class="state durable"><b>locked</b><span>exact plan + pointer ETag</span></div>
+      <div class="state durable"><b>uploaded</b><span>chunk progress journaled</span></div>
+      <div class="state durable"><b>target-verified</b><span>128/128-style exact parity</span></div>
+      <div class="state durable"><b>activated</b><span>pointer CAS appends layer</span></div>
+      <div class="state durable"><b>awaiting-pages</b><span>frontend commit deployment</span></div>
+      <div class="state durable"><b>awaiting-live-verification</b><span>API + browser + chat</span></div>
+      <div class="state live"><b>live-verified</b><span>closure event + released lock</span></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="panel"><h3>Plan and lock</h3><p>The one-book manifest declares addition or replacement, new target prefix, reviewed frontend commit, Walgit provenance, and curated catalog ID. Planning reads the current active pointer and ETag, current catalog, and empty target. The resulting plan hashes the manifest, pointer-before, image manifest, exact expected inventory, and source provenance.</p></div>
+      <div class="panel"><h3>Upload and verify</h3><p>Each upload request includes the immutable plan. The Worker accepts only planned keys with exact decoded byte length and SHA-256 under the held lock. Verification lists the remote target and requires exact set equality before the plan can become <code>verified</code>.</p></div>
+      <div class="panel"><h3>Activate and serve</h3><p>Activation verifies the exact lock, proves the pointer-before still matches, and appends one release layer. Existing base and release objects are not deleted. Newest layer containing a book wins; otherwise the Worker falls back to the base prefix.</p></div>
+      <div class="panel"><h3>Pages and closure</h3><p>The Pages deployment binds the reviewed frontend commit. Live verification covers catalog, reading, previews, actual AI UI chat stream, desktop reader, and mobile stacked navigation. Only <code>live-verified</code> or proven <code>rollback-verified</code> releases the lock.</p></div>
+    </div>
+    <div class="callout red"><strong>Current assembly boundary:</strong> <code>publish-from-walgit.mjs</code> stops at the approval seam. <code>release-adapter.mjs</code> is a durable, dependency-injected state machine, while <code>release-wave.mjs</code>, the Worker upload/lock routes, Wrangler Pages deployment, and live checks are operationally composed by the owner. There is not yet one first-class production runner wiring every effect and the full six-record <code>@infinity-notes/release-ops</code> chain. I352 owns that production wiring; do not describe it as already automatic.</div>
+
+    <h4>Release identity contract</h4>
+    <pre class="code">{
+  "releaseId": "&lt;unique-release-id&gt;",
+  "slug": "&lt;book-id&gt;",
+  "sha": "&lt;full-walgit-main-sha1&gt;",
+  "packetSha256": "&lt;canonical-packet-sha256&gt;",
+  "frontendCommit": "&lt;reviewed-full-git-sha1&gt;",
+  "releaseType": "addition | replacement"
+}
+
+releaseInputSha256 = SHA256(canonicalJson(identity))
+
+Worker lock = {
+  release_id, target_prefix, manifest_sha256,
+  pointer_before_sha256, pointer_before_etag,
+  plan_sha256,
+  source_provenance: { kind: "walgit", slug, sha, packet_sha256 }
+}</pre>
+  </section>
+
+  <section id="read-path">
+    <div class="sec-head"><span class="sec-num">06</span><h2><span class="glyph">◉</span>R2 topology and live read path</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Store / prefix</th><th>Writer</th><th>Reader</th><th>Contents and rule</th></tr></thead><tbody>
+      <tr><td><code>carto-captures / walgit/</code></td><td>Walgit S3 backend</td><td>Intended: Walgit and owner Git client. Current: anyone with an exact r2.dev object key.</td><td><span class="tag red">P0</span> Repository manifests enumerate pack checksums/keys; a known manifest key returned 200. Target: separate private bucket or disabled public delivery. Never read by the Infinity Notes Worker.</td></tr>
+      <tr><td><code>/var/lib/walgit</code> Railway volume</td><td>Walgit cache</td><td>Walgit only</td><td>Budget cache, currently 400 MiB. R2 Git objects are authoritative.</td></tr>
+      <tr><td><code>carto-captures / infinity-notes/books</code></td><td>Legacy/manual historical publisher</td><td>Worker base fallback</td><td>Frozen base content. Existing legacy books remain readable; future normal writes use Walgit provenance.</td></tr>
+      <tr><td><code>infinity-notes/releases/&lt;release-id&gt;/books</code></td><td>Protected Worker upload/rebuild routes</td><td>Worker reader routes</td><td>New immutable book layer: raw notes, meta, previews, search index, hydrated note JSON, approved assets, catalog.</td></tr>
+      <tr><td><code>infinity-notes/active-release.json</code></td><td>Protected activation route via conditional R2 write</td><td>Every catalog and per-book route</td><td>Schema-v1 base prefix plus ordered unique layers. This is reader routing truth.</td></tr>
+      <tr><td><code>infinity-notes/releases/_private/active-release.lock.json</code></td><td>Protected lock routes</td><td>Protected release inspection</td><td>Exact held/released lock and closure disposition. Never public reader content.</td></tr>
+      <tr><td>Private backup bucket / <code>infinity-notes/book-build/&lt;book&gt;.tar.gz</code></td><td>Owner backup script</td><td>Owner restore only</td><td>Derived authoring backup; bucket must have no r2.dev/custom domain. <code>source-private/</code> and <code>visual-private/</code> are excluded.</td></tr>
+    </tbody></table></div>
+    <div class="grid3" style="margin-top:12px">
+      <div class="panel"><h3>Catalog resolution</h3><p>The Worker loads base then each layer catalog in order into a map keyed by book ID. Later layers replace earlier metadata. A missing active-layer catalog is a hard error; the base catalog may be absent during bootstrap.</p></div>
+      <div class="panel"><h3>Book routing</h3><p>For a requested book, the Worker scans layers newest-first for <code>&lt;book&gt;/meta.json</code>. The first hit chooses the entire prefix for notes, previews, concepts, assets, and chat context. No per-file cross-layer merge occurs.</p></div>
+      <div class="panel"><h3>Asset enforcement</h3><p>The route requires a safe relative path, an entry in <code>_asset-manifest.json</code>, supported MIME, an existing object, and exact SHA-256. Unknown, stale, or mismatched assets use the unknown-asset response.</p></div>
+    </div>
+    <div class="callout blue"><strong>Scaling note:</strong> the implemented reader resolves books by probing release layers newest-first and merges every layer catalog. The dated I348 proof observed 47 layers. Pointer indexing, layer compaction, and cache hardening are valid follow-up work, not properties of this branch’s baseline.</div>
+
+    <h4>Public and protected Worker surfaces</h4>
+    <div class="table-wrap"><table><thead><tr><th>Surface</th><th>Routes</th><th>Auth / behavior</th></tr></thead><tbody>
+      <tr><td>Reader</td><td><code>GET /api/books</code>, <code>/previews</code>, <code>/concepts</code>, <code>/note/*</code>, <code>/assets/*</code></td><td>Public, CORS allowlisted, no-store JSON; assets are manifest/hash verified.</td></tr>
+      <tr><td>Chat</td><td><code>POST /api/books/:bookId/chat</code></td><td>Public UI-message protocol, rate limited; context uses the same resolved book prefix.</td></tr>
+      <tr><td>Release lock</td><td><code>POST /api/releases/lock/{acquire,assert,release}</code>, <code>GET /api/releases/lock</code></td><td>Requires <code>x-infinity-notes-release-token</code>; exact plan and pointer-before binding.</td></tr>
+      <tr><td>Release content</td><td><code>POST /api/releases/{upload,rebuild}/:bookId</code>, <code>GET /api/releases/inventory</code></td><td>Protected; target must be under releases root and the exact lock must be held.</td></tr>
+      <tr><td>Release routing</td><td><code>GET /api/releases/active</code>, <code>POST /api/releases/activate</code></td><td>Active inspection is protected; activation conditionally replaces the pointer and validates the new last layer.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="contracts">
+    <div class="sec-head"><span class="sec-num">07</span><h2><span class="glyph">▤</span>Cross-component contracts and ownership</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Contract</th><th>Producer</th><th>Consumer</th><th>Critical invariant</th><th>Implementation</th></tr></thead><tbody>
+      <tr><td>Edge identity mapping</td><td>Railway edge configuration</td><td>Edge server</td><td>Active/next bearer maps to exactly one non-reserved principal and slug.</td><td><code>/Users/pureicis/dev/walgit/deploy/railway-edge/server.mjs</code></td></tr>
+      <tr><td>Trusted forwarding</td><td>Edge</td><td>Walgit auth</td><td>Only authenticated <code>edge-hop</code> may forward <code>X-Walgit-Principal</code>.</td><td><code>walgit.railway.toml</code>, Walgit auth</td></tr>
+      <tr><td>Git tree safety</td><td>Remote main commit</td><td>Owner fetcher</td><td>Full SHA, safe 100644 blobs, bounded counts/sizes, exact digest before checkout.</td><td><a href="../../scripts/walgit-publish/git-client.mjs">git-client.mjs</a></td></tr>
+      <tr><td>Packet contract</td><td>Contributor or owner staging</td><td>Owner ingest</td><td>Closed tree, source-free, identity-consistent; authority differs by mode.</td><td><a href="../../scripts/walgit-publish/packet-contract.mjs">packet-contract.mjs</a></td></tr>
+      <tr><td>Owner grant binding</td><td>Owner-private rights registry</td><td>Owner ingest</td><td>Packet mirror, source candidates, staging event, and packet digest must agree.</td><td><a href="../../scripts/walgit-publish/owner-rights.mjs">owner-rights.mjs</a></td></tr>
+      <tr><td>Source cache binding</td><td>Trusted workspace / sealed cache</td><td>Quote and ledger validators</td><td>Exact corpus inventory and independent bytes; no path escapes or aliases.</td><td><a href="../../scripts/walgit-publish/source-cache.mjs">source-cache.mjs</a></td></tr>
+      <tr><td>Book milestone</td><td>Booklib validators</td><td>BookOps scanner and ingest job</td><td>BookOps observes the canonical predicate; it never invents a milestone.</td><td><a href="../../scripts/booklib/derive-milestone.mjs">derive-milestone.mjs</a></td></tr>
+      <tr><td>Handoff v2</td><td>Lease-bound coordinator</td><td>Owner ingest</td><td>Current artifact digest, stored observations, accepted events, no active blockers.</td><td><a href="../../packages/bookops/src/views/handoff.ts">handoff.ts</a></td></tr>
+      <tr><td>Release plan/lock</td><td>Release-wave planner</td><td>Worker protected routes</td><td>New prefix, current pointer ETag/hash, exact inventory, Walgit or pre-existing break-glass provenance.</td><td><a href="../../scripts/book-rewrite/release-wave.mjs">release-wave.mjs</a></td></tr>
+      <tr><td>Release journal</td><td>Release adapter</td><td>Owner resume logic</td><td>Identity-bound, transition-hashed, mode-0600 atomic replacement; release incidents retain lock.</td><td><a href="../../scripts/walgit-publish/release-adapter.mjs">release-adapter.mjs</a></td></tr>
+      <tr><td>Active release pointer</td><td>Worker activation route</td><td>Worker reader resolver</td><td>Safe unique layer IDs/prefixes; newest layer containing book wins.</td><td><a href="../../packages/worker/src/releases.ts">releases.ts</a></td></tr>
+      <tr><td>Live evidence</td><td>API + browser/mobile verifier</td><td>Closure operation</td><td>Release ID, Pages source, catalog, reader, previews, assets and real chat response must match.</td><td><a href="../../scripts/walgit-publish/live-verify.mjs">live-verify.mjs</a></td></tr>
+    </tbody></table></div>
+
+    <h4>Actor capability matrix</h4>
+    <div class="table-wrap"><table><thead><tr><th>Actor</th><th>May push packet</th><th>May hold private source / rights</th><th>May accept human gates</th><th>May mutate production</th></tr></thead><tbody>
+      <tr><td>Contributor / authoring agent</td><td>One edge-bound repository</td><td>No</td><td>No</td><td>No</td></tr>
+      <tr><td>Independent reviewer</td><td>No requirement</td><td>May review controlled local evidence</td><td>Named review scopes only</td><td>No</td></tr>
+      <tr><td>Owner / steward</td><td>Yes via <code>me</code></td><td>Yes</td><td>Only when role policy permits; otherwise records reviewer decision</td><td>Yes, after exact approval seam</td></tr>
+      <tr><td>BookOps coordinator</td><td>No</td><td>Reads bounded workspace evidence</td><td>Cannot make semantic judgment; can store/accept current observation under lease</td><td>No direct R2/Pages credentials</td></tr>
+      <tr><td>Worker</td><td>No</td><td>No source bytes</td><td>No</td><td>Only exact token + lock + plan-bound release operations</td></tr>
+      <tr><td>Reader</td><td>No</td><td>No</td><td>No</td><td>No</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="recovery">
+    <div class="sec-head"><span class="sec-num">08</span><h2><span class="glyph">⚠</span>Failure, retry and rollback</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Failure / ambiguity</th><th>Durable protection</th><th>Recovery / retry</th><th>Externally visible result</th></tr></thead><tbody>
+      <tr><td>Unknown, retired, or direct contributor bearer</td><td>Edge token mapping; private Walgit recognizes only <code>me</code> and <code>edge-hop</code>.</td><td>Rotate via active/next slot; prove retired token returns 401.</td><td>401; repository unchanged.</td></tr>
+      <tr><td>Cross-slug, admin, method, query, encoded-path, or spoofed principal attempt</td><td>Exact smart-HTTP allowlist and rebuilt headers.</td><td>Correct URL/method with authorized token; no bypass.</td><td>403; no upstream mutation.</td></tr>
+      <tr><td>Oversized or incomplete receive-pack body</td><td>Declared/observed size check and private spool cleanup.</td><td>Repack under the bound or repair transport; retry from Git.</td><td>400/413; Walgit never sees a partial body.</td></tr>
+      <tr><td>Edge/Walgit disconnect after request body</td><td><code>request-buffered</code> delays Walgit final response until publication; Git client retries safely.</td><td>Fetch remote main, compare full SHA, retry fast-forward if absent.</td><td>No false success; remote SHA is final authority.</td></tr>
+      <tr><td>Unsafe Git tree or requested SHA absent from main</td><td>Pre-checkout <code>ls-tree</code>, mode/path/size/collision rules.</td><td>Contributor creates a clean fast-forward commit; owner reruns exact SHA.</td><td>Refusal; disposable job directory removed.</td></tr>
+      <tr><td>Contributor packet is structurally valid</td><td>Principal-class gate deliberately refuses owner authority.</td><td>Owner reviews, binds private authority, stages an operator packet, and pushes a later SHA.</td><td>Durable <code>owner-evidence-missing</code> event/blocker; zero release calls.</td></tr>
+      <tr><td>Source cache miss or byte drift</td><td>Corpus-keyed cache verifies every source unit, mode, link count, and digest.</td><td>Seed only from a trusted owner workspace with the exact finalized manifest.</td><td>Refusal before quote/ledger validation.</td></tr>
+      <tr><td>Stale review, quote policy, handoff, or validator bundle</td><td>Exact note/ledger hashes, observation fingerprints, canonical handoff digest.</td><td>Re-observe; obtain or transcribe a new human decision over current bytes; reproject handoff.</td><td>Named gate refusal; no production mutation.</td></tr>
+      <tr><td>Active blocker remains</td><td>Immutable blocker record plus projected resolution events.</td><td>Resolve with later evidence that satisfies the blocker; never edit/delete history.</td><td>Release seam is unreachable.</td></tr>
+      <tr><td>Another release holds lock or pointer changed after planning</td><td>Remote exact lock, pointer-before SHA-256 and R2 ETag.</td><td>Wait for prior verified closure; re-plan from fresh remote state.</td><td>409 / blocked; target remains inactive.</td></tr>
+      <tr><td>Crash during chunked upload</td><td>Unique immutable prefix; journaled uploaded chunk keys; plan-bound bytes.</td><td>Resume same identity, skip journaled chunks, then require exact remote parity.</td><td>Readers remain on old pointer.</td></tr>
+      <tr><td>Target inventory mismatch</td><td>Expected key/length/SHA-256 set in plan; Worker lists actual remote target.</td><td>Do not activate. Diagnose missing/extra/drifted objects; resume or abandon prefix with retained evidence.</td><td>Old book remains live.</td></tr>
+      <tr><td>Pages or live matrix failure after activation</td><td>Release adapter records <code>release-incident</code> and retains lock; plan stores prior pointer.</td><td>Repair and resume, or restore pointer + prior Pages deployment, verify rollback, close <code>rollback-verified</code>.</td><td>Incident is explicit; lock prevents overlapping release.</td></tr>
+      <tr><td>Pointer/catalog malformed or active layer catalog absent</td><td>Closed parser and fail-closed Worker resolver.</td><td>Restore last verified pointer; do not guess a layer.</td><td>Reader API fails rather than silently serving mixed state.</td></tr>
+      <tr><td>Exact release rerun</td><td>Identity-bound journal and closure event.</td><td>Return <code>already-live-verified</code>; no upload, activation, or Pages repeat.</td><td>No duplicate layer.</td></tr>
+    </tbody></table></div>
+    <div class="callout"><strong>Rollback rule:</strong> never delete immutable release objects as rollback. Restore the recorded pointer and Pages deployment, verify the resulting catalog/routing/live matrix, and only then close the retained lock with <code>rollback-verified</code>.</div>
+  </section>
+
+  <section id="security">
+    <div class="sec-head"><span class="sec-num">09</span><h2><span class="glyph">⌾</span>Security and observability</h2></div>
+    <div class="grid3">
+      <div class="panel"><h3>Credential custody</h3><ul><li>Contributor bearer: edge only, active/next rotation, one slug.</li><li><code>edge-hop</code>: service-only, write yes, admin no.</li><li><code>me</code>: owner-only, admin, never shared.</li><li>Worker release token: environment/secret, never argv or packet.</li><li>Cloudflare/Railway credentials: operator only.</li></ul></div>
+      <div class="panel"><h3>Private data custody</h3><ul><li>EPUB/source text and source illustrations remain outside Git and public R2.</li><li>BookOps runtime is repository-contained, ignored by a repository-owned rule, non-symlinked, and owner-only.</li><li>Source cache is keyed by corpus digest and sealed.</li><li>Derived backups use a separate private bucket and exclude both private source roots.</li><li class="bad">Walgit packet objects are not confidential at rest while <code>carto-captures</code> r2.dev access remains enabled.</li></ul></div>
+      <div class="panel"><h3>Fail-closed redaction</h3><ul><li>Owner errors redact bearer material and private paths.</li><li>Git child environment strips token/credential/password variables.</li><li>Packet staging rejects embedded local paths and credential markers.</li><li>Events, observations, dispositions, and live evidence are path-free/hash-bound.</li></ul></div>
+    </div>
+
+    <h4>Operating signals</h4>
+    <div class="table-wrap"><table><thead><tr><th>Signal</th><th>Source</th><th>Healthy</th><th>Escalate when</th></tr></thead><tbody>
+      <tr><td>Edge health and request events</td><td><code>/edge-healthz</code>, JSON <code>request_spooled</code>, <code>upstream_response</code>, <code>request_completed</code></td><td>200; complete request lifecycle; no token values.</td><td>Spool cleanup error, 5xx, capacity exhaustion, missing completion.</td></tr>
+      <tr><td>Walgit repository state</td><td>Verified full main SHA, Walgit JSON logs, repository census</td><td>Expected repo count and fast-forward SHA.</td><td>Unexpected repo, non-fast-forward, pack/store errors, direct ingress reappears.</td></tr>
+      <tr><td>BookOps health</td><td><code>pnpm bookops status --json</code>, event-chain verification, active blockers</td><td>Healthy chains, no held stale lease, blockers match evidence.</td><td>Fork/gap, stale handoff, unexplained lease, unresolved production blocker.</td></tr>
+      <tr><td>Release health</td><td><code>GET /api/releases/lock</code>, active pointer, inventory, local release journal</td><td>One exact held release or released verified closure.</td><td>Unrecognized lock, pointer drift, release incident, journal identity/hash drift.</td></tr>
+      <tr><td>Reader health</td><td>Catalog, Welcome, previews, assets, chat, Pages source, desktop/mobile browser</td><td>All book-local surfaces resolve from one prefix with zero console errors.</td><td>Catalog/routing disagreement, asset 404/hash drift, empty/non-stream chat, UI mismatch.</td></tr>
+      <tr><td>Migration health</td><td>Private inventory, detailed live snapshot, disposition registry</td><td>Every live ID physically classified and either current or explicitly frozen.</td><td>Undispositioned ID, stale inventory hash, or frozen book receives a manual future write.</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="verification">
+    <div class="sec-head"><span class="sec-num">10</span><h2><span class="glyph">✓</span>Verification and objective success</h2></div>
+    <div class="grid4">
+      <div class="card"><span class="kicker">Unit / contract</span><b>Closed parsers and identities</b><p>Packet modes, grant mirrors, source binding, quote policy, event chains, fingerprints, locks, pointer parsing, asset manifests, release journals.</p></div>
+      <div class="card"><span class="kicker">Integration</span><b>Cross-component effects</b><p>Temporary Git fetch/checkout, stage + source rebound, owner gate sequence, BookOps adoption/handoff, Worker upload/verify/activate, crash resume.</p></div>
+      <div class="card"><span class="kicker">Hostile-path</span><b>Containment matrix</b><p>Unknown/retired/direct bearer, cross-slug, reserved principal, spoofed header, admin/method/query/encoded alias, force/non-main push, oversize and early response.</p></div>
+      <div class="card"><span class="kicker">Production E2E</span><b>Real releases</b><p>Contributor refusal; text replacement; asset replacement; assetless new book; Pages source; live catalog/reader/previews/assets/chat; desktop/mobile; lock closure.</p></div>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Evidence set</th><th>Dated result</th><th>What it establishes</th></tr></thead><tbody>
+      <tr><td><code>pnpm verify</code></td><td>2026-09-01 · pass</td><td>Workspace builds and tests, including 119 Walgit, 151 BookOps, 204 book-rewrite, 102 ledger, 342 booklib, 154 frontend, and 70 Worker tests in the latest I348 run.</td></tr>
+      <tr><td>Railway edge/Walgit tests</td><td>I347 completion · 45/45</td><td>Token absence, trusted forwarding, body buffering, capacity, header stripping, streaming response, hostile-path and deployment contracts.</td></tr>
+      <tr><td>Real contributor proof</td><td><code>rem-01 / the-little-prince</code></td><td>One-slug push/clone/fast-forward works; hostile paths deny; owner job refuses before source binding; token revocation works.</td></tr>
+      <tr><td>Text replacement proof</td><td><code>politics-as-a-vocation</code></td><td>Owner Walgit provenance can replace text through immutable R2, Pages, live matrix and closure.</td></tr>
+      <tr><td>Asset replacement proof</td><td><code>why-we-sleep</code></td><td>Approved asset bytes, manifest, Worker asset route, Pages and live closure work without broadening contributor v1 asset authority.</td></tr>
+      <tr><td>New book proof</td><td><code>the-little-prince</code> release <code>i348-little-prince-241543fd-r1</code></td><td>Fresh operator packet → exact plan → 128-object parity → pointer activation → 146-book catalog → real chat → desktop/mobile → released lock.</td></tr>
+      <tr><td>R2 delivery boundary probe</td><td>2026-09-01 · Wrangler dev-url enabled; known Walgit manifest key HTTP 200</td><td>Service ingress containment is proven, but Git object confidentiality at the shared bucket layer is not. This creates the P0 storage hardening item.</td></tr>
+    </tbody></table></div>
+    <div class="callout green"><strong>System success criteria:</strong> a new or replacement book is successful only when its exact Walgit source, owner authority, canonical gate evidence, immutable target parity, active pointer, Pages source, live API/UI/chat matrix, and terminal closure all agree. Git push, packet lint, upload count, HTTP 200, or local render alone is never completion.</div>
+  </section>
+
+  <section id="handoff">
+    <div class="sec-head"><span class="sec-num">11</span><h2><span class="glyph">☷</span>Engineering and operations handoff</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Lane / owner</th><th>Maintains</th><th>Consumes</th><th>Exit evidence</th></tr></thead><tbody>
+      <tr><td>Walgit overlay maintainer</td><td>Trusted-forwarder auth, <code>request-buffered</code> receive-pack behavior, S3 store and cache contracts.</td><td>Edge hop identity and Railway environment.</td><td>Rust tests + edge integration + live direct-401/trusted-hop proof.</td></tr>
+      <tr><td>Bounded edge operator</td><td>One contributor mapping, active/next rotation, owner/hop secrets, spool/capacity policy.</td><td>Approved principal/slug and private Walgit endpoint.</td><td>Hostile-path matrix, health 200, no secret logs, retired token 401.</td></tr>
+      <tr><td>Book author / editor</td><td>Private workspace, source manifest, mapping/section records, rendered notes, curation proposal.</td><td>Authorized source bytes and review feedback.</td><td>Canonical milestone and deterministic note validation.</td></tr>
+      <tr><td>Independent reviewer</td><td>Gap, decoder, Welcome, quotation/visual decisions for exact hashes.</td><td>Immutable review request and controlled source evidence.</td><td>Complete current decision; recorder provenance if transcription is delegated.</td></tr>
+      <tr><td>BookOps maintainer</td><td>Runtime boundary, observations, events, leases, blockers, checkpoints, handoff.</td><td>Canonical booklib validators.</td><td>Healthy event chain, current accepted observation, reconciled handoff.</td></tr>
+      <tr><td>Owner ingest operator</td><td>Packet staging/fetch, private source cache, rights registry, quote audit, refusal/blocker lifecycle.</td><td>Exact Walgit SHA and operator workspace.</td><td><code>awaiting-production-approval</code> dossier or durable named refusal.</td></tr>
+      <tr><td>Release operator</td><td>Manifest, plan, lock, upload, exact verify, activation, Pages, live evidence, closure.</td><td>Release-eligible dossier and explicit production approval.</td><td><code>live-verified</code> or <code>rollback-verified</code>; lock released; closure event appended.</td></tr>
+      <tr><td>Worker/frontend maintainer</td><td>Protected release API, pointer parser/resolver, catalog merge, note/asset/chat routes, Pages bundle.</td><td>Immutable R2 layer and reviewed frontend commit.</td><td>Worker tests, build, Pages deployment identity, live desktop/mobile matrix.</td></tr>
+    </tbody></table></div>
+
+    <h4>Remaining work — explicit, not implied complete</h4>
+    <div class="grid2">
+      <article class="card"><span class="kicker">P0 · confidentiality</span><b>Move Walgit objects behind a private R2 boundary</b><p><code>carto-captures</code> currently serves exact keys through r2.dev, including a known Walgit repository manifest. Because the manifest names live packs and log segments, edge/Walgit authentication does not protect stored Git bytes. Move <code>walgit/</code> to a bucket with no public binding, or disable public delivery only after auditing reader-content dependencies and proving Worker/Pages behavior.</p></article>
+      <article class="card"><span class="kicker">P0 · I352</span><b>Wire the complete production release runner</b><p>Connect the Walgit approval seam to a first-class runner that persists/replays the full six-record immutable release chain, invokes the existing adapter effects, handles post-activation resume without ad hoc recovery composition, and owns rollback/observability end to end.</p></article>
+      <article class="card"><span class="kicker">P1</span><b>Scale edge configuration beyond one contributor mapping</b><p>The deployed edge contract currently reads one principal/slug plus active/next tokens. Multiple simultaneous contributors require a reviewed closed mapping format or isolated edge instances; never broaden to host-wide contributor credentials.</p></article>
+      <article class="card"><span class="kicker">P1</span><b>Bound release-layer read cost</b><p>The current Worker probes layers newest-first and merges all catalogs. Establish pointer indexing, compaction, and cache invalidation with migration/rollback evidence before layer growth becomes an availability risk.</p></article>
+      <article class="card"><span class="kicker">P1 · supply chain</span><b>Integrate or preserve the local Walgit overlay</b><p>The deployed edge/Walgit changes are intentionally local-only and were not pushed upstream. Preserve exact source/image identities and deployment evidence, or integrate through an approved upstream workflow before another machine must reproduce the service.</p></article>
+      <article class="card"><span class="kicker">P2 · I351</span><b>Re-intake frozen legacy books</b><p>Legacy-frozen-live dispositions prevent future manual writes but do not reconstruct missing source/workspace evidence. Recover sources and run current-contract intake one book at a time.</p></article>
+      <article class="card"><span class="kicker">P2 · operations</span><b>Productize blocker-resolution evidence</b><p>Adoption blockers have a plan-first reconciliation CLI. Walgit refusal/release-incident resolution still relies on the lower-level evidence-bound event operation; add a typed proposal/apply surface before broad operator delegation.</p></article>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="sec-head"><span class="sec-num">12</span><h2><span class="glyph">⌁</span>Evidence register and change log</h2></div>
+    <div class="table-wrap"><table><thead><tr><th>Evidence</th><th>Revision / locator</th><th>Establishes</th></tr></thead><tbody>
+      <tr><td>I347 decided architecture</td><td><a href="cl0347_walgit_contributor_ingest_target_architecture.md">cl0347_walgit_contributor_ingest_target_architecture.md</a></td><td>Original decisions, threat model, packet shape, containment, migration and release requirements.</td></tr>
+      <tr><td>I347 completion</td><td><a href="../tasks/cl0347_walgit_contributor_ingest_completion.md">cl0347_walgit_contributor_ingest_completion.md</a> · <code>1814480</code>, <code>f8d0eb2</code>, <code>bd12ab5</code></td><td>Production containment, contributor refusal, text/asset replacements, dispositions, G3 evidence.</td></tr>
+      <tr><td>I348 new-book completion</td><td><a href="../tasks/cl0348_two_book_epub_bookops_completion.md">cl0348_two_book_epub_bookops_completion.md</a> · <code>8f2cd84</code></td><td>Fresh release proof for The Little Prince, including Walgit SHA, 128-object parity, Pages, API/chat, desktop/mobile and closure.</td></tr>
+      <tr><td>Packet + rights contract</td><td><code>a7ddffe</code></td><td>Closed tree, principal modes, source-free packet and private owner grant authority.</td></tr>
+      <tr><td>Pre-checkout Git inspection</td><td><code>01a7d60</code></td><td>Exact full SHA, tree bounds/modes/paths and token-safe transport.</td></tr>
+      <tr><td>Private source binding</td><td><code>c4ddbd7</code></td><td>Corpus-keyed source cache with exact manifest verification.</td></tr>
+      <tr><td>Operator staging</td><td><code>2426bcc</code>, <code>2267bf7</code></td><td>Path-free sanitized packet, grant mirror, asset allowlist and reviewed section-byte preservation.</td></tr>
+      <tr><td>Canonical owner gates/refusals</td><td><code>6e2eadd</code>, <code>cb35bc7</code></td><td>Deterministic stage ordering, redacted errors, durable refusal/blocker and CLI-bound effects.</td></tr>
+      <tr><td>Quote authority repair</td><td><code>a51104d</code>, <code>51f3045</code></td><td>Owner-regenerated audit, contributor policy rejection, private operator policy restoration, same-inventory re-audit semantics.</td></tr>
+      <tr><td>BookOps blocker/handoff authority</td><td><code>3be1f57</code>, <code>0d54395</code>, <code>5d317c1</code>, <code>b2039a1</code></td><td>Active projection, event-bound handoff, explicit release observation and canonical staged fingerprint reconciliation.</td></tr>
+      <tr><td>Worker plan-bound publication</td><td><code>713fc94</code>, <code>931d11f</code>, <code>580a242</code></td><td>Upload/lock inspection, Walgit/break-glass provenance and safe reuse after released legacy locks.</td></tr>
+      <tr><td>Resumable release adapter</td><td><code>b1405bd</code></td><td>Identity-bound transition journal, resume behavior, release incidents, Pages/live closure sequence.</td></tr>
+      <tr><td>Catalog migration/dispositions</td><td><code>d523c5e</code>, <code>0fc831c</code>, <code>e071777</code>, <code>d75047e</code>, <code>f6aa8d6</code>, <code>865d380</code></td><td>Physical inventory, restartable staging, explicit unresolved evidence, remediation lanes, repository creation and frozen-live disposition closure.</td></tr>
+      <tr><td>Private backup boundary</td><td><code>66b5bb3</code></td><td>Derived backups exclude both source text and private source illustrations.</td></tr>
+      <tr><td>Local Walgit/edge deployment</td><td>Walgit overlay <code>20474c8</code>; I347 production evidence</td><td>Bounded application edge, trusted hop, request buffering, direct-domain removal and deployed source identity.</td></tr>
+      <tr><td>Shared-bucket confidentiality probe</td><td>Wrangler + exact-key HTTP probe · 2026-09-01</td><td><code>carto-captures</code> r2.dev access is enabled and a known Walgit manifest key returns 200; manifest schema reveals pack/log object locators.</td></tr>
+    </tbody></table></div>
+    <div class="callout blue"><strong>Document authority:</strong> if this HTML disagrees with executable schemas or tests, the code wins. If it disagrees with live workflow state, Notion and private/runtime stores win. Amend this artifact when a component contract, trust boundary, R2 layout, release state machine, or ownership boundary changes—not for ordinary per-book release IDs.</div>
+  </section>
+
+  <footer><p><b>Architecture:</b> I347-WALGIT-BOOKOPS · v1.0 · implemented baseline with documented P0 storage gap / handoff-ready</p><p><b>Change log:</b> 2026-09-01 — consolidated the implemented I347 contributor lane, I347 text/asset proofs, and I348 new-book production proof; recorded the owner approval seam, I352 production wiring, and the directly observed public R2 Git-object exposure.</p></footer>
+</main>
+<script>
+  for (const figure of document.querySelectorAll('.diagram[id]')) {
+    const buttons = figure.querySelectorAll('[data-flow]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        figure.classList.remove('mode-f1','mode-f2','mode-f3','mode-f4');
+        const flow = button.dataset.flow;
+        if (flow !== 'base') figure.classList.add(`mode-${flow}`);
+        for (const peer of buttons) peer.classList.toggle('active', peer === button);
+      });
+    }
+  }
+</script>
+</body>
+</html>

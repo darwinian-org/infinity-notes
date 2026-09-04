@@ -6,7 +6,7 @@
 **Date**: 2026-09-03
 **Author**: Claude + Remy
 **Status**: Draft — G1 for I352, awaiting independent review (program decision D5: this issue mutates production, so its gates need an independent Reviewer). Downstream work is stacked under the v0.4 contract; nothing is approved out of order.
-**References**: [analyses/13_walgit_migration_program_target_architecture.md, analyses/cl0347_walgit_migration_gaps_remediation_strategy.md, packages/release-ops/src/client.ts, packages/release-ops/src/contracts.ts, packages/worker/src/index.ts, packages/worker/src/release-records.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, scripts/walgit-publish/git-client.mjs, scripts/walgit-publish/live-verify.mjs]
+**References**: [analyses/13_walgit_migration_program_target_architecture.md, analyses/14_walgit_migration_gaps_remediation_strategy.md, packages/release-ops/src/client.ts, packages/release-ops/src/contracts.ts, packages/worker/src/index.ts, packages/worker/src/release-records.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, scripts/walgit-publish/git-client.mjs, scripts/walgit-publish/live-verify.mjs]
 
 ---
 

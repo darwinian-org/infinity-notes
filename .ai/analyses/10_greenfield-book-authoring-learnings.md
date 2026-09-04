@@ -6,7 +6,7 @@
 **Date**: 2026-08-16
 **Author**: ZCode + Remy
 **Status**: Current
-**References**: [.ai/tasks/18_new-21-book-authoring.md, .agents/skills/author-infinity-notes-book/references/book-authoring-recipe.md, .agents/skills/author-infinity-notes-book/references/note-decoder-contract.md, .agents/skills/audit-infinity-notes-book/references/book-quality-contract.md, .agents/skills/publish-infinity-notes-book/references/book-publication-runbook.md, scripts/booklib/build-acceptance.mjs, .ai/analyses/09_legacy-remediation-execution-graph.md]
+**References**: [.ai/tasks/18_new-21-book-authoring.md, .agents/skills/author-infinity-notes-book/references/book-authoring-recipe.md, .agents/skills/author-infinity-notes-book/references/note-decoder-contract.md, .agents/skills/audit-infinity-notes-book/references/book-quality-contract.md, .agents/skills/publish-infinity-notes-book/references/book-publication-runbook.md, scripts/booklib/build-acceptance.mjs, .ai/analyses/00_archive/09_legacy-remediation-execution-graph.md]
 
 ---
 

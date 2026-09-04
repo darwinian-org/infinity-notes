@@ -6,7 +6,7 @@
 **Date**: 2026-09-02
 **Author**: Claude + Remy
 **Status**: Authority — all six decisions ratified by Remy on 2026-09-02; governs I351, I352, I356, I357, I358, I359, I360 and successor issues
-**References**: [analyses/cl0347_walgit_contributor_ingest_target_architecture.md, analyses/cl0347_walgit_migration_gaps_remediation_strategy.md, analyses/12_docs_usage_docs_streamlining_strategy.md, knowledges/01_platform_architecture.md, knowledges/03_deployment_book_operations.md, knowledges/05_walgit_contributor_onboarding.md, knowledges/09_bookops_control_plane.md, packages/worker/src/index.ts, packages/worker/src/release-records.ts, packages/release-ops/src/client.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md]
+**References**: [analyses/cl0347_walgit_contributor_ingest_target_architecture.md, analyses/14_walgit_migration_gaps_remediation_strategy.md, analyses/12_docs_usage_docs_streamlining_strategy.md, knowledges/01_platform_architecture.md, knowledges/03_deployment_book_operations.md, knowledges/05_walgit_contributor_onboarding.md, knowledges/09_bookops_control_plane.md, packages/worker/src/index.ts, packages/worker/src/release-records.ts, packages/release-ops/src/client.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md]
 
 ---
 
@@ -717,7 +717,7 @@ thread:
 | Publication authority | `packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md` (edit source, then `sync:cards` + `sync:projections`) |
 | Knowledges | `.ai/knowledges/01`–`09` (index in README "Guides and References") |
 | Legacy plans archive | `.ai/tasks/00_archive_legacy_plans/` |
-| Strategies | `.ai/analyses/cl0347_walgit_migration_gaps_remediation_strategy.md`, `.ai/analyses/12_docs_usage_docs_streamlining_strategy.md` |
+| Strategies | `.ai/analyses/14_walgit_migration_gaps_remediation_strategy.md`, `.ai/analyses/12_docs_usage_docs_streamlining_strategy.md` |
 | Walgit edge | `/Users/pureicis/dev/walgit/deploy/railway-edge/server.mjs`, `live-smoke.sh`; store config `walgit.railway.toml` |
 
 ### 9.3 Re-verification commands (all read-only)

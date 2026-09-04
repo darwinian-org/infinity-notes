@@ -3,7 +3,7 @@
 
 # I360 target architecture: preservation registration for unmanaged published books
 
-**Status**: G1 for I360. Design basis: `cl0347_walgit_migration_gaps_remediation_strategy.md` §8 (GAP-05), backed by a four-part read-only study on 2026-09-03. Owner reviews as both Owner and Reviewer (program D5 superseded).
+**Status**: G1 for I360. Design basis: `14_walgit_migration_gaps_remediation_strategy.md` §8 (GAP-05), backed by a four-part read-only study on 2026-09-03. Owner reviews as both Owner and Reviewer (program D5 superseded).
 
 ## 1. Objective and scope
 

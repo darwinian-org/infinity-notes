@@ -13,7 +13,7 @@ and validators remain the authority for editorial and release state.
 `.agents/skills/author-infinity-notes-book/references/note-decoder-contract.md`,
 `.agents/skills/audit-infinity-notes-book/references/book-quality-contract.md`,
 `.agents/skills/publish-infinity-notes-book/references/book-publication-runbook.md`,
-`.ai/analyses/09_legacy-remediation-execution-graph.md`,
+`.ai/analyses/00_archive/09_legacy-remediation-execution-graph.md`,
 `.ai/analyses/10_greenfield-book-authoring-learnings.md`,
 `.ai/tasks/17_remaining-legacy-book-remediation-handoff.md`,
 `.ai/tasks/18_new-21-book-authoring.md`
