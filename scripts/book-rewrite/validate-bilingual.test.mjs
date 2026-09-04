@@ -12,6 +12,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { spawnSync } from "node:child_process";
 import test from "node:test";
+import { PARITY_HEADINGS } from "./validate-bilingual.mjs";
+import { requiredHeadings } from "./validate-notes.mjs";
+
 
 const script = new URL("./validate-bilingual.mjs", import.meta.url).pathname;
 
@@ -40,13 +43,13 @@ function concept(language, {
 } = {}) {
   const headings = language === "ko"
     ? {
-        examples: omitLocalizedHeading ? "Key Examples" : "핵심 사례",
-        matters: "왜 중요한가",
+        examples: omitLocalizedHeading ? "Examples in the Book" : "책 속 사례",
+        matters: "책에서의 역할",
         sources: "출처",
       }
     : {
-        examples: omitLocalizedHeading ? "핵심 사례" : "Key Examples",
-        matters: "Why It Matters",
+        examples: omitLocalizedHeading ? "책 속 사례" : "Examples in the Book",
+        matters: "Why the Book Needs It",
         sources: "Source References",
       };
   const body = longBody
@@ -88,8 +91,8 @@ function thread(language, {
   omitLocalizedHeading = false,
 } = {}) {
   const argumentHeading = language === "ko"
-    ? (omitLocalizedHeading ? "The Argument" : "논증")
-    : (omitLocalizedHeading ? "논증" : "The Argument");
+    ? (omitLocalizedHeading ? "How the Argument Works" : "논증의 작동 방식")
+    : (omitLocalizedHeading ? "논증의 작동 방식" : "How the Argument Works");
   const sourceHeading = language === "ko" ? "출처" : "Source References";
   const argumentSteps = Array.from({ length: steps }, (_, index) =>
     `${index + 1}. **${language === "ko" ? "단계" : "Step"} ${index + 1}**\n   ${
@@ -446,7 +449,7 @@ test("reports missing type-specific localized headings", () => {
     (entry) => entry.code === "missing-localized-heading",
   );
   assert.equal(missing.language, "ko");
-  assert.equal(missing.heading, "핵심 사례");
+  assert.equal(missing.heading, "책 속 사례");
 });
 
 test("warns without failing when paired bodies have a large size ratio", () => {
@@ -625,4 +628,15 @@ test("leaves an existing report untouched when an input invariant fails", () => 
 
   assert.notEqual(result.status, 0);
   assert.equal(readFileSync(f.report, "utf8"), "previous validated report\n");
+});
+
+test("bilingual parity headings are a subset of the canonical validate-notes headings", () => {
+  for (const language of ["en", "ko"]) {
+    for (const type of ["concept", "thread"]) {
+      const canonical = requiredHeadings(language, type);
+      for (const heading of PARITY_HEADINGS[language][type]) {
+        assert.ok(canonical.includes(heading), `${language} ${type} "${heading}" must be a canonical required heading`);
+      }
+    }
+  }
 });

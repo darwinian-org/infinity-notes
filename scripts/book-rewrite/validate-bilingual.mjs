@@ -11,17 +11,36 @@ import { dirname, extname, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isSafeAssetPath } from "./image-utils.mjs";
 import { parseGeneratedFigures } from "./markdown-images.mjs";
+import { requiredHeadings } from "./validate-notes.mjs";
 
-const LOCALIZED_HEADINGS = {
+// The bilingual check verifies EN↔KO structure on a deliberate SUBSET of the
+// canonical required headings; validate-notes enforces the full set at the
+// publication gate. The names are the canonical ones, and the guard below
+// fails at load if any drifts from validate-notes, so the two validators can
+// never require different heading names again (I359).
+export const PARITY_HEADINGS = {
   en: {
-    concept: ["Key Examples", "Why It Matters", "Source References"],
-    thread: ["The Argument", "Source References"],
+    concept: ["Examples in the Book", "Why the Book Needs It", "Source References"],
+    thread: ["How the Argument Works", "Source References"],
   },
   ko: {
-    concept: ["핵심 사례", "왜 중요한가", "출처"],
-    thread: ["논증", "출처"],
+    concept: ["책 속 사례", "책에서의 역할", "출처"],
+    thread: ["논증의 작동 방식", "출처"],
   },
 };
+
+for (const language of ["en", "ko"]) {
+  for (const type of ["concept", "thread"]) {
+    const canonical = requiredHeadings(language, type);
+    for (const heading of PARITY_HEADINGS[language][type]) {
+      if (!canonical.includes(heading)) {
+        throw new Error(
+          `bilingual parity heading "${heading}" (${language} ${type}) is not a canonical required heading; reconcile with validate-notes`,
+        );
+      }
+    }
+  }
+}
 
 const BODY_SIZE_RATIO_WARNING = 2.5;
 const TARGET_SEMANTIC_COVERAGE_WARNING = 0.6;
@@ -30,17 +49,17 @@ const SEMANTIC_SECTIONS = {
   concept: [
     {
       key: "examples",
-      headings: { en: "Key Examples", ko: "핵심 사례" },
+      headings: { en: "Examples in the Book", ko: "책 속 사례" },
     },
     {
       key: "implications",
-      headings: { en: "Why It Matters", ko: "왜 중요한가" },
+      headings: { en: "Why the Book Needs It", ko: "책에서의 역할" },
     },
   ],
   thread: [
     {
       key: "argument",
-      headings: { en: "The Argument", ko: "논증" },
+      headings: { en: "How the Argument Works", ko: "논증의 작동 방식" },
     },
   ],
 };
@@ -167,7 +186,7 @@ function bodySize(content) {
 }
 
 function argumentStepCount(content) {
-  const heading = /^##\s+(?:The Argument|논증)\s*$/mi.exec(content);
+  const heading = /^##\s+(?:How the Argument Works|논증의 작동 방식)\s*$/mi.exec(content);
   if (!heading) return 0;
   const remainder = content.slice(heading.index + heading[0].length);
   const nextHeading = remainder.search(/^##\s+/m);
@@ -270,7 +289,7 @@ function sortedChapters(chapters) {
 }
 
 function localizedHeadingErrors(note, language) {
-  const required = LOCALIZED_HEADINGS[language]?.[note.type] ?? [];
+  const required = PARITY_HEADINGS[language]?.[note.type] ?? [];
   return required
     .filter((heading) => !note.headings.includes(heading))
     .map((heading) => issue(

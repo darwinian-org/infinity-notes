@@ -96,6 +96,12 @@ const LANGUAGE_RULES = {
   },
 };
 
+// The one canonical required-heading contract, shared with validate-bilingual
+// so the two validators can never require different heading names again.
+export function requiredHeadings(language, type) {
+  return LANGUAGE_RULES[language]?.headings?.[type] ?? [];
+}
+
 const LEGACY_BOILERPLATE = [
   "functions as a reusable lens for reading the book's larger argument rather than as a standalone fact",
   "use this note to ask what the concept explains, what it leaves out",
