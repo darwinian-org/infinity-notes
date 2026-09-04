@@ -5,7 +5,7 @@
 
 **Date**: 2026-09-02
 **Author**: Claude + Remy
-**Status**: Authority — all six decisions ratified by Remy on 2026-09-02; governs I351, I352, I356, I357, I358, I359, I360 and successor issues
+**Status**: Authority (decisions + workstream definitions of done). Ratified by Remy 2026-09-02; governs I351, I352, I356, I357, I358, I359, I360 and successor issues. **Live per-issue status lives in the I350 master program tracker (Notion); this document no longer duplicates gate status.**
 **References**: [analyses/cl0347_walgit_contributor_ingest_target_architecture.md, analyses/14_walgit_migration_gaps_remediation_strategy.md, analyses/12_docs_usage_docs_streamlining_strategy.md, knowledges/01_platform_architecture.md, knowledges/03_deployment_book_operations.md, knowledges/05_walgit_contributor_onboarding.md, knowledges/09_bookops_control_plane.md, packages/worker/src/index.ts, packages/worker/src/release-records.ts, packages/release-ops/src/client.ts, scripts/book-rewrite/release-wave.mjs, scripts/walgit-publish/publish-from-walgit.mjs, packages/infinity-notes-skills/skills/publish-infinity-notes-book/references/book-publication-runbook.md]
 
 ---
@@ -629,8 +629,8 @@ W4 G1 (D1: registry terminal/pending + unfreeze path) ──► per-book, serial
 D6 bundles created 2026-09-03 (§9.5) ──► owner moves them off-machine; re-bundle after each commit
 ```
 
-- **Start now, nothing pending:** moving the D6 bundles off-machine; W5 Phase 2 draft; I358;
-  I359; W3 G1 drafting; W4 G1 drafting; W1(B) G1/G2.
+- **Open as of 2026-09-03** (W3 and W7 have shipped; see I350 for live status): W5
+  Phase 2 draft (I357); I358; I359; W4 G1 (I351, D1); W1(B) G1/G2 (I356 Phase B).
 - W4 releases go through the W3 runner; releasing 60 books through the
   hand-manifest path would multiply the exact risk W3 closes. Read-only
   recovery preparation may proceed in parallel.
@@ -700,7 +700,7 @@ thread:
 | Current generation | inventory `fb505f32b3f8cd8e869dfe00b97b02583a765361bc3c7ae448c17d8031c5ba93` · registry `9a73a1787ee7c78278ba323306327058b9d91dd373e9fa5cb55c52dcb1a3111d` · evidence `366d019c786bee544d2563f8764b20e0a901b57a2121e568e2104936950d0ad1` |
 | Previous generation snapshot | `.infinity-notes/bookops/walgit-migration/snapshots/gen-ead7de54/` |
 | Registry decision | `decided_at` 2026-09-01T09:45:00.000Z, owner Remy / catalog owner, `repair-now` = `the-infinity-machine` |
-| Tracker | I347 `In Review / G3 Passed` · I351, I352, I358, I359 `Created / Before G1` · I356, I357 `Building / Before G1` |
+| Tracker | **Live status: I350 master program tracker (Notion).** Snapshot 2026-09-03: I347 done · I360 done · I348 Little Prince live, Doom Loop open · I352 staging-proven (prod deferred) · I356 Phase A done, Phase B open · I357 phases 0–1 done · I351/I358/I359 pre-G1 |
 
 ### 9.2 Where things live
 
