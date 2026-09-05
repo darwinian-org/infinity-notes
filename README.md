@@ -435,14 +435,16 @@ Only sanitized examples are committed to this repository.
 
 ## Release Safety
 
-The provenance-enforcing release runner (`packages/release-ops`, `release-runner`)
-is the successor to `release-wave.mjs` + `publish-book.sh` pending its staging
-proof and one authorized production canary (I352). Until that canary passes the
-wave remains the production path and both paths coexist: they share the
+The provenance-enforcing release runner (`packages/release-ops`,
+`node packages/release-ops/dist/cli.js`) is the production release path: its
+staging proof and one authorized production canary
+(`i352-little-prince-241543fd-r1`, 2026-09-05) passed with an exact idempotent
+rerun and live verification (I352). `release-wave.mjs` + `publish-book.sh`
+remain the documented fallback until the retire decision; both paths share the
 stable-pointer digest, the packet inventory, and the release planner, and the
-runner's plan digest equals the wave's by construction. Existing release layers
-are grandfathered through `release/pre-chain` records; nothing downstream may
-treat a pre-chain release as live-verified.
+runner's plan digest equals the wave's by construction. The 47 release layers
+that predate the runner are grandfathered through `release/pre-chain` records;
+nothing downstream may treat a pre-chain release as live-verified.
 
 Before publishing packages or pushing a public release, run:
 
