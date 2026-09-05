@@ -117,6 +117,22 @@ function assertPackPayloads(packages) {
   }
 }
 
+function assertLicensePayloads(packages) {
+  if (!fs.existsSync(path.join(repoRoot, "LICENSE"))) {
+    errors.push("The repository root must carry a LICENSE file.");
+  }
+  for (const packageDir of packages) {
+    const manifest = readJson(path.join(packageDir, "package.json"));
+    if (manifest.private === true) continue;
+    if (!fs.existsSync(path.join(repoRoot, packageDir, "LICENSE"))) {
+      errors.push(`${packageDir} must carry a LICENSE file so every published payload states its terms.`);
+    }
+    if (typeof manifest.license !== "string" || !manifest.license.trim()) {
+      errors.push(`${packageDir}/package.json must declare a license.`);
+    }
+  }
+}
+
 function main() {
   const rootManifest = readJson("package.json");
   const packages = rootManifest.workspaces.flatMap((workspacePattern) => {
@@ -136,6 +152,7 @@ function main() {
   assertGitVisibleExamplesArePublic();
   assertPackageAllowlists(packages);
   assertPackPayloads(packages);
+  assertLicensePayloads(packages);
 
   if (errors.length > 0) {
     console.error(errors.join("\n\n"));

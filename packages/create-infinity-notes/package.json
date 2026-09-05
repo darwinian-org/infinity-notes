@@ -1,6 +1,7 @@
 {
   "name": "create-infinity-notes",
   "version": "0.0.1",
+  "license": "Apache-2.0",
   "description": "Create content directories for Infinity Notes books",
   "bin": {
     "create-infinity-notes": "./dist/index.js"
@@ -25,6 +26,5 @@
   },
   "engines": {
     "node": ">=18.0.0"
-  },
-  "license": "MIT"
+  }
 }
