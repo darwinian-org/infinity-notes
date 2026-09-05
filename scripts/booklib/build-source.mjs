@@ -13,7 +13,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { isAbsolute, join, relative, resolve } from "node:path";
+import { isAbsolute, join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { generateManifest } from "../book-rewrite/source-manifest.mjs";
 import { normalizedCorpusSha256 } from "./source-fingerprint.mjs";
@@ -447,19 +447,31 @@ function validateFinalizedOutput(manifest) {
   }
 }
 
+// source_root names where the book lived when it was frozen. A book is the same
+// book wherever it lives, so the rerun binds to the location relative to the book
+// (always book-build/source-private) rather than to the absolute path; packets strip
+// source_root for the same reason.
+const RELOCATABLE_OUTPUT_FIELDS = new Set(["source_root"]);
+
+function relocatableTail(path) {
+  return String(path).split(sep).slice(-2).join("/");
+}
+
 function assertDeterministicFinalizedRerun(manifest, generated) {
-  const previous = Object.fromEntries(
-    FINALIZED_OUTPUT_FIELDS.map((field) => [field, manifest[field]]),
-  );
-  const current = Object.fromEntries(
-    FINALIZED_OUTPUT_FIELDS.map((field) => [field, generated[field]]),
-  );
+  const bound = FINALIZED_OUTPUT_FIELDS.filter((field) => !RELOCATABLE_OUTPUT_FIELDS.has(field));
+  const previous = Object.fromEntries(bound.map((field) => [field, manifest[field]]));
+  const current = Object.fromEntries(bound.map((field) => [field, generated[field]]));
   if (
     JSON.stringify(canonicalJson(previous)) !==
       JSON.stringify(canonicalJson(current))
   ) {
     throw new Error(
       "finalized source manifest is not bound to this deterministic rerun output",
+    );
+  }
+  if (relocatableTail(manifest.source_root) !== relocatableTail(generated.source_root)) {
+    throw new Error(
+      "finalized source manifest source_root must be the book's book-build/source-private wherever the book lives",
     );
   }
 }

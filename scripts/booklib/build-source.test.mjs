@@ -397,3 +397,23 @@ test("validateGovernance lets an intent declared pending at freeze stand once th
   );
   rmSync(root, { recursive: true, force: true });
 });
+
+test("verifyFinalizedSource binds the rerun to the book, not to the absolute path the book was frozen at", async () => {
+  const { buildSource, verifyFinalizedSource } = await import("./build-source.mjs");
+  const { cpSync } = await import("node:fs");
+  const fixture = finalizedBookFixture();
+  assert.equal(buildSource(fixture.book).stage, "finalized");
+  // The same finalized book, verified from a second location. Only the location differs;
+  // every byte the manifest binds is identical.
+  const moved = realpathSync(mkdtempSync(join(tmpdir(), "build-source-moved-")));
+  const movedBook = join(moved, "book");
+  cpSync(fixture.book, movedBook, { recursive: true });
+  let report;
+  assert.doesNotThrow(
+    () => { report = verifyFinalizedSource({ book: movedBook }); },
+    "a finalized book must verify from any location with identical bytes",
+  );
+  assert.equal(report.rebuiltIdentical, true);
+  rmSync(moved, { recursive: true, force: true });
+  rmSync(fixture.root, { recursive: true, force: true });
+});
