@@ -105,6 +105,9 @@ export async function main(argv) {
       "walgit-token-file": {type: "string"},
       "deployment-url": {type: "string", default: "https://ohmybeliefs.com"},
       "frontend-commit": {type: "string"},
+      "pointer-key": {type: "string", default: "infinity-notes/active-release.json"},
+      "releases-root": {type: "string", default: "infinity-notes/releases"},
+      runner: {type: "string"},
       only: {type: "string", multiple: true, default: []},
       limit: {type: "string"},
       apply: {type: "boolean", default: false},
@@ -121,7 +124,7 @@ export async function main(argv) {
   const batchPath = resolve(values["batch-journal"]);
   const batchJournal = existsSync(batchPath) ? JSON.parse(readFileSync(batchPath, "utf8")) : {schema_version: 1, kind: "walgit/batch-release-journal", issue: "I369", entries: []};
   const writeJournal = () => { mkdirSync(dirname(batchPath), {recursive: true}); writeFileSync(batchPath, `${JSON.stringify(batchJournal, null, 2)}\n`); };
-  const {livePrefixes} = await loadLiveContext(r2);
+  const {livePrefixes} = await loadLiveContext(r2, values["pointer-key"]);
 
   let entries = inventory.entries.filter((entry) => entry.class === "already-staged").sort((left, right) => (left.id < right.id ? -1 : 1));
   if (values.only.length > 0) entries = entries.filter((entry) => values.only.includes(entry.id));
@@ -129,11 +132,12 @@ export async function main(argv) {
   const books = entries.map((entry) => ({entry, live: livePrefixes[entry.id]}));
   const frontendCommit = values["frontend-commit"] ?? (await fetchMarker(values["deployment-url"]));
   const walgit = values.walgit.replace(/\/$/, "");
-  const commonArgs = ["--worker", values.worker, "--token-file", values["token-file"]];
+  const commonArgs = ["--worker", values.worker, "--token-file", values["token-file"], "--pointer-key", values["pointer-key"], "--releases-root", values["releases-root"]];
+  const runner = values.runner ? resolve(values.runner) : runnerCli;
   const log = (line) => process.stderr.write(`${line}\n`);
 
   const runnerJson = (args, logPath) => {
-    const result = spawnSync(process.execPath, [runnerCli, ...args], {encoding: "utf8", maxBuffer: 64 * 1024 * 1024});
+    const result = spawnSync(process.execPath, [runner, ...args], {encoding: "utf8", maxBuffer: 64 * 1024 * 1024});
     if (logPath) { mkdirSync(dirname(logPath), {recursive: true}); writeFileSync(logPath, result.stderr ?? ""); }
     try { return {code: result.status, json: JSON.parse(result.stdout)}; } catch { return {code: result.status, json: null, stderr: (result.stderr ?? "").slice(-2000)}; }
   };
@@ -158,7 +162,7 @@ export async function main(argv) {
     return {status: json.status, closureSha256: json.closure?.closureSha256 ?? null, phase: json.phase ?? null, error: json.error ?? null};
   };
   const audit = async (slug, dossier) => {
-    const fresh = await loadLiveContext(r2);
+    const fresh = await loadLiveContext(r2, values["pointer-key"]);
     return auditBook({
       entry: {id: slug, walgit_sha: dossier.release_source.sha, packet_sha256: dossier.packet_sha256},
       livePrefixes: fresh.livePrefixes, r2,
