@@ -338,9 +338,19 @@ export async function main(argv) {
   return 0;
 }
 
+/** Renders an error and every `cause` beneath it, one per line. */
+export function errorChain(error) {
+  const lines = [];
+  for (let current = error, depth = 0; current !== undefined && current !== null && depth < 10; current = current instanceof Error ? current.cause : undefined, depth += 1) {
+    const text = current instanceof Error ? current.message : String(current);
+    lines.push(depth === 0 ? text : `  caused by: ${text}`);
+  }
+  return lines.join("\n");
+}
+
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   main(process.argv.slice(2)).then((code) => process.exit(code)).catch((error) => {
-    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.stderr.write(`${errorChain(error)}\n`);
     process.exit(1);
   });
 }

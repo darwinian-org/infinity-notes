@@ -115,3 +115,11 @@ test("composeDossier for a preserved book carries the preservation kind and the 
   assert.equal(out.basis.rule, "I369 preservation release: registered tree");
   assert.equal(out.basis.record_sha256, "2".repeat(64));
 });
+
+test("runBatch treats a runner already-closed as success so a rerun after a crash cannot stop on a finished book", async () => {
+  const d = driver({release: async () => ({status: "already-closed", closureSha256: "d".repeat(64)})});
+  const journal = {entries: []};
+  const outcome = await runBatch({books: [book("a")], journals: {}, batchJournal: journal, ...d});
+  assert.equal(outcome.status, "completed");
+  assert.deepEqual(journal.entries.map((row) => [row.slug, row.status, row.parity, row.already_closed]), [["a", "live-verified", "reproducible", true]]);
+});

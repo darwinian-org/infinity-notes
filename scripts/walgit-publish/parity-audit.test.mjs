@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import {auditBook, classifyObjects, resolveLivePrefixes, verdictFor} from "./parity-audit.mjs";
+import {auditBook, classifyObjects, errorChain, resolveLivePrefixes, verdictFor} from "./parity-audit.mjs";
 
 const pointer = {
   schema_version: 1,
@@ -142,4 +142,12 @@ test("packetFetcher in preservation mode verifies the record, reports the tree d
   } finally {
     rmSyncP(source, {recursive: true, force: true});
   }
+});
+
+test("errorChain reports every cause under a failure so a bare fetch error is diagnosable", () => {
+  const inner = new Error("ECONNRESET");
+  const outer = new TypeError("fetch failed", {cause: inner});
+  assert.equal(errorChain(outer), "fetch failed\n  caused by: ECONNRESET");
+  assert.equal(errorChain(new Error("plain")), "plain");
+  assert.equal(errorChain("text"), "text");
 });

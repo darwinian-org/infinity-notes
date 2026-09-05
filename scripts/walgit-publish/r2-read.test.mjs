@@ -80,3 +80,18 @@ test("list carries each object's last-modified time as an ISO string", async () 
   const client = createReadOnlyR2({accountId: "acct", accessKeyId: "k", secretAccessKey: "s", bucket: "b", fetchImpl: async () => new Response(xml, {status: 200})});
   assert.deepEqual(await client.list("books/a/"), [{key: "books/a/meta.json", size: 7, lastModified: "2026-08-11T22:00:14.000Z"}]);
 });
+
+test("a transient network failure is retried and an HTTP error status is not", async () => {
+  let calls = 0;
+  const flaky = createReadOnlyR2({accountId: "acct", accessKeyId: "k", secretAccessKey: "s", bucket: "b", retryDelayMs: 0, fetchImpl: async () => { calls += 1; if (calls === 1) throw new TypeError("fetch failed"); return new Response(new Uint8Array([1]), {status: 200}); }});
+  assert.equal((await flaky.get("k/a")).bytes.length, 1);
+  assert.equal(calls, 2);
+  let statusCalls = 0;
+  const failing = createReadOnlyR2({accountId: "acct", accessKeyId: "k", secretAccessKey: "s", bucket: "b", retryDelayMs: 0, fetchImpl: async () => { statusCalls += 1; return new Response("", {status: 500}); }});
+  await assert.rejects(failing.get("k/a"), /HTTP 500/);
+  assert.equal(statusCalls, 1);
+  let always = 0;
+  const dead = createReadOnlyR2({accountId: "acct", accessKeyId: "k", secretAccessKey: "s", bucket: "b", retryDelayMs: 0, fetchImpl: async () => { always += 1; throw new TypeError("fetch failed"); }});
+  await assert.rejects(dead.get("k/a"), /fetch failed/);
+  assert.equal(always, 3);
+});

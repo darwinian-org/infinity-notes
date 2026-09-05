@@ -6,7 +6,7 @@ import {dirname, join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
 import {parseArgs} from "node:util";
 
-import {auditBook, loadLiveContext, packetFetcher as auditFetcher} from "./parity-audit.mjs";
+import {auditBook, errorChain, loadLiveContext, packetFetcher as auditFetcher} from "./parity-audit.mjs";
 import {preservedIdentity, registeredPreservation} from "./preservation-release.mjs";
 import {tokenSourceFromFile} from "./publish-from-walgit.mjs";
 import {createReadOnlyR2} from "./r2-read.mjs";
@@ -62,7 +62,8 @@ export async function runBatch({books, journals, batchJournal, release, audit, r
     const releaseId = releaseIdFor({slug: entry.id, walgitSha: dossier.release_source.sha});
     log(`${entry.id}: releasing ${releaseId} (${basis.rule}, ${basis.changes} change(s))`);
     const outcome = await release({slug: entry.id, releaseId, dossier, basis});
-    if (outcome.status !== "live-verified") {
+    const alreadyClosed = outcome.status === "already-closed";
+    if (outcome.status !== "live-verified" && !alreadyClosed) {
       batchJournal.entries.push({slug: entry.id, release_id: releaseId, status: outcome.status, phase: outcome.phase ?? null, error: outcome.error ?? null, parity: null, at: now()});
       writeJournal();
       log(`${entry.id}: STOP — release ended ${outcome.status}${outcome.phase ? ` at ${outcome.phase}` : ""}${outcome.error ? `: ${outcome.error}` : ""}`);
@@ -77,7 +78,7 @@ export async function runBatch({books, journals, batchJournal, release, audit, r
     }
     batchJournal.entries.push({
       slug: entry.id, release_id: releaseId, status: "live-verified", parity: "reproducible",
-      walgit_sha: dossier.release_source.sha, packet_sha256: dossier.packet_sha256, closure_sha256: outcome.closureSha256 ?? null, basis, at: now(),
+      walgit_sha: dossier.release_source.sha, packet_sha256: dossier.packet_sha256, closure_sha256: outcome.closureSha256 ?? null, already_closed: alreadyClosed, basis, at: now(),
     });
     writeJournal();
     log(`${entry.id}: live-verified, parity reproducible`);
@@ -215,7 +216,7 @@ export async function main(argv) {
 
 if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1])) {
   main(process.argv.slice(2)).then((code) => process.exit(code)).catch((error) => {
-    process.stderr.write(`${error instanceof Error ? error.message : String(error)}\n`);
+    process.stderr.write(`${errorChain(error)}\n`);
     process.exit(1);
   });
 }

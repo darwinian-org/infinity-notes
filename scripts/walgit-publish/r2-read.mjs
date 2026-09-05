@@ -58,7 +58,7 @@ const parseListing = (xml) => {
  * A client that can list and read one bucket and do nothing else. Credentials
  * are held in the closure and never appear on any returned value.
  */
-export function createReadOnlyR2({accountId, accessKeyId, secretAccessKey, bucket, fetchImpl = fetch, now = () => new Date()}) {
+export function createReadOnlyR2({accountId, accessKeyId, secretAccessKey, bucket, fetchImpl = fetch, now = () => new Date(), retryDelayMs = 500}) {
   for (const [name, value] of Object.entries({accountId, accessKeyId, secretAccessKey, bucket})) {
     if (typeof value !== "string" || !value) throw new Error(`r2-read: ${name} is required`);
   }
@@ -72,10 +72,19 @@ export function createReadOnlyR2({accountId, accessKeyId, secretAccessKey, bucke
       extraHeaders: {"x-amz-content-sha256": EMPTY_PAYLOAD_SHA256},
     });
     const url = `https://${host}${path}${query ? `?${query}` : ""}`;
-    return fetchImpl(url, {
-      method: "GET",
-      headers: {authorization, "x-amz-date": headers["x-amz-date"], "x-amz-content-sha256": EMPTY_PAYLOAD_SHA256},
-    });
+    const init = {method: "GET", headers: {authorization, "x-amz-date": headers["x-amz-date"], "x-amz-content-sha256": EMPTY_PAYLOAD_SHA256}};
+    // A GET is safe to repeat: a thrown network error is retried, an HTTP
+    // status is returned to the caller as the answer it is.
+    let lastError;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        return await fetchImpl(url, init);
+      } catch (error) {
+        lastError = error;
+        if (attempt < 2 && retryDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, retryDelayMs * (attempt + 1)));
+      }
+    }
+    throw lastError;
   };
 
   const list = async (prefix) => {
