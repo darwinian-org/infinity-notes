@@ -76,6 +76,14 @@ const harness = () => {
 const PHASES: Phase[] = ["plan", "begin", "apply", "target-verify", "activate", "pages-verify", "live-verify", "close"];
 
 describe("runRelease against the real Worker", () => {
+  it("carries the live book index forward and adds this release's routing at activation", async () => {
+    const h = harness();
+    h.bucket.put(env.ACTIVE_RELEASE_POINTER_KEY, JSON.stringify({schema_version: 1, base_prefix: "books", layers: [], book_index: {"other-book": "books"}}));
+    const outcome = await runRelease(h.input());
+    expect(outcome.status).toBe("live-verified");
+    expect(h.pointer().book_index).toEqual({"other-book": "books", [SLUG]: `infinity-notes/releases/${RELEASE_ID}/books`});
+  });
+
   it("runs the whole chain to live-verified, releases the lock, deletes the checkout, and a rerun is a no-op", async () => {
     const h = harness();
     const outcome = await runRelease(h.input());

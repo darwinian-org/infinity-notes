@@ -326,9 +326,17 @@ export async function runRelease(input: RunnerInput): Promise<RunnerOutcome> {
       activation = activationFromRecord(chain.activation);
       log("activate: record present; pointer shows this release");
     } else {
-      if (!(await showsLayer()).live) {
+      const observed = await showsLayer();
+      if (!observed.live) {
         const pointerBefore = custodyPlan.plan.pointerBefore as {layers: unknown[]};
-        await remote.activate({...pointerBefore, layers: [...pointerBefore.layers, layer]}, await lockForPlan(context, plan));
+        // The plan holds the stable pointer (book_index projected out); the
+        // live index is carried forward and this release's routing added,
+        // so the Worker resolves every indexed book without a layer walk.
+        const liveIndex = (JSON.parse(observed.current.body) as {book_index?: Record<string, string>}).book_index ?? {};
+        await remote.activate(
+          {...pointerBefore, layers: [...pointerBefore.layers, layer], book_index: {...liveIndex, [slug]: targetPrefix}},
+          await lockForPlan(context, plan),
+        );
         log("activate: pointer advanced");
       }
       const {current} = await showsLayer();

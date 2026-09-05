@@ -43,8 +43,11 @@ const parseListing = (xml) => {
   for (const match of xml.matchAll(/<Contents>([\s\S]*?)<\/Contents>/g)) {
     const key = match[1].match(/<Key>([\s\S]*?)<\/Key>/)?.[1];
     const size = match[1].match(/<Size>(\d+)<\/Size>/)?.[1];
+    const lastModified = match[1].match(/<LastModified>([\s\S]*?)<\/LastModified>/)?.[1];
     if (key === undefined) continue;
-    objects.push({key: decodeURIComponent(decodeXml(key)), size: Number(size ?? 0)});
+    const object = {key: decodeURIComponent(decodeXml(key)), size: Number(size ?? 0)};
+    if (lastModified !== undefined) object.lastModified = decodeXml(lastModified);
+    objects.push(object);
   }
   const truncated = /<IsTruncated>true<\/IsTruncated>/.test(xml);
   const token = xml.match(/<NextContinuationToken>([\s\S]*?)<\/NextContinuationToken>/)?.[1];

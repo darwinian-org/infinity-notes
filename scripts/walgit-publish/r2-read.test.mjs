@@ -74,3 +74,9 @@ test("a missing object is reported as null, not thrown", async () => {
   const client = createReadOnlyR2({accountId: "acct", accessKeyId: "k", secretAccessKey: "s", bucket: "bucket", fetchImpl: async () => new Response("", {status: 404})});
   assert.equal(await client.get("books/a/nope.md"), null);
 });
+
+test("list carries each object's last-modified time as an ISO string", async () => {
+  const xml = `<?xml version="1.0"?><ListBucketResult><IsTruncated>false</IsTruncated><Contents><Key>books/a/meta.json</Key><LastModified>2026-08-11T22:00:14.000Z</LastModified><Size>7</Size></Contents></ListBucketResult>`;
+  const client = createReadOnlyR2({accountId: "acct", accessKeyId: "k", secretAccessKey: "s", bucket: "b", fetchImpl: async () => new Response(xml, {status: 200})});
+  assert.deepEqual(await client.list("books/a/"), [{key: "books/a/meta.json", size: 7, lastModified: "2026-08-11T22:00:14.000Z"}]);
+});

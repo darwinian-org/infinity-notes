@@ -31,7 +31,8 @@ export function resolveLivePrefixes(pointer, layerCatalogs, baseCatalog) {
   return map;
 }
 
-const kindOf = (path) => (path === "meta.json" || path.startsWith("notes/") || path.startsWith("assets/") ? "source" : "derived");
+/** Source objects are what a packet carries; everything else is rebuilt by the release builder. */
+export const kindOf = (path) => (path === "meta.json" || path.startsWith("notes/") || path.startsWith("assets/") ? "source" : "derived");
 
 const canonical = (value) => {
   if (Array.isArray(value)) return `[${value.map(canonical).join(",")}]`;
