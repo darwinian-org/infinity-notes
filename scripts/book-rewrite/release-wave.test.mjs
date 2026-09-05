@@ -480,3 +480,23 @@ test('buildReleasePlan resolves book directories outside the manifest so the pla
   assert.ok(planFirst.expectedInventory.some((entry) => entry.key.endsWith('/notes/Welcome.md')))
   assert.throws(() => buildReleasePlan(manifest, remote), /invalid book/)
 })
+
+test('buildReleasePlan accepts a preservation provenance with exactly its keys for the manifest book', () => {
+  const directory = makeBook()
+  const manifest = manifestFor(directory)
+  const slug = manifest.books[0].id
+  const provenance = {kind: 'walgit-preservation', slug, sha: 'c'.repeat(40), record_sha256: 'e'.repeat(64)}
+  const plan = buildReleasePlan({...manifest, source_provenance: provenance}, {activePointer: pointer, activeCatalogIds: [], targetInventory: []})
+  assert.deepEqual(plan.sourceProvenance, provenance)
+  for (const bad of [
+    {...provenance, packet_sha256: 'd'.repeat(64)},
+    {kind: 'walgit-preservation', slug: 'other-book-entirely', sha: 'c'.repeat(40), record_sha256: 'e'.repeat(64)},
+    {kind: 'walgit-preservation', slug, sha: 'c'.repeat(40)},
+    {kind: 'walgit-preservation', slug, sha: 'c'.repeat(40), record_sha256: 'short'},
+  ]) {
+    assert.throws(
+      () => buildReleasePlan({...manifest, source_provenance: bad}, {activePointer: pointer, activeCatalogIds: [], targetInventory: []}),
+      /source provenance/i,
+    )
+  }
+})

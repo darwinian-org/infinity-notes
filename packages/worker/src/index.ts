@@ -71,6 +71,7 @@ type ReleaseLock = {
 
 type ReleaseSourceProvenance =
   | {kind: 'walgit'; slug: string; sha: string; packet_sha256: string}
+  | {kind: 'walgit-preservation'; slug: string; sha: string; record_sha256: string}
   | {kind: 'break-glass'; reason: string; event_id: string}
 
 type ReleaseClosure = {
@@ -101,6 +102,12 @@ const parseSourceProvenance = (value: unknown): ReleaseSourceProvenance | null =
     typeof record.slug === 'string' && releaseIdPattern.test(record.slug) &&
     typeof record.sha === 'string' && sha1Pattern.test(record.sha) &&
     typeof record.packet_sha256 === 'string' && sha256Pattern.test(record.packet_sha256)
+  ) return record as ReleaseSourceProvenance
+  if (
+    record.kind === 'walgit-preservation' && keys === 'kind,record_sha256,sha,slug' &&
+    typeof record.slug === 'string' && releaseIdPattern.test(record.slug) &&
+    typeof record.sha === 'string' && sha1Pattern.test(record.sha) &&
+    typeof record.record_sha256 === 'string' && sha256Pattern.test(record.record_sha256)
   ) return record as ReleaseSourceProvenance
   if (
     record.kind === 'break-glass' && keys === 'event_id,kind,reason' &&

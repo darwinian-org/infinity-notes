@@ -31,9 +31,20 @@ export const PLAN_EVIDENCE_KEYS = [
 ] as const;
 export type PlanEvidenceKey = (typeof PLAN_EVIDENCE_KEYS)[number];
 
+// A preservation release binds one digest: the PRESERVATION.json that names
+// every published byte and asserts no source, rights, or coverage position.
+export const PRESERVATION_EVIDENCE_KEYS = ["preservation_record"] as const;
+
 export type SourceProvenance =
   | {kind: "walgit"; slug: string; sha: string; packet_sha256: string}
+  | {kind: "walgit-preservation"; slug: string; sha: string; record_sha256: string}
   | {kind: "break-glass"; reason: string; event_id: string};
+
+/** The closed evidence set a plan must bind for its provenance kind. */
+export const evidenceKeysFor = (provenance: unknown): readonly string[] =>
+  provenance && typeof provenance === "object" && (provenance as {kind?: unknown}).kind === "walgit-preservation"
+    ? PRESERVATION_EVIDENCE_KEYS
+    : PLAN_EVIDENCE_KEYS;
 
 /**
  * The exact upload-plan payload the Worker digests: JSON.stringify of this
@@ -58,7 +69,7 @@ export interface ReleaseIdentityFields {
   packet_sha256: string;
   walgit_sha: string;
   source_provenance: SourceProvenance;
-  evidence_sha256s: Record<PlanEvidenceKey, string>;
+  evidence_sha256s: Record<string, string>;
   validator_commit: string;
   frontend_commit: string;
   target_prefix: string;
@@ -99,6 +110,12 @@ export function validateSourceProvenance(value: unknown): value is SourceProvena
     typeof record.slug === "string" && RELEASE_ID.test(record.slug) &&
     typeof record.sha === "string" && SHA1.test(record.sha) &&
     typeof record.packet_sha256 === "string" && SHA256.test(record.packet_sha256)
+  ) return true;
+  if (
+    record.kind === "walgit-preservation" && keys === "kind,record_sha256,sha,slug" &&
+    typeof record.slug === "string" && RELEASE_ID.test(record.slug) &&
+    typeof record.sha === "string" && SHA1.test(record.sha) &&
+    typeof record.record_sha256 === "string" && SHA256.test(record.record_sha256)
   ) return true;
   return (
     record.kind === "break-glass" && keys === "event_id,kind,reason" &&
@@ -185,14 +202,14 @@ export function validateReleaseRecord(value: unknown, options: ValidateOptions =
       requireSha("packet_sha256");
       requireSha1("walgit_sha");
       if (!validateSourceProvenance(record.source_provenance)) {
-        problems.push({rule: "source_provenance", detail: "must be a walgit or break-glass provenance with exactly its keys"});
+        problems.push({rule: "source_provenance", detail: "must be a walgit, walgit-preservation, or break-glass provenance with exactly its keys"});
       }
       {
         const evidence = record.evidence_sha256s;
         const keys = evidence && typeof evidence === "object" && !Array.isArray(evidence)
           ? Object.keys(evidence as Json).sort()
           : null;
-        const expected = [...PLAN_EVIDENCE_KEYS].sort();
+        const expected = [...evidenceKeysFor(record.source_provenance)].sort();
         const closed = keys !== null && keys.length === expected.length && keys.every((k, i) => k === expected[i]);
         const allSha = closed && expected.every((k) => SHA256.test(String((evidence as Json)[k])));
         if (!closed || !allSha) {

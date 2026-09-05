@@ -11,7 +11,7 @@ import { packetInventory } from "../../../scripts/walgit-publish/packet-inventor
 import { reconstructClosure } from "../src/client.ts";
 import { CrashInjected, abortRelease, rollbackRelease, runRelease, type Phase } from "../src/runner.ts";
 import { WorkerRemote } from "../src/worker-remote.ts";
-import { SHA, SLUG, makePacket, sha256 } from "./helpers/packet.ts";
+import { SHA, SLUG, makePacket, makePreservedTree, sha256 } from "./helpers/packet.ts";
 
 const env = {
   R2_PREFIX: "books",
@@ -76,6 +76,23 @@ const harness = () => {
 const PHASES: Phase[] = ["plan", "begin", "apply", "target-verify", "activate", "pages-verify", "live-verify", "close"];
 
 describe("runRelease against the real Worker", () => {
+  it("releases a preserved tree end to end as a preservation release", async () => {
+    const h = harness();
+    const tree = makePreservedTree();
+    const dossier = {milestone: "release-eligible", packet_sha256: tree.treeSha256, release_source: {kind: "walgit-preservation" as const, sha: SHA, slug: SLUG}};
+    const outcome = await runRelease(h.input({
+      dossier,
+      releaseId: "i369-preserved-cccccccc-r1",
+      custody: {baseUrl: "https://walgit.test/preserved", tokenSource: () => "t", fetchPacket: async ({destination}: {destination: string}) => { const {cpSync} = await import("node:fs"); cpSync(tree.root, destination, {recursive: true}); return {}; }},
+      resumeCommand: "release-runner resume --release i369-preserved-cccccccc-r1 --dossier dossier.json",
+    }));
+    expect(outcome.status).toBe("live-verified");
+    const plan = JSON.parse(h.bucket.objects.get(`${env.RELEASES_ROOT}/_private/releases/i369-preserved-cccccccc-r1/release/plan.json`)!);
+    expect(plan.source_provenance).toEqual({kind: "walgit-preservation", slug: SLUG, sha: SHA, record_sha256: tree.record.record_sha256});
+    expect(Object.keys(plan.evidence_sha256s)).toEqual(["preservation_record"]);
+    expect(h.pointer().layers.at(-1).release_id).toBe("i369-preserved-cccccccc-r1");
+  });
+
   it("carries the live book index forward and adds this release's routing at activation", async () => {
     const h = harness();
     h.bucket.put(env.ACTIVE_RELEASE_POINTER_KEY, JSON.stringify({schema_version: 1, base_prefix: "books", layers: [], book_index: {"other-book": "books"}}));

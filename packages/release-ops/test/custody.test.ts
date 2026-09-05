@@ -1,6 +1,6 @@
 // ABOUTME: Tests for custody — from an approved packet dossier to the exact bytes and identity a release binds (I352 T6).
 // ABOUTME: Proves the gated packet is the built packet, evidence digests are bound, and the identity survives a re-fetch.
-import { cpSync, existsSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { validateReleaseRecord } from "../src/contracts.ts";
@@ -14,7 +14,7 @@ import {
 } from "../src/custody.ts";
 import { packetInventory } from "../../../scripts/walgit-publish/packet-inventory.mjs";
 
-import { JPEG, SHA, SLUG, makePacket, sha256 } from "./helpers/packet.ts";
+import { JPEG, SHA, SLUG, makePacket, makePreservedTree, sha256 } from "./helpers/packet.ts";
 
 const dossierFor = (packet: string) => ({
   milestone: "release-eligible",
@@ -164,5 +164,42 @@ describe("releaseIdentity", () => {
     expect(releaseIdentity(reordered)).toBe(releaseIdentity(fields));
     expect(releaseIdentity({...fields, frontend_commit: "f".repeat(40)})).not.toBe(releaseIdentity(fields));
     expect(releaseIdentity({...fields, evidence_sha256s: {...fields.evidence_sha256s, handoff_record: "9".repeat(64)}})).not.toBe(releaseIdentity(fields));
+  });
+});
+
+describe("preservation custody (I369)", () => {
+  const preservedDossier = (tree: {treeSha256: string}) => ({
+    milestone: "release-eligible",
+    packet_sha256: tree.treeSha256,
+    release_source: {kind: "walgit-preservation" as const, sha: SHA, slug: SLUG},
+  });
+
+  it("materializes a preserved tree, proves it against its record, and synthesizes the image manifest the builder needs", async () => {
+    const tree = makePreservedTree();
+    const custody = await materializeApprovedPacket({dossier: preservedDossier(tree), baseUrl: "https://walgit.test/preserved", tokenSource: () => "t", fetchPacket: fetcherFor(tree.root)});
+    expect(custody.packetSha256).toBe(tree.treeSha256);
+    const manifest = JSON.parse(readFileSync(join(custody.checkout, "book-build", "image-manifest.json"), "utf8"));
+    expect(manifest.files.map((f: {path: string}) => f.path)).toEqual(["cover.jpg"]);
+  });
+
+  it("fails closed when the fetched preserved tree is not the registered one", async () => {
+    const tree = makePreservedTree();
+    writeFileSync(join(tree.root, "notes", "Welcome.md"), "# Welcome (edited)\n");
+    await expect(materializeApprovedPacket({dossier: preservedDossier(tree), baseUrl: "https://walgit.test/preserved", tokenSource: () => "t", fetchPacket: fetcherFor(tree.root)})).rejects.toThrow(/preservation-drift/);
+  });
+
+  it("binds a preservation identity: the record is the only evidence and the provenance carries the record digest", async () => {
+    const tree = makePreservedTree();
+    const custody = await materializeApprovedPacket({dossier: preservedDossier(tree), baseUrl: "https://walgit.test/preserved", tokenSource: () => "t", fetchPacket: fetcherFor(tree.root)});
+    const {plan, identity} = planFromCustody({checkout: custody.checkout, dossier: preservedDossier(tree), releaseId: "i369-preserved-cccccccc-r1", frontendCommit: "a".repeat(40), validatorCommit: "b".repeat(40), remote});
+    expect(identity.source_provenance).toEqual({kind: "walgit-preservation", slug: SLUG, sha: SHA, record_sha256: tree.record.record_sha256});
+    expect(identity.evidence_sha256s).toEqual({preservation_record: sha256(readFileSync(join(tree.root, "PRESERVATION.json")))});
+    const record = {
+      schema_version: 1, kind: "release/plan", release_id: "i369-preserved-cccccccc-r1", recorded_at: "2026-09-05T00:00:00.000Z",
+      predecessor_sha256s: [], plan_sha256: plan.planSha256, book_id: SLUG,
+      entries: plan.expectedInventory,
+      ...identity,
+    };
+    expect(validateReleaseRecord(record, {uploadPlanDigest: workerPlanSha256(identity.upload_plan)}).problems).toEqual([]);
   });
 });

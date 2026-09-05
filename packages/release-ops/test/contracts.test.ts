@@ -2,7 +2,7 @@
 // ABOUTME: Covers the pre-chain kind, rollback topologies, plan identity fields, and closure references.
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { closureReference, validateReleaseRecord } from "../src/contracts.ts";
+import { closureReference, validateReleaseRecord, validateSourceProvenance } from "../src/contracts.ts";
 
 // The Worker digests JSON.stringify of the upload plan minus status/planSha256.
 const workerDigest = (value: unknown) => createHash("sha256").update(JSON.stringify(value), "utf8").digest("hex");
@@ -251,5 +251,37 @@ describe("abandon-after-partial-apply (G1 decision 2026-09-03)", () => {
     const closure = base("release/closure", {plan_sha256: SHA, rollback_verification_sha256: SHA, disposition: "rollback-verified", topology: "abandon-after-partial-apply"});
     expect(validateReleaseRecord(closure).problems).toEqual([]);
     expect(closureReference(closure).topology).toBe("abandon-after-partial-apply");
+  });
+});
+
+describe("preservation provenance (I369)", () => {
+  const preservation = {kind: "walgit-preservation", slug: "book-a", sha: SHA1, record_sha256: SHA};
+  const planWith = (provenance: Record<string, unknown>, evidence: Record<string, string>) => {
+    const upload_plan = {...identity.upload_plan, sourceProvenance: provenance};
+    return base("release/plan", {
+      ...identity,
+      book_id: "book-a",
+      entries: identity.upload_plan.expectedInventory,
+      source_provenance: provenance,
+      evidence_sha256s: evidence,
+      upload_plan,
+      plan_sha256: workerDigest(upload_plan),
+    });
+  };
+
+  it("accepts the preservation kind with exactly its keys and rejects packet keys on it", () => {
+    expect(validateSourceProvenance(preservation)).toBe(true);
+    expect(validateSourceProvenance({...preservation, packet_sha256: SHA})).toBe(false);
+    const {record_sha256: _digest, ...missing} = preservation;
+    expect(validateSourceProvenance(missing)).toBe(false);
+  });
+
+  it("a preservation plan binds exactly the preservation record as evidence; a packet plan still binds the five", () => {
+    const ok = planWith(preservation, {preservation_record: SHA});
+    expect(validateReleaseRecord(ok, {uploadPlanDigest: workerDigest(ok.upload_plan)}).problems).toEqual([]);
+    const packetKeysOnPreservation = planWith(preservation, identity.evidence_sha256s);
+    expect(validateReleaseRecord(packetKeysOnPreservation).problems.map((p) => p.rule)).toContain("evidence_sha256s");
+    const preservationKeysOnPacket = planWith(identity.source_provenance, {preservation_record: SHA});
+    expect(validateReleaseRecord(preservationKeysOnPacket).problems.map((p) => p.rule)).toContain("evidence_sha256s");
   });
 });

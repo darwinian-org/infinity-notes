@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { buildBookReleaseInventory, buildReleasePlan, type ReleaseUploadPlan } from "../../../scripts/book-rewrite/release-wave.mjs";
 import { fetchAndMaterializePacket } from "../../../scripts/walgit-publish/git-client.mjs";
+import { synthesizeImageManifest, verifyPreservedTree } from "../../../scripts/walgit-publish/preservation-release.mjs";
 import { packetInventory, type PacketFile } from "../../../scripts/walgit-publish/packet-inventory.mjs";
 import { inventoryEntry, planSha256For, type InventoryEntry } from "./artifact-builder.ts";
 import { PLAN_EVIDENCE_KEYS, type PlanEvidenceKey, type ReleaseIdentityFields, type SourceProvenance, type UploadPlanPayload } from "./contracts.ts";
@@ -24,9 +25,12 @@ export class CustodyError extends Error {
 /** The intake dossier emitted at awaiting-production-approval. */
 export interface Dossier {
   milestone: string;
+  /** The packet digest, or for a preservation release the recorded tree digest. */
   packet_sha256: string;
-  release_source: {kind: "walgit"; sha: string; slug: string};
+  release_source: {kind: "walgit" | "walgit-preservation"; sha: string; slug: string};
 }
+
+const RELEASE_SOURCE_KINDS = new Set(["walgit", "walgit-preservation"]);
 
 export interface MaterializedPacket {
   checkout: string;
@@ -43,8 +47,8 @@ function validateDossier(dossier: Dossier): void {
   }
   if (!SHA256.test(dossier.packet_sha256)) throw new CustodyError("dossier-invalid", "packet_sha256 must be a sha256");
   const source = dossier.release_source;
-  if (!source || source.kind !== "walgit" || !SHA1.test(source.sha) || !SLUG.test(source.slug)) {
-    throw new CustodyError("dossier-invalid", "release_source must be a walgit slug at a full commit sha");
+  if (!source || !RELEASE_SOURCE_KINDS.has(source.kind) || !SHA1.test(source.sha) || !SLUG.test(source.slug)) {
+    throw new CustodyError("dossier-invalid", "release_source must be a walgit or walgit-preservation slug at a full commit sha");
   }
 }
 
@@ -66,6 +70,16 @@ export async function materializeApprovedPacket({
   const checkout = join(jobRoot, "packet");
   try {
     await fetchPacket({baseUrl, slug: dossier.release_source.slug, sha: dossier.release_source.sha, tokenSource, destination: checkout});
+    if (dossier.release_source.kind === "walgit-preservation") {
+      // The tree must be the registered one before a manifest the builder
+      // needs is derived from it; the derived manifest is outside the digest.
+      const verified = verifyPreservedTree(checkout);
+      if (verified.treeSha256 !== dossier.packet_sha256) {
+        throw new CustodyError("preservation-drift", `fetched tree ${verified.treeSha256} is not the recorded tree ${dossier.packet_sha256}`);
+      }
+      synthesizeImageManifest(checkout);
+      return {checkout, jobRoot, packetSha256: verified.treeSha256, files: packetInventory(checkout).files};
+    }
     const {files, packetSha256} = packetInventory(checkout);
     if (packetSha256 !== dossier.packet_sha256) {
       throw new CustodyError("packet-drift", `fetched packet ${packetSha256} is not the gated packet ${dossier.packet_sha256}`);
@@ -89,6 +103,13 @@ const EVIDENCE_FILES: Record<PlanEvidenceKey, string> = {
   coverage_ledger: "book-build/coverage-ledger.json",
   handoff_record: "book-build/handoff.json",
 };
+
+/** A preservation release binds one digest: the record's bytes. */
+export function preservationEvidence(checkout: string): Record<string, string> {
+  const path = join(checkout, "PRESERVATION.json");
+  if (!existsSync(path)) throw new CustodyError("evidence-missing", "preservation_record (PRESERVATION.json)");
+  return {preservation_record: createHash("sha256").update(readFileSync(path)).digest("hex")};
+}
 
 /** Digests of exactly the evidence files the plan binds, read from the checkout. */
 export function packetEvidence(checkout: string): Record<PlanEvidenceKey, string> {
@@ -115,7 +136,7 @@ export function releaseIdentity(fields: {
   packet_sha256: string;
   walgit_sha: string;
   slug: string;
-  evidence_sha256s: Record<PlanEvidenceKey, string>;
+  evidence_sha256s: Record<string, string>;
   validator_commit: string;
   frontend_commit: string;
   inventory_sha256: string;
@@ -156,9 +177,12 @@ export function planFromCustody({
   releasesRoot?: string;
 }): CustodyPlan {
   validateDossier(dossier);
-  const {slug, sha} = dossier.release_source;
+  const {slug, sha, kind} = dossier.release_source;
   const targetPrefix = `${releasesRoot}/${releaseId}/books`;
-  const provenance: SourceProvenance = {kind: "walgit", slug, sha, packet_sha256: dossier.packet_sha256};
+  const preserved = kind === "walgit-preservation";
+  const provenance: SourceProvenance = preserved
+    ? {kind: "walgit-preservation", slug, sha, record_sha256: verifyPreservedTree(checkout).recordSha256}
+    : {kind: "walgit", slug, sha, packet_sha256: dossier.packet_sha256};
   const manifest = {
     schema_version: 1,
     release_id: releaseId,
@@ -189,7 +213,7 @@ export function planFromCustody({
   }
 
   const {status: _status, planSha256: _planSha256, ...immutable} = plan;
-  const evidence = packetEvidence(checkout);
+  const evidence = preserved ? preservationEvidence(checkout) : packetEvidence(checkout);
   const identity: ReleaseIdentityFields = {
     release_identity_sha256: releaseIdentity({
       packet_sha256: dossier.packet_sha256,

@@ -984,6 +984,37 @@ describe('worker API', () => {
     expect(blocked.status).toBe(409)
   })
 
+  it('accepts a preservation provenance on the lock with exactly its keys (I369)', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('infinity-notes/active-release.json', JSON.stringify({schema_version: 1, base_prefix: 'books', layers: []}))
+    const env = {
+      R2_PREFIX: 'books',
+      ACTIVE_RELEASE_POINTER_KEY: 'infinity-notes/active-release.json',
+      RELEASES_ROOT: 'infinity-notes/releases',
+      RELEASE_PUBLISH_TOKEN: 'pilot-token',
+    }
+    const active = await request('/api/releases/active', bucket, {headers: {'x-infinity-notes-release-token': 'pilot-token'}}, env)
+    const lock = {
+      schema_version: 1,
+      release_id: 'i369-preserved-cccccccc-r1',
+      target_prefix: 'infinity-notes/releases/i369-preserved-cccccccc-r1/books',
+      manifest_sha256: 'd'.repeat(64),
+      pointer_before_sha256: await sha256Json(await active.json()),
+      pointer_before_etag: active.headers.get('x-infinity-notes-release-pointer-etag')!,
+      plan_sha256: 'e'.repeat(64),
+      source_provenance: {kind: 'walgit-preservation', slug: 'book-x', sha: 'f'.repeat(40), record_sha256: '1'.repeat(64)},
+    }
+    const post = (body: unknown) => request('/api/releases/lock/acquire', bucket, {
+      method: 'POST',
+      headers: {'content-type': 'application/json', 'x-infinity-notes-release-token': 'pilot-token'},
+      body: JSON.stringify(body),
+    }, env)
+    expect((await post({...lock, source_provenance: {...lock.source_provenance, packet_sha256: '2'.repeat(64)}})).status).toBe(400)
+    const acquired = await post(lock)
+    expect(acquired.status).toBe(200)
+    expect(JSON.parse(bucket.objects.get('infinity-notes/releases/_private/active-release.lock.json')!)).toMatchObject({...lock, state: 'held'})
+  })
+
   it('uploads plan-bound release content through the worker API', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put('infinity-notes/active-release.json', JSON.stringify({

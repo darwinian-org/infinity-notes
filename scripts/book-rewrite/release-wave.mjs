@@ -156,6 +156,15 @@ const sourceProvenance = (value, bookIds, bookopsEventIds = []) => {
     ) throw new Error('release manifest has invalid walgit source provenance')
     return {...value}
   }
+  if (value.kind === 'walgit-preservation') {
+    if (
+      Object.keys(value).sort().join(',') !== 'kind,record_sha256,sha,slug' ||
+      !safePath(value.slug) || value.slug !== bookIds[0] ||
+      !/^[a-f0-9]{40}$/.test(value.sha ?? '') ||
+      !/^[a-f0-9]{64}$/.test(value.record_sha256 ?? '')
+    ) throw new Error('release manifest has invalid walgit-preservation source provenance')
+    return {...value}
+  }
   if (value.kind === 'break-glass') {
     if (
       Object.keys(value).sort().join(',') !== 'event_id,kind,reason' ||
