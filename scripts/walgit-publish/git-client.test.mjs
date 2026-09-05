@@ -131,6 +131,7 @@ test("fetchAndMaterializePacket fetches main, inspects it, and materializes an e
   try {
     const result = await fetchFixture(fixture);
     assert.deepEqual(result, {
+      committedAt: git(["log", "-1", "--format=%cI", fixture.sha], {cwd: fixture.work}),
       destination: fixture.destination,
       fileCount: 1,
       sha: fixture.sha,

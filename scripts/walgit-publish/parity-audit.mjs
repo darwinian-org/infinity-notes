@@ -234,6 +234,27 @@ export function renderMarkdown(report) {
   return lines.join("\n");
 };
 
+/** Reads the live pointer and every catalog it names, and resolves where each book is served from. */
+export async function loadLiveContext(r2, pointerKey = "infinity-notes/active-release.json") {
+  const pointerObject = await r2.get(pointerKey);
+  if (pointerObject === null) throw new Error("the active release pointer could not be read");
+  const pointer = JSON.parse(pointerObject.bytes.toString("utf8"));
+  const catalogOf = async (prefix) => {
+    const object = await r2.get(`${prefix}/_catalog.json`);
+    if (object === null) return [];
+    const parsed = JSON.parse(object.bytes.toString("utf8"));
+    return Array.isArray(parsed) ? parsed : parsed.books ?? [];
+  };
+  const layerCatalogs = {};
+  for (const layer of pointer.layers ?? []) layerCatalogs[layer.release_id] = await catalogOf(layer.prefix);
+  const baseCatalog = await catalogOf(pointer.base_prefix);
+  const livePrefixes = resolveLivePrefixes(pointer, layerCatalogs, baseCatalog);
+  const catalogRows = {};
+  for (const row of baseCatalog) catalogRows[row.id] = row;
+  for (const layer of pointer.layers ?? []) for (const row of layerCatalogs[layer.release_id]) catalogRows[row.id] = row;
+  return {pointer, pointerObject, layerCatalogs, baseCatalog, livePrefixes, catalogRows};
+}
+
 const readEnv = (name) => {
   const value = process.env[name];
   if (!value) throw new Error(`${name} is not set; load the read-only R2 key into the environment first`);
@@ -256,22 +277,7 @@ export async function main(argv) {
   const r2 = createReadOnlyR2({accountId: readEnv("R2_ACCOUNT_ID"), accessKeyId: readEnv("R2_ACCESS_KEY_ID"), secretAccessKey: readEnv("R2_SECRET_ACCESS_KEY"), bucket: readEnv("R2_BUCKET_NAME")});
   const inventory = JSON.parse(readFileSync(resolve(values.inventory), "utf8"));
 
-  const pointerObject = await r2.get("infinity-notes/active-release.json");
-  if (pointerObject === null) throw new Error("the active release pointer could not be read");
-  const pointer = JSON.parse(pointerObject.bytes.toString("utf8"));
-  const catalogOf = async (prefix) => {
-    const object = await r2.get(`${prefix}/_catalog.json`);
-    if (object === null) return [];
-    const parsed = JSON.parse(object.bytes.toString("utf8"));
-    return Array.isArray(parsed) ? parsed : parsed.books ?? [];
-  };
-  const layerCatalogs = {};
-  for (const layer of pointer.layers ?? []) layerCatalogs[layer.release_id] = await catalogOf(layer.prefix);
-  const baseCatalog = await catalogOf(pointer.base_prefix);
-  const livePrefixes = resolveLivePrefixes(pointer, layerCatalogs, baseCatalog);
-  const catalogRows = {};
-  for (const row of baseCatalog) catalogRows[row.id] = row;
-  for (const layer of pointer.layers ?? []) for (const row of layerCatalogs[layer.release_id]) catalogRows[row.id] = row;
+  const {pointerObject, livePrefixes, catalogRows} = await loadLiveContext(r2);
 
   let entries = inventory.entries.filter((entry) => entry.class === "already-staged");
   if (values.only.length > 0) entries = entries.filter((entry) => values.only.includes(entry.id));
