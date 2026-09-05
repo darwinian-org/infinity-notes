@@ -1,7 +1,7 @@
 // ABOUTME: Read-only audit that rebuilds each staged book from its Walgit packet with the runner's inventory builder and compares it, object by object, with what production serves.
 // ABOUTME: Resolves each book's live prefix from the pointer and catalogs, classifies every object, assigns a verdict, and writes a content-addressed report; it never writes to storage.
 import {createHash} from "node:crypto";
-import {mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
+import {existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import {tmpdir} from "node:os";
 import {join, resolve} from "node:path";
 import {fileURLToPath} from "node:url";
@@ -253,6 +253,12 @@ export function renderMarkdown(report) {
   return lines.join("\n");
 };
 
+/** The identity the rail carries for a reconciled packet is the reconcile journal's after-identity. */
+export function reconciledEntry(entry, journal) {
+  const row = journal?.entries?.find((candidate) => candidate.slug === entry.id);
+  return row ? {...entry, walgit_sha: row.walgit_sha_after, packet_sha256: row.packet_sha256_after} : entry;
+}
+
 /** Reads the live pointer and every catalog it names, and resolves where each book is served from. */
 export async function loadLiveContext(r2, pointerKey = "infinity-notes/active-release.json") {
   const pointerObject = await r2.get(pointerKey);
@@ -285,6 +291,7 @@ export async function main(argv) {
     args: argv,
     options: {
       inventory: {type: "string", default: ".infinity-notes/bookops/walgit-migration/inventory.json"},
+      "reconcile-journal": {type: "string", default: ".infinity-notes/bookops/walgit-migration/reconcile-journal.json"},
       walgit: {type: "string", default: "https://walgit-edge-production.up.railway.app/books"},
       "walgit-token-file": {type: "string"},
       out: {type: "string", default: ".infinity-notes/bookops/walgit-migration/parity"},
@@ -314,7 +321,8 @@ export async function main(argv) {
       entries.push(await preservedIdentity({slug: entry.id, registered, fetchPreserved: fetchPacket}));
     }
   } else {
-    entries = inventory.entries.filter((entry) => entry.class === "already-staged");
+    const journal = existsSync(resolve(values["reconcile-journal"])) ? JSON.parse(readFileSync(resolve(values["reconcile-journal"]), "utf8")) : null;
+    entries = inventory.entries.filter((entry) => entry.class === "already-staged").map((entry) => reconciledEntry(entry, journal));
     if (values.only.length > 0) entries = entries.filter((entry) => values.only.includes(entry.id));
   }
   if (values.limit) entries = entries.slice(0, Number(values.limit));

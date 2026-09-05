@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 
-import {auditBook, classifyObjects, errorChain, resolveLivePrefixes, verdictFor} from "./parity-audit.mjs";
+import {auditBook, classifyObjects, errorChain, reconciledEntry, resolveLivePrefixes, verdictFor} from "./parity-audit.mjs";
 
 const pointer = {
   schema_version: 1,
@@ -159,4 +159,12 @@ test("classifyObjects treats a meta.json that differs only by the builder-owned 
   const drift = classifyObjects([{path: "meta.json", bytes: Buffer.from('{"id":"a","noteCount":3,"title":"A"}')}], [{path: "meta.json", bytes: Buffer.from('{"id":"a","language":"en","title":"A"}')}]);
   assert.equal(drift[0].class, "differs");
   assert.deepEqual(drift[0].json_delta, {changed: [], only_built: [], only_live: ["language"]});
+});
+
+test("reconciledEntry audits a reconciled packet at its after-identity and leaves other books untouched", () => {
+  const entry = {id: "a", walgit_sha: "1".repeat(40), packet_sha256: "2".repeat(64), class: "already-staged"};
+  const journal = {entries: [{slug: "a", walgit_sha_after: "3".repeat(40), packet_sha256_after: "4".repeat(64)}]};
+  assert.deepEqual(reconciledEntry(entry, journal), {...entry, walgit_sha: "3".repeat(40), packet_sha256: "4".repeat(64)});
+  assert.deepEqual(reconciledEntry({...entry, id: "b"}, journal), {...entry, id: "b"});
+  assert.deepEqual(reconciledEntry(entry, null), entry);
 });
