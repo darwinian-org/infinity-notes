@@ -134,3 +134,30 @@ describe("WorkerRemote", () => {
     expect(sent.files).toEqual([{key: "k/a", content_base64: "eA=="}]);
   });
 });
+
+describe("WorkerRemote network retries", () => {
+  const root = "infinity-notes/releases";
+  const make = (fetchImpl: (url: string, init?: RequestInit) => Promise<Response>) =>
+    new WorkerRemote({baseUrl: "https://worker.test", releasesRoot: root, pointerKey: "infinity-notes/active-release.json", tokenFile: tokenFile(0o600), fetchImpl, retryDelayMs: 0});
+
+  it("retries a thrown network error and succeeds on the next attempt", async () => {
+    let calls = 0;
+    const remote = make(async () => { calls += 1; if (calls === 1) throw new TypeError("fetch failed"); return json({lock: null}); });
+    expect(await remote.get(`${root}/_private/active-release.lock.json`)).toBeNull();
+    expect(calls).toBe(2);
+  });
+
+  it("never retries an HTTP status", async () => {
+    let calls = 0;
+    const remote = make(async () => { calls += 1; return json({error: {message: "boom"}}, 500); });
+    await expect(remote.get(`${root}/_private/active-release.lock.json`)).rejects.toThrow(/500/);
+    expect(calls).toBe(1);
+  });
+
+  it("gives up after three thrown network errors and surfaces the last one", async () => {
+    let calls = 0;
+    const remote = make(async () => { calls += 1; throw new TypeError("fetch failed"); });
+    await expect(remote.get(`${root}/_private/active-release.lock.json`)).rejects.toThrow(/fetch failed/);
+    expect(calls).toBe(3);
+  });
+});

@@ -115,6 +115,7 @@ export async function main(argv) {
       "walgit-token-file": {type: "string"},
       "deployment-url": {type: "string", default: "https://ohmybeliefs.com"},
       "frontend-commit": {type: "string"},
+      "validator-commit": {type: "string"},
       "pointer-key": {type: "string", default: "infinity-notes/active-release.json"},
       "releases-root": {type: "string", default: "infinity-notes/releases"},
       runner: {type: "string"},
@@ -188,6 +189,7 @@ export async function main(argv) {
       "run", "--dossier", dossierPath, "--release", releaseId, ...commonArgs,
       "--walgit", walgit, "--walgit-token-file", values["walgit-token-file"],
       "--frontend-commit", frontendCommit, "--deployment-url", values["deployment-url"],
+      ...(values["validator-commit"] ? ["--validator-commit", values["validator-commit"]] : []),
     ], join(dir, "runner.log"));
     if (!json) return {status: "runner-error", error: `exit ${code}: ${stderr ?? ""}`.slice(0, 500)};
     return {status: json.status, closureSha256: json.closure?.closureSha256 ?? null, phase: json.phase ?? null, error: json.error ?? null};

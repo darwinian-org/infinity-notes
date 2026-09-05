@@ -22,6 +22,7 @@ export interface WorkerRemoteOptions {
   /** Path to a mode-0600 file holding the release token; never passed on argv. */
   tokenFile: string;
   fetchImpl?: (url: string, init?: RequestInit) => Promise<Response>;
+  retryDelayMs?: number;
 }
 
 export class WorkerRemote implements ReleaseRemote {
@@ -31,6 +32,7 @@ export class WorkerRemote implements ReleaseRemote {
   private readonly lockKey: string;
   private readonly token: string;
   private readonly fetchImpl: (url: string, init?: RequestInit) => Promise<Response>;
+  private readonly retryDelayMs: number;
 
   constructor(options: WorkerRemoteOptions) {
     let mode: number;
@@ -49,17 +51,34 @@ export class WorkerRemote implements ReleaseRemote {
     this.pointerKey = options.pointerKey;
     this.lockKey = `${options.releasesRoot}/_private/active-release.lock.json`;
     this.fetchImpl = options.fetchImpl ?? ((url, init) => fetch(url, init));
+    this.retryDelayMs = options.retryDelayMs ?? 500;
   }
 
+  /**
+   * Every route is safe to repeat: reads are pure, uploads and records are
+   * content-addressed, and the lock answers a repeated acquisition by the
+   * same release as held. A thrown network error is therefore retried; an
+   * HTTP status is the Worker's answer and is returned as is.
+   */
   private async call(path: string, init: RequestInit = {}): Promise<Response> {
-    return this.fetchImpl(`${this.baseUrl}${path}`, {
+    const request = {
       ...init,
       headers: {
         "content-type": "application/json",
         "x-infinity-notes-release-token": this.token,
         ...(init.headers as Record<string, string> | undefined),
       },
-    });
+    };
+    let lastError: unknown;
+    for (let attempt = 0; attempt < 3; attempt += 1) {
+      try {
+        return await this.fetchImpl(`${this.baseUrl}${path}`, request);
+      } catch (error) {
+        lastError = error;
+        if (attempt < 2 && this.retryDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs * (attempt + 1)));
+      }
+    }
+    throw lastError;
   }
 
   private static async refuse(response: Response, what: string): Promise<never> {
