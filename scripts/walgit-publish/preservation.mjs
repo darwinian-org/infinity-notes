@@ -9,7 +9,8 @@ import {buildLiveSnapshot} from "./migration-evidence.mjs";
 import {packetInventory} from "./packet-inventory.mjs";
 
 const SLUG = /^[a-z0-9][a-z0-9-]{0,127}$/u;
-const ABSENT_EVIDENCE = ["coverage_ledger", "handoff_record", "rights_grants", "source_manifest", "source_unit_map"];
+export const ABSENT_EVIDENCE = ["coverage_ledger", "handoff_record", "rights_grants", "source_manifest", "source_unit_map"];
+export const NON_CLAIM = "These are published outputs, not source. This record asserts no source, rights, or coverage position, is not release evidence, and a preservation repository cannot pass the packet contract.";
 
 const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 
@@ -90,7 +91,7 @@ export function buildPreservationRecord({treeRoot, content, recordedSnapshot, wo
     },
     absent_evidence: [...ABSENT_EVIDENCE],
     serving_disposition: "legacy-frozen-live",
-    non_claim: "These are published outputs, not source. This record asserts no source, rights, or coverage position, is not release evidence, and a preservation repository cannot pass the packet contract.",
+    non_claim: NON_CLAIM,
   };
   if (!reconciles) record.drift = diffSnapshots(recordedSnapshot, current);
   return {...record, record_sha256: sha256(canonicalJson(record))};

@@ -51,19 +51,27 @@ const parseJson = (bytes) => {
   }
 };
 
-const jsonEquivalent = (left, right) => {
+/** The builder owns meta.json's noteCount, so the field never counts as source drift. */
+const withoutBuilderFields = (path, value) => {
+  if (path !== "meta.json" || !value || typeof value !== "object" || Array.isArray(value)) return value;
+  const {noteCount: _noteCount, ...rest} = value;
+  return rest;
+};
+
+const jsonEquivalent = (path, left, right) => {
   const parsedLeft = parseJson(left);
   const parsedRight = parseJson(right);
-  return parsedLeft.ok && parsedRight.ok && canonical(parsedLeft.value) === canonical(parsedRight.value);
+  return parsedLeft.ok && parsedRight.ok
+    && canonical(withoutBuilderFields(path, parsedLeft.value)) === canonical(withoutBuilderFields(path, parsedRight.value));
 };
 
 /** Top-level key delta between two JSON objects, so a differing object says what changed without carrying content. */
-const jsonDelta = (built, live) => {
+const jsonDelta = (path, built, live) => {
   const parsedBuilt = parseJson(built);
   const parsedLive = parseJson(live);
   if (!parsedBuilt.ok || !parsedLive.ok) return undefined;
-  const left = parsedBuilt.value;
-  const right = parsedLive.value;
+  const left = withoutBuilderFields(path, parsedBuilt.value);
+  const right = withoutBuilderFields(path, parsedLive.value);
   if (!left || !right || typeof left !== "object" || typeof right !== "object" || Array.isArray(left) || Array.isArray(right)) return undefined;
   const keys = new Set([...Object.keys(left), ...Object.keys(right)]);
   const delta = {changed: [], only_built: [], only_live: []};
@@ -84,11 +92,11 @@ export function classifyObjects(built, live) {
     let klass;
     if (liveBytes === undefined) klass = "missing_live";
     else if (Buffer.compare(object.bytes, liveBytes) === 0) klass = "identical";
-    else if (jsonEquivalent(object.bytes, liveBytes)) klass = "equivalent";
+    else if (jsonEquivalent(object.path, object.bytes, liveBytes)) klass = "equivalent";
     else klass = "differs";
     const row = {path: object.path, kind: kindOf(object.path), class: klass};
     if (klass === "differs") {
-      const delta = jsonDelta(object.bytes, liveBytes);
+      const delta = jsonDelta(object.path, object.bytes, liveBytes);
       if (delta !== undefined) row.json_delta = delta;
     }
     rows.push(row);

@@ -151,3 +151,12 @@ test("errorChain reports every cause under a failure so a bare fetch error is di
   assert.equal(errorChain(new Error("plain")), "plain");
   assert.equal(errorChain("text"), "text");
 });
+
+test("classifyObjects treats a meta.json that differs only by the builder-owned noteCount as equivalent", () => {
+  const live = [{path: "meta.json", bytes: Buffer.from('{\n  "id": "a",\n  "title": "A"\n}')}];
+  const rows = classifyObjects([{path: "meta.json", bytes: Buffer.from('{"id":"a","noteCount":3,"title":"A"}')}], live);
+  assert.deepEqual(rows, [{path: "meta.json", kind: "source", class: "equivalent"}]);
+  const drift = classifyObjects([{path: "meta.json", bytes: Buffer.from('{"id":"a","noteCount":3,"title":"A"}')}], [{path: "meta.json", bytes: Buffer.from('{"id":"a","language":"en","title":"A"}')}]);
+  assert.equal(drift[0].class, "differs");
+  assert.deepEqual(drift[0].json_delta, {changed: [], only_built: [], only_live: ["language"]});
+});

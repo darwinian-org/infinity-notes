@@ -11,12 +11,16 @@ const sha256 = (value) => createHash("sha256").update(value).digest("hex");
 const RECORD = "PRESERVATION.json";
 const MIME = {".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif", ".webp": "image/webp", ".avif": "image/avif", ".svg": "image/svg+xml"};
 
-/** Digest of the tree files the record binds: every file except the record itself, as the registration computed it. */
-export function preservationTreeDigest(treeRoot) {
-  const files = packetInventory(treeRoot).files
+/** The tree files a record binds: every file except the record itself and the manifests synthesized at release time. */
+export function preservationTreeFiles(treeRoot) {
+  return packetInventory(treeRoot).files
     .filter(({path}) => path !== RECORD && !path.startsWith("book-build/") && path !== "image-manifest.json")
     .map(({bytes, path, sha256: digest}) => ({bytes, path, sha256: digest}));
-  return sha256(canonicalJson(files));
+}
+
+/** Digest of the tree files the record binds, as the registration computed it. */
+export function preservationTreeDigest(treeRoot) {
+  return sha256(canonicalJson(preservationTreeFiles(treeRoot)));
 }
 
 /**

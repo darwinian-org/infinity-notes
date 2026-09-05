@@ -21,6 +21,7 @@ import {
   listBookOpsEvents,
   recordGateRefusal,
   recordPreservationRegistration,
+  recordServedCaptureRegistration,
   recordReleaseIncident,
 } from "./bookops-events.mjs";
 
@@ -295,4 +296,24 @@ test("recordPreservationRegistration chains onto an existing scope genesis", () 
   const events = listBookOpsEvents(f.runtimeRoot, f.slug);
   const event = events.find((e) => e.event_id === result.eventId);
   assert.equal(event.predecessor_id, "d".repeat(64));
+});
+
+test("recordServedCaptureRegistration registers a storage-sourced preservation commit under the same event type", () => {
+  const f = fixture();
+  const input = {
+    runtimeRoot: f.runtimeRoot,
+    slug: f.slug,
+    walgitSha: "a".repeat(40),
+    preservationRecordSha256: "b".repeat(64),
+    prefix: "infinity-notes/books/" + f.slug,
+    pointerSha256: "c".repeat(64),
+  };
+  const first = recordServedCaptureRegistration(input);
+  assert.equal(recordServedCaptureRegistration(input).eventId, first.eventId);
+  const event = listBookOpsEvents(f.runtimeRoot, f.slug).find((e) => e.payload_type === "walgit-preservation-registered");
+  assert.equal(event.payload.kind, "walgit/preservation-registered");
+  assert.equal(event.payload.walgit_sha, "a".repeat(40));
+  assert.equal(event.payload.preservation_record_sha256, "b".repeat(64));
+  assert.deepEqual(event.payload.source, {kind: "published-storage", prefix: input.prefix, pointer_sha256: "c".repeat(64)});
+  assert.throws(() => recordServedCaptureRegistration({...input, pointerSha256: "nope"}), /pointer/u);
 });

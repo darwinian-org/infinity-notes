@@ -384,6 +384,44 @@ export function recordPreservationRegistration({
   return {eventId, status: event.status};
 }
 
+/**
+ * Registers a preservation commit whose tree was captured from the served
+ * storage objects themselves, so the record binds the bytes readers receive.
+ */
+export function recordServedCaptureRegistration({
+  runtimeRoot,
+  slug,
+  walgitSha,
+  preservationRecordSha256,
+  prefix,
+  pointerSha256,
+  now = () => new Date(),
+}) {
+  validateSlug(slug);
+  if (!SHA1.test(walgitSha)) throw new Error("preservation registration requires a full lowercase Git commit SHA");
+  if (!SHA256.test(preservationRecordSha256)) throw new Error("preservation registration requires the record SHA-256 digest");
+  if (typeof prefix !== "string" || !prefix) throw new Error("served capture registration requires the served prefix");
+  if (!SHA256.test(pointerSha256)) throw new Error("served capture registration requires the pointer SHA-256 digest");
+  const payload = {
+    id: slug,
+    kind: "walgit/preservation-registered",
+    preservation_record_sha256: preservationRecordSha256,
+    schema_version: 1,
+    source: {kind: "published-storage", prefix, pointer_sha256: pointerSha256},
+    walgit_sha: walgitSha,
+  };
+  const eventId = sha256(canonicalJson(payload));
+  const event = appendBookOpsEvent({
+    eventId,
+    payload,
+    payloadType: "walgit-preservation-registered",
+    recordedAt: now().toISOString(),
+    runtimeRoot,
+    slug,
+  });
+  return {eventId, status: event.status};
+}
+
 export function recordReleaseIncident({
   runtimeRoot,
   slug,
