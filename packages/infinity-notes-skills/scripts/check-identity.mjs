@@ -72,6 +72,15 @@ export function collectIdentityErrors(root = packageRoot) {
     assert(readme.includes(map.name), `README.md must document the ${map.name} card`);
   }
 
+  // Maintainer docs name the card directory by slug. A slug that is not in
+  // card-map.mjs points a maintainer at a directory that does not exist.
+  const knownSlugs = new Set(cardMaps.map((map) => map.slug));
+  for (const docPath of ["README.md", "MAINTAINERS.md", "CLAUDE.md", "cards/README.md"]) {
+    for (const [, slug] of readText(docPath).matchAll(/\bcards\/([A-Za-z0-9_-]+)(?=\/|[\s`)"']|$)/gm)) {
+      assert(knownSlugs.has(slug), `${docPath} references cards/${slug}/ which is not a card in card-map.mjs`);
+    }
+  }
+
   return errors;
 }
 

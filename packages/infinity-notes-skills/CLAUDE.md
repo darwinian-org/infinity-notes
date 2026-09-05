@@ -16,7 +16,7 @@ Markdown, plus a small validation script and distribution manifests.
 - `.claude-plugin/marketplace.json`
 - `.codex-plugin/plugin.json`
 - `bundle.json`
-- `cards/notes-skills/card.json`
+- `cards/infinity-notes/card.json`
 - `VERSION`
 
 Renaming the `infinity-notes` plugin namespace breaks user-facing invocation
@@ -28,7 +28,7 @@ paths such as `/infinity-notes:scaffold-platform`.
   repo is intentionally skills-first.
 - Do not invent `create-infinity-notes` subcommands or worker API endpoints
   that the framework does not implement.
-- Do not hand-edit `cards/notes-skills/skills/`. It is generated from the
+- Do not hand-edit `cards/infinity-notes/skills/`. It is generated from the
   canonical `skills/` tree by `npm run sync:cards`.
 
 ## Authoritative Infinity Notes Surface

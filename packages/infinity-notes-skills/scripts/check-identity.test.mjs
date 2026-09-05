@@ -56,3 +56,15 @@ test("a card name that drifts from card-map is caught", () => {
     rmSync(root, { recursive: true, force: true });
   }
 });
+
+test("a maintainer doc that names a card directory not in card-map is caught", () => {
+  const root = copyPackage();
+  const docPath = join(root, "MAINTAINERS.md");
+  try {
+    writeFileSync(docPath, `${readFileSync(docPath, "utf8")}\nSee \`cards/notes-skills/card.json\`.\n`);
+    const errors = collectIdentityErrors(root);
+    assert.ok(errors.some((error) => /MAINTAINERS\.md references cards\/notes-skills\//.test(error)), errors.join("; "));
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

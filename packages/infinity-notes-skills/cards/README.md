@@ -32,7 +32,7 @@ npm run sync:cards -- --check
 Use a `file:` ref during local development:
 
 ```bash
-drwn card apply file:/path/to/infinity-notes-skills/cards/notes-skills
+drwn card apply file:/path/to/infinity-notes-skills/cards/infinity-notes
 ```
 
 The `file:` path points directly at the card source directory that contains
