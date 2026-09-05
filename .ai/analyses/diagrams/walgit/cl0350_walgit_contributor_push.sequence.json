@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "A contributor push through the Walgit edge",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1240,
+      590
+    ],
+    "views": [
+      {
+        "id": "discovery",
+        "label": "Ref discovery",
+        "focus": [
+          "contributor",
+          "edge",
+          "walgit",
+          "r2"
+        ],
+        "note": "The edge resolves the bearer to one principal and one slug before anything reaches Walgit."
+      },
+      {
+        "id": "push",
+        "label": "Spooled push",
+        "focus": [
+          "contributor",
+          "edge",
+          "walgit",
+          "r2"
+        ],
+        "note": "The whole pack body is spooled at the edge before Walgit is contacted; policy allows only fast-forward main."
+      }
+    ],
+    "column_fit": "spread"
+  },
+  "participants": [
+    {
+      "id": "contributor",
+      "type": "external",
+      "label": "Contributor"
+    },
+    {
+      "id": "edge",
+      "type": "security",
+      "label": "Walgit edge"
+    },
+    {
+      "id": "walgit",
+      "type": "backend",
+      "label": "Walgit"
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "R2 walgit/"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 350,
+      "label": "Discovery"
+    },
+    {
+      "from": 355,
+      "to": 525,
+      "label": "Push"
+    }
+  ],
+  "messages": [
+    {
+      "id": "refs-req",
+      "from": "contributor",
+      "to": "edge",
+      "y": 190,
+      "label": "GET info/refs receive-pack, Bearer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "refs-hop",
+      "from": "edge",
+      "to": "walgit",
+      "y": 225,
+      "label": "as edge-hop + X-Walgit-Principal",
+      "variant": "security"
+    },
+    {
+      "id": "refs-read",
+      "from": "walgit",
+      "to": "r2",
+      "y": 260,
+      "label": "read manifest + refs"
+    },
+    {
+      "id": "refs-back",
+      "from": "walgit",
+      "to": "edge",
+      "y": 295,
+      "label": "advertised refs",
+      "variant": "return"
+    },
+    {
+      "id": "refs-out",
+      "from": "edge",
+      "to": "contributor",
+      "y": 330,
+      "label": "refs for books/<slug>.git only",
+      "variant": "return"
+    },
+    {
+      "id": "pack",
+      "from": "contributor",
+      "to": "edge",
+      "y": 365,
+      "label": "POST git-receive-pack, pack body",
+      "variant": "emphasis",
+      "note": "spooled whole into a bounded mode-0600 file"
+    },
+    {
+      "id": "pack-hop",
+      "from": "edge",
+      "to": "walgit",
+      "y": 400,
+      "label": "receive-pack, Content-Length, request-buffered",
+      "variant": "security",
+      "note": "policy: fast-forward main, own slug only"
+    },
+    {
+      "id": "write",
+      "from": "walgit",
+      "to": "r2",
+      "y": 435,
+      "label": "write pack + log segment, update manifest",
+      "variant": "emphasis"
+    },
+    {
+      "id": "ok-hop",
+      "from": "walgit",
+      "to": "edge",
+      "y": 470,
+      "label": "ok refs/heads/main",
+      "variant": "return"
+    },
+    {
+      "id": "ok-out",
+      "from": "edge",
+      "to": "contributor",
+      "y": 505,
+      "label": "push accepted",
+      "variant": "return"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "edge",
+      "from": 185,
+      "to": 335,
+      "type": "security"
+    },
+    {
+      "participant": "walgit",
+      "from": 220,
+      "to": 300,
+      "type": "backend"
+    },
+    {
+      "participant": "r2",
+      "from": 255,
+      "to": 275,
+      "type": "database"
+    },
+    {
+      "participant": "edge",
+      "from": 360,
+      "to": 510,
+      "type": "security"
+    },
+    {
+      "participant": "walgit",
+      "from": 395,
+      "to": 475,
+      "type": "backend"
+    },
+    {
+      "participant": "r2",
+      "from": 430,
+      "to": 450,
+      "type": "database"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "What the edge guarantees",
+      "items": [
+        "One bearer resolves to one principal and one slug",
+        "Only discovery, fetch, and push on that exact .git path; a push to books/other.git gets 403 at the edge"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "What Walgit enforces",
+      "items": [
+        "No anonymous read; contributor bearers are unknown to it",
+        "Policy: fast-forward creation and update of main only"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Nothing is published here",
+      "items": [
+        "A push creates or updates a packet only",
+        "Going live is a separate owner-only job"
+      ]
+    }
+  ]
+}

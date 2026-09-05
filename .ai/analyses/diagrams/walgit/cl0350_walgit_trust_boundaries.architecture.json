@@ -1,0 +1,290 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Identity, credentials, and trust boundaries",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1380,
+      560
+    ],
+    "views": [
+      {
+        "id": "contributor-chain",
+        "label": "Contributor bearer chain",
+        "focus": [
+          "contributor",
+          "edgeacl",
+          "hop",
+          "walgitauth"
+        ],
+        "note": "The bearer stops at the edge; Walgit only ever sees the hop credential and a forwarded principal."
+      },
+      {
+        "id": "owner-chain",
+        "label": "Owner and release credentials",
+        "focus": [
+          "reviewer",
+          "owner",
+          "edgeacl",
+          "releasetoken",
+          "worker"
+        ],
+        "note": "The owner holds principal me and the Worker release token; the reviewer holds neither."
+      },
+      {
+        "id": "storage-keys",
+        "label": "Storage access",
+        "focus": [
+          "walgitauth",
+          "worker",
+          "r2"
+        ],
+        "note": "Three different keys reach one bucket: Walgit's S3 key, the Worker binding, and the operator's read-only key."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "contributor",
+      "type": "external",
+      "label": "Contributor or agent",
+      "sublabel": "one edge bearer each, one slug",
+      "pos": [
+        40,
+        120
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "edgeacl",
+      "type": "security",
+      "label": "Edge ACL",
+      "sublabel": "bearer to principal + slug",
+      "tag": "active / next slots",
+      "pos": [
+        320,
+        120
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "hop",
+      "type": "security",
+      "label": "edge-hop",
+      "sublabel": "write, not admin; forwarder",
+      "pos": [
+        600,
+        120
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "walgitauth",
+      "type": "backend",
+      "label": "Walgit token auth",
+      "sublabel": "principals me, edge-hop",
+      "tag": "no anonymous read",
+      "pos": [
+        880,
+        120
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "reviewer",
+      "type": "external",
+      "label": "Independent reviewer",
+      "sublabel": "signs, never publishes",
+      "pos": [
+        40,
+        340
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "owner",
+      "type": "external",
+      "label": "Owner",
+      "sublabel": "principal me, admin",
+      "pos": [
+        320,
+        340
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "releasetoken",
+      "type": "security",
+      "label": "Release token",
+      "sublabel": "RELEASE_PUBLISH_TOKEN",
+      "tag": "mode 0600 file",
+      "pos": [
+        600,
+        340
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker release routes",
+      "sublabel": "lock, upload, activate, record",
+      "pos": [
+        880,
+        340
+      ],
+      "size": [
+        176,
+        68
+      ]
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "R2 carto-captures",
+      "sublabel": "walgit/ and infinity-notes/",
+      "pos": [
+        1160,
+        340
+      ],
+      "size": [
+        176,
+        68
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Railway",
+      "wraps": [
+        "edgeacl",
+        "hop",
+        "walgitauth"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Cloudflare",
+      "wraps": [
+        "worker",
+        "r2"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "bearer",
+      "from": "contributor",
+      "to": "edgeacl",
+      "label": "Bearer",
+      "variant": "security"
+    },
+    {
+      "id": "swap",
+      "from": "edgeacl",
+      "to": "hop",
+      "label": "swap credential"
+    },
+    {
+      "id": "principal",
+      "from": "hop",
+      "to": "walgitauth",
+      "label": "principal header",
+      "variant": "security"
+    },
+    {
+      "id": "ownerme",
+      "from": "owner",
+      "to": "edgeacl",
+      "label": "owner bearer",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelDx": 60
+    },
+    {
+      "id": "decisions",
+      "from": "reviewer",
+      "to": "owner",
+      "label": "signed decisions"
+    },
+    {
+      "id": "holds",
+      "from": "owner",
+      "to": "releasetoken",
+      "label": "holds"
+    },
+    {
+      "id": "header",
+      "from": "releasetoken",
+      "to": "worker",
+      "label": "request header",
+      "variant": "security"
+    },
+    {
+      "id": "binding",
+      "from": "worker",
+      "to": "r2",
+      "label": "binding"
+    },
+    {
+      "id": "s3",
+      "from": "walgitauth",
+      "to": "r2",
+      "label": "S3 key",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "rose",
+      "title": "Never delivered to a contributor",
+      "items": [
+        "Principal me and the edge-hop credential",
+        "The Worker release token",
+        "Wrangler, R2, Railway, and Pages access"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Rotation without redeploying Walgit",
+      "items": [
+        "Edge holds an active and a next contributor slot",
+        "Add next, prove both, deliver, promote, remove old",
+        "One contributor mapping at a time today"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Where secrets live today",
+      "items": [
+        "Worker secrets are write-only in Cloudflare",
+        "Local copies are mode-0600 files on the owner machine",
+        "No password-manager custody yet"
+      ]
+    }
+  ]
+}

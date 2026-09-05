@@ -1,0 +1,218 @@
+{
+  "schema_version": 1,
+  "diagram_type": "lifecycle",
+  "meta": {
+    "title": "A release's lifecycle: six records, three exits",
+    "quality_profile": "showcase",
+    "viewBox": [
+      980,
+      700
+    ],
+    "views": [
+      {
+        "id": "rail",
+        "label": "Happy path",
+        "focus": [
+          "planned",
+          "locked",
+          "applying",
+          "activated",
+          "live"
+        ],
+        "note": "Each phase persists one hash-linked record before the next may begin."
+      },
+      {
+        "id": "resume",
+        "label": "Crash, resume, or abort",
+        "focus": [
+          "applying",
+          "incident",
+          "aborted"
+        ],
+        "note": "A crash leaves the lock held and an incident record; resume uploads only what is missing, or abort closes with objects retained."
+      },
+      {
+        "id": "exits",
+        "label": "Post-activation rollback",
+        "focus": [
+          "activated",
+          "rollback",
+          "rolledback"
+        ],
+        "note": "A failed Pages or live check after activation restores the previous pointer and keeps every layer."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "main",
+      "label": "Release phases"
+    },
+    {
+      "id": "waiting",
+      "label": "Held lock"
+    },
+    {
+      "id": "recovery",
+      "label": "Recovery"
+    },
+    {
+      "id": "terminal",
+      "label": "Terminal dispositions"
+    }
+  ],
+  "states": [
+    {
+      "id": "planned",
+      "type": "start",
+      "label": "Planned",
+      "sublabel": "plan built locally",
+      "lane": "main",
+      "col": 0,
+      "step": "01",
+      "tag": "pure, local"
+    },
+    {
+      "id": "locked",
+      "type": "active",
+      "label": "Locked",
+      "sublabel": "lock + plan record",
+      "lane": "main",
+      "col": 1,
+      "step": "02",
+      "tag": "conditional put"
+    },
+    {
+      "id": "applying",
+      "type": "active",
+      "label": "Applying",
+      "sublabel": "upload + parity",
+      "lane": "main",
+      "col": 2,
+      "step": "03",
+      "tag": "inactive prefix"
+    },
+    {
+      "id": "activated",
+      "type": "decision",
+      "label": "Activated",
+      "sublabel": "pointer advanced",
+      "lane": "main",
+      "col": 3,
+      "step": "04",
+      "tag": "gate"
+    },
+    {
+      "id": "live",
+      "type": "success",
+      "label": "Live-verified",
+      "sublabel": "closed, lock freed",
+      "lane": "main",
+      "col": 4,
+      "step": "05",
+      "tag": "success"
+    },
+    {
+      "id": "incident",
+      "type": "failure",
+      "label": "Incident",
+      "sublabel": "crash, lock held",
+      "lane": "waiting",
+      "col": 0,
+      "tag": "resume command"
+    },
+    {
+      "id": "rollback",
+      "type": "active",
+      "label": "Rolling back",
+      "sublabel": "restore pointer",
+      "lane": "recovery",
+      "col": 1,
+      "tag": "automatic"
+    },
+    {
+      "id": "aborted",
+      "type": "neutral",
+      "label": "Aborted",
+      "sublabel": "before/mid apply",
+      "lane": "terminal",
+      "col": 0,
+      "tag": "objects retained"
+    },
+    {
+      "id": "rolledback",
+      "type": "success",
+      "label": "Rollback-verified",
+      "sublabel": "layers retained",
+      "lane": "terminal",
+      "col": 1,
+      "tag": "terminal"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "applying",
+      "to": "incident",
+      "variant": "security",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "incident",
+      "to": "applying",
+      "variant": "dashed",
+      "route": "auto"
+    },
+    {
+      "from": "incident",
+      "to": "aborted",
+      "variant": "dashed",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "activated",
+      "to": "rollback",
+      "variant": "security",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "rollback",
+      "to": "rolledback",
+      "variant": "emphasis",
+      "route": "straight",
+      "fromSide": "bottom",
+      "toSide": "top"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "The rail",
+      "items": [
+        "plan, target-verification, activation, pages-verification, live-verification, closure",
+        "A closed release reruns as a no-op (already-closed)"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Held lock",
+      "items": [
+        "A crash never releases the lock silently",
+        "Resume re-reads the chain and uploads only the missing objects"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Exits and history",
+      "items": [
+        "Abort before apply, or abandon after a partial upload, both keep uploaded objects",
+        "Post-activation rollback restores the previous pointer"
+      ]
+    }
+  ]
+}

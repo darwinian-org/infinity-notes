@@ -1,0 +1,292 @@
+{
+  "schema_version": 1,
+  "diagram_type": "dataflow",
+  "meta": {
+    "title": "Where book content lives and how it reaches ohmybeliefs.com",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1068,
+      480
+    ],
+    "views": [
+      {
+        "id": "packet-to-layer",
+        "label": "Packet to layer",
+        "focus": [
+          "packet",
+          "booksrepo",
+          "custody",
+          "layer"
+        ],
+        "note": "The reviewed packet is the only source of release bytes."
+      },
+      {
+        "id": "layer-to-reader",
+        "label": "Layer to reader",
+        "focus": [
+          "layer",
+          "pointer",
+          "worker",
+          "pages"
+        ],
+        "note": "The pointer orders the layers; the Worker serves each book from the newest layer that has it."
+      },
+      {
+        "id": "preserved",
+        "label": "Preservation tier",
+        "focus": [
+          "capture",
+          "preservedrepo"
+        ],
+        "note": "Source-absent books are captured from the live Worker into preserved/ and can never reach a release."
+      }
+    ]
+  },
+  "stages": [
+    {
+      "label": "Sources"
+    },
+    {
+      "label": "Git store (walgit/)"
+    },
+    {
+      "label": "Custody + release"
+    },
+    {
+      "label": "Serving store (infinity-notes/)"
+    },
+    {
+      "label": "Readers"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "packet",
+      "type": "external",
+      "label": "Contributor packet",
+      "sublabel": "meta, notes, ledgers",
+      "stage": 0,
+      "row": 0,
+      "tag": "reviewed",
+      "width": 132
+    },
+    {
+      "id": "capture",
+      "type": "backend",
+      "label": "Live capture",
+      "sublabel": "60 frozen books",
+      "stage": 0,
+      "row": 1,
+      "tag": "from the Worker",
+      "width": 132
+    },
+    {
+      "id": "booksrepo",
+      "type": "database",
+      "label": "books/<slug>.git",
+      "sublabel": "86 packets",
+      "stage": 1,
+      "row": 0,
+      "width": 132
+    },
+    {
+      "id": "preservedrepo",
+      "type": "database",
+      "label": "preserved/<slug>.git",
+      "sublabel": "60 records",
+      "stage": 1,
+      "row": 1,
+      "tag": "never releasable",
+      "width": 132
+    },
+    {
+      "id": "custody",
+      "type": "backend",
+      "label": "Runner custody",
+      "sublabel": "re-fetch + digest",
+      "stage": 2,
+      "row": 0,
+      "tag": "owner only",
+      "width": 132
+    },
+    {
+      "id": "records",
+      "type": "security",
+      "label": "_private records",
+      "sublabel": "lock + six records",
+      "stage": 2,
+      "row": 1,
+      "width": 132
+    },
+    {
+      "id": "layer",
+      "type": "database",
+      "label": "Release layer",
+      "sublabel": "releases/<id>/books/",
+      "stage": 3,
+      "row": 0,
+      "tag": "immutable",
+      "width": 132
+    },
+    {
+      "id": "pointer",
+      "type": "database",
+      "label": "Active pointer",
+      "sublabel": "48 ordered layers",
+      "stage": 3,
+      "row": 1,
+      "width": 132
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker read API",
+      "sublabel": "newest layer wins",
+      "stage": 4,
+      "row": 0,
+      "width": 132
+    },
+    {
+      "id": "pages",
+      "type": "frontend",
+      "label": "Pages",
+      "sublabel": "ohmybeliefs.com",
+      "stage": 4,
+      "row": 1,
+      "width": 132
+    }
+  ],
+  "flows": [
+    {
+      "id": "push",
+      "from": "packet",
+      "to": "booksrepo",
+      "label": "git push",
+      "classification": "reviewed bytes",
+      "variant": "emphasis",
+      "route": "straight"
+    },
+    {
+      "id": "preserve",
+      "from": "capture",
+      "to": "preservedrepo",
+      "label": "captured bytes",
+      "classification": "published bytes only",
+      "variant": "dashed",
+      "route": "straight",
+      "labelAt": [
+        208,
+        314
+      ]
+    },
+    {
+      "id": "fetch",
+      "from": "booksrepo",
+      "to": "custody",
+      "label": "fetch at SHA",
+      "classification": "packet_sha256 checked",
+      "variant": "emphasis",
+      "route": "straight",
+      "labelAt": [
+        423,
+        200
+      ]
+    },
+    {
+      "id": "upload",
+      "from": "custody",
+      "to": "layer",
+      "label": "128 objects",
+      "classification": "hashed vs plan",
+      "variant": "emphasis",
+      "route": "straight"
+    },
+    {
+      "id": "chain",
+      "from": "custody",
+      "to": "records",
+      "label": "6 records",
+      "classification": "conditional puts",
+      "variant": "security",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelAt": [
+        588,
+        214
+      ]
+    },
+    {
+      "id": "append",
+      "from": "layer",
+      "to": "pointer",
+      "label": "append",
+      "classification": "etag-conditional",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelAt": [
+        706,
+        214
+      ]
+    },
+    {
+      "id": "read",
+      "from": "layer",
+      "to": "worker",
+      "label": "read via pointer",
+      "classification": "newest layer wins",
+      "variant": "emphasis",
+      "route": "straight",
+      "labelAt": [
+        853,
+        200
+      ]
+    },
+    {
+      "id": "api",
+      "from": "worker",
+      "to": "pages",
+      "label": "/api",
+      "classification": "cacheable, etag",
+      "variant": "default",
+      "fromSide": "bottom",
+      "toSide": "top",
+      "route": "straight",
+      "labelAt": [
+        1020,
+        214
+      ]
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "One source of release bytes",
+      "items": [
+        "Custody re-fetches the packet at its commit and refuses on drift",
+        "Workspace files that never entered the packet cannot reach production",
+        "The Little Prince canary proved this by dropping an unreviewed field"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Immutable layers, one pointer",
+      "items": [
+        "A release is a new prefix; nothing is edited in place",
+        "The pointer orders layers; the newest layer that has a book serves it",
+        "Rollback is a pointer move; every layer is retained"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Preserved, not published anew",
+      "items": [
+        "preserved/ trees lack book-build and rights, so no dossier can be derived",
+        "Their bytes are what the Worker served, captured, not invented",
+        "Recovery of any of the 60 is separate work"
+      ]
+    }
+  ]
+}

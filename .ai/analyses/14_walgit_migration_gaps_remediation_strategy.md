@@ -897,9 +897,10 @@ catalog-owner decision, not a technical one.
 | --- | --- | --- | --- |
 | 1 ✅ | Storage confidentiality (Phase A) — **done 2026-09-02** | Issue row created (I356); Remy approved | Met: probe URLs return no public object content; reader/asset/Pages/chat/edge paths verified; all objects retained |
 | 2 ✅ | Inventory/disposition refresh — **done 2026-09-02** | Snapshot taken; §7 commands used verbatim | Met: fresh matched pair on `fb505f32…`; zero undispositioned; same 60-ID incomplete set; exact rerun reproduced the digest |
-| 3 ✅ | I352 release runner — **built and proven on staging 2026-09-03** (i332 ported not merged; G1 passed; G2 submitted) | Met: staging release-configured and deployed; the staging proof passed a full release, a no-op rerun, a `SIGKILL`-and-resume, a post-activation rollback and an abandonment after partial upload | Met for the staging scope the owner set on 2026-09-03. Production checkpoints (pre-chain backfill, canary) are deferred by that decision; the wave remains the production path |
+| 3 ✅ | I352 release runner — **built and proven on staging 2026-09-03** (i332 ported not merged; G1 passed; G2 submitted) | Met: staging release-configured and deployed; the staging proof passed a full release, a no-op rerun, a `SIGKILL`-and-resume, a post-activation rollback and an abandonment after partial upload | Met in full 2026-09-05: production Worker deployed from `b3f78da`, 47 pre-chain records written and reconstructed, canary `i352-little-prince-241543fd-r1` live-verified with an exact no-op rerun; the runner is the production path and the wave the documented fallback |
 | 4 | I351 recovery | Per-book source/authorization/evidence available | Each recovered book individually live-verified; missing-input books remain explicitly frozen |
 | 5 ✅ | GAP-05 preservation registration (I360) — **done 2026-09-03** | Owning issue, namespace, G1 and G2 all decided/approved 2026-09-03 | Met: all 60 books registered in `preserved/` (census 60/60, 0 in `books/`); every record reconciles to the 2026-09-01 snapshot; a preservation tree is refused by the packet contract so no dossier is derivable; no object deleted, no serving disposition changed |
+| 6 ✅ | I368 parity audit → I369 every book on the rail — **done 2026-09-05** | Owner decisions (1)–(4) of 2026-09-05; I352 runner proven in production; read-only R2 key; owner Walgit token | Met: 146/146 served from layers reconstructing live-verified to a Walgit commit (85 packet + 60 preservation layers under I369, plus the canary); final audit 86/86 and 60/60 reproducible; no object deleted, base prefix untouched, every prior layer retained |
 | As justified | Contributor scale, read cost (perf-branch merge, then tasks/22 Phases 2–3), typed resolution, source handoff | Measured need or delegation requirement | Focused contract tests and non-destructive operational proof |
 
 The order prioritizes security containment and dependable release machinery.
@@ -916,6 +917,16 @@ their issue-bound architecture/task plans; their entry gates above are exact.
 The next sequenced action is the `perf/read-path-quick-wins` reconciliation,
 which relieves constraint 10, supplies I352's compatibility baseline, and
 unblocks the coupled documentation phases.
+
+**GAP-04 follow-up (opened 2026-09-05 under I369).** The inventory's packet
+identity comes from `journal.jsonl` staging rows and, failing that, from
+`walgit-release-live-verified` events; nothing writes either after a runner
+release or a reconcile commit. After I369 the rail carries the reconcile
+journal's after-identity for 85 packets and the storage-capture registration for
+the 60, so `inventory.json` names superseded commits. The audit and the batch
+driver already read the identities the rail carries; the standing refresh rule
+in §7 needs a writer for runner releases (the plan record's `source_provenance`
+is the natural source) before the next inventory generation is taken.
 
 ## 11. Evidence register
 

@@ -352,6 +352,17 @@ Plus `pnpm verify` green throughout.
 
 ## Change log
 
+**2026-09-05 (production proof, T14–T15)**: the owner reopened the
+production checkpoints. Production Worker deployed from `b3f78da` (version
+`25b72560`), 47 `release/pre-chain` records written and reconstructed, Pages
+`f19a70d4` carrying the marker, canary `i352-little-prince-241543fd-r1`
+closed live-verified with an exact no-op rerun. One finding: the catalog entry
+built from the packet lacks the `language` field the wave-built layer had,
+because the approved packet's `meta.json` never carried it and the wave had
+read the mutable workspace — §6 custody working as designed, and the drift it
+was built to expose. The rollout in §11 is complete through step 5; step 6
+(retire the hand-manifest path) is a separate owner decision.
+
 **2026-09-03 (G1 pass)**: G1 passed by the owner, who reviews as both Owner
 and Reviewer by explicit decision (program D5 superseded for this program).
 The §8 gap is decided: a third rollback topology, `abandon-after-partial-apply`,

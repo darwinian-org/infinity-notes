@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "diagram_type": "sequence",
+  "meta": {
+    "title": "A runner release to production",
+    "quality_profile": "showcase",
+    "column_fit": "spread",
+    "viewBox": [
+      1240,
+      590
+    ],
+    "views": [
+      {
+        "id": "custody",
+        "label": "Custody",
+        "focus": [
+          "runner",
+          "edge"
+        ],
+        "note": "The packet is fetched again at its commit and must digest to the gated packet_sha256."
+      },
+      {
+        "id": "apply",
+        "label": "Lock, upload, activate",
+        "focus": [
+          "runner",
+          "worker",
+          "r2"
+        ],
+        "note": "Every mutation goes through a token-gated Worker route with a conditional write in R2."
+      },
+      {
+        "id": "verify",
+        "label": "Verify and close",
+        "focus": [
+          "runner",
+          "pages",
+          "worker"
+        ],
+        "note": "Pages must carry the planned build commit; the live matrix must pass before closure."
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "runner",
+      "type": "backend",
+      "label": "Release runner"
+    },
+    {
+      "id": "edge",
+      "type": "security",
+      "label": "Walgit edge"
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker"
+    },
+    {
+      "id": "r2",
+      "type": "database",
+      "label": "R2 infinity-notes/"
+    },
+    {
+      "id": "pages",
+      "type": "frontend",
+      "label": "Pages"
+    }
+  ],
+  "segments": [
+    {
+      "from": 160,
+      "to": 207,
+      "label": "Custody"
+    },
+    {
+      "from": 212,
+      "to": 417,
+      "label": "Lock, upload, activate"
+    },
+    {
+      "from": 422,
+      "to": 525,
+      "label": "Verify and close"
+    }
+  ],
+  "messages": [
+    {
+      "id": "fetch",
+      "from": "runner",
+      "to": "edge",
+      "y": 190,
+      "label": "fetch packet at Walgit SHA; digest must equal dossier packet_sha256",
+      "variant": "emphasis"
+    },
+    {
+      "id": "lock",
+      "from": "runner",
+      "to": "worker",
+      "y": 225,
+      "label": "lock/acquire: plan digest, pointer before; record release/plan",
+      "variant": "security"
+    },
+    {
+      "id": "lockput",
+      "from": "worker",
+      "to": "r2",
+      "y": 260,
+      "label": "conditional put lock + plan record"
+    },
+    {
+      "id": "upload",
+      "from": "runner",
+      "to": "worker",
+      "y": 295,
+      "label": "upload 128 objects to releases/<id>/books/",
+      "variant": "emphasis"
+    },
+    {
+      "id": "uploadput",
+      "from": "worker",
+      "to": "r2",
+      "y": 330,
+      "label": "put, each hashed against the plan; inventory parity"
+    },
+    {
+      "id": "activate",
+      "from": "runner",
+      "to": "worker",
+      "y": 365,
+      "label": "activate: append layer",
+      "variant": "emphasis"
+    },
+    {
+      "id": "swap",
+      "from": "worker",
+      "to": "r2",
+      "y": 400,
+      "label": "etag-conditional pointer swap; activation record"
+    },
+    {
+      "id": "marker",
+      "from": "runner",
+      "to": "pages",
+      "y": 435,
+      "label": "GET / build-commit marker == frontend_commit"
+    },
+    {
+      "id": "live",
+      "from": "runner",
+      "to": "worker",
+      "y": 470,
+      "label": "live matrix: catalog, note, previews, chat"
+    },
+    {
+      "id": "close",
+      "from": "runner",
+      "to": "worker",
+      "y": 505,
+      "label": "record closure; lock/release live-verified",
+      "variant": "security"
+    }
+  ],
+  "activations": [
+    {
+      "participant": "edge",
+      "from": 185,
+      "to": 200,
+      "type": "security"
+    },
+    {
+      "participant": "worker",
+      "from": 220,
+      "to": 410,
+      "type": "backend"
+    },
+    {
+      "participant": "r2",
+      "from": 255,
+      "to": 405,
+      "type": "database"
+    },
+    {
+      "participant": "pages",
+      "from": 430,
+      "to": 445,
+      "type": "frontend"
+    },
+    {
+      "participant": "worker",
+      "from": 465,
+      "to": 512,
+      "type": "backend"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "Six records, hash-linked",
+      "items": [
+        "plan, target-verification, activation, pages-verification, live-verification, closure",
+        "reconstruct rebuilds the closure from the records alone"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Fail-closed points",
+      "items": [
+        "Fetched bytes not matching the dossier: packet-drift, nothing written",
+        "Crash mid-upload: lock held, resume uploads only the missing objects; Pages or live failure after activation: automatic rollback"
+      ]
+    },
+    {
+      "dot": "cyan",
+      "title": "Idempotent by design",
+      "items": [
+        "An exact rerun of a closed release returns already-closed",
+        "Layers are never edited; rollback moves the pointer"
+      ]
+    }
+  ]
+}

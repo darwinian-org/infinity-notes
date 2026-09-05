@@ -3,9 +3,9 @@
 
 # I352 task plan: provenance-enforcing release runner
 
-**Status**: Building — G1 passed 2026-09-03; T1–T12 landed (staging release-configured and deployed); T13 (staging proof) is the remaining goal. **Scope decision 2026-09-03 (owner):** a working staging is the target; production is not shipped by this issue, so T14 (production pre-chain backfill) and T15 (production canary) are deferred indefinitely and the wave remains the production path. The production release token is therefore not required.
+**Status**: In Review — G1 passed 2026-09-03; T1–T15 landed. The 2026-09-03 owner scope decision (staging only) was reversed by the owner on 2026-09-05: the production Worker was deployed from `b3f78da`, the 47 pre-chain records were written (T14), and the production canary `i352-little-prince-241543fd-r1` closed live-verified with an exact no-op rerun (T15). See §Production proof. The G2 review result and the G3 review remain the Reviewer's to record.
 **Created**: 2026-09-03
-**Updated**: 2026-09-03
+**Updated**: 2026-09-05
 **Assigned**: Claude (implementation); independent Reviewer required per D5
 **Priority**: High — critical path for the program
 **Dependencies**: G1 `analyses/cl0352_release_runner_target_architecture.md`; decisions D3, D4 (ratified); commit `e0385b5` (record-integrity prerequisites)
@@ -178,7 +178,8 @@ Every task below was seen RED before its change and left `pnpm verify` at exit 0
 | T11 | 3b586a8 | successor note in both runbooks; no wave behavior change |
 | T12 | 88cc6f4 + deploy | **Done 2026-09-03**: staging Worker deployed (`infinity-notes-api-staging.dev-726.workers.dev`, version `abc49ca4-91c5-4abf-bd71-1174d4c5dbd4`); `RELEASE_PUBLISH_TOKEN` set from a mode-0600 file; pointer (`infinity-notes/staging/active-release.json`, base_prefix `infinity-notes/staging/books`, no layers) and empty catalog seeded and read back; with the token: health, books, active, lock, inventory 200, record/rollback POST 400 on an empty body (routes present), active 401 unauthenticated. Pages preview `https://bacdfc53.infinity-notes-96c.pages.dev` (branch `staging`) built against the staging API carries `build-commit` = `88cc6f4d028316b76404e4b080d01acb68cfb1e1` = HEAD. |
 | T13 | — (operational) | **Done 2026-09-03.** Five scenarios against the real staging Worker, real R2, real Walgit custody, the real Pages preview, and a real chat probe — dossier `the-little-prince` at `241543fd…`, packet `bbeccac1…` re-fetched from production Walgit and digest-matched every run. See §Staging proof below. |
-| T14, T15 | — | Gated. The deployed production Worker predates the record and rollback routes (both 404, `/active` 401), so a production deploy precedes both. The T14 dry-run was attempted read-only on 2026-09-03 and stopped at the first read: the release-token file on this machine is not accepted by the production Worker (401 "release token is invalid" under both the current header name and the older `x-release-token`); production runs the 2026-08-18 build (version `38102a15…`), and the wave reads its token from the `INFINITY_NOTES_RELEASE_TOKEN` environment variable, which is unset here — the production token is not on this machine and its source must be re-established (or the secret rotated) before checkpoint B. |
+| T14 | — (operational) | **Done 2026-09-05.** Production Worker deployed from `b3f78da` (version `25b72560-073e-4bf0-a08e-058ca3c102c6`, 02:31:05Z) with every probed reader body byte-identical to the pre-deploy baseline; backfill dry-run planned 47 new / 0 chained; apply wrote 47; re-apply wrote 0 (47 existing); records read back with `X-Record-Sha256` equal to the body digest; the Little Prince layer carries `pointer-layer+released-lock`, every other layer `pointer-layer`; all 47 reconstruct as `pre-chain`. Correction to the 2026-09-03 note: production had been running `bee9345c` (built from `580a242`, 2026-08-31), not the 2026-08-18 build, and the production token was in the ignored `.env` all along. |
+| T15 | — (operational) | **Done 2026-09-05.** Pages production deployment `f19a70d4` from `b3f78da` (marker verified on `ohmybeliefs.com`); `run` closed `live-verified` at 02:35:20Z (128 objects, plan `a812c57a…`, closure `0e5ac70a…`); exact rerun `already-closed`; `reconstruct` → `live-verified`; pointer 47 → 48 layers with every prior layer retained in order; catalog 146; note and preview bodies identical to baseline. See §Production proof for the one catalog difference and its cause. |
 
 ## Staging proof (T13, 2026-09-03)
 
@@ -207,3 +208,35 @@ holding it should be tightened; `.ai/knowledges/01_platform_architecture.md`
 named the release header `x-release-token` where the Worker reads
 `x-infinity-notes-release-token` (corrected in f28ad5d).
 
+## Production proof (T14–T15, 2026-09-05)
+
+Owner directive 2026-09-05 reopened the production checkpoints. Everything ran
+from `main` at `b3f78da` against the real production Worker, R2, Walgit edge,
+and Pages; nothing was mocked. Baseline captured 02:30:40Z; verified 02:36:12Z.
+
+| Step | Evidence |
+| --- | --- |
+| Worker deploy | version `25b72560-073e-4bf0-a08e-058ca3c102c6` (02:31:05Z), previous `bee9345c`; health, catalog, two notes, previews byte-identical; `/api/releases/status` now reads the real lock; record/rollback routes answer 400 on an empty body; cache headers moved from `no-store` to the reconciled 60 s public policy |
+| Pre-chain backfill | dry-run 47 new; apply 47 written; re-apply 0 written / 47 existing; read-backs match `X-Record-Sha256`; 47/47 reconstruct `pre-chain` (02:33:31Z) |
+| Pages deploy | `f19a70d4-b594-4221-9b70-c53eab02d688` from `b3f78da`; marker equals HEAD on `ohmybeliefs.com` and on the deployment URL; previous `9ec3e244` (02:34:11Z) |
+| Canary | `i352-little-prince-241543fd-r1`: custody 80 files → packet `bbeccac1…` matched; 128 objects; plan `a812c57a…`; activation `e8d1d81d…`; pages `47af3abf…`; live `5f558d39…`; closure `0e5ac70a…`; `live-verified` 02:35:20Z; lock released |
+| Rerun / reconstruct | `already-closed`; `reconstruct` → `live-verified`; pre-chain releases still reconstruct |
+| After | pointer 48 layers, all 47 prior retained in order; catalog 146; Little Prince note and previews identical to baseline; live matrix passed; Pages marker unchanged |
+
+**One catalog difference, root-caused, not a runner defect.** The production
+catalog entry for `the-little-prince` lost `language: "en"`. The approved
+packet's `meta.json` (Walgit `241543fd`) has no `language` key; the ignored
+`examples/the-little-prince` workspace does, and it differs from the packet in
+twelve private `book-build` files as well. The wave had built the previous
+layer from the workspace, so the field that was live had never been reviewed;
+the runner built from the packet, as designed. No package reads the field.
+Production now serves exactly the reviewed bytes, which is the program
+objective; the workspace drift is recorded for a separate decision.
+
+**Deferred, not forgotten.** The publication runbook inside the skills package
+(`skills/publish-infinity-notes-book/references/book-publication-runbook.md`)
+still describes the wave as the path. A skill-doc edit rides the card version
+train (bump every identity surface to 0.1.8, `sync:cards`, `sync:projections`,
+`drwn card apply` to re-vendor the pin), because the contract test holds the
+`.agents/skills` projection equal to the drwn-vendored 0.1.7 pin. That is W5
+Phase 3 (I357), sequenced after this canary by the program architecture §11.

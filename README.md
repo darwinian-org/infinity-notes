@@ -418,6 +418,8 @@ references for this project:
 - [Book authoring guide](.ai/knowledges/07_book_authoring_guide.md)
 - [EPUB image review](.ai/knowledges/08_epub_image_review.md)
 - [BookOps control plane](.ai/knowledges/09_bookops_control_plane.md)
+- [Contributing books, end to end](.ai/knowledges/10_contributing_books_end_to_end.md)
+  — the whole journey, from finding a source to a production release layer
 
 Packaged agent skills for setting up, authoring, auditing, and publishing
 books live in `packages/infinity-notes-skills/`; the publication runbook there
@@ -468,9 +470,15 @@ plus its build evidence — to a dedicated Git remote, and the operator runs the
 gates and publishes. You never touch production storage or the release
 protocol.
 
-Start here: **[Contributor onboarding](.ai/knowledges/05_walgit_contributor_onboarding.md)**.
-It covers the credential you receive, what a packet must and must not contain,
-how to check your packet locally before pushing, and what happens after.
+Start here: **[Contributing books, end to end](.ai/knowledges/10_contributing_books_end_to_end.md)**.
+It threads the whole journey — finding and ingesting a source, opening a
+workspace, authoring, proving the milestones, forming the packet, pushing, and
+what the operator does next — and names the owning document for each stage.
+
+For the push itself in isolation, see
+[contributor onboarding](.ai/knowledges/05_walgit_contributor_onboarding.md):
+the credential you receive, what a packet must and must not contain, and how to
+check it locally before pushing.
 
 Two things worth knowing before you begin:
 

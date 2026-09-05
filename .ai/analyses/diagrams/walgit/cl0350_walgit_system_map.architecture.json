@@ -1,0 +1,327 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": {
+    "title": "Walgit-backed book platform (ohmybeliefs.com): runtime system map",
+    "quality_profile": "showcase",
+    "viewBox": [
+      1350,
+      610
+    ],
+    "views": [
+      {
+        "id": "write-path",
+        "label": "Contributor write path",
+        "focus": [
+          "contributor",
+          "edge",
+          "walgit",
+          "r2walgit"
+        ],
+        "note": "A packet enters only through the public edge; Walgit stores it as objects in R2."
+      },
+      {
+        "id": "publish-path",
+        "label": "Owner publish path",
+        "focus": [
+          "reviewer",
+          "operator",
+          "edge",
+          "worker",
+          "r2notes"
+        ],
+        "note": "The owner re-fetches the reviewed packet and releases through the Worker's token-gated routes."
+      },
+      {
+        "id": "read-path",
+        "label": "Reader path",
+        "focus": [
+          "reader",
+          "pages",
+          "worker",
+          "r2notes",
+          "chat"
+        ],
+        "note": "Readers never touch Walgit or R2; Pages calls the Worker, which reads the active release layers."
+      }
+    ]
+  },
+  "components": [
+    {
+      "id": "contributor",
+      "type": "external",
+      "label": "Contributor or agent",
+      "sublabel": "push with edge bearer",
+      "pos": [
+        40,
+        110
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "edge",
+      "type": "security",
+      "label": "Walgit edge",
+      "sublabel": "one bearer = one slug",
+      "tag": "public",
+      "pos": [
+        265,
+        110
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "walgit",
+      "type": "backend",
+      "label": "Walgit",
+      "sublabel": "Git server on R2",
+      "tag": "private",
+      "pos": [
+        490,
+        110
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "r2walgit",
+      "type": "database",
+      "label": "R2 walgit/",
+      "sublabel": "packs + manifests",
+      "pos": [
+        715,
+        110
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "reviewer",
+      "type": "external",
+      "label": "Independent reviewer",
+      "sublabel": "hash-bound decisions",
+      "pos": [
+        40,
+        290
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "operator",
+      "type": "backend",
+      "label": "Operator machine",
+      "sublabel": "intake, BookOps, runner",
+      "tag": "owner only",
+      "pos": [
+        265,
+        290
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "worker",
+      "type": "backend",
+      "label": "Worker API",
+      "sublabel": "read + release routes",
+      "pos": [
+        715,
+        290
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "pages",
+      "type": "frontend",
+      "label": "Pages",
+      "sublabel": "ohmybeliefs.com, marker",
+      "pos": [
+        940,
+        290
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "reader",
+      "type": "external",
+      "label": "Reader",
+      "sublabel": "browser",
+      "pos": [
+        1165,
+        290
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "chat",
+      "type": "external",
+      "label": "Chat provider",
+      "sublabel": "Anthropic-style API",
+      "pos": [
+        490,
+        470
+      ],
+      "size": [
+        150,
+        68
+      ]
+    },
+    {
+      "id": "r2notes",
+      "type": "database",
+      "label": "R2 infinity-notes/",
+      "sublabel": "layers, pointer, records",
+      "pos": [
+        940,
+        470
+      ],
+      "size": [
+        150,
+        68
+      ]
+    }
+  ],
+  "boundaries": [
+    {
+      "kind": "region",
+      "label": "Railway private network",
+      "wraps": [
+        "edge",
+        "walgit"
+      ]
+    },
+    {
+      "kind": "region",
+      "label": "Cloudflare account",
+      "wraps": [
+        "r2walgit",
+        "worker",
+        "r2notes",
+        "pages"
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "id": "push",
+      "from": "contributor",
+      "to": "edge",
+      "label": "git push",
+      "variant": "emphasis"
+    },
+    {
+      "id": "hop",
+      "from": "edge",
+      "to": "walgit",
+      "label": "edge-hop"
+    },
+    {
+      "id": "store",
+      "from": "walgit",
+      "to": "r2walgit",
+      "label": "S3 API"
+    },
+    {
+      "id": "fetch",
+      "from": "operator",
+      "to": "edge",
+      "label": "fetch as me",
+      "fromSide": "top",
+      "toSide": "bottom",
+      "labelDx": 50
+    },
+    {
+      "id": "review",
+      "from": "reviewer",
+      "to": "operator",
+      "label": "reviews"
+    },
+    {
+      "id": "release",
+      "from": "operator",
+      "to": "worker",
+      "label": "release token + routes",
+      "variant": "emphasis"
+    },
+    {
+      "id": "binding",
+      "from": "worker",
+      "to": "r2notes",
+      "label": "R2 binding",
+      "fromSide": "bottom",
+      "toSide": "left"
+    },
+    {
+      "id": "chatcall",
+      "from": "worker",
+      "to": "chat",
+      "label": "chat",
+      "variant": "dashed",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "id": "api",
+      "from": "pages",
+      "to": "worker",
+      "label": "/api"
+    },
+    {
+      "id": "https",
+      "from": "reader",
+      "to": "pages",
+      "label": "HTTPS",
+      "variant": "emphasis"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "cyan",
+      "title": "Two data planes, one bucket",
+      "items": [
+        "walgit/ holds Git objects; only Walgit writes it",
+        "infinity-notes/ holds layers, pointer, records; only the owner job writes it, through the Worker"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Who can do what",
+      "items": [
+        "Contributor: push one book, never publish",
+        "Operator: intake, release, deploys; Reviewer: signs, never publishes"
+      ]
+    },
+    {
+      "dot": "emerald",
+      "title": "Live today",
+      "items": [
+        "146 books; 86 packets in books/, 60 records in preserved/",
+        "48 release layers behind one pointer"
+      ]
+    }
+  ]
+}

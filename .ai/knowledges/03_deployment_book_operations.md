@@ -198,14 +198,19 @@ own R2 etag under `max-age=3600`, so a pointer rewrite does not force asset
 revalidation — a replaced same-path asset settles as browsers revalidate
 against its new etag within the one-hour window.
 
-The provenance-enforcing release runner (`packages/release-ops`, `release-runner`)
-is the successor to `release-wave.mjs` + `publish-book.sh` pending its staging
-proof and one authorized production canary (I352). Until that canary passes the
-wave remains the production path and both paths coexist: they share the
+The provenance-enforcing release runner (`packages/release-ops`,
+`node packages/release-ops/dist/cli.js`) is the production release path: its
+staging proof and one authorized production canary
+(`i352-little-prince-241543fd-r1`, 2026-09-05) passed with an exact idempotent
+rerun and live verification (I352). `release-wave.mjs` + `publish-book.sh`
+remain the documented fallback until the retire decision; both paths share the
 stable-pointer digest, the packet inventory, and the release planner, and the
-runner's plan digest equals the wave's by construction. Existing release layers
-are grandfathered through `release/pre-chain` records; nothing downstream may
-treat a pre-chain release as live-verified.
+runner's plan digest equals the wave's by construction. The 47 release layers
+that predate the runner are grandfathered through `release/pre-chain` records;
+nothing downstream may treat a pre-chain release as live-verified. The runner
+builds release bytes from the approved packet only, so a workspace field that
+never entered the packet does not reach production: a runner-built catalog
+entry carries exactly the packet's `meta.json`.
 
 ### Release lock status
 
@@ -313,6 +318,64 @@ curl -fsS -X POST "$WORKER_URL/api/books/$BOOK_ID/rebuild"
 
 A successful response includes `success: true` and `noteCount`. Compare the
 count with the number of local Markdown files.
+
+## Put a book on the release rail
+
+Production serves every book from an immutable release layer named by the
+active pointer, and the pointer's `book_index` names the layer each book is
+read from. A book reaches or updates its layer only through the release runner,
+fed by one of the Walgit repositories:
+
+- `books/<slug>.git` — a packet with source evidence. The dossier's
+  `release_source` is `{kind: "walgit", slug, sha}`.
+- `preserved/<slug>.git` — a preservation commit captured from storage for a
+  book whose source is absent. The dossier's `release_source` is
+  `{kind: "walgit-preservation", slug, sha, record_sha256}`; custody verifies
+  the tree against `PRESERVATION.json`, and the record's `non_claim` says the
+  tree is published output, not source.
+
+The tools under `scripts/walgit-publish/` operate the rail; every one of them
+reads storage with the read-only R2 key loaded from `.env` and takes tokens
+from files, never from arguments:
+
+```bash
+set -a; source .env; set +a
+
+# What does production serve, and does each packet rebuild to it? Read-only.
+node scripts/walgit-publish/parity-audit.mjs --walgit-token-file ~/.config/walgit/admin-token --out <dir>
+node scripts/walgit-publish/parity-audit.mjs --preserved --walgit-token-file ~/.config/walgit/admin-token --out <dir>
+
+# Bring a packet's meta.json, Welcome, About, and assets to what production serves
+# (production is authoritative; a content-drift book goes to its newer side).
+node scripts/walgit-publish/reconcile-packet.mjs --dry-run --walgit-token-file ~/.config/walgit/admin-token --report <file>
+node scripts/walgit-publish/reconcile-packet.mjs --apply   --walgit-token-file ~/.config/walgit/admin-token
+
+# Capture a source-absent book from storage as a preservation commit (registers on --apply
+# when every source object reproduces; derived objects are the builder's to regenerate).
+node scripts/walgit-publish/served-capture.mjs --dry-run --work-root <dir> --out <file>
+node scripts/walgit-publish/served-capture.mjs --apply --walgit-token-file ~/.config/walgit/admin-token --work-root <dir> --out <file>
+
+# Release serially through the runner: one layer per book, parity audit after each,
+# stop at the first release that does not close live-verified; a rerun resumes.
+node scripts/walgit-publish/batch-release.mjs --apply \
+  --worker https://infinity-notes-api.dev-726.workers.dev \
+  --token-file ~/.config/infinity-notes/production-release-token \
+  --walgit-token-file ~/.config/walgit/admin-token \
+  --runner packages/release-ops/dist/cli.js --deployment-url https://ohmybeliefs.com [--preserved]
+```
+
+The batch driver skips a book whose current layer already reconstructs
+live-verified from the same Walgit commit, so re-running it after an
+interruption is safe. Its journal
+(`.infinity-notes/bookops/walgit-migration/batch-release-journal.json`) and the
+per-release dossiers under `.infinity-notes/bookops/walgit-releases/` are the
+local record; the six immutable records under `_private/releases/<id>/release/`
+are the authoritative one, and `reconstruct` rebuilds the chain from them.
+
+The migration inventory (`walgit-migration/inventory.json`) still carries the
+commit each packet was staged at; after a reconcile the rail carries the
+journal's after-identity, which the audit and the driver use. Refreshing the
+inventory's identity sources after runner releases is an open follow-up.
 
 ## Remove stale book objects
 
@@ -540,6 +603,15 @@ Worker version, Pages deployment, book note count, and verification evidence.
 
 Live evidence for these deployments is recorded in
 `.ai/tasks/24_artifacts/gate-live-evidence.txt`.
+
+- **2026-09-05 (I369):** every published book moved onto the release rail. The
+  85 drifting packets were reconciled to production's `meta.json`, `Welcome.md`,
+  `About.md`, and assets and re-released through the runner; the 60 source-absent
+  books were captured from storage into `preserved/<slug>` and released as
+  preservation layers. Final audit 86/86 and 60/60 reproducible; pointer at 193
+  layers with a 145-entry `book_index`; catalog 146. Two transient network
+  incidents were closed with `resume`; the runner's Worker client now retries a
+  thrown network error with doubling delays.
 
 ## Completion checklist
 

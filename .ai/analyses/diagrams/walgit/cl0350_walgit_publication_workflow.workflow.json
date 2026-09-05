@@ -1,0 +1,266 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "From packet to live: the owner publication runbook",
+    "quality_profile": "showcase",
+    "views": [
+      {
+        "id": "intake-and-review",
+        "label": "Intake and review",
+        "focus": [
+          "push",
+          "intake",
+          "evidence",
+          "dossier"
+        ],
+        "note": "A packet is gated by the owner and signed by an independent reviewer before it can be released."
+      },
+      {
+        "id": "release-and-verify",
+        "label": "Release and verify",
+        "focus": [
+          "dossier",
+          "release",
+          "verify"
+        ],
+        "note": "The runner turns the dossier into an immutable layer and proves Pages and the live surfaces."
+      },
+      {
+        "id": "stops",
+        "label": "Where it stops",
+        "focus": [
+          "intake",
+          "refused",
+          "dossier",
+          "drift",
+          "verify",
+          "rollback"
+        ],
+        "note": "Three fail-closed exits: contract refusal, packet drift, and post-activation rollback."
+      }
+    ]
+  },
+  "lanes": [
+    {
+      "id": "contributor",
+      "label": "Contributor"
+    },
+    {
+      "id": "operator",
+      "label": "Operator (owner machine)"
+    },
+    {
+      "id": "reviewer",
+      "label": "Independent reviewer"
+    },
+    {
+      "id": "production",
+      "label": "Production (Worker, R2, Pages)"
+    },
+    {
+      "id": "exceptions",
+      "label": "Fail-closed exits",
+      "variant": "exception"
+    }
+  ],
+  "phases": [
+    {
+      "id": "intake-phase",
+      "label": "Intake",
+      "fromCol": 0,
+      "toCol": 1
+    },
+    {
+      "id": "review-phase",
+      "label": "Human review",
+      "fromCol": 2,
+      "toCol": 3,
+      "variant": "emphasis"
+    },
+    {
+      "id": "release-phase",
+      "label": "Release",
+      "fromCol": 4,
+      "toCol": 5,
+      "variant": "dashed"
+    }
+  ],
+  "mainPath": [
+    "push",
+    "intake",
+    "evidence",
+    "dossier",
+    "release",
+    "verify"
+  ],
+  "nodes": [
+    {
+      "id": "push",
+      "lane": "contributor",
+      "col": 0,
+      "type": "external",
+      "label": "Push packet",
+      "sublabel": "books/<slug>.git main"
+    },
+    {
+      "id": "intake",
+      "lane": "operator",
+      "col": 1,
+      "type": "backend",
+      "label": "Intake",
+      "sublabel": "fetch SHA, owner gates",
+      "tag": "owner"
+    },
+    {
+      "id": "evidence",
+      "lane": "reviewer",
+      "col": 2,
+      "type": "security",
+      "label": "Human review",
+      "sublabel": "gap, decoder, Welcome",
+      "tag": "human gate"
+    },
+    {
+      "id": "dossier",
+      "lane": "operator",
+      "col": 3,
+      "type": "backend",
+      "label": "Dossier",
+      "sublabel": "release-eligible"
+    },
+    {
+      "id": "release",
+      "lane": "production",
+      "col": 4,
+      "type": "cloud",
+      "label": "Runner release",
+      "sublabel": "lock, upload, activate",
+      "tag": "immutable layer"
+    },
+    {
+      "id": "verify",
+      "lane": "production",
+      "col": 5,
+      "type": "backend",
+      "label": "Verify + close",
+      "sublabel": "marker + live matrix"
+    },
+    {
+      "id": "refused",
+      "lane": "exceptions",
+      "col": 1,
+      "type": "security",
+      "label": "Refused",
+      "sublabel": "contract/evidence gap"
+    },
+    {
+      "id": "drift",
+      "lane": "exceptions",
+      "col": 4,
+      "type": "security",
+      "label": "Packet drift",
+      "sublabel": "fetched bytes differ"
+    },
+    {
+      "id": "rollback",
+      "lane": "exceptions",
+      "col": 5,
+      "type": "messagebus",
+      "label": "Rollback",
+      "sublabel": "pointer restored"
+    }
+  ],
+  "edges": [
+    {
+      "from": "push",
+      "to": "intake",
+      "label": "fetch as me",
+      "variant": "emphasis",
+      "route": "drop",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "intake",
+      "to": "evidence",
+      "label": "gates pass"
+    },
+    {
+      "from": "evidence",
+      "to": "dossier",
+      "label": "decisions recorded",
+      "variant": "emphasis"
+    },
+    {
+      "from": "dossier",
+      "to": "release",
+      "label": "release-runner run",
+      "variant": "emphasis",
+      "route": "drop",
+      "fromSide": "bottom",
+      "toSide": "top"
+    },
+    {
+      "from": "release",
+      "to": "verify"
+    },
+    {
+      "from": "intake",
+      "to": "refused",
+      "label": "stop",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "release",
+      "to": "drift",
+      "label": "digest mismatch",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "verify",
+      "to": "rollback",
+      "label": "check failed",
+      "variant": "security",
+      "role": "error"
+    },
+    {
+      "from": "rollback",
+      "to": "release",
+      "label": "layers retained",
+      "variant": "dashed",
+      "role": "return"
+    }
+  ],
+  "cards": [
+    {
+      "dot": "emerald",
+      "title": "One path to production",
+      "items": [
+        "Only the owner job publishes; a push never goes live by itself",
+        "Bytes come from the re-fetched packet, never from a workspace",
+        "Every step leaves an immutable record"
+      ]
+    },
+    {
+      "dot": "amber",
+      "title": "Human gates",
+      "items": [
+        "First valid packet stops at owner-evidence-missing by design",
+        "Reviewer decisions bind to the exact packet hash",
+        "Agents may author; they never sign"
+      ]
+    },
+    {
+      "dot": "rose",
+      "title": "Fail-closed",
+      "items": [
+        "Refusals name the reason and write nothing to production",
+        "Drift is caught before the lock is taken",
+        "Rollback keeps every layer and restores the pointer"
+      ]
+    }
+  ]
+}

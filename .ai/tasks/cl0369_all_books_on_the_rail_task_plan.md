@@ -1,0 +1,57 @@
+<!-- ABOUTME: I369 G2 plan — RED/GREEN tasks for the book index at activation, the reconcile tool, the batch driver, the preservation release kind, and the two production batches. -->
+<!-- ABOUTME: Execution record with commits and per-batch evidence; the batch stops on the first failed parity or incident. -->
+
+# I369 task plan: every published book on the Walgit rail
+
+**Status**: Building under stacking, G1 drafted 2026-09-05.
+**Dependencies**: G1 `analyses/cl0369_all_books_on_the_rail_target_architecture.md`; I368 tooling (`parity-audit.mjs`, `r2-read.mjs`) at 337b886; owner token file; production release token file; read-only R2 key; staging Worker release-configured.
+
+## Rules
+1. RED before GREEN; `pnpm verify` green at each commit.
+2. Staging proof before the first production use of any new runner behavior.
+3. The batch is serialized and stops on the first non-`reproducible` parity result or runner incident.
+4. No credential value in tests, logs, argv, journals, or docs.
+
+## T1 — Book index at activation (release-ops)
+- RED: `runner.test.ts` — with a live pointer carrying `book_index: {"other-book": "books"}`, a run leaves `book_index` equal to that plus this slug → its layer prefix.
+- GREEN: activation composes `{...pointerBefore, layers, book_index: {...liveIndex, [slug]: targetPrefix}}` from the observed live pointer.
+- Verify: `pnpm test:release-ops`; one staging release shows the index in the staging pointer.
+
+## T2 — Reconcile tool (`scripts/walgit-publish/reconcile-packet.mjs`)
+- RED: pure rule tests — meta and Welcome replaced from live; D-B newest-side selection from timestamps; asset manifest gains a live asset; packet-only notes removed when live wins; journal entry shape; dry-run writes nothing.
+- GREEN: implement over `fetchAndMaterializePacket`, `r2-read`, `pushTreeToWalgit`; `--dry-run` produces the per-book change report; `--apply` pushes and journals.
+- Verify: dry-run over the 85; first apply on why-we-sleep, then re-audit it.
+
+## T3 — Batch driver (`scripts/walgit-publish/batch-release.mjs`)
+- RED: dossier composition from a journal entry; release id scheme `i369-<slug>-<sha8>-r1`; stop-on-failure; skip already-closed.
+- GREEN: for each book: dossier → `release-runner run` → `parity-audit --only` → must be `reproducible` → next.
+- Verify: staging run of two books.
+
+## T4 — Production batch, the 86
+- P3 of G1. Evidence per book in the batch journal; final audit over 86.
+
+## T5 — Preservation release kind
+- RED: contracts accept `walgit-preservation` with the exact key set and reject a packet kind with preservation keys; custody verifies a preserved tree against its record and refuses drift; the Worker accepts the kind at lock and plan; reconstruction reports the kind; pre-chain untouched.
+- GREEN: the 41 sites; Worker deploy to staging, then production after the staging release.
+- Verify: `pnpm verify`; staging release from a preserved tree.
+
+## T6 — Production batch, the 60
+- P5 of G1, revised (see G1 §7.1): the I360 trees are API captures with the note frontmatter stripped and cannot reproduce the served bytes.
+- T6a `scripts/walgit-publish/served-capture.mjs` test-first: source objects only (`meta.json`, `notes/**.md`, `assets/**`), rebuild and classify against the served prefix, record with `source.kind: "published-storage"` and `served_parity`, register when `reproducible` or `derived_drift`.
+- T6b measure all 60 (`--dry-run`), then register (`--apply`), then a staging rehearsal of one registered book through the driver.
+- T6c production batch with `--preserved` after the 86 finish; final audit over 146 in both modes.
+
+## T7 — Docs and closure
+- Knowledge docs and README name the runner as the only production path; program docs and index updated; I351 re-scoped to source binding from the 54 matched EPUBs.
+
+## Execution record
+
+| Task | Commits | Note |
+| --- | --- | --- |
+| T1 | fc00c6e | RED against the real Worker app (index dropped), GREEN: activation carries the live index and adds this slug; runner 16/16; verify exit 0 (825 node tests). Also `r2-read.list` now carries `lastModified`. |
+| T2 | 9719e5a, fc2259a, 6414eae | Rules test-first: D-A meta + Welcome/About from production; D-B newest side for content drift; live-only assets added under D-A (found by the first dry-run: 4 books serve a cover the packet never carried); dry-run writes nothing; apply pushes one fast-forward commit and journals. `fetchAndMaterializePacket` reports `committedAt`. Second refinement (6414eae): content drift means notes only; an asset whose bytes differ follows production with its manifest entry updated, unless the packet wins a content-drift book — the dry-run had shown 16 cover re-encodes being resolved by timestamp. `--report` writes every decision with its timestamps. |
+| T3 | fc2259a, e8bbe74 | Driver test-first: dossier from the reconcile journal with the grandfather basis; release id `i369-<slug>-<sha8>-r1`; skip when the current layer already reconstructs live-verified; stop on the first non-live-verified release or non-reproducible parity; resume past finished books. verify exit 0 (842 node tests). Staging proof (e8bbe74): politics and why-we-sleep released on the staging Worker live-verified with reproducible parity; the staging pointer gained `book_index` for both. |
+| T4 | 3ed2f1a, b941bd8 | Batch started 2026-09-05 08:5x UTC with the frozen runner `dist-i369` (at 5774620). The driver died once on a bare `fetch failed` from the post-release parity read after the third book had closed live-verified; the release itself was intact (lock released, pointer advanced, `book_index` carried). Fixes test-first: the read-only storage client retries a thrown network error up to three times and never retries an HTTP status; both CLIs print the `cause` chain; the driver treats a runner `already-closed` as success; the skip rule now also requires the live chain's `source_provenance.sha` (read from its plan record) to equal the commit being released, so a newer commit is never skipped. Resumed run skipped the three finished books and continued to 78 live-verified + 2 skipped (a-theory-of-justice, the-little-prince), then stopped at two-treatises-of-government: the runner recorded `incident after apply: fetch failed` with the lock held and 112 of 132 objects uploaded. `resume` (frozen runner, same frontend and validator commits as the plan record) uploaded the 20 missing objects and closed live-verified (closure b559a065…); the standalone audit reports it reproducible on its layer (131 identical). Fix test-first (10ecdb6): the runner's Worker client retries a thrown network error up to three times and never an HTTP status — every route is safe to repeat (reads pure, uploads and records content-addressed, a repeated lock acquisition by the same release answers held); release-ops 121/121; `dist-i369` refreshed at 10ecdb6, and the driver now passes `--validator-commit` so plan records name the runner build instead of whatever HEAD was at release time (earlier records carry the HEAD of the moment: 5774620 … f90e58e; the runner bytes were identical throughout). Third run 10:10 UTC released the remaining five; the 86 are complete at 10:14 UTC: 83 released under this issue, a-theory-of-justice and two-treatises-of-government closed through resume, the-little-prince kept its I352 canary layer (same commit). Pointer: 133 layers (47 pre-chain, 1 canary, 85 i369), `book_index` 85/85 routing each slug to its layer. |
+| T5 | b291f3a, 5774620 (+ driver/audit mode) | Helpers test-first: tree digest excluding the record, record self-digest, drift refusal, synthesized image manifest. Provenance kind `walgit-preservation` {kind, slug, sha, record_sha256} accepted by contracts, the Worker lock parser, and the wave; custody verifies the preserved tree, derives the manifest, binds `{preservation_record}` as evidence; runner releases a preserved tree end to end against the real Worker app (release-ops 118/118, worker 127/127). Driver and audit preservation mode from the registration event. Staging: Worker redeployed from HEAD; a-world-appears released from preserved/ live-verified, parity reproducible. |
+| T6 | 1f8dc7a | Finding: the storage audit of a-world-appears against production showed 71/73 objects differing from its I360 tree (frontmatter stripped by the Worker API, `meta.json` re-serialized, derived records regenerated without `type`/`sourceChapter`). `served-capture.mjs` test-first (capture, record, registration event with `source.kind: "published-storage"`, `captureBook` compare, `registrable`); `classifyObjects` compares `meta.json` without the builder-owned `noteCount`; `preservationTreeFiles` shared between the record and the verifier. a-world-appears from storage: 71 identical, `meta.json` equivalent, `_search_index.json` regenerated (note-processor now indexes `title`+`text`, the served index was `title`+`markdown`). Registered as preserved/a-world-appears f6ba4ebf (record 7237406f…), released on staging as `i369-a-world-appears-f6ba4ebf-r1` live-verified with reproducible parity; the staging layer serves 71/73 objects byte-identical to production, notes with frontmatter. Measurement of all 60 from storage: 27 reproducible, 33 derived drift, 0 source drift (10,453 of 10,716 objects identical; derived differences explained in G1 §7.1). Registration `--apply` 09:05–09:28 UTC: 60 pushed, tree digests equal to the dry-run, every book's newest `walgit-preservation-registered` event resolves to its storage capture (60/60). The audit reads reconciled identities from the reconcile journal (f90e58e). Production batch of the 60 started 10:14 UTC chained behind the 86; stopped at getting-more (the 17th) on a second `incident after apply: fetch failed` despite three quick retries, so the outage outlasts ~1.5 s. `resume` closed it live-verified (closure 317e42e8…; audit reproducible, 164 identical). d35e7bd: the Worker client now makes five attempts with doubling delays (1, 2, 4, 8 s) and an incident names the cause chain with its error code; release-ops 123/123; `dist-i369` refreshed at d35e7bd. Second run 10:39–11:30 UTC released the remaining 43; the 60 are complete: 59 released by the driver, getting-more through resume. **Final audit 11:35 UTC:** walgit mode 86/86 reproducible, all served from layers (report 0806dbaa…); preservation mode 60/60 reproducible, all from layers (report 1cf9fd84…); pointer 193 layers (47 pre-chain, 1 canary, 145 i369), `book_index` 145/145 routing each slug to its layer; lock released with an immutable closure; public catalog 146. Reports and the pointer kept under `.infinity-notes/bookops/walgit-migration/parity/i369-final/`. `pnpm verify` exit 0 at d35e7bd; `dist-i369` removed after the last release. |
+| T7 | (docs in the working tree) | Knowledge doc 03: rail section (audit, reconcile, served capture, batch driver; runner as the production path); program doc 13: W4 re-scoped to source binding, W7 amended (API captures lossy; storage captures supersede; never-releasable rule revoked), sequencing note for I368/I369; doc 14 §10: row 6 for I369 and the GAP-04 follow-up (no writer refreshes the inventory's identity after a runner release); index 00: I368/I369 rows, I351/I360 status. D6 bundles at f90e58e, 10ecdb6, d35e7bd in `~/backups/git-bundles/`. `.ai/` edits stay uncommitted pending the owner's instruction. Deferred, out of this issue: W5 Phase 3 skill runbook (rides the card version train); GAP-04 inventory writer; the two title-similarity EPUB matches to confirm. |
