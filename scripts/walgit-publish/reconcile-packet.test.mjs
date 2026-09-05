@@ -44,7 +44,7 @@ test("D-B: when production is newer, every live source object replaces the packe
   assert.equal(plan.contentDrift, true);
   assert.equal(plan.winner, "live");
   assert.deepEqual(plan.changes, [
-    {path: "assets/x.png", action: "add", from: "live", reason: "D-B"},
+    {path: "assets/x.png", action: "add", from: "live", reason: "D-A"},
     {path: "notes/concepts/A.md", action: "replace", from: "live", reason: "D-B"},
     {path: "notes/concepts/New.md", action: "add", from: "live", reason: "D-B"},
     {path: "notes/concepts/Old.md", action: "remove", from: "packet", reason: "D-B"},
@@ -232,4 +232,16 @@ test("applyChanges updates an existing manifest entry's digest and size for a re
   } finally {
     rmSync(dir, {recursive: true, force: true});
   }
+});
+
+test("when the packet wins a content-drift book, production-only assets are still added so the cover it serves survives", () => {
+  const plan = planReconciliation({
+    slug: "a",
+    packet: [{path: "meta.json", bytes: b('{"id":"a","coverImage":"assets/cover.jpg"}')}, {path: "notes/concepts/A.md", bytes: b("newer")}],
+    live: [{path: "meta.json", bytes: b('{"id":"a","coverImage":"assets/cover.jpg"}')}, {path: "notes/concepts/A.md", bytes: b("older")}, {path: "assets/cover.jpg", bytes: Buffer.from([9, 9])}],
+    packetTime: T2, liveTime: T1,
+  });
+  assert.equal(plan.winner, "packet");
+  assert.deepEqual(plan.changes, [{path: "assets/cover.jpg", action: "add", from: "live", reason: "D-A"}]);
+  assert.deepEqual(plan.assetAdditions.map((a) => [a.path, a.bytes]), [["cover.jpg", 2]]);
 });

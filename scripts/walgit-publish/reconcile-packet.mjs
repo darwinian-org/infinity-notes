@@ -83,10 +83,12 @@ export function planReconciliation({slug, packet, live, packetTime, liveTime}) {
     const assetPath = path.slice("assets/".length);
     assetAdditions.push({path: assetPath, sha256: sha256Hex(liveBytes), bytes: liveBytes.length, mime: MIME[extname(assetPath).toLowerCase()] ?? "application/octet-stream"});
   };
-  if (winner !== "packet") {
-    for (const [path, liveBytes] of liveMap) {
-      if (path.startsWith("assets/") && differs(path)) assetFromLive(path, liveBytes, winner === "live" ? "D-B" : "D-A");
-    }
+  for (const [path, liveBytes] of liveMap) {
+    if (!path.startsWith("assets/") || !differs(path)) continue;
+    // An asset the packet never carried is production's to keep whatever
+    // the winner; an asset both sides carry follows the winner.
+    if (!packetMap.has(path)) assetFromLive(path, liveBytes, "D-A");
+    else if (winner !== "packet") assetFromLive(path, liveBytes, winner === "live" ? "D-B" : "D-A");
   }
   if (winner === "live") {
     for (const path of driftedNotes) {
