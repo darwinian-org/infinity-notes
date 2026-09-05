@@ -49,14 +49,26 @@ test("runBatch releases each book in order, audits it, and journals live-verifie
   assert.deepEqual(journal.entries.map((row) => [row.slug, row.release_id, row.status, row.parity]), [["a", "i369-a-cccccccc-r1", "live-verified", "reproducible"], ["b", "i369-b-cccccccc-r1", "live-verified", "reproducible"]]);
 });
 
-test("runBatch skips a book whose current layer already reconstructs as a real chain", async () => {
+test("runBatch skips a book whose current layer already reconstructs as a real chain from the same commit", async () => {
   const d = driver();
   d.reconstruct = async (releaseId) => { d.calls.push(`reconstruct:${releaseId}`); return {disposition: "live-verified"}; };
+  d.releasedSource = async (releaseId) => { d.calls.push(`source:${releaseId}`); return {sha: SHA}; };
   const journal = {entries: []};
   const outcome = await runBatch({books: [book("a", {served_from: "layer", release_id: "i352-a-cccccccc-r1"})], journals: {}, batchJournal: journal, ...d});
   assert.equal(outcome.status, "completed");
-  assert.deepEqual(d.calls, ["reconstruct:i352-a-cccccccc-r1"]);
+  assert.deepEqual(d.calls, ["reconstruct:i352-a-cccccccc-r1", "source:i352-a-cccccccc-r1"]);
   assert.deepEqual(journal.entries.map((row) => row.status), ["skipped-already-on-rail"]);
+});
+
+test("runBatch releases a book whose current layer is a real chain from an older commit", async () => {
+  const d = driver();
+  d.reconstruct = async (releaseId) => { d.calls.push(`reconstruct:${releaseId}`); return {disposition: "live-verified"}; };
+  d.releasedSource = async () => ({sha: "b".repeat(40)});
+  const journal = {entries: []};
+  const outcome = await runBatch({books: [book("a", {served_from: "layer", release_id: "i369-a-bbbbbbbb-r1"})], journals: {}, batchJournal: journal, ...d});
+  assert.equal(outcome.status, "completed");
+  assert.deepEqual(d.calls, ["reconstruct:i369-a-bbbbbbbb-r1", "release:i369-a-cccccccc-r1", "audit:a"]);
+  assert.deepEqual(journal.entries.map((row) => [row.status, row.release_id]), [["live-verified", "i369-a-cccccccc-r1"]]);
 });
 
 test("runBatch stops on the first release that does not close live-verified and on the first failed parity", async () => {

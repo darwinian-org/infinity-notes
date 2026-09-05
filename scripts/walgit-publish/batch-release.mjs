@@ -1,5 +1,5 @@
 // ABOUTME: Drives the I369 rail batch: for each staged book, composes a grandfathered dossier from the reconcile journal, runs the release runner, audits parity, and journals the result.
-// ABOUTME: Serialized and fail-closed: the batch stops at the first release that does not close live-verified or the first book that does not audit reproducible; a rerun resumes past finished books.
+// ABOUTME: Serialized and fail-closed: the batch stops at the first release that does not close live-verified or the first book that does not audit reproducible; a rerun resumes past finished books, and a book already on a real chain from the same commit is skipped.
 import {spawnSync} from "node:child_process";
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from "node:fs";
 import {dirname, join, resolve} from "node:path";
@@ -43,22 +43,22 @@ export function composeDossier({entry, journal, kind = "walgit"}) {
  * Runs the batch. `release`, `audit`, and `reconstruct` are injectable so the
  * contract is testable without a network; the CLI wires the real runner.
  */
-export async function runBatch({books, journals, batchJournal, release, audit, reconstruct, kind = "walgit", now = () => new Date().toISOString(), writeJournal = () => {}, log = () => {}}) {
+export async function runBatch({books, journals, batchJournal, release, audit, reconstruct, releasedSource = async () => null, kind = "walgit", now = () => new Date().toISOString(), writeJournal = () => {}, log = () => {}}) {
   for (const {entry, live} of books) {
     if (batchJournal.entries.some((row) => row.slug === entry.id && row.status === "live-verified")) {
       log(`${entry.id}: already live-verified in the batch journal; skipping`);
       continue;
     }
+    const {dossier, basis} = composeDossier({entry, journal: journals[entry.id], kind});
     if (live?.served_from === "layer" && live.release_id) {
       const chain = await reconstruct(live.release_id);
-      if (chain?.disposition === "live-verified") {
+      if (chain?.disposition === "live-verified" && (await releasedSource(live.release_id))?.sha === dossier.release_source.sha) {
         batchJournal.entries.push({slug: entry.id, release_id: live.release_id, status: "skipped-already-on-rail", parity: null, at: now()});
         writeJournal();
-        log(`${entry.id}: current layer ${live.release_id} already reconstructs live-verified; skipping`);
+        log(`${entry.id}: current layer ${live.release_id} already reconstructs live-verified from ${dossier.release_source.sha.slice(0, 8)}; skipping`);
         continue;
       }
     }
-    const {dossier, basis} = composeDossier({entry, journal: journals[entry.id], kind});
     const releaseId = releaseIdFor({slug: entry.id, walgitSha: dossier.release_source.sha});
     log(`${entry.id}: releasing ${releaseId} (${basis.rule}, ${basis.changes} change(s))`);
     const outcome = await release({slug: entry.id, releaseId, dossier, basis});
@@ -169,6 +169,10 @@ export async function main(argv) {
     try { return {code: result.status, json: JSON.parse(result.stdout)}; } catch { return {code: result.status, json: null, stderr: (result.stderr ?? "").slice(-2000)}; }
   };
 
+  const releasedSource = async (releaseId) => {
+    const plan = await r2.get(`${values["releases-root"]}/_private/releases/${releaseId}/release/plan.json`);
+    return plan === null ? null : JSON.parse(plan.bytes.toString("utf8")).source_provenance ?? null;
+  };
   const reconstruct = async (releaseId) => {
     const {json} = runnerJson(["reconstruct", "--release", releaseId, ...commonArgs]);
     return json ?? {disposition: "none"};
@@ -207,7 +211,7 @@ export async function main(argv) {
     process.stdout.write(`${JSON.stringify({mode: "dry-run", books: books.length, frontend_commit: frontendCommit})}\n`);
     return 0;
   }
-  const outcome = await runBatch({books, journals, batchJournal, release, audit, reconstruct, kind, writeJournal, log});
+  const outcome = await runBatch({books, journals, batchJournal, release, audit, reconstruct, releasedSource, kind, writeJournal, log});
   const counts = {};
   for (const row of batchJournal.entries) counts[row.status] = (counts[row.status] ?? 0) + 1;
   process.stdout.write(`${JSON.stringify({mode: "apply", ...outcome, counts, journal: batchPath})}\n`);
