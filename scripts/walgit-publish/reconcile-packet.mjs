@@ -65,34 +65,34 @@ export function planReconciliation({slug, packet, live, packetTime, liveTime}) {
     else if (Buffer.compare(packetBytes, liveBytes) !== 0) changes.push({path, action: "replace", from: "live", reason: "D-A"});
   }
 
-  // Published assets the packet never carried (contributor packets are
-  // assetless) are production's to keep: add them under D-A, outside drift.
-  for (const [path, liveBytes] of liveMap) {
-    if (!path.startsWith("assets/") || packetMap.has(path)) continue;
-    changes.push({path, action: "add", from: "live", reason: "D-A"});
-    const assetPath = path.slice("assets/".length);
-    assetAdditions.push({path: assetPath, sha256: sha256Hex(liveBytes), mime: MIME[extname(assetPath).toLowerCase()] ?? "application/octet-stream"});
-  }
-  const liveOnlyAssets = new Set([...liveMap.keys()].filter((path) => path.startsWith("assets/") && !packetMap.has(path)));
-  const contentPaths = new Set([...packetMap.keys(), ...liveMap.keys()].filter((path) => !SYSTEMATIC.has(path) && !liveOnlyAssets.has(path) && kindOf(path) === "source"));
-  const drifted = [...contentPaths].filter((path) => {
+  // Content drift means the notes differ. Assets are published bytes:
+  // production's stand under D-A unless the packet wins a content-drift book.
+  const differs = (path) => {
     const packetBytes = packetMap.get(path);
     const liveBytes = liveMap.get(path);
     return packetBytes === undefined || liveBytes === undefined || Buffer.compare(packetBytes, liveBytes) !== 0;
-  });
-  const contentDrift = drifted.length > 0;
+  };
+  const notePaths = [...new Set([...packetMap.keys(), ...liveMap.keys()])].filter((path) => path.startsWith("notes/") && !SYSTEMATIC.has(path));
+  const driftedNotes = notePaths.filter(differs);
+  const contentDrift = driftedNotes.length > 0;
   let winner = null;
-  if (contentDrift) {
-    winner = Date.parse(liveTime) > Date.parse(packetTime) ? "live" : "packet";
-    if (winner === "live") {
-      for (const path of drifted) {
-        const liveBytes = liveMap.get(path);
-        if (liveBytes === undefined) {
-          changes.push({path, action: "remove", from: "packet", reason: "D-B"});
-          continue;
-        }
-        changes.push({path, action: packetMap.has(path) ? "replace" : "add", from: "live", reason: "D-B"});
-      }
+  if (contentDrift) winner = Date.parse(liveTime) > Date.parse(packetTime) ? "live" : "packet";
+
+  const assetFromLive = (path, liveBytes, reason) => {
+    changes.push({path, action: packetMap.has(path) ? "replace" : "add", from: "live", reason});
+    const assetPath = path.slice("assets/".length);
+    assetAdditions.push({path: assetPath, sha256: sha256Hex(liveBytes), bytes: liveBytes.length, mime: MIME[extname(assetPath).toLowerCase()] ?? "application/octet-stream"});
+  };
+  if (winner !== "packet") {
+    for (const [path, liveBytes] of liveMap) {
+      if (path.startsWith("assets/") && differs(path)) assetFromLive(path, liveBytes, winner === "live" ? "D-B" : "D-A");
+    }
+  }
+  if (winner === "live") {
+    for (const path of driftedNotes) {
+      const liveBytes = liveMap.get(path);
+      if (liveBytes === undefined) changes.push({path, action: "remove", from: "packet", reason: "D-B"});
+      else changes.push({path, action: packetMap.has(path) ? "replace" : "add", from: "live", reason: "D-B"});
     }
   }
   return {slug, contentDrift, winner, changes: changes.sort(byPath), assetAdditions: assetAdditions.sort(byPath)};
@@ -122,11 +122,16 @@ export function applyChanges({checkout, plan, liveBytes}) {
       if (!existsSync(full)) continue;
       const manifest = readJsonFile(full);
       if (!Array.isArray(manifest.files)) manifest.files = [];
-      const known = new Set(manifest.files.map((file) => file.path));
       let changed = false;
       for (const addition of plan.assetAdditions) {
-        if (known.has(addition.path)) continue;
-        manifest.files.push({path: addition.path, sha256: addition.sha256, mime: addition.mime, publishable: true});
+        const existing = manifest.files.find((file) => file.path === addition.path);
+        if (existing) {
+          if (existing.sha256 === addition.sha256 && existing.bytes === addition.bytes) continue;
+          existing.sha256 = addition.sha256;
+          existing.bytes = addition.bytes;
+        } else {
+          manifest.files.push({path: addition.path, sha256: addition.sha256, bytes: addition.bytes, mime: addition.mime, publishable: true});
+        }
         changed = true;
       }
       if (changed) {
@@ -243,6 +248,7 @@ export async function main(argv) {
       limit: {type: "string"},
       apply: {type: "boolean", default: false},
       "dry-run": {type: "boolean", default: false},
+      report: {type: "string"},
     },
   });
   if (values.apply === values["dry-run"]) throw new Error("exactly one of --dry-run or --apply is required");
@@ -276,7 +282,12 @@ export async function main(argv) {
   }
   const counts = {};
   for (const result of results) counts[result.status] = (counts[result.status] ?? 0) + 1;
-  process.stdout.write(`${JSON.stringify({mode: values.apply ? "apply" : "dry-run", books: results.length, counts, journal: values.apply ? journalPath : null})}\n`);
+  if (values.report) {
+    const reportPath = resolve(values.report);
+    mkdirSync(dirname(reportPath), {recursive: true});
+    writeFileSync(reportPath, `${JSON.stringify({schema_version: 1, kind: "walgit/reconcile-report", mode: values.apply ? "apply" : "dry-run", generated_at: new Date().toISOString(), counts, books: results.map(({plan: _plan, ...rest}) => rest)}, null, 2)}\n`);
+  }
+  process.stdout.write(`${JSON.stringify({mode: values.apply ? "apply" : "dry-run", books: results.length, counts, journal: values.apply ? journalPath : null, report: values.report ?? null})}\n`);
   return results.some((result) => ["packet_mismatch", "unresolved"].includes(result.status)) ? 1 : 0;
 }
 

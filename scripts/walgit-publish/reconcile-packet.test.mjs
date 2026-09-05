@@ -44,12 +44,12 @@ test("D-B: when production is newer, every live source object replaces the packe
   assert.equal(plan.contentDrift, true);
   assert.equal(plan.winner, "live");
   assert.deepEqual(plan.changes, [
-    {path: "assets/x.png", action: "add", from: "live", reason: "D-A"},
+    {path: "assets/x.png", action: "add", from: "live", reason: "D-B"},
     {path: "notes/concepts/A.md", action: "replace", from: "live", reason: "D-B"},
     {path: "notes/concepts/New.md", action: "add", from: "live", reason: "D-B"},
     {path: "notes/concepts/Old.md", action: "remove", from: "packet", reason: "D-B"},
   ]);
-  assert.deepEqual(plan.assetAdditions, [{path: "x.png", sha256: "8d1c0df6a2a7f6a8b3c3f1a5e0f2b9d4c7e8a1b2c3d4e5f60718293a4b5c6d7e".length === 64 ? plan.assetAdditions[0].sha256 : "", mime: "image/png"}]);
+  assert.deepEqual(plan.assetAdditions.map((a) => [a.path, a.mime, a.bytes]), [["x.png", "image/png", 4]]);
   assert.match(plan.assetAdditions[0].sha256, /^[a-f0-9]{64}$/);
 });
 
@@ -192,4 +192,44 @@ test("D-A: assets production serves that the packet lacks are added, and do not 
   assert.equal(plan.winner, null);
   assert.deepEqual(plan.changes, [{path: "assets/cover.jpg", action: "add", from: "live", reason: "D-A"}]);
   assert.deepEqual(plan.assetAdditions.map((a) => [a.path, a.mime]), [["cover.jpg", "image/jpeg"]]);
+});
+
+test("an asset that differs only in bytes follows production under D-A and is not content drift; the manifest entry is updated", () => {
+  const plan = planReconciliation({
+    slug: "a",
+    packet: [{path: "meta.json", bytes: b('{"id":"a"}')}, {path: "notes/Welcome.md", bytes: b("w")}, {path: "assets/cover.jpg", bytes: Buffer.from([1, 1, 1])}],
+    live: [{path: "meta.json", bytes: b('{"id":"a"}')}, {path: "notes/Welcome.md", bytes: b("w")}, {path: "assets/cover.jpg", bytes: Buffer.from([2, 2, 2])}],
+    packetTime: T2, liveTime: T1,
+  });
+  assert.equal(plan.contentDrift, false);
+  assert.deepEqual(plan.changes, [{path: "assets/cover.jpg", action: "replace", from: "live", reason: "D-A"}]);
+  assert.deepEqual(plan.assetAdditions.map((a) => [a.path, a.mime, a.bytes]), [["cover.jpg", "image/jpeg", 3]]);
+});
+
+test("when the packet wins a content-drift book, its own assets stand", () => {
+  const plan = planReconciliation({
+    slug: "a",
+    packet: [{path: "meta.json", bytes: b('{"id":"a"}')}, {path: "notes/concepts/A.md", bytes: b("newer")}, {path: "assets/cover.jpg", bytes: Buffer.from([1])}],
+    live: [{path: "meta.json", bytes: b('{"id":"a"}')}, {path: "notes/concepts/A.md", bytes: b("older")}, {path: "assets/cover.jpg", bytes: Buffer.from([2])}],
+    packetTime: T2, liveTime: T1,
+  });
+  assert.equal(plan.contentDrift, true);
+  assert.equal(plan.winner, "packet");
+  assert.deepEqual(plan.changes, []);
+});
+
+test("applyChanges updates an existing manifest entry's digest and size for a replaced asset", () => {
+  const dir = mkdtempSync(join(tmpdir(), "reconcile-asset-"));
+  try {
+    mkdirSync(join(dir, "book-build"), {recursive: true});
+    mkdirSync(join(dir, "assets"), {recursive: true});
+    writeFileSync(join(dir, "assets", "cover.jpg"), Buffer.from([1, 1, 1]));
+    writeFileSync(join(dir, "book-build", "image-manifest.json"), JSON.stringify({schema_version: 1, files: [{path: "cover.jpg", sha256: "0".repeat(64), bytes: 3, mime: "image/jpeg", publishable: true, provenance: "kept"}]}));
+    const plan = {changes: [{path: "assets/cover.jpg", action: "replace", from: "live", reason: "D-A"}], assetAdditions: [{path: "cover.jpg", sha256: "f".repeat(64), mime: "image/jpeg", bytes: 2}]};
+    applyChanges({checkout: dir, plan, liveBytes: new Map([["assets/cover.jpg", Buffer.from([2, 2])]])});
+    const files = JSON.parse(readFileSync(join(dir, "book-build", "image-manifest.json"), "utf8")).files;
+    assert.deepEqual(files, [{path: "cover.jpg", sha256: "f".repeat(64), bytes: 2, mime: "image/jpeg", publishable: true, provenance: "kept"}]);
+  } finally {
+    rmSync(dir, {recursive: true, force: true});
+  }
 });
