@@ -11,6 +11,7 @@ import {buildBookReleaseInventory} from "../book-rewrite/release-wave.mjs";
 import {fetchAndMaterializePacket} from "./git-client.mjs";
 import {packetInventory} from "./packet-inventory.mjs";
 import {tokenSourceFromFile} from "./publish-from-walgit.mjs";
+import {preservedIdentity, registeredPreservation, synthesizeImageManifest, verifyPreservedTree} from "./preservation-release.mjs";
 import {createReadOnlyR2} from "./r2-read.mjs";
 
 const sha256Hex = (data) => createHash("sha256").update(data).digest("hex");
@@ -107,16 +108,26 @@ export function verdictFor({objects, packetMatches, buildError}) {
 
 const countClasses = (objects) => Object.fromEntries(CLASSES.map((klass) => [klass, objects.filter((object) => object.class === klass).length]));
 
-/** Fetches the packet at its commit into a temporary checkout and digests it; the caller removes the checkout. */
-export function packetFetcher({walgit, tokenSource, tempRoot = tmpdir()}) {
+/**
+ * Fetches the tree at its commit into a temporary checkout and digests it;
+ * the caller removes the checkout. In preservation mode the tree is proven
+ * against its record and the builder's image manifest is derived from it.
+ */
+export function packetFetcher({walgit, tokenSource, tempRoot = tmpdir(), kind = "walgit", fetchImpl = fetchAndMaterializePacket}) {
   return async ({slug, sha}) => {
     const jobRoot = mkdtempSync(join(tempRoot, "parity-audit-"));
     const checkout = join(jobRoot, "packet");
+    const cleanup = () => rmSync(jobRoot, {recursive: true, force: true});
     try {
-      await fetchAndMaterializePacket({baseUrl: walgit, slug, sha, tokenSource, destination: checkout});
-      return {checkout, packetSha256: packetInventory(checkout).packetSha256, cleanup: () => rmSync(jobRoot, {recursive: true, force: true})};
+      await fetchImpl({baseUrl: walgit, slug, sha, tokenSource, destination: checkout});
+      if (kind === "walgit-preservation") {
+        const verified = verifyPreservedTree(checkout);
+        synthesizeImageManifest(checkout);
+        return {checkout, packetSha256: verified.treeSha256, treeSha256: verified.treeSha256, recordSha256: verified.recordSha256, cleanup};
+      }
+      return {checkout, packetSha256: packetInventory(checkout).packetSha256, cleanup};
     } catch (error) {
-      rmSync(jobRoot, {recursive: true, force: true});
+      cleanup();
       throw error;
     }
   };
@@ -271,6 +282,9 @@ export async function main(argv) {
       out: {type: "string", default: ".infinity-notes/bookops/walgit-migration/parity"},
       only: {type: "string", multiple: true, default: []},
       limit: {type: "string"},
+      preserved: {type: "boolean", default: false},
+      "preserved-walgit": {type: "string", default: "https://walgit-edge-production.up.railway.app/preserved"},
+      "bookops-root": {type: "string", default: ".infinity-notes/bookops"},
     },
   });
   if (!values["walgit-token-file"]) throw new Error("--walgit-token-file is required");
@@ -279,11 +293,24 @@ export async function main(argv) {
 
   const {pointerObject, livePrefixes, catalogRows} = await loadLiveContext(r2);
 
-  let entries = inventory.entries.filter((entry) => entry.class === "already-staged");
-  if (values.only.length > 0) entries = entries.filter((entry) => values.only.includes(entry.id));
+  const tokenSource = tokenSourceFromFile(values["walgit-token-file"]);
+  const kind = values.preserved ? "walgit-preservation" : "walgit";
+  const fetchPacket = packetFetcher({walgit: (values.preserved ? values["preserved-walgit"] : values.walgit).replace(/\/$/, ""), tokenSource, kind});
+  let entries;
+  if (values.preserved) {
+    entries = [];
+    for (const entry of inventory.entries.filter((candidate) => candidate.class === "workspace-incomplete")) {
+      if (values.only.length > 0 && !values.only.includes(entry.id)) continue;
+      const registered = registeredPreservation(resolve(values["bookops-root"]), entry.id);
+      if (!registered) throw new Error(`no preservation registration event for ${entry.id}`);
+      entries.push(await preservedIdentity({slug: entry.id, registered, fetchPreserved: fetchPacket}));
+    }
+  } else {
+    entries = inventory.entries.filter((entry) => entry.class === "already-staged");
+    if (values.only.length > 0) entries = entries.filter((entry) => values.only.includes(entry.id));
+  }
   if (values.limit) entries = entries.slice(0, Number(values.limit));
 
-  const fetchPacket = packetFetcher({walgit: values.walgit.replace(/\/$/, ""), tokenSource: tokenSourceFromFile(values["walgit-token-file"])});
   const books = [];
   for (const entry of entries) {
     const started = Date.now();

@@ -80,3 +80,38 @@ test("runBatch resumes past books the batch journal already shows live-verified"
   await runBatch({books: [book("a"), book("b")], journals: {}, batchJournal: journal, ...d});
   assert.deepEqual(d.calls, ["release:i369-b-cccccccc-r1", "audit:b"]);
 });
+
+import {composeDossier as composeDossier2, preservedIdentity, registeredPreservation} from "./batch-release.mjs";
+import {mkdirSync as mkdirSync2, mkdtempSync as mkdtempSync2, rmSync as rmSync2, writeFileSync as writeFileSync2} from "node:fs";
+import {tmpdir as tmpdir2} from "node:os";
+import {join as join2} from "node:path";
+
+test("registeredPreservation reads the registration event's commit and record digest for a slug", () => {
+  const root = mkdtempSync2(join2(tmpdir2(), "bookops-"));
+  try {
+    const dir = join2(root, "events", "presentations", "book-p");
+    mkdirSync2(dir, {recursive: true});
+    writeFileSync2(join2(dir, "aaaa--bbbb.json"), JSON.stringify({payload_type: "walgit-preservation-registered", payload: {kind: "walgit/preservation-registered", id: "book-p", walgit_sha: "1".repeat(40), preservation_record_sha256: "2".repeat(64)}}));
+    writeFileSync2(join2(dir, "cccc--dddd.json"), JSON.stringify({payload_type: "baseline-adopted", payload: {kind: "baseline-adopted", id: "book-p"}}));
+    assert.deepEqual(registeredPreservation(root, "book-p"), {walgit_sha: "1".repeat(40), preservation_record_sha256: "2".repeat(64)});
+    assert.equal(registeredPreservation(root, "book-none"), null);
+  } finally {
+    rmSync2(root, {recursive: true, force: true});
+  }
+});
+
+test("preservedIdentity fetches the registered commit, requires the record digest to match, and reports the tree digest", async () => {
+  const fetches = [];
+  const fetchPreserved = async ({slug, sha}) => { fetches.push(`${slug}@${sha}`); return {checkout: "/tmp/x", treeSha256: "3".repeat(64), recordSha256: "2".repeat(64), cleanup: () => {}}; };
+  const identity = await preservedIdentity({slug: "book-p", registered: {walgit_sha: "1".repeat(40), preservation_record_sha256: "2".repeat(64)}, fetchPreserved});
+  assert.deepEqual(identity, {id: "book-p", walgit_sha: "1".repeat(40), packet_sha256: "3".repeat(64), record_sha256: "2".repeat(64)});
+  assert.deepEqual(fetches, ["book-p@" + "1".repeat(40)]);
+  await assert.rejects(preservedIdentity({slug: "book-p", registered: {walgit_sha: "1".repeat(40), preservation_record_sha256: "9".repeat(64)}, fetchPreserved}), /record digest/);
+});
+
+test("composeDossier for a preserved book carries the preservation kind and the registered-tree basis", () => {
+  const out = composeDossier2({entry: {id: "book-p", walgit_sha: "1".repeat(40), packet_sha256: "3".repeat(64), record_sha256: "2".repeat(64)}, journal: undefined, kind: "walgit-preservation"});
+  assert.deepEqual(out.dossier, {milestone: "release-eligible", packet_sha256: "3".repeat(64), release_source: {kind: "walgit-preservation", sha: "1".repeat(40), slug: "book-p"}});
+  assert.equal(out.basis.rule, "I369 preservation release: registered tree");
+  assert.equal(out.basis.record_sha256, "2".repeat(64));
+});

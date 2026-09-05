@@ -111,3 +111,35 @@ test("a differing JSON object names its changed, added, and removed top-level ke
   const text = classifyObjects([{path: "notes/a.md", bytes: Buffer.from("x")}], [{path: "notes/a.md", bytes: Buffer.from("y")}]);
   assert.equal(text[0].json_delta, undefined);
 });
+
+import {packetFetcher} from "./parity-audit.mjs";
+import {mkdirSync as mkdirSyncP, mkdtempSync as mkdtempSyncP, existsSync as existsSyncP, rmSync as rmSyncP, writeFileSync as writeFileSyncP, readFileSync as readFileSyncP} from "node:fs";
+import {tmpdir as tmpdirP} from "node:os";
+import {join as joinP} from "node:path";
+import {createHash as createHashP} from "node:crypto";
+import {canonicalJson as canonicalJsonP} from "./bookops-events.mjs";
+import {packetInventory as packetInventoryP} from "./packet-inventory.mjs";
+
+test("packetFetcher in preservation mode verifies the record, reports the tree digest, and synthesizes the image manifest", async () => {
+  const sha256 = (v) => createHashP("sha256").update(v).digest("hex");
+  const source = mkdtempSyncP(joinP(tmpdirP(), "preserved-src-"));
+  mkdirSyncP(joinP(source, "notes"), {recursive: true});
+  writeFileSyncP(joinP(source, "meta.json"), '{"id":"book-p","title":"P"}\n');
+  writeFileSyncP(joinP(source, "notes", "Welcome.md"), "# W\n");
+  const files = packetInventoryP(source).files.map(({bytes, path, sha256: d}) => ({bytes, path, sha256: d}));
+  const body = {schema_version: 1, kind: "walgit/preservation-record", id: "book-p", source: {kind: "published-worker", worker_base_url: "x"}, tree: {files, tree_sha256: sha256(canonicalJsonP(files))}, live_snapshot: {recorded_sha256: "a".repeat(64), current_sha256: "a".repeat(64), reconciles: true}, absent_evidence: [], serving_disposition: "legacy-frozen-live", non_claim: "n"};
+  writeFileSyncP(joinP(source, "PRESERVATION.json"), `${canonicalJsonP({...body, record_sha256: sha256(canonicalJsonP(body))})}\n`);
+  try {
+    const fetch = packetFetcher({walgit: "https://edge.test/preserved", tokenSource: () => "t", kind: "walgit-preservation", fetchImpl: async ({destination}) => { const {cpSync} = await import("node:fs"); cpSync(source, destination, {recursive: true}); }});
+    const fetched = await fetch({slug: "book-p", sha: "1".repeat(40)});
+    try {
+      assert.equal(fetched.packetSha256, body.tree.tree_sha256);
+      assert.equal(fetched.recordSha256, sha256(canonicalJsonP(body)));
+      assert.equal(existsSyncP(joinP(fetched.checkout, "book-build", "image-manifest.json")), true);
+    } finally {
+      fetched.cleanup();
+    }
+  } finally {
+    rmSyncP(source, {recursive: true, force: true});
+  }
+});

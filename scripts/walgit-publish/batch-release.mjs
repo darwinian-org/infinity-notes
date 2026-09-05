@@ -7,6 +7,7 @@ import {fileURLToPath} from "node:url";
 import {parseArgs} from "node:util";
 
 import {auditBook, loadLiveContext, packetFetcher as auditFetcher} from "./parity-audit.mjs";
+import {preservedIdentity, registeredPreservation} from "./preservation-release.mjs";
 import {tokenSourceFromFile} from "./publish-from-walgit.mjs";
 import {createReadOnlyR2} from "./r2-read.mjs";
 
@@ -17,7 +18,15 @@ export function releaseIdFor({slug, walgitSha, revision = 1}) {
 }
 
 /** The dossier the runner consumes, plus the basis on which this issue grandfathers it as release-eligible. */
-export function composeDossier({entry, journal}) {
+export {preservedIdentity, registeredPreservation};
+
+export function composeDossier({entry, journal, kind = "walgit"}) {
+  if (kind === "walgit-preservation") {
+    return {
+      dossier: {milestone: "release-eligible", packet_sha256: entry.packet_sha256, release_source: {kind: "walgit-preservation", sha: entry.walgit_sha, slug: entry.id}},
+      basis: {rule: "I369 preservation release: registered tree", record_sha256: entry.record_sha256, changes: 0, winner: null, reconciled_at: null},
+    };
+  }
   if (journal) {
     return {
       dossier: {milestone: "release-eligible", packet_sha256: journal.packet_sha256_after, release_source: {kind: "walgit", sha: journal.walgit_sha_after, slug: entry.id}},
@@ -34,7 +43,7 @@ export function composeDossier({entry, journal}) {
  * Runs the batch. `release`, `audit`, and `reconstruct` are injectable so the
  * contract is testable without a network; the CLI wires the real runner.
  */
-export async function runBatch({books, journals, batchJournal, release, audit, reconstruct, now = () => new Date().toISOString(), writeJournal = () => {}, log = () => {}}) {
+export async function runBatch({books, journals, batchJournal, release, audit, reconstruct, kind = "walgit", now = () => new Date().toISOString(), writeJournal = () => {}, log = () => {}}) {
   for (const {entry, live} of books) {
     if (batchJournal.entries.some((row) => row.slug === entry.id && row.status === "live-verified")) {
       log(`${entry.id}: already live-verified in the batch journal; skipping`);
@@ -49,7 +58,7 @@ export async function runBatch({books, journals, batchJournal, release, audit, r
         continue;
       }
     }
-    const {dossier, basis} = composeDossier({entry, journal: journals[entry.id]});
+    const {dossier, basis} = composeDossier({entry, journal: journals[entry.id], kind});
     const releaseId = releaseIdFor({slug: entry.id, walgitSha: dossier.release_source.sha});
     log(`${entry.id}: releasing ${releaseId} (${basis.rule}, ${basis.changes} change(s))`);
     const outcome = await release({slug: entry.id, releaseId, dossier, basis});
@@ -112,6 +121,9 @@ export async function main(argv) {
       limit: {type: "string"},
       apply: {type: "boolean", default: false},
       "dry-run": {type: "boolean", default: false},
+      preserved: {type: "boolean", default: false},
+      "preserved-walgit": {type: "string", default: "https://walgit-edge-production.up.railway.app/preserved"},
+      "bookops-root": {type: "string", default: ".infinity-notes/bookops"},
     },
   });
   if (values.apply === values["dry-run"]) throw new Error("exactly one of --dry-run or --apply is required");
@@ -126,12 +138,26 @@ export async function main(argv) {
   const writeJournal = () => { mkdirSync(dirname(batchPath), {recursive: true}); writeFileSync(batchPath, `${JSON.stringify(batchJournal, null, 2)}\n`); };
   const {livePrefixes} = await loadLiveContext(r2, values["pointer-key"]);
 
-  let entries = inventory.entries.filter((entry) => entry.class === "already-staged").sort((left, right) => (left.id < right.id ? -1 : 1));
-  if (values.only.length > 0) entries = entries.filter((entry) => values.only.includes(entry.id));
+  const kind = values.preserved ? "walgit-preservation" : "walgit";
+  const walgit = (values.preserved ? values["preserved-walgit"] : values.walgit).replace(/\/$/, "");
+  const tokenSource = tokenSourceFromFile(values["walgit-token-file"]);
+  const fetcher = auditFetcher({walgit, tokenSource, kind});
+  let entries;
+  if (values.preserved) {
+    entries = [];
+    for (const entry of inventory.entries.filter((candidate) => candidate.class === "workspace-incomplete").sort((left, right) => (left.id < right.id ? -1 : 1))) {
+      if (values.only.length > 0 && !values.only.includes(entry.id)) continue;
+      const registered = registeredPreservation(resolve(values["bookops-root"]), entry.id);
+      if (!registered) throw new Error(`no preservation registration event for ${entry.id}`);
+      entries.push(await preservedIdentity({slug: entry.id, registered, fetchPreserved: fetcher}));
+    }
+  } else {
+    entries = inventory.entries.filter((entry) => entry.class === "already-staged").sort((left, right) => (left.id < right.id ? -1 : 1));
+    if (values.only.length > 0) entries = entries.filter((entry) => values.only.includes(entry.id));
+  }
   if (values.limit) entries = entries.slice(0, Number(values.limit));
   const books = entries.map((entry) => ({entry, live: livePrefixes[entry.id]}));
   const frontendCommit = values["frontend-commit"] ?? (await fetchMarker(values["deployment-url"]));
-  const walgit = values.walgit.replace(/\/$/, "");
   const commonArgs = ["--worker", values.worker, "--token-file", values["token-file"], "--pointer-key", values["pointer-key"], "--releases-root", values["releases-root"]];
   const runner = values.runner ? resolve(values.runner) : runnerCli;
   const log = (line) => process.stderr.write(`${line}\n`);
@@ -166,7 +192,7 @@ export async function main(argv) {
     return auditBook({
       entry: {id: slug, walgit_sha: dossier.release_source.sha, packet_sha256: dossier.packet_sha256},
       livePrefixes: fresh.livePrefixes, r2,
-      fetchPacket: auditFetcher({walgit, tokenSource: tokenSourceFromFile(values["walgit-token-file"])}),
+      fetchPacket: fetcher,
       catalogRows: fresh.catalogRows,
     });
   };
@@ -174,13 +200,13 @@ export async function main(argv) {
   if (!values.apply) {
     log(`dry-run: ${books.length} book(s); frontend marker ${frontendCommit}`);
     for (const {entry, live} of books) {
-      const {dossier, basis} = composeDossier({entry, journal: journals[entry.id]});
+      const {dossier, basis} = composeDossier({entry, journal: journals[entry.id], kind});
       log(`${entry.id}: would release ${releaseIdFor({slug: entry.id, walgitSha: dossier.release_source.sha})} from ${live?.served_from ?? "unresolved"}${live?.release_id ? ` (${live.release_id})` : ""} — ${basis.rule}, ${basis.changes} change(s)`);
     }
     process.stdout.write(`${JSON.stringify({mode: "dry-run", books: books.length, frontend_commit: frontendCommit})}\n`);
     return 0;
   }
-  const outcome = await runBatch({books, journals, batchJournal, release, audit, reconstruct, writeJournal, log});
+  const outcome = await runBatch({books, journals, batchJournal, release, audit, reconstruct, kind, writeJournal, log});
   const counts = {};
   for (const row of batchJournal.entries) counts[row.status] = (counts[row.status] ?? 0) + 1;
   process.stdout.write(`${JSON.stringify({mode: "apply", ...outcome, counts, journal: batchPath})}\n`);

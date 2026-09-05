@@ -71,3 +71,34 @@ export function synthesizeImageManifest(treeRoot) {
   writeFileSync(join(treeRoot, "image-manifest.json"), text);
   return manifest;
 }
+
+/** The registration event for a slug: the commit and record digest the preservation tier recorded. */
+export function registeredPreservation(runtimeRoot, slug) {
+  const dir = join(runtimeRoot, "events", "presentations", slug);
+  if (!existsSync(dir)) return null;
+  const events = readdirSync(dir)
+    .filter((name) => name.endsWith(".json"))
+    .map((name) => JSON.parse(readFileSync(join(dir, name), "utf8")))
+    .filter((event) => event.payload_type === "walgit-preservation-registered")
+    .sort((left, right) => String(left.recorded_at ?? "").localeCompare(String(right.recorded_at ?? "")));
+  if (events.length === 0) return null;
+  const {walgit_sha, preservation_record_sha256} = events.at(-1).payload;
+  return {walgit_sha, preservation_record_sha256};
+}
+
+/**
+ * Resolves the release identity of a preserved book from its registration:
+ * fetch the registered commit, require the fetched record to be the
+ * registered record, and report the tree digest the dossier binds.
+ */
+export async function preservedIdentity({slug, registered, fetchPreserved}) {
+  const fetched = await fetchPreserved({slug, sha: registered.walgit_sha});
+  try {
+    if (fetched.recordSha256 !== registered.preservation_record_sha256) {
+      throw new Error(`preservation-record: fetched record digest ${fetched.recordSha256} is not the registered record digest ${registered.preservation_record_sha256}`);
+    }
+    return {id: slug, walgit_sha: registered.walgit_sha, packet_sha256: fetched.treeSha256, record_sha256: fetched.recordSha256};
+  } finally {
+    fetched.cleanup();
+  }
+}
