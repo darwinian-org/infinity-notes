@@ -44,7 +44,7 @@ test("D-B: when production is newer, every live source object replaces the packe
   assert.equal(plan.contentDrift, true);
   assert.equal(plan.winner, "live");
   assert.deepEqual(plan.changes, [
-    {path: "assets/x.png", action: "add", from: "live", reason: "D-B"},
+    {path: "assets/x.png", action: "add", from: "live", reason: "D-A"},
     {path: "notes/concepts/A.md", action: "replace", from: "live", reason: "D-B"},
     {path: "notes/concepts/New.md", action: "add", from: "live", reason: "D-B"},
     {path: "notes/concepts/Old.md", action: "remove", from: "packet", reason: "D-B"},
@@ -178,4 +178,18 @@ test("reconcileBook with nothing to change reports unchanged and does not push",
   const result = await reconcileBook({...d, apply: true});
   assert.equal(result.status, "unchanged");
   assert.equal(d.pushes.length, 0);
+});
+
+test("D-A: assets production serves that the packet lacks are added, and do not count as content drift", () => {
+  const png = Buffer.from([0x89, 0x50, 0x4e, 0x47]);
+  const plan = planReconciliation({
+    slug: "a",
+    packet: [{path: "meta.json", bytes: b('{"id":"a"}')}, {path: "notes/Welcome.md", bytes: b("w")}],
+    live: [{path: "meta.json", bytes: b('{"id":"a"}')}, {path: "notes/Welcome.md", bytes: b("w")}, {path: "assets/cover.jpg", bytes: png}],
+    packetTime: T2, liveTime: T1,
+  });
+  assert.equal(plan.contentDrift, false);
+  assert.equal(plan.winner, null);
+  assert.deepEqual(plan.changes, [{path: "assets/cover.jpg", action: "add", from: "live", reason: "D-A"}]);
+  assert.deepEqual(plan.assetAdditions.map((a) => [a.path, a.mime]), [["cover.jpg", "image/jpeg"]]);
 });

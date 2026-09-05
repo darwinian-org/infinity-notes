@@ -1,0 +1,82 @@
+// ABOUTME: Tests the I369 batch driver: dossier composition from the reconcile journal, release ids, the skip rule for books already on a real chain, and the stop-on-first-failure contract.
+// ABOUTME: Drives runBatch with injected release, audit, and reconstruction doubles so no network or storage is touched.
+import assert from "node:assert/strict";
+import test from "node:test";
+
+import {composeDossier, releaseIdFor, runBatch} from "./batch-release.mjs";
+
+const SHA = "c".repeat(40);
+const PACKET = "1".repeat(64);
+
+test("releaseIdFor binds the issue, slug, and the first eight hex of the Walgit commit", () => {
+  assert.equal(releaseIdFor({slug: "why-we-sleep", walgitSha: "5dd3091d3453c2ea99fd6b46a0fc99c899467926"}), "i369-why-we-sleep-5dd3091d-r1");
+  assert.equal(releaseIdFor({slug: "why-we-sleep", walgitSha: "5dd3091d3453c2ea99fd6b46a0fc99c899467926", revision: 2}), "i369-why-we-sleep-5dd3091d-r2");
+});
+
+test("composeDossier prefers the reconcile journal's after-identity and records the grandfather basis", () => {
+  const fromJournal = composeDossier({
+    entry: {id: "a", walgit_sha: "a".repeat(40), packet_sha256: "0".repeat(64)},
+    journal: {slug: "a", walgit_sha_after: SHA, packet_sha256_after: PACKET, changes: [{path: "meta.json", action: "replace", from: "live", reason: "D-A"}], winner: null},
+  });
+  assert.deepEqual(fromJournal.dossier, {milestone: "release-eligible", packet_sha256: PACKET, release_source: {kind: "walgit", sha: SHA, slug: "a"}});
+  assert.equal(fromJournal.basis.rule, "I369 grandfather: reconciled packet");
+  assert.equal(fromJournal.basis.changes, 1);
+  const fromInventory = composeDossier({entry: {id: "b", walgit_sha: SHA, packet_sha256: PACKET}, journal: undefined});
+  assert.deepEqual(fromInventory.dossier.release_source, {kind: "walgit", sha: SHA, slug: "b"});
+  assert.equal(fromInventory.basis.rule, "I369 grandfather: packet already reproducible");
+});
+
+const book = (id, live = {served_from: "base", release_id: null}) => ({entry: {id, walgit_sha: SHA, packet_sha256: PACKET}, live});
+
+const driver = (overrides = {}) => {
+  const calls = [];
+  return {
+    calls,
+    release: async ({releaseId}) => { calls.push(`release:${releaseId}`); return {status: "live-verified", closureSha256: "d".repeat(64)}; },
+    audit: async (slug) => { calls.push(`audit:${slug}`); return {verdict: "reproducible"}; },
+    reconstruct: async (releaseId) => { calls.push(`reconstruct:${releaseId}`); return {disposition: "pre-chain"}; },
+    now: () => "2026-09-05T07:00:00.000Z",
+    ...overrides,
+  };
+};
+
+test("runBatch releases each book in order, audits it, and journals live-verified", async () => {
+  const d = driver();
+  const journal = {entries: []};
+  const outcome = await runBatch({books: [book("a"), book("b")], journals: {}, batchJournal: journal, ...d});
+  assert.equal(outcome.status, "completed");
+  assert.deepEqual(d.calls, ["release:i369-a-cccccccc-r1", "audit:a", "release:i369-b-cccccccc-r1", "audit:b"]);
+  assert.deepEqual(journal.entries.map((row) => [row.slug, row.release_id, row.status, row.parity]), [["a", "i369-a-cccccccc-r1", "live-verified", "reproducible"], ["b", "i369-b-cccccccc-r1", "live-verified", "reproducible"]]);
+});
+
+test("runBatch skips a book whose current layer already reconstructs as a real chain", async () => {
+  const d = driver();
+  d.reconstruct = async (releaseId) => { d.calls.push(`reconstruct:${releaseId}`); return {disposition: "live-verified"}; };
+  const journal = {entries: []};
+  const outcome = await runBatch({books: [book("a", {served_from: "layer", release_id: "i352-a-cccccccc-r1"})], journals: {}, batchJournal: journal, ...d});
+  assert.equal(outcome.status, "completed");
+  assert.deepEqual(d.calls, ["reconstruct:i352-a-cccccccc-r1"]);
+  assert.deepEqual(journal.entries.map((row) => row.status), ["skipped-already-on-rail"]);
+});
+
+test("runBatch stops on the first release that does not close live-verified and on the first failed parity", async () => {
+  const bad = driver({release: async ({releaseId}) => ({status: releaseId.startsWith("i369-b-") ? "incident" : "live-verified", phase: "apply", error: "boom"})});
+  const journal = {entries: []};
+  const outcome = await runBatch({books: [book("a"), book("b"), book("c")], journals: {}, batchJournal: journal, ...bad});
+  assert.equal(outcome.status, "stopped");
+  assert.equal(outcome.stoppedAt, "b");
+  assert.deepEqual(journal.entries.map((row) => [row.slug, row.status]), [["a", "live-verified"], ["b", "incident"]]);
+
+  const drift = driver({audit: async (slug) => ({verdict: slug === "a" ? "source_drift" : "reproducible"})});
+  const journal2 = {entries: []};
+  const outcome2 = await runBatch({books: [book("a"), book("b")], journals: {}, batchJournal: journal2, ...drift});
+  assert.equal(outcome2.status, "stopped");
+  assert.deepEqual(journal2.entries.map((row) => [row.slug, row.status, row.parity]), [["a", "parity-failed", "source_drift"]]);
+});
+
+test("runBatch resumes past books the batch journal already shows live-verified", async () => {
+  const d = driver();
+  const journal = {entries: [{slug: "a", release_id: "i369-a-cccccccc-r1", status: "live-verified", parity: "reproducible"}]};
+  await runBatch({books: [book("a"), book("b")], journals: {}, batchJournal: journal, ...d});
+  assert.deepEqual(d.calls, ["release:i369-b-cccccccc-r1", "audit:b"]);
+});

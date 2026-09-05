@@ -65,7 +65,16 @@ export function planReconciliation({slug, packet, live, packetTime, liveTime}) {
     else if (Buffer.compare(packetBytes, liveBytes) !== 0) changes.push({path, action: "replace", from: "live", reason: "D-A"});
   }
 
-  const contentPaths = new Set([...packetMap.keys(), ...liveMap.keys()].filter((path) => !SYSTEMATIC.has(path) && kindOf(path) === "source"));
+  // Published assets the packet never carried (contributor packets are
+  // assetless) are production's to keep: add them under D-A, outside drift.
+  for (const [path, liveBytes] of liveMap) {
+    if (!path.startsWith("assets/") || packetMap.has(path)) continue;
+    changes.push({path, action: "add", from: "live", reason: "D-A"});
+    const assetPath = path.slice("assets/".length);
+    assetAdditions.push({path: assetPath, sha256: sha256Hex(liveBytes), mime: MIME[extname(assetPath).toLowerCase()] ?? "application/octet-stream"});
+  }
+  const liveOnlyAssets = new Set([...liveMap.keys()].filter((path) => path.startsWith("assets/") && !packetMap.has(path)));
+  const contentPaths = new Set([...packetMap.keys(), ...liveMap.keys()].filter((path) => !SYSTEMATIC.has(path) && !liveOnlyAssets.has(path) && kindOf(path) === "source"));
   const drifted = [...contentPaths].filter((path) => {
     const packetBytes = packetMap.get(path);
     const liveBytes = liveMap.get(path);
@@ -83,10 +92,6 @@ export function planReconciliation({slug, packet, live, packetTime, liveTime}) {
           continue;
         }
         changes.push({path, action: packetMap.has(path) ? "replace" : "add", from: "live", reason: "D-B"});
-        if (path.startsWith("assets/") && !packetMap.has(path)) {
-          const assetPath = path.slice("assets/".length);
-          assetAdditions.push({path: assetPath, sha256: sha256Hex(liveBytes), mime: MIME[extname(assetPath).toLowerCase()] ?? "application/octet-stream"});
-        }
       }
     }
   }
