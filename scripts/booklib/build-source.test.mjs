@@ -356,3 +356,44 @@ test("verifyFinalizedSource proves deterministic identity without replacing cano
     rmSync(fixture.root, { recursive: true, force: true });
   }
 });
+
+test("validateGovernance lets an intent declared pending at freeze stand once the scope is approved, and never the reverse", async () => {
+  const { validatePreExtraction } = await import("./build-source.mjs");
+  const root = realpathSync(mkdtempSync(join(tmpdir(), "build-source-drift-")));
+  const candidate = makeCandidate(root);
+
+  // The manifest froze while quotation_publication was pending; the owner approved the
+  // scope afterwards. The frozen intent is stale, not wrong: the approval is the authority.
+  const approvedLater = preExtractionManifest(root, candidate);
+  approvedLater.intended_publication.quotations.status = "pending";
+  assert.equal(aggregate(approvedLater.candidates, "quotation_publication"), "approved");
+  assert.doesNotThrow(
+    () => validatePreExtraction({ manifest: approvedLater, readCandidate: null }),
+    "a pending intent under an approved scope must be accepted",
+  );
+
+  // The reverse — an intent that claims approval the scope does not have — stays a refusal.
+  const overclaimed = preExtractionManifest(root, candidate);
+  overclaimed.candidates[0].authorization_scopes.quotation_publication =
+    pendingAuthorization("auth-quote-late", candidate.id, candidate.path);
+  overclaimed.intended_publication.quotations.status = "approved";
+  assert.throws(
+    () => validatePreExtraction({ manifest: overclaimed, readCandidate: null }),
+    /intended_publication\.quotations\.status.*must not claim approved/i,
+    "an approved intent under a pending scope must be refused",
+  );
+
+  // Denied or expired scopes are never papered over by a stale intent either.
+  const denied = preExtractionManifest(root, candidate);
+  denied.candidates[0].authorization_scopes.quotation_publication = {
+    ...pendingAuthorization("auth-quote-denied", candidate.id, candidate.path),
+    status: "denied",
+  };
+  denied.intended_publication.quotations.status = "pending";
+  assert.throws(
+    () => validatePreExtraction({ manifest: denied, readCandidate: null }),
+    /intended_publication\.quotations\.status.*must match/i,
+    "a pending intent under a denied scope must be refused",
+  );
+  rmSync(root, { recursive: true, force: true });
+});

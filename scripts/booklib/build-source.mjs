@@ -172,7 +172,17 @@ function validateGovernance(skeleton, candidates) {
         `intended_publication.${field}.authorization_scope must be ${scope}`,
       );
     }
-    if (entry.status !== aggregateAuthorizationStatus(candidates, scope)) {
+    const aggregate = aggregateAuthorizationStatus(candidates, scope);
+    // The intent is frozen with the manifest; the candidate scopes are the living
+    // authority. An intent still marked pending under a scope approved after the
+    // freeze is stale, not wrong. An intent claiming approval the scope lacks is a
+    // publication claim without authority and is always refused.
+    if (entry.status === "approved" && aggregate !== "approved") {
+      throw new Error(
+        `intended_publication.${field}.status must not claim approved while aggregate ${scope} authorization status is ${aggregate}`,
+      );
+    }
+    if (entry.status !== aggregate && !(entry.status === "pending" && aggregate === "approved")) {
       throw new Error(
         `intended_publication.${field}.status must match aggregate ${scope} authorization status`,
       );
