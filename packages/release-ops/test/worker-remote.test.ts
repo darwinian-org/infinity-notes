@@ -154,10 +154,17 @@ describe("WorkerRemote network retries", () => {
     expect(calls).toBe(1);
   });
 
-  it("gives up after three thrown network errors and surfaces the last one", async () => {
+  it("gives up after five thrown network errors and surfaces the last one", async () => {
     let calls = 0;
     const remote = make(async () => { calls += 1; throw new TypeError("fetch failed"); });
     await expect(remote.get(`${root}/_private/active-release.lock.json`)).rejects.toThrow(/fetch failed/);
-    expect(calls).toBe(3);
+    expect(calls).toBe(5);
+  });
+
+  it("rides out an outage that spans several attempts", async () => {
+    let calls = 0;
+    const remote = make(async () => { calls += 1; if (calls < 4) throw new TypeError("fetch failed"); return json({lock: null}); });
+    expect(await remote.get(`${root}/_private/active-release.lock.json`)).toBeNull();
+    expect(calls).toBe(4);
   });
 });

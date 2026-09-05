@@ -4,6 +4,7 @@ import { chmodSync, existsSync, mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { describeError } from "../src/runner.ts";
 import app from "../../worker/src/index.ts";
 import { FakeR2Bucket } from "../../worker/src/test/fakes.ts";
 import { listActiveWalgitBlockers } from "../../../scripts/walgit-publish/bookops-events.mjs";
@@ -205,5 +206,15 @@ describe("the verbs", () => {
     expect(rolled).toMatchObject({disposition: "rollback-verified", topology: "post-activation"});
     expect(h.pointer().layers).toEqual([]);
     expect(h.lock()).toMatchObject({state: "released", closure: {disposition: "rollback-verified"}});
+  });
+});
+
+describe("describeError", () => {
+  it("reports the message and every cause beneath it so a network failure names its code", () => {
+    const inner = Object.assign(new Error("connect ECONNRESET"), {code: "ECONNRESET"});
+    const outer = new TypeError("fetch failed", {cause: inner});
+    expect(describeError(outer)).toBe("fetch failed; caused by: connect ECONNRESET [ECONNRESET]");
+    expect(describeError(new Error("plain"))).toBe("plain");
+    expect(describeError("text")).toBe("text");
   });
 });

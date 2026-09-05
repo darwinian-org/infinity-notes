@@ -51,14 +51,15 @@ export class WorkerRemote implements ReleaseRemote {
     this.pointerKey = options.pointerKey;
     this.lockKey = `${options.releasesRoot}/_private/active-release.lock.json`;
     this.fetchImpl = options.fetchImpl ?? ((url, init) => fetch(url, init));
-    this.retryDelayMs = options.retryDelayMs ?? 500;
+    this.retryDelayMs = options.retryDelayMs ?? 1000;
   }
 
   /**
    * Every route is safe to repeat: reads are pure, uploads and records are
    * content-addressed, and the lock answers a repeated acquisition by the
-   * same release as held. A thrown network error is therefore retried; an
-   * HTTP status is the Worker's answer and is returned as is.
+   * same release as held. A thrown network error is therefore retried with
+   * doubling delays (1, 2, 4, 8 seconds by default) so a short outage passes;
+   * an HTTP status is the Worker's answer and is returned as is.
    */
   private async call(path: string, init: RequestInit = {}): Promise<Response> {
     const request = {
@@ -69,13 +70,14 @@ export class WorkerRemote implements ReleaseRemote {
         ...(init.headers as Record<string, string> | undefined),
       },
     };
+    const attempts = 5;
     let lastError: unknown;
-    for (let attempt = 0; attempt < 3; attempt += 1) {
+    for (let attempt = 0; attempt < attempts; attempt += 1) {
       try {
         return await this.fetchImpl(`${this.baseUrl}${path}`, request);
       } catch (error) {
         lastError = error;
-        if (attempt < 2 && this.retryDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs * (attempt + 1)));
+        if (attempt < attempts - 1 && this.retryDelayMs > 0) await new Promise((resolve) => setTimeout(resolve, this.retryDelayMs * 2 ** attempt));
       }
     }
     throw lastError;

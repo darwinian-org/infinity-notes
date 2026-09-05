@@ -180,7 +180,19 @@ const activationFromRecord = (record: StoredRecord): Activated => ({
   resolvedRoutingSha256: String(record.json.resolved_routing_sha256),
   resolvedCatalogSha256: String(record.json.resolved_catalog_sha256),
 });
-const message = (error: unknown): string => (error instanceof Error ? error.message : String(error));
+/** The message and every cause beneath it, each with its code when it has one. */
+export const describeError = (error: unknown): string => {
+  const parts: string[] = [];
+  for (let current: unknown = error, depth = 0; current !== undefined && current !== null && depth < 10; depth += 1) {
+    const text = current instanceof Error ? current.message : String(current);
+    const errorCode = current instanceof Error ? (current as Error & {code?: unknown}).code : undefined;
+    const code = typeof errorCode === "string" ? ` [${errorCode}]` : "";
+    parts.push(depth === 0 ? `${text}${code}` : `caused by: ${text}${code}`);
+    current = current instanceof Error ? current.cause : undefined;
+  }
+  return parts.join("; ");
+};
+const message = describeError;
 
 export async function runRelease(input: RunnerInput): Promise<RunnerOutcome> {
   const now = input.now ?? (() => new Date().toISOString());
