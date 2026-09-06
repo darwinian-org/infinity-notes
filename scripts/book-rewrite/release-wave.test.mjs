@@ -66,13 +66,15 @@ test('buildReleasePlan binds one inactive book to its exact local inventory', ()
   const plan = buildReleasePlan(manifestFor(makeBook()), {
     activePointer: pointer,
     activeCatalogIds: ['power-law'],
+    activeCatalogBooks: [{id: 'power-law', title: 'The Power Law'}],
     targetInventory: [],
   })
 
   assert.equal(plan.status, 'planned')
   assert.equal(plan.books.length, 1)
   assert.equal(plan.releaseType, 'addition')
-  assert.equal(plan.expectedInventory.length, 13)
+  assert.equal(plan.expectedInventory.length, 14)
+  assert.equal(plan.expectedInventory.some((entry) => entry.key.endsWith('/_merged_catalog.json')), true)
   assert.deepEqual(plan.pointerBefore, pointer)
   assert.equal(plan.expectedInventory.some((entry) => entry.key.endsWith('/_previews.json')), true)
   assert.equal(plan.expectedInventory.some((entry) => entry.key.endsWith('/_notes/Welcome.json')), true)
@@ -87,6 +89,7 @@ test('buildReleasePlan derives indexes in the lexical R2 key order and includes 
   const plan = buildReleasePlan(manifestFor(directory), {
     activePointer: pointer,
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
   const prefix = 'infinity-notes/releases/2026-08-05-bayes-pilot/books/bayesians-versus-frequentists'
@@ -129,6 +132,7 @@ test('buildReleasePlan binds metadata after the Worker adds the derived note cou
   const plan = buildReleasePlan(manifestFor(directory), {
     activePointer: pointer,
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
   const prefix = 'infinity-notes/releases/2026-08-05-bayes-pilot/books/bayesians-versus-frequentists'
@@ -150,6 +154,7 @@ test('buildReleasePlan uses the canonical book-build image manifest and never fa
   const plan = buildReleasePlan(manifestFor(directory), {
     activePointer: pointer,
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
   const prefix = 'infinity-notes/releases/2026-08-05-bayes-pilot/books/bayesians-versus-frequentists'
@@ -174,6 +179,7 @@ test('buildReleasePlan binds the full canonical image manifest, including rights
   const first = buildReleasePlan(manifestFor(directory), {
     activePointer: pointer,
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
   const manifestPath = join(directory, 'book-build', 'image-manifest.json')
@@ -183,6 +189,7 @@ test('buildReleasePlan binds the full canonical image manifest, including rights
   const second = buildReleasePlan(manifestFor(directory), {
     activePointer: pointer,
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
 
@@ -197,7 +204,8 @@ test('buildReleasePlan rejects a root-only image manifest', () => {
     () => buildReleasePlan(manifestFor(directory), {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
     }),
     /canonical image manifest/,
   )
@@ -211,7 +219,8 @@ test('buildReleasePlan requires a declared release type for its single book', ()
     () => buildReleasePlan(manifest, {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
     }),
     /release type/,
   )
@@ -225,7 +234,8 @@ test('buildReleasePlan requires exactly one valid source provenance record', () 
     () => buildReleasePlan(missing, {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
     }),
     /source provenance/i,
   )
@@ -240,7 +250,8 @@ test('buildReleasePlan requires exactly one valid source provenance record', () 
       () => buildReleasePlan({...manifestFor(directory), source_provenance}, {
         activePointer: pointer,
         activeCatalogIds: [],
-        targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
       }),
       /source provenance/i,
     )
@@ -258,7 +269,8 @@ test('buildReleasePlan accepts break-glass only for a pre-existing BookOps event
     () => buildReleasePlan(manifest, {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
       bookopsEventIds: [],
     }),
     /break-glass.*BookOps event/i,
@@ -266,6 +278,7 @@ test('buildReleasePlan accepts break-glass only for a pre-existing BookOps event
   const plan = buildReleasePlan(manifest, {
     activePointer: pointer,
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
     bookopsEventIds: [eventId],
   })
@@ -279,6 +292,7 @@ test('buildReleasePlan accepts an active ID only as an explicit replacement', ()
   const plan = buildReleasePlan(manifest, {
     activePointer: pointer,
     activeCatalogIds: ['bayesians-versus-frequentists'],
+    activeCatalogBooks: [{id: 'bayesians-versus-frequentists', title: 'Bayesians versus Frequentists'}],
     targetInventory: [],
   })
 
@@ -293,6 +307,7 @@ test('buildReleasePlan rejects release intent that disagrees with catalog state'
     () => buildReleasePlan(manifest, {
       activePointer: pointer,
       activeCatalogIds: ['bayesians-versus-frequentists'],
+      activeCatalogBooks: [{id: 'bayesians-versus-frequentists', title: 'Bayesians versus Frequentists'}],
       targetInventory: [],
     }),
     /addition.*already active/,
@@ -301,7 +316,8 @@ test('buildReleasePlan rejects release intent that disagrees with catalog state'
     () => buildReleasePlan({...manifest, release_type: 'replacement'}, {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
     }),
     /replacement.*active/,
   )
@@ -316,7 +332,8 @@ test('buildReleasePlan rejects multiple books in one immutable release manifest'
     () => buildReleasePlan(manifest, {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
     }),
     /exactly one book/,
   )
@@ -330,7 +347,8 @@ test('buildReleasePlan rejects a mixed curation, reused target, or unsafe catalo
     () => buildReleasePlan({...manifest, curated_catalog_ids: ['different-id']}, {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [],
+activeCatalogBooks: [],
+    targetInventory: [],
     }),
     /curated catalog IDs must equal manifest book IDs/,
   )
@@ -338,7 +356,7 @@ test('buildReleasePlan rejects a mixed curation, reused target, or unsafe catalo
     () => buildReleasePlan(manifest, {
       activePointer: pointer,
       activeCatalogIds: [],
-      targetInventory: [{key: 'infinity-notes/releases/old-object', bytes: 1, sha256: 'a'.repeat(64)}],
+activeCatalogBooks: [],targetInventory: [{key: 'infinity-notes/releases/old-object', bytes: 1, sha256: 'a'.repeat(64)}],
     }),
     /immutable target prefix is not empty/,
   )
@@ -385,6 +403,7 @@ test('release-wave rejects an incomplete plan before it can release the publicat
     activePointer: pointer,
     activePointerEtag: 'pointer-etag-v1',
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })))
   const script = join(process.cwd(), 'scripts', 'book-rewrite', 'release-wave.mjs')
@@ -408,6 +427,7 @@ test('verifyReleaseInventory requires exact remote parity before activation', ()
   const plan = buildReleasePlan(manifestFor(makeBook()), {
     activePointer: pointer,
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
 
@@ -423,6 +443,7 @@ test('releaseLockForPlan binds an immutable plan to its exact active-pointer ver
     activePointer: pointer,
     activePointerEtag: 'pointer-etag-v1',
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
 
@@ -443,6 +464,7 @@ test('releaseLockForPlan rejects provenance drift after planning', () => {
     activePointer: pointer,
     activePointerEtag: 'pointer-etag-v1',
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
   assert.throws(
@@ -459,6 +481,7 @@ test('releaseLockForPlan rejects a persisted plan whose immutable payload was ch
     activePointer: pointer,
     activePointerEtag: 'pointer-etag-v1',
     activeCatalogIds: [],
+activeCatalogBooks: [],
     targetInventory: [],
   })
 
@@ -472,7 +495,8 @@ test('buildReleasePlan resolves book directories outside the manifest so the pla
   const first = makeBook()
   const second = makeBook()
   const manifest = {...manifestFor(first), books: [{id: 'bayesians-versus-frequentists'}]}
-  const remote = {activePointer: pointer, activeCatalogIds: ['power-law'], targetInventory: []}
+  const remote = {activePointer: pointer, activeCatalogIds: ['power-law'],
+    activeCatalogBooks: [{id: 'power-law', title: 'The Power Law'}], targetInventory: []}
   const planFirst = buildReleasePlan(manifest, remote, {resolveDirectory: () => first})
   const planSecond = buildReleasePlan(manifest, remote, {resolveDirectory: () => second})
   assert.equal(planFirst.planSha256, planSecond.planSha256)
@@ -486,7 +510,7 @@ test('buildReleasePlan accepts a preservation provenance with exactly its keys f
   const manifest = manifestFor(directory)
   const slug = manifest.books[0].id
   const provenance = {kind: 'walgit-preservation', slug, sha: 'c'.repeat(40), record_sha256: 'e'.repeat(64)}
-  const plan = buildReleasePlan({...manifest, source_provenance: provenance}, {activePointer: pointer, activeCatalogIds: [], targetInventory: []})
+  const plan = buildReleasePlan({...manifest, source_provenance: provenance}, {activePointer: pointer, activeCatalogIds: [], activeCatalogBooks: [], targetInventory: []})
   assert.deepEqual(plan.sourceProvenance, provenance)
   for (const bad of [
     {...provenance, packet_sha256: 'd'.repeat(64)},
@@ -495,7 +519,7 @@ test('buildReleasePlan accepts a preservation provenance with exactly its keys f
     {kind: 'walgit-preservation', slug, sha: 'c'.repeat(40), record_sha256: 'short'},
   ]) {
     assert.throws(
-      () => buildReleasePlan({...manifest, source_provenance: bad}, {activePointer: pointer, activeCatalogIds: [], targetInventory: []}),
+      () => buildReleasePlan({...manifest, source_provenance: bad}, {activePointer: pointer, activeCatalogIds: [], activeCatalogBooks: [], targetInventory: []}),
       /source provenance/i,
     )
   }

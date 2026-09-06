@@ -152,13 +152,19 @@ export class WorkerRemote implements ReleaseRemote {
     return ((await response.json()) as {entries: Array<{key: string; bytes: number; sha256: string}>}).entries;
   }
 
-  /** The ids in the live catalog, from the public books route. */
-  async activeCatalogIds(): Promise<string[]> {
+  /** The live merged catalog the new layer's served-catalog artifact extends. */
+  async activeCatalogBooks(): Promise<Array<Record<string, unknown>>> {
     const response = await this.call("/api/books");
     if (response.status !== 200) return WorkerRemote.refuse(response, "catalog read");
-    const catalog = (await response.json()) as {books?: Array<{id: string}>} | Array<{id: string}>;
+    const catalog = (await response.json()) as {books?: Array<Record<string, unknown>>} | Array<Record<string, unknown>>;
     const books = Array.isArray(catalog) ? catalog : catalog.books ?? [];
-    return books.map((book) => book.id);
+    return books;
+  }
+
+  /** The ids in the live catalog, from the public books route. */
+  async activeCatalogIds(): Promise<string[]> {
+    const books = await this.activeCatalogBooks();
+    return books.map((book) => String((book as {id: string}).id));
   }
 
   async listKeys(prefix: string): Promise<string[]> {

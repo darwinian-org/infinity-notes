@@ -4,7 +4,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { buildBookReleaseInventory, buildReleasePlan, type ReleaseUploadPlan } from "../../../scripts/book-rewrite/release-wave.mjs";
+import {buildBookReleaseInventory, buildReleasePlan, mergedCatalogContent, type ReleaseUploadPlan} from "../../../scripts/book-rewrite/release-wave.mjs";
 import { fetchAndMaterializePacket } from "../../../scripts/walgit-publish/git-client.mjs";
 import { synthesizeImageManifest, verifyPreservedTree } from "../../../scripts/walgit-publish/preservation-release.mjs";
 import { packetInventory, type PacketFile } from "../../../scripts/walgit-publish/packet-inventory.mjs";
@@ -198,6 +198,8 @@ export interface RemoteEvidence {
   activePointer: unknown;
   activePointerEtag: string | null;
   activeCatalogIds: string[];
+  /** Null when replaying a pre-artifact plan record; the planner rejects it first. */
+  activeCatalogBooks: Array<Record<string, unknown>> | null;
   targetInventory: unknown[];
   bookopsEventIds?: string[];
 }
@@ -251,6 +253,9 @@ export function planFromCustody({
   const entries = [
     ...built.payloads.map((payload) => inventoryEntry(payload.key, payload.content)),
     inventoryEntry(`${targetPrefix}/_catalog.json`, JSON.stringify({books: [built.meta]})),
+    // Same derivation the planner used, so the served-catalog artifact the
+    // Worker reads on its fast path lands byte-identical in both inventories.
+    inventoryEntry(`${targetPrefix}/_merged_catalog.json`, mergedCatalogContent(remote.activeCatalogBooks ?? [], [built.meta])),
   ].sort((left, right) => left.key.localeCompare(right.key));
   const bySha = new Map(entries.map((entry) => [entry.key, entry.sha256]));
   for (const expected of plan.expectedInventory) {

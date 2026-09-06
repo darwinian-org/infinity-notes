@@ -16,6 +16,7 @@ export interface ReleaseUploadPlan {
   pointerBeforeSha256: string;
   pointerBeforeEtag: string | null;
   activeCatalogIds: string[];
+  activeCatalogBooks: Array<Record<string, unknown>>;
   imageManifestSha256: string;
   sourceProvenance: unknown;
   expectedInventory: PlannedEntry[];
@@ -33,3 +34,7 @@ export function buildBookReleaseInventory(book: {id: string; directory: string; 
   imageManifestSha256: string;
 };
 export function releasePlanSha256(plan: unknown): string;
+export function mergedCatalogContent(
+  activeBooks: Array<Record<string, unknown>>,
+  bookMetas: Array<Record<string, unknown>>,
+): string;

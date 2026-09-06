@@ -277,7 +277,18 @@ export async function loadLiveContext(r2, pointerKey = "infinity-notes/active-re
   const catalogRows = {};
   for (const row of baseCatalog) catalogRows[row.id] = row;
   for (const layer of pointer.layers ?? []) for (const row of layerCatalogs[layer.release_id]) catalogRows[row.id] = row;
-  return {pointer, pointerObject, layerCatalogs, baseCatalog, livePrefixes, catalogRows};
+  // The served-catalog artifact the Worker's fast path reads must carry the
+  // same books the per-prefix walk would merge; the newest layer is the only
+  // one probed, matching releases.ts.
+  const newest = (pointer.layers ?? []).at(-1);
+  const servedCatalog = newest
+    ? await (async () => {
+      const object = await r2.get(`${newest.prefix}/_merged_catalog.json`);
+      return object === null ? null : JSON.parse(object.bytes.toString("utf8"));
+    })()
+    : null;
+  const mergedCatalogArtifact = {prefix: newest?.prefix ?? null, served: servedCatalog, walked: {books: Object.values(catalogRows).sort((left, right) => left.title.localeCompare(right.title))}};
+  return {pointer, pointerObject, layerCatalogs, baseCatalog, livePrefixes, catalogRows, mergedCatalogArtifact};
 }
 
 const readEnv = (name) => {
@@ -306,7 +317,18 @@ export async function main(argv) {
   const r2 = createReadOnlyR2({accountId: readEnv("R2_ACCOUNT_ID"), accessKeyId: readEnv("R2_ACCESS_KEY_ID"), secretAccessKey: readEnv("R2_SECRET_ACCESS_KEY"), bucket: readEnv("R2_BUCKET_NAME")});
   const inventory = JSON.parse(readFileSync(resolve(values.inventory), "utf8"));
 
-  const {pointerObject, livePrefixes, catalogRows} = await loadLiveContext(r2);
+  const {pointerObject, livePrefixes, catalogRows, mergedCatalogArtifact} = await loadLiveContext(r2);
+  // A present-but-divergent served catalog would silently shadow the walk in
+  // production; a missing one only costs the fast path, so it is reported.
+  if (mergedCatalogArtifact.served !== null) {
+    const servedIds = (mergedCatalogArtifact.served.books ?? []).map((row) => row.id).sort();
+    const walkedIds = mergedCatalogArtifact.walked.books.map((row) => row.id).sort();
+    if (JSON.stringify(servedIds) !== JSON.stringify(walkedIds)) {
+      throw new Error(`the newest layer's _merged_catalog.json serves a book set that differs from the per-prefix walk (${mergedCatalogArtifact.prefix})`);
+    }
+  } else {
+    console.error(`note: the newest layer carries no _merged_catalog.json; the Worker serves via the per-prefix walk (${mergedCatalogArtifact.prefix})`);
+  }
 
   const tokenSource = tokenSourceFromFile(values["walgit-token-file"]);
   const kind = values.preserved ? "walgit-preservation" : "walgit";

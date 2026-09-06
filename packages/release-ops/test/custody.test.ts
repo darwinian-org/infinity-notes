@@ -32,6 +32,7 @@ const remote = {
   activePointer: {schema_version: 1, base_prefix: "infinity-notes/books", layers: []},
   activePointerEtag: "etag-1",
   activeCatalogIds: ["power-law"],
+  activeCatalogBooks: [{id: "power-law", title: "The Power Law"}],
   targetInventory: [],
   bookopsEventIds: [],
 };
@@ -105,6 +106,12 @@ describe("planFromCustody", () => {
     }
     const catalog = entries.find((e) => e.key.endsWith("/_catalog.json"))!;
     expect(JSON.parse(String(catalog.content)).books[0].id).toBe(SLUG);
+    // The served-catalog artifact merges the observed live catalog with this
+    // book, title-ordered — the exact bytes the Worker's fast path serves.
+    const merged = entries.find((e) => e.key.endsWith("/_merged_catalog.json"))!;
+    const mergedBooks = JSON.parse(String(merged.content)).books as Array<{id: string; title: string}>;
+    expect(mergedBooks.map((book) => book.id).sort()).toEqual([SLUG, "power-law"].sort());
+    expect([...mergedBooks].sort((left, right) => left.title.localeCompare(right.title))).toEqual(mergedBooks);
     const record = {
       schema_version: 1, kind: "release/plan", release_id: "i999-bayes-cccccccc-r1", recorded_at: "2026-09-03T00:00:00.000Z",
       predecessor_sha256s: [], plan_sha256: plan.planSha256, book_id: SLUG,

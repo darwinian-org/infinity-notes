@@ -49,6 +49,17 @@ const bookopsEventIds = (root = process.env.INFINITY_NOTES_BOOKOPS_ROOT ?? resol
 
 export const releasePlanSha256 = (plan) => sha256(stable(immutablePlanPayload(plan)))
 
+// The bytes the Worker serves from the newest layer without walking prefixes.
+// Byte parity with the Worker's per-prefix walk is the publisher's contract:
+// newest book wins per id, whole catalog ordered by title. Both the planner
+// and custody derive the artifact from this one function so the bytes cannot
+// drift between plan and materialization.
+export const mergedCatalogContent = (activeBooks, bookMetas) => {
+  const byId = new Map(activeBooks.map((book) => [book.id, book]))
+  for (const meta of bookMetas) byId.set(meta.id, meta)
+  return stable({books: [...byId.values()].sort((left, right) => left.title.localeCompare(right.title))})
+}
+
 const walkMarkdown = (directory, relativeDirectory = '') =>
   readdirSync(directory, {withFileTypes: true}).flatMap((entry) => {
     if (entry.name === 'source') return []
@@ -206,7 +217,7 @@ export const buildReleasePlan = (manifest, remote, options = {}) => {
   if (!remote || !Array.isArray(remote.targetInventory) || remote.targetInventory.length !== 0) {
     throw new Error('immutable target prefix is not empty')
   }
-  if (!remote.activePointer || !Array.isArray(remote.activeCatalogIds)) {
+  if (!remote.activePointer || !Array.isArray(remote.activeCatalogIds) || !Array.isArray(remote.activeCatalogBooks)) {
     throw new Error('release planning requires current active pointer and catalog evidence')
   }
   const [bookId] = bookIds
@@ -239,6 +250,7 @@ export const buildReleasePlan = (manifest, remote, options = {}) => {
   const expectedInventory = [
     ...plannedBooks.flatMap((book) => book.entries),
     inventoryEntry(`${manifest.target_prefix}/_catalog.json`, stable({books: finalCatalog})),
+    inventoryEntry(`${manifest.target_prefix}/_merged_catalog.json`, mergedCatalogContent(remote.activeCatalogBooks, finalCatalog)),
   ].sort((left, right) => left.key.localeCompare(right.key))
 
   const plan = {
@@ -260,6 +272,7 @@ export const buildReleasePlan = (manifest, remote, options = {}) => {
       ? remote.activePointerEtag
       : null,
     activeCatalogIds: [...remote.activeCatalogIds].sort(),
+    activeCatalogBooks: remote.activeCatalogBooks,
     imageManifestSha256: plannedBooks[0].imageManifestSha256,
     sourceProvenance: provenance,
     expectedInventory,
@@ -380,6 +393,7 @@ const main = async () => {
       activePointer: active.value,
       activePointerEtag: active.headers.get('x-infinity-notes-release-pointer-etag'),
       activeCatalogIds: catalog.books.map((book) => book.id),
+      activeCatalogBooks: catalog.books,
       targetInventory: targetInventory.entries,
       bookopsEventIds: bookopsEventIds(),
     })
@@ -403,6 +417,7 @@ const main = async () => {
     const uploadFiles = [
       ...inventories.flatMap((inventory) => inventory.payloads.map(toFile)),
       toFile({key: `${manifest.target_prefix}/_catalog.json`, content: stable({books: finalCatalog})}),
+      toFile({key: `${manifest.target_prefix}/_merged_catalog.json`, content: mergedCatalogContent(catalog.books, finalCatalog)}),
     ]
     writeFileSync(
       `${outputPath.replace(/\.json$/u, '')}.upload.json`,

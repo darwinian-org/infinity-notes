@@ -60,6 +60,7 @@ export class RunnerError extends Error {
 
 export interface RunnerRemote extends ReleaseRemote {
   activeCatalogIds(): Promise<string[]>;
+  activeCatalogBooks(): Promise<Array<Record<string, unknown>>>;
 }
 
 export interface RunnerInput {
@@ -139,11 +140,16 @@ export async function loadChain(remote: ReleaseRemote, releasesRoot: string, rel
 }
 
 const evidenceFromRecord = (plan: StoredRecord): RemoteEvidence => {
-  const uploadPlan = plan.json.upload_plan as {pointerBefore: unknown; activeCatalogIds: string[]};
+  const uploadPlan = plan.json.upload_plan as {pointerBefore: unknown; activeCatalogIds: string[]; activeCatalogBooks?: unknown};
   return {
     activePointer: uploadPlan.pointerBefore,
     activePointerEtag: String(plan.json.pointer_before_etag),
     activeCatalogIds: uploadPlan.activeCatalogIds,
+    // A plan recorded before the served-catalog artifact carries no catalog
+    // bodies; recomputing it must fail rather than silently re-derive bytes.
+    activeCatalogBooks: Array.isArray(uploadPlan.activeCatalogBooks)
+      ? uploadPlan.activeCatalogBooks as Array<Record<string, unknown>>
+      : null,
     targetInventory: [],
     bookopsEventIds: [],
   };
@@ -156,6 +162,7 @@ const observeRemote = async (remote: RunnerRemote, pointerKey: string, targetPre
     activePointer: JSON.parse(pointer.body),
     activePointerEtag: pointer.etag,
     activeCatalogIds: await remote.activeCatalogIds(),
+    activeCatalogBooks: await remote.activeCatalogBooks(),
     targetInventory: await remote.inventory(targetPrefix),
     bookopsEventIds: [],
   };

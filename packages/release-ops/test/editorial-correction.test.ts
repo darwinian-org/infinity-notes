@@ -89,6 +89,7 @@ describe("the immutable chain records the class", () => {
         activePointer: {schema_version: 1, base_prefix: "infinity-notes/books", layers: []},
         activePointerEtag: "etag-1",
         activeCatalogIds: [SLUG],
+        activeCatalogBooks: [{id: SLUG, title: "Surfaces and Essences"}],
         targetInventory: [],
         bookopsEventIds: [],
       },
