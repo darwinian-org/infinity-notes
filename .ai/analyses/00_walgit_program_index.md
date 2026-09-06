@@ -43,7 +43,7 @@ BookOps) for a collaborative, book-type-flexible Infinity Notes. Document map:
 | `16_community_and_polymorphic_books_research_strategy.md` | The research plan; DA–DD (ratified 2026-09-05) |
 | `../tasks/25_plan1_community_platform_task_strategy.md` | Plan-1 task strategy: design points D-1…D-8, phases, scaffolds |
 | `cl0349_community_platform_gaps_remediation_strategy.md` | The ten-gap investigation with options; decisions D-9…D-20 |
-| `cl0349_community_platform_target_architecture.md` | **G1 deliverable — not yet written** |
+| `cl0349_community_platform_target_architecture.md` | **G1 deliverable — written 2026-09-05, in review**: PRD, the four invariants, the Walgit target architecture (Part B), the BookOps book-type model (Part C), migration and open owner decisions (Part D), evidence and execution registers |
 | `../tasks/cl0349_community_platform_task_plan.md` | **G2 deliverable — not yet written** |
 
 ## Ratified decisions (see `13_...` §5)
