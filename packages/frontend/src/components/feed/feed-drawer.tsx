@@ -41,6 +41,44 @@ export const FeedDrawer: React.FC<Props> = ({
   // keep the last book mounted through the slide-out transition
   const [shown, setShown] = useState<EnrichedBook | null>(book)
   const [failedCoverSrc, setFailedCoverSrc] = useState<string | null>(null)
+  // The grab zone (handle row) drags the sheet down to close it: the sheet
+  // follows the pointer while held, then either passes the distance/velocity
+  // threshold and closes or springs back.
+  const dragRef = useRef<{startY: number; lastY: number; lastAt: number; dy: number} | null>(null)
+  const [dragDy, setDragDy] = useState(0)
+
+  const onDragStart = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType === 'mouse' && e.button !== 0) return
+    dragRef.current = {startY: e.clientY, lastY: e.clientY, lastAt: e.timeStamp, dy: 0}
+    try {
+      e.currentTarget.setPointerCapture(e.pointerId)
+    } catch {
+      // Pointer capture is an optimization, not a requirement.
+    }
+  }
+
+  const onDragMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag) return
+    // Downward travel only; the sheet never chews into the page above it.
+    drag.dy = Math.max(0, e.clientY - drag.startY)
+    drag.lastAt = e.timeStamp
+    drag.lastY = e.clientY
+    setDragDy(drag.dy)
+  }
+
+  const onDragEnd = (e: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    dragRef.current = null
+    setDragDy(0)
+    if (!drag) return
+    const elapsed = Math.max(1, e.timeStamp - drag.lastAt)
+    const velocity = (e.clientY - drag.lastY) / elapsed
+    const draggedFar = drag.dy > 80
+    const flickedDown = drag.dy > 24 && velocity > 0.45
+    if (draggedFar || flickedDown) onClose()
+  }
+
   useEffect(() => {
     if (book) setShown(book)
   }, [book])
@@ -126,11 +164,22 @@ export const FeedDrawer: React.FC<Props> = ({
         aria-labelledby={b ? titleId : undefined}
         aria-label={b ? undefined : 'Book details'}
         aria-roledescription="bottom sheet"
+        style={
+          dragDy > 0
+            ? {transform: `translate(-50%, ${dragDy}px)`, transition: 'none'}
+            : undefined
+        }
         {...(!open ? {inert: ''} : {})}
       >
         {b ? (
           <>
-            <div className="feed-drawer-top">
+            <div
+              className="feed-drawer-top"
+              onPointerDown={onDragStart}
+              onPointerMove={onDragMove}
+              onPointerUp={onDragEnd}
+              onPointerCancel={onDragEnd}
+            >
               <div className="feed-sheet-handle" aria-hidden="true" />
               <button
                 ref={closeRef}

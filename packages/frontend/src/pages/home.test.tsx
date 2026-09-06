@@ -1,7 +1,7 @@
 // ABOUTME: Smoke tests for The Feed — top bar, hero, cluster rows, drawer flow, search results.
 // ABOUTME: Mocks fetchBooks; relies on real enrichment data for known book IDs.
 
-import {render, screen, within} from '@testing-library/react'
+import {fireEvent, render, screen, waitFor, within} from '@testing-library/react'
 import type {BookMeta} from '@infinity-notes/note-processor'
 import userEvent from '@testing-library/user-event'
 import {MemoryRouter} from 'react-router-dom'
@@ -351,6 +351,61 @@ describe('HomePage', () => {
     expect(
       within(drawer).getByRole('link', {name: /Read the Book/i}),
     ).toHaveAttribute('href', '/books/sapiens')
+  })
+
+  it('closes the sheet when the handle row is dragged far enough down', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    await user.click((await screen.findAllByRole('button', {name: /Open Sapiens/i}))[0])
+    const drawer = await screen.findByRole('dialog', {name: /Sapiens/i})
+    const grabZone = drawer.querySelector('.feed-drawer-top')!
+
+    fireEvent.pointerDown(grabZone, {clientY: 300, pointerId: 1})
+    fireEvent.pointerMove(grabZone, {clientY: 360, pointerId: 1})
+    // The sheet follows the drag while held.
+    expect(drawer).toHaveStyle('transform: translate(-50%, 60px)')
+    fireEvent.pointerUp(grabZone, {clientY: 410, pointerId: 1})
+
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', {name: /Sapiens/i})).not.toBeInTheDocument(),
+    )
+  })
+
+  it('springs back instead of closing on a token drag of the handle row', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    await user.click((await screen.findAllByRole('button', {name: /Open Sapiens/i}))[0])
+    const drawer = await screen.findByRole('dialog', {name: /Sapiens/i})
+    const grabZone = drawer.querySelector('.feed-drawer-top')!
+
+    fireEvent.pointerDown(grabZone, {clientY: 300, pointerId: 1})
+    fireEvent.pointerMove(grabZone, {clientY: 312, pointerId: 1})
+    fireEvent.pointerUp(grabZone, {clientY: 312, pointerId: 1})
+
+    expect(await screen.findByRole('dialog', {name: /Sapiens/i})).toBeInTheDocument()
+    expect(drawer).not.toHaveStyle('transform: translate(-50%, 12px)')
+  })
+
+  it('closes the sheet on a quick downward flick of the handle row', async () => {
+    const user = userEvent.setup()
+    mockedFetchBooks.mockResolvedValue([sapiens, homoDeus])
+    renderHome()
+    await user.click((await screen.findAllByRole('button', {name: /Open Sapiens/i}))[0])
+    const drawer = await screen.findByRole('dialog', {name: /Sapiens/i})
+    const grabZone = drawer.querySelector('.feed-drawer-top')!
+
+    let now = 1000
+    fireEvent.pointerDown(grabZone, {clientY: 300, pointerId: 1, timeStamp: now})
+    now += 16
+    fireEvent.pointerMove(grabZone, {clientY: 340, pointerId: 1, timeStamp: now})
+    now += 16
+    fireEvent.pointerUp(grabZone, {clientY: 380, pointerId: 1, timeStamp: now})
+
+    await waitFor(() =>
+      expect(screen.queryByRole('dialog', {name: /Sapiens/i})).not.toBeInTheDocument(),
+    )
   })
 
   it('moves focus into the sheet and wraps keyboard navigation within it', async () => {

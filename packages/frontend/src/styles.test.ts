@@ -40,3 +40,31 @@ describe('shelf row scrollport', () => {
     expect(styles.slice(phone)).toMatch(/\.feed-row-scroll\s*\{[^}]*scroll-padding-inline:\s*18px;/s)
   })
 })
+
+describe('drawer grab zone and cover spines', () => {
+  it('makes the handle row a real drag surface', () => {
+    // touch-action: none keeps the page behind from stealing the gesture.
+    expect(styles).toMatch(/\.feed-drawer-top\s*\{[^}]*touch-action:\s*none;/s)
+    expect(styles).toMatch(/\.feed-drawer-top\s*\{[^}]*cursor:\s*grab;/s)
+  })
+
+  it('clamps cover titles and authors inside both cover faces', () => {
+    for (const selector of ['.feed-cover-title', '.feed-cover-image-title']) {
+      const rule = styles.match(new RegExp(
+        `${selector.replace('.', '\\.')}\\s*\\{[^}]*\\}`,
+        's',
+      ))?.[0]
+      expect(rule).toBeTypeOf('string')
+      expect(rule).toMatch(/-webkit-line-clamp:\s*3;/)
+      expect(rule).toMatch(/overflow-wrap:\s*anywhere;/)
+    }
+    for (const selector of ['.feed-cover-author', '.feed-cover-image-author']) {
+      const rule = styles.match(new RegExp(
+        `${selector.replace('.', '\\.')}\\s*\\{[^}]*\\}`,
+        's',
+      ))?.[0]
+      expect(rule).toBeTypeOf('string')
+      expect(rule).toMatch(/-webkit-line-clamp:\s*2;/)
+    }
+  })
+})
