@@ -25,7 +25,9 @@ const COPYRIGHT_STATUS_SET = new Set(COPYRIGHT_STATUSES);
 // is always recorded because it states which copy was handled; derived_diagram_publication
 // is always the project's own act and never travels with the edition.
 const EDITION_SATISFIED_SCOPES = new Set(["quotation_publication", "source_visual_publication"]);
-const EDITION_FREE_STATUSES = new Set(["public_domain_edition", "open_licence"]);
+// An edition anyone may redistribute: the text is out of copyright in this setting of it,
+// or its licence permits it. A public_domain_work in a copyrighted edition is not one.
+export const EDITION_FREE_STATUSES = new Set(["public_domain_edition", "open_licence"]);
 
 /**
  * Whether publishing under `scope` needs an approved owner grant. An unstated status is

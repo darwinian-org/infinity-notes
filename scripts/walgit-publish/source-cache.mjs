@@ -1,4 +1,4 @@
-import {randomUUID} from "node:crypto";
+import {createHash, randomUUID} from "node:crypto";
 import {
   chmodSync,
   constants,
@@ -6,17 +6,21 @@ import {
   existsSync,
   lstatSync,
   mkdirSync,
+  mkdtempSync,
   readFileSync,
   realpathSync,
   readdirSync,
   renameSync,
   rmSync,
 } from "node:fs";
+import {tmpdir} from "node:os";
 import {dirname, isAbsolute, join, resolve} from "node:path";
 
 import {verifySourcePrivateAgainstManifest} from "../booklib/source-fingerprint.mjs";
+import {EDITION_FREE_STATUSES} from "./owner-rights.mjs";
 
 const CORPUS_SHA256 = /^[0-9a-f]{64}$/u;
+const SHA256 = CORPUS_SHA256;
 
 function pathExists(path) {
   return lstatSync(path, {throwIfNoEntry: false}) !== undefined;
@@ -165,6 +169,71 @@ export function seedSourceCacheFromOperator({cacheRoot, sourceRoot, manifest}) {
     corpusSha256: sourceVerification.corpusSha256,
     fileCount: sourceVerification.fileCount,
   };
+}
+
+/**
+ * Seeds the private cache from a public copy of the edition, so a book whose source anyone
+ * may redistribute is reproducible without the owner's private file. Nothing is fetched
+ * until the edition is known to be free, nothing is normalised until the fetched artifact
+ * is the pinned one, and nothing is cached until the normalised tree is exactly the corpus
+ * the manifest names.
+ */
+export async function seedCacheFromPublicSource({
+  cacheRoot, candidate, fetchArtifact, manifest, normalizeArtifact, tempRoot = tmpdir(),
+}) {
+  const checkedManifest = validateManifestDocument(manifest);
+  const status = candidate?.copyright_status;
+  if (!EDITION_FREE_STATUSES.has(status)) {
+    throw new Error(
+      `copyright_status ${JSON.stringify(status ?? null)} is not free to redistribute; `
+      + `a public source may seed only ${[...EDITION_FREE_STATUSES].sort().join(" or ")}`,
+    );
+  }
+  const source = candidate?.public_source;
+  if (typeof source?.url !== "string" || source.url.length === 0 || !SHA256.test(source?.sha256 ?? "")) {
+    throw new Error("a public source must name a url and the sha256 it is pinned to");
+  }
+
+  mkdirSync(resolve(cacheRoot), {recursive: true, mode: 0o700});
+  const canonicalCacheRoot = canonicalDirectoryLeaf(cacheRoot, "source cache root");
+  const finalCache = join(canonicalCacheRoot, checkedManifest.corpus_sha256);
+  if (pathExists(finalCache)) {
+    const verification = verifySourceRoot(finalCache, checkedManifest);
+    sealCacheTree(finalCache);
+    return {
+      cacheStatus: "hit",
+      corpusSha256: verification.corpusSha256,
+      fileCount: verification.fileCount,
+      acquisition: {url: source.url, artifact_sha256: source.sha256, normalizer: null},
+    };
+  }
+
+  const artifact = await fetchArtifact(source.url);
+  const fetchedSha256 = createHash("sha256").update(artifact).digest("hex");
+  if (fetchedSha256 !== source.sha256) {
+    throw new Error(`public source digest mismatch: fetched ${fetchedSha256}, pinned ${source.sha256}`);
+  }
+
+  const staging = mkdtempSync(join(tempRoot, "public-source-"));
+  const normalized = join(staging, "source-private");
+  try {
+    mkdirSync(normalized, {recursive: true, mode: 0o700});
+    const normalizer = normalizeArtifact(artifact, normalized) ?? null;
+    const verification = verifySourceRoot(normalized, checkedManifest);
+    const {cacheStatus} = seedCache({
+      cacheRoot: canonicalCacheRoot,
+      manifest: checkedManifest,
+      sourceRoot: normalized,
+    });
+    return {
+      cacheStatus,
+      corpusSha256: verification.corpusSha256,
+      fileCount: verification.fileCount,
+      acquisition: {url: source.url, artifact_sha256: fetchedSha256, normalizer},
+    };
+  } finally {
+    rmSync(staging, {recursive: true, force: true});
+  }
 }
 
 export function bindSourcePrivate({packetRoot, cacheRoot, operatorWorkspace = null}) {

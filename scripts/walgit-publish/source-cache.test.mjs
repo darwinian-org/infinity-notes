@@ -17,7 +17,7 @@ import {join} from "node:path";
 import test from "node:test";
 
 import {normalizedCorpusSha256} from "../booklib/source-fingerprint.mjs";
-import {bindSourcePrivate} from "./source-cache.mjs";
+import {bindSourcePrivate, seedCacheFromPublicSource} from "./source-cache.mjs";
 
 function manifestFor(files) {
   const records = Object.entries(files).map(([path, value], index) => {
@@ -306,4 +306,125 @@ test("bindSourcePrivate returns persistable evidence without private filesystem 
   } finally {
     rmSync(fixture.root, {recursive: true, force: true});
   }
+});
+
+// A public-domain edition can be re-acquired from a public source instead of the owner's
+// private copy, which is what makes a contributor's book reproducible by anyone. The
+// seeder is the narrow gate on that: it fetches, normalises, and then proves the result is
+// the exact corpus the manifest names, or it seeds nothing.
+const publicCandidate = (overrides = {}) => ({
+  id: "source-v1",
+  copyright_status: "public_domain_edition",
+  public_source: {
+    url: "https://public.invalid/on-liberty.epub",
+    sha256: createHash("sha256").update("EPUB BYTES").digest("hex"),
+  },
+  ...overrides,
+});
+
+function seedingFixture(files) {
+  const fixture = makeFixture(files);
+  const artifact = Buffer.from("EPUB BYTES");
+  const calls = {fetched: [], normalised: 0};
+  return {
+    ...fixture,
+    artifact,
+    calls,
+    fetchArtifact: async (url) => {
+      calls.fetched.push(url);
+      return artifact;
+    },
+    normalizeArtifact: (bytes, destination) => {
+      calls.normalised += 1;
+      assert.deepEqual(bytes, artifact);
+      writeFiles(destination, fixture.files);
+      return {tool: "plibrary ingest_epub", version: "ebooklib 0.20"};
+    },
+  };
+}
+
+const seedPublicly = (f, overrides = {}) => seedCacheFromPublicSource({
+  cacheRoot: f.cacheRoot,
+  candidate: publicCandidate(),
+  fetchArtifact: f.fetchArtifact,
+  manifest: f.manifest,
+  normalizeArtifact: f.normalizeArtifact,
+  ...overrides,
+});
+
+test("seedCacheFromPublicSource seeds the cache when the normalised corpus is exactly the manifest's", async () => {
+  const f = seedingFixture();
+  const result = await seedPublicly(f);
+  assert.equal(result.cacheStatus, "seeded");
+  assert.equal(result.corpusSha256, f.manifest.corpus_sha256);
+  assert.equal(result.fileCount, f.manifest.file_count);
+  assert.deepEqual(f.calls.fetched, ["https://public.invalid/on-liberty.epub"]);
+  assert.equal(result.acquisition.artifact_sha256, publicCandidate().public_source.sha256);
+  assert.deepEqual(result.acquisition.normalizer, {tool: "plibrary ingest_epub", version: "ebooklib 0.20"});
+  for (const file of f.manifest.files) {
+    assert.equal(readFileSync(join(f.cacheRoot, f.manifest.corpus_sha256, file.path), "utf8"), f.files[file.path]);
+  }
+  rmSync(f.root, {recursive: true, force: true});
+});
+
+test("seedCacheFromPublicSource refuses an edition that is not free to redistribute", async () => {
+  for (const status of ["in_copyright", "public_domain_work", "unrecognised", undefined]) {
+    const f = seedingFixture();
+    await assert.rejects(
+      () => seedPublicly(f, {candidate: publicCandidate({copyright_status: status})}),
+      /not free to redistribute|copyright_status/i,
+    );
+    assert.equal(f.calls.fetched.length, 0, `${status} must be refused before anything is fetched`);
+    assert.equal(existsSync(join(f.cacheRoot, f.manifest.corpus_sha256)), false);
+    rmSync(f.root, {recursive: true, force: true});
+  }
+});
+
+test("seedCacheFromPublicSource refuses an artifact whose digest is not the pinned one", async () => {
+  const f = seedingFixture();
+  await assert.rejects(
+    () => seedPublicly(f, {fetchArtifact: async () => Buffer.from("SOMETHING ELSE")}),
+    /public source digest mismatch/i,
+  );
+  assert.equal(f.calls.normalised, 0, "a mismatched artifact must never be normalised");
+  assert.equal(existsSync(join(f.cacheRoot, f.manifest.corpus_sha256)), false);
+  rmSync(f.root, {recursive: true, force: true});
+});
+
+test("seedCacheFromPublicSource seeds nothing when the normalised corpus differs from the manifest", async () => {
+  const f = seedingFixture();
+  await assert.rejects(
+    () => seedPublicly(f, {
+      normalizeArtifact: (_bytes, destination) => {
+        writeFiles(destination, {...f.files, "chapter-1.md": "A different first chapter\n"});
+        return {tool: "plibrary ingest_epub", version: "ebooklib 0.20"};
+      },
+    }),
+    /chapter-1\.md bytes mismatch/i,
+  );
+  assert.equal(existsSync(join(f.cacheRoot, f.manifest.corpus_sha256)), false);
+  rmSync(f.root, {recursive: true, force: true});
+});
+
+test("seedCacheFromPublicSource requires the candidate to name a pinned public source", async () => {
+  const f = seedingFixture();
+  await assert.rejects(
+    () => seedPublicly(f, {candidate: publicCandidate({public_source: undefined})}),
+    /public source/i,
+  );
+  await assert.rejects(
+    () => seedPublicly(f, {candidate: publicCandidate({public_source: {url: "https://public.invalid/x.epub"}})}),
+    /public source/i,
+  );
+  assert.equal(f.calls.fetched.length, 0);
+  rmSync(f.root, {recursive: true, force: true});
+});
+
+test("seedCacheFromPublicSource reports an existing cache entry as a hit without refetching", async () => {
+  const f = seedingFixture();
+  seedCache(f);
+  const result = await seedPublicly(f);
+  assert.equal(result.cacheStatus, "hit");
+  assert.equal(f.calls.fetched.length, 0, "a cache hit must not reach the network");
+  rmSync(f.root, {recursive: true, force: true});
 });
