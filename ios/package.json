@@ -1,0 +1,16 @@
+{
+  "name": "oh-my-beliefs-ios",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build:frontend": "pnpm --filter @infinity-notes/frontend build",
+    "icon": "tauri icon app-icon.svg",
+    "ios:init": "tauri ios init",
+    "ios:dev": "tauri ios dev",
+    "ios:build": "tauri ios build",
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.9.0"
+  }
+}

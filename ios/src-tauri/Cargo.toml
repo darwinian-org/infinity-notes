@@ -1,0 +1,21 @@
+[package]
+name = "oh-my-beliefs"
+version = "0.1.0"
+description = "Oh My Beliefs — refine thoughts and beliefs by testing them against humanity's clearest thinkers."
+edition = "2021"
+
+[lib]
+name = "oh_my_beliefs_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[profile.release]
+strip = true
+lto = true
