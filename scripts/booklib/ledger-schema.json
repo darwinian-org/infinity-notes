@@ -4,13 +4,27 @@
   "title": "Infinity Notes editorial ledger contracts",
   "description": "Strict artifact schemas for whole-source mapping, editorial coverage, claim identity, argument hierarchy, visual evidence, adaptive planning, and approved Welcome paths. Semantic distinctness is represented only by signed human review evidence; it is never inferred from string similarity.",
   "oneOf": [
-    { "$ref": "#/$defs/sourceUnitMap" },
-    { "$ref": "#/$defs/coverageLedger" },
-    { "$ref": "#/$defs/claimLedger" },
-    { "$ref": "#/$defs/threadSkeleton" },
-    { "$ref": "#/$defs/visualInventory" },
-    { "$ref": "#/$defs/bookProfile" },
-    { "$ref": "#/$defs/approvedWelcome" }
+    {
+      "$ref": "#/$defs/sourceUnitMap"
+    },
+    {
+      "$ref": "#/$defs/coverageLedger"
+    },
+    {
+      "$ref": "#/$defs/claimLedger"
+    },
+    {
+      "$ref": "#/$defs/threadSkeleton"
+    },
+    {
+      "$ref": "#/$defs/visualInventory"
+    },
+    {
+      "$ref": "#/$defs/bookProfile"
+    },
+    {
+      "$ref": "#/$defs/approvedWelcome"
+    }
   ],
   "$defs": {
     "sha256": {
@@ -24,28 +38,82 @@
     },
     "stringList": {
       "type": "array",
-      "items": { "$ref": "#/$defs/nonBlank" }
+      "items": {
+        "$ref": "#/$defs/nonBlank"
+      }
     },
     "reviewer": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["identity", "role"],
+      "required": [
+        "identity",
+        "role"
+      ],
       "properties": {
-        "identity": { "$ref": "#/$defs/nonBlank" },
-        "role": { "$ref": "#/$defs/nonBlank" }
+        "identity": {
+          "$ref": "#/$defs/nonBlank"
+        },
+        "role": {
+          "$ref": "#/$defs/nonBlank"
+        }
       }
     },
     "approval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "reviewer", "reviewed_at", "rationale"],
+      "required": [
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "rationale"
+      ],
       "properties": {
-        "status": { "enum": ["pending", "approved", "rejected"] },
-        "reviewer": { "anyOf": [{ "$ref": "#/$defs/reviewer" }, { "type": "null" }] },
-        "reviewed_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
-        "rationale": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-        "method": { "enum": ["human_editorial_review"] },
-        "reviewed_paths_sha256": { "$ref": "#/$defs/sha256" }
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reviewer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonBlank"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "method": {
+          "enum": [
+            "human_editorial_review"
+          ]
+        },
+        "reviewed_paths_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
       }
     },
     "reviewedArtifactHashes": {
@@ -62,26 +130,84 @@
         "profile_fingerprint"
       ],
       "properties": {
-        "source_manifest": { "$ref": "#/$defs/sha256" },
-        "source_unit_map": { "$ref": "#/$defs/sha256" },
-        "coverage_ledger": { "$ref": "#/$defs/sha256" },
-        "claim_ledger": { "$ref": "#/$defs/sha256" },
-        "thread_skeleton": { "$ref": "#/$defs/sha256" },
-        "visual_inventory": { "$ref": "#/$defs/sha256" },
-        "image_manifest": { "$ref": "#/$defs/sha256" },
-        "profile_fingerprint": { "$ref": "#/$defs/sha256" }
+        "source_manifest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_unit_map": {
+          "$ref": "#/$defs/sha256"
+        },
+        "coverage_ledger": {
+          "$ref": "#/$defs/sha256"
+        },
+        "claim_ledger": {
+          "$ref": "#/$defs/sha256"
+        },
+        "thread_skeleton": {
+          "$ref": "#/$defs/sha256"
+        },
+        "visual_inventory": {
+          "$ref": "#/$defs/sha256"
+        },
+        "image_manifest": {
+          "$ref": "#/$defs/sha256"
+        },
+        "profile_fingerprint": {
+          "$ref": "#/$defs/sha256"
+        }
       }
     },
     "artifactApproval": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["status", "reviewer", "reviewed_at", "rationale", "reviewed_artifact_hashes"],
+      "required": [
+        "status",
+        "reviewer",
+        "reviewed_at",
+        "rationale",
+        "reviewed_artifact_hashes"
+      ],
       "properties": {
-        "status": { "enum": ["pending", "approved", "rejected"] },
-        "reviewer": { "anyOf": [{ "$ref": "#/$defs/reviewer" }, { "type": "null" }] },
-        "reviewed_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] },
-        "rationale": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-        "reviewed_artifact_hashes": { "$ref": "#/$defs/reviewedArtifactHashes" }
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "reviewer": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/reviewer"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rationale": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/nonBlank"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "reviewed_artifact_hashes": {
+          "$ref": "#/$defs/reviewedArtifactHashes"
+        }
       }
     },
     "reviewerSeparationException": {
@@ -99,56 +225,139 @@
         "reviewed_artifact_hashes"
       ],
       "properties": {
-        "schema_version": { "const": 1 },
-        "status": { "const": "approved" },
-        "book_id": { "$ref": "#/$defs/nonBlank" },
-        "scope": { "const": "rights-and-hash-only-rebind" },
-        "reviewer": { "$ref": "#/$defs/reviewer" },
-        "approved_by": { "$ref": "#/$defs/reviewer" },
-        "approved_at": { "type": "string", "format": "date-time" },
-        "rationale": { "$ref": "#/$defs/nonBlank" },
-        "reviewed_artifact_hashes": { "$ref": "#/$defs/reviewedArtifactHashes" }
+        "schema_version": {
+          "const": 1
+        },
+        "status": {
+          "const": "approved"
+        },
+        "book_id": {
+          "$ref": "#/$defs/nonBlank"
+        },
+        "scope": {
+          "const": "rights-and-hash-only-rebind"
+        },
+        "reviewer": {
+          "$ref": "#/$defs/reviewer"
+        },
+        "approved_by": {
+          "$ref": "#/$defs/reviewer"
+        },
+        "approved_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonBlank"
+        },
+        "reviewed_artifact_hashes": {
+          "$ref": "#/$defs/reviewedArtifactHashes"
+        }
       }
     },
     "sourceBinding": {
       "type": "object",
-      "required": ["schema_version", "source_manifest_sha256", "source_fingerprint"],
+      "required": [
+        "schema_version",
+        "source_manifest_sha256",
+        "source_fingerprint"
+      ],
       "properties": {
-        "schema_version": { "const": 1 },
-        "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
-        "source_fingerprint": { "$ref": "#/$defs/sha256" }
+        "schema_version": {
+          "const": 1
+        },
+        "source_manifest_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_fingerprint": {
+          "$ref": "#/$defs/sha256"
+        }
       }
     },
     "sourceUnitMap": {
       "allOf": [
-        { "$ref": "#/$defs/sourceBinding" },
+        {
+          "$ref": "#/$defs/sourceBinding"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["schema_version", "stage", "source_manifest_sha256", "source_fingerprint", "units"],
+          "required": [
+            "schema_version",
+            "stage",
+            "source_manifest_sha256",
+            "source_fingerprint",
+            "units"
+          ],
           "properties": {
-            "schema_version": { "const": 1 },
-            "stage": { "enum": ["candidate", "mapped"] },
-            "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
-            "source_fingerprint": { "$ref": "#/$defs/sha256" },
+            "schema_version": {
+              "const": 1
+            },
+            "stage": {
+              "enum": [
+                "candidate",
+                "mapped"
+              ]
+            },
+            "source_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "source_fingerprint": {
+              "$ref": "#/$defs/sha256"
+            },
             "units": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["source_unit_id", "path", "classification", "heading", "synopsis", "role", "visual_references", "cross_unit_relationships", "mapping_status"],
+                "required": [
+                  "source_unit_id",
+                  "path",
+                  "classification",
+                  "heading",
+                  "synopsis",
+                  "role",
+                  "visual_references",
+                  "cross_unit_relationships",
+                  "mapping_status"
+                ],
                 "properties": {
-                  "source_unit_id": { "$ref": "#/$defs/nonBlank" },
-                  "order": { "type": "integer", "minimum": 1 },
-                  "path": { "$ref": "#/$defs/nonBlank" },
-                  "classification": { "$ref": "#/$defs/nonBlank" },
-                  "heading": { "$ref": "#/$defs/nonBlank" },
-                  "synopsis": { "$ref": "#/$defs/nonBlank" },
-                  "role": { "$ref": "#/$defs/nonBlank" },
-                  "visual_references": { "$ref": "#/$defs/stringList" },
-                  "cross_unit_relationships": { "$ref": "#/$defs/stringList" },
-                  "mapping_status": { "enum": ["candidate", "mapped", "independently_reviewed"] }
+                  "source_unit_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "order": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "path": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "classification": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "heading": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "synopsis": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "role": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "visual_references": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "cross_unit_relationships": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "mapping_status": {
+                    "enum": [
+                      "candidate",
+                      "mapped",
+                      "independently_reviewed"
+                    ]
+                  }
                 }
               }
             }
@@ -158,50 +367,115 @@
     },
     "coverageLedger": {
       "allOf": [
-        { "$ref": "#/$defs/sourceBinding" },
+        {
+          "$ref": "#/$defs/sourceBinding"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["schema_version", "source_manifest_sha256", "source_fingerprint", "units", "aggregate_review"],
+          "required": [
+            "schema_version",
+            "source_manifest_sha256",
+            "source_fingerprint",
+            "units",
+            "aggregate_review"
+          ],
           "properties": {
-            "schema_version": { "const": 1 },
-            "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
-            "source_fingerprint": { "$ref": "#/$defs/sha256" },
+            "schema_version": {
+              "const": 1
+            },
+            "source_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "source_fingerprint": {
+              "$ref": "#/$defs/sha256"
+            },
             "units": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["source_unit_id", "concepts", "claim_ids", "reasoning", "qualifications", "objections", "examples", "evidence", "note_coverage", "exclusions", "gaps", "review_status"],
+                "required": [
+                  "source_unit_id",
+                  "concepts",
+                  "claim_ids",
+                  "reasoning",
+                  "qualifications",
+                  "objections",
+                  "examples",
+                  "evidence",
+                  "note_coverage",
+                  "exclusions",
+                  "gaps",
+                  "review_status"
+                ],
                 "properties": {
-                  "source_unit_id": { "$ref": "#/$defs/nonBlank" },
-                  "concepts": { "$ref": "#/$defs/stringList" },
-                  "claim_ids": { "$ref": "#/$defs/stringList" },
-                  "reasoning": { "$ref": "#/$defs/stringList" },
-                  "qualifications": { "$ref": "#/$defs/stringList" },
-                  "objections": { "$ref": "#/$defs/stringList" },
-                  "examples": { "$ref": "#/$defs/stringList" },
-                  "evidence": { "type": "array", "items": { "type": "object" } },
-                  "note_coverage": { "$ref": "#/$defs/stringList" },
+                  "source_unit_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "concepts": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "claim_ids": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "reasoning": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "qualifications": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "objections": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "examples": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "note_coverage": {
+                    "$ref": "#/$defs/stringList"
+                  },
                   "exclusions": {
                     "type": "array",
                     "items": {
                       "type": "object",
                       "additionalProperties": false,
-                      "required": ["disposition", "reason"],
+                      "required": [
+                        "disposition",
+                        "reason"
+                      ],
                       "properties": {
-                        "disposition": { "$ref": "#/$defs/nonBlank" },
-                        "reason": { "$ref": "#/$defs/nonBlank" }
+                        "disposition": {
+                          "$ref": "#/$defs/nonBlank"
+                        },
+                        "reason": {
+                          "$ref": "#/$defs/nonBlank"
+                        }
                       }
                     }
                   },
-                  "gaps": { "$ref": "#/$defs/stringList" },
-                  "review_status": { "enum": ["candidate", "mapped", "independently_reviewed"] }
+                  "gaps": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "review_status": {
+                    "enum": [
+                      "candidate",
+                      "mapped",
+                      "independently_reviewed"
+                    ]
+                  }
                 }
               }
             },
-            "aggregate_review": { "$ref": "#/$defs/approval" }
+            "aggregate_review": {
+              "$ref": "#/$defs/approval"
+            }
           }
         }
       ]
@@ -209,86 +483,244 @@
     "claimEvidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["source_unit_id", "locator"],
+      "required": [
+        "source_unit_id",
+        "locator"
+      ],
       "properties": {
-        "source_unit_id": { "$ref": "#/$defs/nonBlank" },
-        "locator": { "$ref": "#/$defs/nonBlank" }
+        "source_unit_id": {
+          "$ref": "#/$defs/nonBlank"
+        },
+        "locator": {
+          "$ref": "#/$defs/nonBlank"
+        }
       }
     },
     "claimLedger": {
       "allOf": [
-        { "$ref": "#/$defs/sourceBinding" },
+        {
+          "$ref": "#/$defs/sourceBinding"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["schema_version", "source_manifest_sha256", "source_fingerprint", "claims", "semantic_distinctness_review"],
+          "required": [
+            "schema_version",
+            "source_manifest_sha256",
+            "source_fingerprint",
+            "claims",
+            "semantic_distinctness_review"
+          ],
           "properties": {
-            "schema_version": { "const": 1 },
-            "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
-            "source_fingerprint": { "$ref": "#/$defs/sha256" },
+            "schema_version": {
+              "const": 1
+            },
+            "source_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "source_fingerprint": {
+              "$ref": "#/$defs/sha256"
+            },
             "claims": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["claim_id", "canonical_claim", "evidence", "qualifications", "parent_claim_id", "parent_relationship", "distinction_from_neighbors", "reasoning_steps", "concepts", "disposition", "editorial_form_review", "independent_review_outcome"],
+                "required": [
+                  "claim_id",
+                  "canonical_claim",
+                  "evidence",
+                  "qualifications",
+                  "parent_claim_id",
+                  "parent_relationship",
+                  "distinction_from_neighbors",
+                  "reasoning_steps",
+                  "concepts",
+                  "disposition",
+                  "editorial_form_review",
+                  "independent_review_outcome"
+                ],
                 "properties": {
-                  "claim_id": { "$ref": "#/$defs/nonBlank" },
-                  "canonical_claim": { "$ref": "#/$defs/nonBlank" },
-                  "evidence": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/claimEvidence" } },
-                  "qualifications": { "$ref": "#/$defs/stringList" },
-                  "parent_claim_id": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                  "parent_relationship": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                  "distinction_from_neighbors": { "$ref": "#/$defs/nonBlank" },
-                  "reasoning_steps": { "type": "array", "minItems": 2, "items": { "$ref": "#/$defs/nonBlank" } },
-                  "concepts": { "$ref": "#/$defs/stringList" },
-                  "disposition": { "enum": ["accepted", "merged", "rejected", "deferred"] },
+                  "claim_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "canonical_claim": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "evidence": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "$ref": "#/$defs/claimEvidence"
+                    }
+                  },
+                  "qualifications": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "parent_claim_id": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/nonBlank"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "parent_relationship": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/nonBlank"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "distinction_from_neighbors": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "reasoning_steps": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {
+                      "$ref": "#/$defs/nonBlank"
+                    }
+                  },
+                  "concepts": {
+                    "$ref": "#/$defs/stringList"
+                  },
+                  "disposition": {
+                    "enum": [
+                      "accepted",
+                      "merged",
+                      "rejected",
+                      "deferred"
+                    ]
+                  },
                   "editorial_form_review": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["candidate_shape", "disposition", "rationale"],
+                    "required": [
+                      "candidate_shape",
+                      "disposition",
+                      "rationale"
+                    ],
                     "properties": {
-                      "candidate_shape": { "enum": ["claim", "topic_or_chapter_placeholder"] },
-                      "disposition": { "enum": ["accepted", "merged", "rejected", "deferred"] },
-                      "rationale": { "$ref": "#/$defs/nonBlank" }
+                      "candidate_shape": {
+                        "enum": [
+                          "claim",
+                          "topic_or_chapter_placeholder"
+                        ]
+                      },
+                      "disposition": {
+                        "enum": [
+                          "accepted",
+                          "merged",
+                          "rejected",
+                          "deferred"
+                        ]
+                      },
+                      "rationale": {
+                        "$ref": "#/$defs/nonBlank"
+                      }
                     }
                   },
-                  "independent_review_outcome": { "$ref": "#/$defs/approval" }
+                  "independent_review_outcome": {
+                    "$ref": "#/$defs/approval"
+                  }
                 }
               }
             },
-            "semantic_distinctness_review": { "$ref": "#/$defs/approval" }
+            "semantic_distinctness_review": {
+              "$ref": "#/$defs/approval"
+            }
           }
         }
       ]
     },
     "threadSkeleton": {
       "allOf": [
-        { "$ref": "#/$defs/sourceBinding" },
+        {
+          "$ref": "#/$defs/sourceBinding"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["schema_version", "source_manifest_sha256", "source_fingerprint", "threads"],
+          "required": [
+            "schema_version",
+            "source_manifest_sha256",
+            "source_fingerprint",
+            "threads"
+          ],
           "properties": {
-            "schema_version": { "const": 1 },
-            "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
-            "source_fingerprint": { "$ref": "#/$defs/sha256" },
+            "schema_version": {
+              "const": 1
+            },
+            "source_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "source_fingerprint": {
+              "$ref": "#/$defs/sha256"
+            },
             "threads": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["thread_id", "thread_name", "claim_id", "parent_thread_id", "relationship", "depth", "approval_status"],
+                "required": [
+                  "thread_id",
+                  "thread_name",
+                  "claim_id",
+                  "parent_thread_id",
+                  "relationship",
+                  "depth",
+                  "approval_status"
+                ],
                 "properties": {
-                  "thread_id": { "$ref": "#/$defs/nonBlank" },
-                  "thread_name": { "$ref": "#/$defs/nonBlank" },
-                  "claim_id": { "$ref": "#/$defs/nonBlank" },
-                  "parent_thread_id": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                  "relationship": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                  "depth": { "type": "integer", "minimum": 1, "maximum": 4 },
-                  "approval_status": { "enum": ["candidate", "approved", "rejected"] }
+                  "thread_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "thread_name": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "claim_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "parent_thread_id": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/nonBlank"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "relationship": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/nonBlank"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "depth": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 4
+                  },
+                  "approval_status": {
+                    "enum": [
+                      "candidate",
+                      "approved",
+                      "rejected"
+                    ]
+                  }
                 }
               }
             }
@@ -298,28 +730,65 @@
     },
     "visualInventory": {
       "allOf": [
-        { "$ref": "#/$defs/sourceBinding" },
+        {
+          "$ref": "#/$defs/sourceBinding"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["schema_version", "source_manifest_sha256", "image_manifest_sha256", "source_fingerprint", "units", "candidates"],
+          "required": [
+            "schema_version",
+            "source_manifest_sha256",
+            "image_manifest_sha256",
+            "source_fingerprint",
+            "units",
+            "candidates"
+          ],
           "properties": {
-            "schema_version": { "const": 1 },
-            "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
-            "image_manifest_sha256": { "anyOf": [{ "$ref": "#/$defs/sha256" }, { "type": "null" }] },
-            "source_fingerprint": { "$ref": "#/$defs/sha256" },
+            "schema_version": {
+              "const": 1
+            },
+            "source_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "image_manifest_sha256": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/sha256"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "source_fingerprint": {
+              "$ref": "#/$defs/sha256"
+            },
             "units": {
               "type": "array",
               "minItems": 1,
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["source_unit_id", "visually_essential", "rationale", "candidate_ids"],
+                "required": [
+                  "source_unit_id",
+                  "visually_essential",
+                  "rationale",
+                  "candidate_ids"
+                ],
                 "properties": {
-                  "source_unit_id": { "$ref": "#/$defs/nonBlank" },
-                  "visually_essential": { "type": "boolean" },
-                  "rationale": { "$ref": "#/$defs/nonBlank" },
-                  "candidate_ids": { "$ref": "#/$defs/stringList" }
+                  "source_unit_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "visually_essential": {
+                    "type": "boolean"
+                  },
+                  "rationale": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "candidate_ids": {
+                    "$ref": "#/$defs/stringList"
+                  }
                 }
               }
             },
@@ -328,30 +797,143 @@
               "items": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["visual_id", "source_unit_id", "candidate_id", "source_order", "argumentative_role", "essential", "disposition", "exclusion_reason", "selected_asset", "publication_kind", "authorization_scope", "rights_decision", "target_claim_ids"],
+                "required": [
+                  "visual_id",
+                  "source_unit_id",
+                  "candidate_id",
+                  "source_order",
+                  "argumentative_role",
+                  "essential",
+                  "disposition",
+                  "exclusion_reason",
+                  "selected_asset",
+                  "publication_kind",
+                  "authorization_scope",
+                  "rights_decision",
+                  "target_claim_ids"
+                ],
                 "properties": {
-                  "visual_id": { "$ref": "#/$defs/nonBlank" },
-                  "source_unit_id": { "$ref": "#/$defs/nonBlank" },
-                  "candidate_id": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                  "source_order": { "type": "integer", "minimum": 1 },
-                  "argumentative_role": { "$ref": "#/$defs/nonBlank" },
-                  "essential": { "type": "boolean" },
-                  "disposition": { "enum": ["pending", "selected", "excluded"] },
-                  "exclusion_reason": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                  "selected_asset": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                  "publication_kind": { "anyOf": [{ "enum": ["source_visual", "derived_diagram"] }, { "type": "null" }] },
-                  "authorization_scope": { "anyOf": [{ "enum": ["source_visual_publication", "derived_diagram_publication"] }, { "type": "null" }] },
+                  "visual_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "source_unit_id": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "candidate_id": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/nonBlank"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "source_order": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "argumentative_role": {
+                    "$ref": "#/$defs/nonBlank"
+                  },
+                  "essential": {
+                    "type": "boolean"
+                  },
+                  "disposition": {
+                    "enum": [
+                      "pending",
+                      "selected",
+                      "excluded"
+                    ]
+                  },
+                  "exclusion_reason": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/nonBlank"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "selected_asset": {
+                    "anyOf": [
+                      {
+                        "$ref": "#/$defs/nonBlank"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "publication_kind": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "source_visual",
+                          "derived_diagram"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "authorization_scope": {
+                    "anyOf": [
+                      {
+                        "enum": [
+                          "source_visual_publication",
+                          "derived_diagram_publication"
+                        ]
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
                   "rights_decision": {
                     "type": "object",
                     "additionalProperties": false,
-                    "required": ["status", "basis", "reviewed_at"],
+                    "required": [
+                      "status",
+                      "basis",
+                      "reviewed_at"
+                    ],
                     "properties": {
-                      "status": { "enum": ["pending", "approved", "denied"] },
-                      "basis": { "anyOf": [{ "$ref": "#/$defs/nonBlank" }, { "type": "null" }] },
-                      "reviewed_at": { "anyOf": [{ "type": "string", "format": "date-time" }, { "type": "null" }] }
+                      "status": {
+                        "enum": [
+                          "pending",
+                          "approved",
+                          "denied"
+                        ]
+                      },
+                      "basis": {
+                        "anyOf": [
+                          {
+                            "$ref": "#/$defs/nonBlank"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "reviewed_at": {
+                        "anyOf": [
+                          {
+                            "type": "string",
+                            "format": "date-time"
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      }
                     }
                   },
-                  "target_claim_ids": { "$ref": "#/$defs/stringList" }
+                  "target_claim_ids": {
+                    "$ref": "#/$defs/stringList"
+                  }
                 }
               }
             }
@@ -361,39 +943,102 @@
     },
     "bookProfile": {
       "allOf": [
-        { "$ref": "#/$defs/sourceBinding" },
+        {
+          "$ref": "#/$defs/sourceBinding"
+        },
         {
           "type": "object",
           "additionalProperties": false,
-          "required": ["schema_version", "source_manifest_sha256", "image_manifest_sha256", "source_fingerprint", "source_scale", "adaptive_depth_rationale", "thread_planning_band", "thread_exception", "welcome_path_minimum", "visual_obligations", "formal_content_obligations", "primary_shelf_proposal", "generated_at", "profile_fingerprint", "editorial_approval", "independent_approval"],
+          "required": [
+            "schema_version",
+            "source_manifest_sha256",
+            "image_manifest_sha256",
+            "source_fingerprint",
+            "source_scale",
+            "adaptive_depth_rationale",
+            "thread_planning_band",
+            "thread_exception",
+            "welcome_path_minimum",
+            "visual_obligations",
+            "formal_content_obligations",
+            "primary_shelf_proposal",
+            "generated_at",
+            "profile_fingerprint",
+            "editorial_approval",
+            "independent_approval"
+          ],
           "properties": {
-            "schema_version": { "const": 1 },
-            "source_manifest_sha256": { "$ref": "#/$defs/sha256" },
-            "image_manifest_sha256": { "$ref": "#/$defs/sha256" },
-            "source_fingerprint": { "$ref": "#/$defs/sha256" },
+            "schema_version": {
+              "const": 1
+            },
+            "book_type": {
+              "enum": [
+                "default",
+                "treatise",
+                "analysis",
+                "practice",
+                "formal",
+                "history",
+                "narrative"
+              ]
+            },
+            "source_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "image_manifest_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "source_fingerprint": {
+              "$ref": "#/$defs/sha256"
+            },
             "source_scale": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["classification", "substantive_unit_count", "word_count"],
+              "required": [
+                "classification",
+                "substantive_unit_count",
+                "word_count"
+              ],
               "properties": {
-                "classification": { "$ref": "#/$defs/nonBlank" },
-                "substantive_unit_count": { "type": "integer", "minimum": 1 },
-                "word_count": { "type": "integer", "minimum": 0 }
+                "classification": {
+                  "$ref": "#/$defs/nonBlank"
+                },
+                "substantive_unit_count": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "word_count": {
+                  "type": "integer",
+                  "minimum": 0
+                }
               }
             },
-            "adaptive_depth_rationale": { "$ref": "#/$defs/nonBlank" },
+            "adaptive_depth_rationale": {
+              "$ref": "#/$defs/nonBlank"
+            },
             "thread_planning_band": {
               "anyOf": [
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["minimum", "maximum"],
+                  "required": [
+                    "minimum",
+                    "maximum"
+                  ],
                   "properties": {
-                    "minimum": { "type": "integer", "minimum": 1 },
-                    "maximum": { "type": "integer", "minimum": 1 }
+                    "minimum": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "maximum": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
                   }
                 },
-                { "type": "null" }
+                {
+                  "type": "null"
+                }
               ]
             },
             "thread_exception": {
@@ -401,36 +1046,75 @@
                 {
                   "type": "object",
                   "additionalProperties": false,
-                  "required": ["rationale", "source_scale_rationale", "independent_approval"],
+                  "required": [
+                    "rationale",
+                    "source_scale_rationale",
+                    "independent_approval"
+                  ],
                   "properties": {
-                    "rationale": { "$ref": "#/$defs/nonBlank" },
-                    "source_scale_rationale": { "$ref": "#/$defs/nonBlank" },
-                    "independent_approval": { "$ref": "#/$defs/artifactApproval" }
+                    "rationale": {
+                      "$ref": "#/$defs/nonBlank"
+                    },
+                    "source_scale_rationale": {
+                      "$ref": "#/$defs/nonBlank"
+                    },
+                    "independent_approval": {
+                      "$ref": "#/$defs/artifactApproval"
+                    }
                   }
                 },
-                { "type": "null" }
+                {
+                  "type": "null"
+                }
               ]
             },
-            "welcome_path_minimum": { "type": "integer", "minimum": 7 },
-            "visual_obligations": { "$ref": "#/$defs/stringList" },
-            "formal_content_obligations": { "$ref": "#/$defs/stringList" },
+            "welcome_path_minimum": {
+              "type": "integer",
+              "minimum": 7
+            },
+            "visual_obligations": {
+              "$ref": "#/$defs/stringList"
+            },
+            "formal_content_obligations": {
+              "$ref": "#/$defs/stringList"
+            },
             "primary_shelf_proposal": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["shelf_id", "rationale"],
+              "required": [
+                "shelf_id",
+                "rationale"
+              ],
               "properties": {
-                "shelf_id": { "$ref": "#/$defs/nonBlank" },
-                "rationale": { "$ref": "#/$defs/nonBlank" }
+                "shelf_id": {
+                  "$ref": "#/$defs/nonBlank"
+                },
+                "rationale": {
+                  "$ref": "#/$defs/nonBlank"
+                }
               }
             },
-            "generated_at": { "type": "string", "format": "date-time" },
-            "profile_fingerprint": { "$ref": "#/$defs/sha256" },
-            "editorial_approval": { "$ref": "#/$defs/artifactApproval" },
-            "independent_approval": { "$ref": "#/$defs/artifactApproval" },
+            "generated_at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "profile_fingerprint": {
+              "$ref": "#/$defs/sha256"
+            },
+            "editorial_approval": {
+              "$ref": "#/$defs/artifactApproval"
+            },
+            "independent_approval": {
+              "$ref": "#/$defs/artifactApproval"
+            },
             "reviewer_separation_exception": {
               "anyOf": [
-                { "$ref": "#/$defs/reviewerSeparationException" },
-                { "type": "null" }
+                {
+                  "$ref": "#/$defs/reviewerSeparationException"
+                },
+                {
+                  "type": "null"
+                }
               ]
             }
           }
@@ -440,23 +1124,56 @@
     "welcomePath": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["path_id", "label", "status", "rationale", "representative_claim_ids", "items"],
+      "required": [
+        "path_id",
+        "label",
+        "status",
+        "rationale",
+        "representative_claim_ids",
+        "items"
+      ],
       "properties": {
-        "path_id": { "$ref": "#/$defs/nonBlank" },
-        "label": { "$ref": "#/$defs/nonBlank" },
-        "status": { "enum": ["pending", "approved", "rejected"] },
-        "rationale": { "$ref": "#/$defs/nonBlank" },
-        "representative_claim_ids": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "$ref": "#/$defs/nonBlank" } },
+        "path_id": {
+          "$ref": "#/$defs/nonBlank"
+        },
+        "label": {
+          "$ref": "#/$defs/nonBlank"
+        },
+        "status": {
+          "enum": [
+            "pending",
+            "approved",
+            "rejected"
+          ]
+        },
+        "rationale": {
+          "$ref": "#/$defs/nonBlank"
+        },
+        "representative_claim_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/nonBlank"
+          }
+        },
         "items": {
           "type": "array",
           "minItems": 1,
           "items": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["thread", "description"],
+            "required": [
+              "thread",
+              "description"
+            ],
             "properties": {
-              "thread": { "$ref": "#/$defs/nonBlank" },
-              "description": { "$ref": "#/$defs/nonBlank" }
+              "thread": {
+                "$ref": "#/$defs/nonBlank"
+              },
+              "description": {
+                "$ref": "#/$defs/nonBlank"
+              }
             }
           }
         }
@@ -465,12 +1182,29 @@
     "approvedWelcome": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["summary", "reading_paths", "paths_fingerprint", "semantic_distinctness_review"],
+      "required": [
+        "summary",
+        "reading_paths",
+        "paths_fingerprint",
+        "semantic_distinctness_review"
+      ],
       "properties": {
-        "summary": { "$ref": "#/$defs/stringList" },
-        "reading_paths": { "type": "array", "minItems": 7, "items": { "$ref": "#/$defs/welcomePath" } },
-        "paths_fingerprint": { "$ref": "#/$defs/sha256" },
-        "semantic_distinctness_review": { "$ref": "#/$defs/approval" }
+        "summary": {
+          "$ref": "#/$defs/stringList"
+        },
+        "reading_paths": {
+          "type": "array",
+          "minItems": 7,
+          "items": {
+            "$ref": "#/$defs/welcomePath"
+          }
+        },
+        "paths_fingerprint": {
+          "$ref": "#/$defs/sha256"
+        },
+        "semantic_distinctness_review": {
+          "$ref": "#/$defs/approval"
+        }
       }
     }
   }

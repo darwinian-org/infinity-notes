@@ -5,7 +5,8 @@ import { existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
-import { notesInventoryHash } from "./validate-ledgers.mjs";
+import { deriveMilestone } from "./derive-milestone.mjs";
+import { BOOK_TYPES, bookTypeOf, notesInventoryHash } from "./validate-ledgers.mjs";
 
 const CLI = new URL("./validate-ledgers.mjs", import.meta.url);
 const SCHEMA = new URL("./ledger-schema.json", import.meta.url);
@@ -1334,4 +1335,77 @@ test("default validation is read-only and explicit report output is deterministi
   assert.equal(released.status, 0, released.stderr);
   assert.equal(readFileSync(reportPath, "utf8"), released.stdout);
   assert.equal(JSON.parse(released.stdout).status, "passed");
+});
+
+test("a book declares its type on the profile, and the type is a closed vocabulary", (t) => {
+  t.test("the vocabulary is closed and default means today's contract", () => {
+    assert.deepEqual(
+      [...BOOK_TYPES],
+      ["default", "treatise", "analysis", "practice", "formal", "history", "narrative"],
+    );
+    assert.equal(bookTypeOf(undefined), "default", "a profile that never declared a type is untyped, not invalid");
+    assert.equal(bookTypeOf({}), "default");
+    assert.equal(bookTypeOf({ book_type: "treatise" }), "treatise");
+  });
+
+  t.test("a declared type passes every gate a book already passed", () => {
+    const untyped = fixture();
+    t.after(() => rmSync(untyped.root, { recursive: true, force: true }));
+    const treatise = fixture();
+    t.after(() => rmSync(treatise.root, { recursive: true, force: true }));
+    const profile = treatise.read("book-profile.json");
+    profile.book_type = "treatise";
+    treatise.write("book-profile.json", profile);
+    // The type is part of the planning core, so declaring it re-approves the profile.
+    treatise.refreshProfileBindings();
+    treatise.refreshHandoffFingerprint();
+    const released = run(treatise.book);
+    assert.equal(released.status, 0, released.stderr);
+    assert.equal(
+      deriveMilestone({ book: treatise.book, release: true }).milestone,
+      deriveMilestone({ book: untyped.book, release: true }).milestone,
+    );
+  });
+
+  t.test("an undeclared type behaves exactly as a declared default", () => {
+    const undeclared = fixture();
+    t.after(() => rmSync(undeclared.root, { recursive: true, force: true }));
+    const declared = fixture();
+    t.after(() => rmSync(declared.root, { recursive: true, force: true }));
+    const profile = declared.read("book-profile.json");
+    profile.book_type = "default";
+    declared.write("book-profile.json", profile);
+    declared.refreshProfileBindings();
+    declared.refreshHandoffFingerprint();
+    assert.equal(
+      deriveMilestone({ book: declared.book, release: true }).milestone,
+      deriveMilestone({ book: undeclared.book, release: true }).milestone,
+    );
+  });
+
+  for (const [label, value] of [["an unknown type", "novel"], ["an empty type", ""], ["a non-string type", 3]]) {
+    t.test(`${label} is refused`, () => {
+      const f = fixture();
+      t.after(() => rmSync(f.root, { recursive: true, force: true }));
+      const profile = f.read("book-profile.json");
+      profile.book_type = value;
+      f.write("book-profile.json", profile);
+      f.refreshProfileBindings();
+      const released = run(f.book);
+      assert.equal(released.status, 1);
+      assert.match(released.stdout + released.stderr, /book-profile\.json/);
+      const derived = deriveMilestone({ book: f.book, release: true });
+      assert.equal(derived.milestone, "mapped", "an unusable type blocks the book at gap-accepted");
+    });
+  }
+
+  t.test("the profile is required at gap-accepted, not later", () => {
+    const f = fixture();
+    t.after(() => rmSync(f.root, { recursive: true, force: true }));
+    rmSync(join(f.build, "book-profile.json"));
+    const derived = deriveMilestone({ book: f.book, release: true });
+    assert.equal(derived.milestone, "mapped");
+    assert.equal(derived.firstBlocker.milestone, "gap-accepted");
+    assert.match(derived.firstBlocker.errors.join("\n"), /book-profile\.json/);
+  });
 });

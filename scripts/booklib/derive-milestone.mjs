@@ -98,8 +98,8 @@ export function deriveMilestone({ book, release = false }) {
 
   // gap-accepted
   const gapErrors = [];
-  requirePresent(context, ["coverageLedger"], gapErrors);
-  drainLoadProblems(context, ["coverageLedger"], gapErrors);
+  requirePresent(context, ["coverageLedger", "bookProfile"], gapErrors);
+  drainLoadProblems(context, ["coverageLedger", "bookProfile"], gapErrors);
   const gap = stageGapAccepted(context.values, mapped, gapErrors);
   if (!run("gap-accepted", gapErrors)) return finish(stages);
 

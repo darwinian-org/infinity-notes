@@ -80,6 +80,11 @@ describe("gate catalog", () => {
     }
     expect(validatorBundleFingerprint(repositoryRoot, GATE_CATALOG[0]!)).toMatch(/^[a-f0-9]{64}$/);
   });
+
+  it("invalidates gap-accepted when the profile that declares the book's type changes", () => {
+    const gate = GATE_CATALOG.find((entry) => entry.gateId === "gap-accepted")!;
+    expect(gate.invalidationInputs).toContain("book-build/book-profile.json");
+  });
 });
 
 describe("shadow scanner", () => {

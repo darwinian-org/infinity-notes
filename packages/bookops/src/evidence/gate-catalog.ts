@@ -39,7 +39,13 @@ export const GATE_CATALOG: GateDefinition[] = [
       "scripts/booklib/schema-runtime.mjs",
       "scripts/booklib/ledger-schema.json",
     ],
-    invalidationInputs: ["book-build/coverage-ledger.json", "book-build/concept-inventory.json"],
+    // The profile is read here because it declares the book's type, which selects the
+    // obligations every later gate validates against.
+    invalidationInputs: [
+      "book-build/coverage-ledger.json",
+      "book-build/concept-inventory.json",
+      "book-build/book-profile.json",
+    ],
     checkpointRequired: false,
   },
   {

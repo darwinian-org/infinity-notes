@@ -26,6 +26,23 @@ export const CANONICAL_MILESTONES = [
   "release-eligible",
 ];
 
+// The type a book declares on its profile. Every consumer that varies by type reads it
+// through bookTypeOf, so a book that never declared one is untyped rather than invalid and
+// keeps exactly the contract it was authored under.
+export const BOOK_TYPES = new Set([
+  "default",
+  "treatise",
+  "analysis",
+  "practice",
+  "formal",
+  "history",
+  "narrative",
+]);
+
+export function bookTypeOf(bookProfile) {
+  return bookProfile?.book_type ?? "default";
+}
+
 const REQUIRED_FILES = {
   sourceManifest: "source-manifest.json",
   sourceUnitMap: "source-unit-map.json",
@@ -510,7 +527,11 @@ export function stageMapped({ sourceManifest, sourceUnitMap }, errors) {
 
 // Stage: gap-accepted — every mapped unit has reasoned, independently
 // reviewed editorial coverage.
-export function stageGapAccepted({ coverageLedger }, { manifestIds }, errors) {
+export function stageGapAccepted({ bookProfile, coverageLedger }, { manifestIds }, errors) {
+  const declaredType = bookProfile?.book_type;
+  if (declaredType !== undefined && !BOOK_TYPES.has(declaredType)) {
+    errors.push(`book-profile.json: unknown book_type ${JSON.stringify(declaredType)}`);
+  }
   requireSchemaOne(coverageLedger, "coverage-ledger.json", errors);
   const coverage = Array.isArray(coverageLedger?.units) ? coverageLedger.units : [];
   const coverageIds = coverage.map((unit) => unit?.source_unit_id);
