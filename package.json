@@ -16,6 +16,7 @@
     "test:release-files": "node --test scripts/check-release-files.test.mjs",
     "pack:check": "node scripts/check-release-files.mjs",
     "sweep:milestones": "node scripts/booklib/milestone-sweep.mjs",
+    "reaccept:books": "node scripts/booklib/reaccept.mjs",
     "verify": "pnpm --filter @infinity-notes/markdown build && pnpm --filter @infinity-notes/note-processor build && pnpm --filter @infinity-notes/release-ops build && pnpm -r --filter './packages/*' test && pnpm --filter @infinity-notes/worker build && pnpm --filter @infinity-notes/mcp-server build && pnpm --filter @infinity-notes/frontend build && pnpm --filter create-infinity-notes build && pnpm walgit-publish:test && pnpm test:bookops && pnpm test:release-ops && pnpm test:book-rewrite && pnpm test:release-files && pnpm test:book-skill && pnpm test:book-ledgers && pnpm test:booklib",
     "bookops": "pnpm --filter @infinity-notes/bookops build --silent && pnpm --filter @infinity-notes/bookops bookops",
     "test:bookops": "pnpm --filter @infinity-notes/bookops test",
