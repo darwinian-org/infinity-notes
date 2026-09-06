@@ -26,6 +26,7 @@ export const ChatComposer: React.FC<Props> = ({status, onSend, onStop}) => {
         rows={1}
         value={text}
         placeholder="Ask about this book…"
+        enterKeyHint="send"
         onChange={(event) => setText(event.target.value)}
         onKeyDown={(event) => {
           if (event.key === 'Enter' && !event.shiftKey) {

@@ -12,6 +12,8 @@ body,
   position: fixed;
   inset: 0;
   height: 100%;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 @supports (height: 100dvh) {
@@ -94,7 +96,7 @@ body,
   display: flex;
   align-items: center;
   gap: 22px;
-  padding: 16px 40px;
+  padding: calc(16px + env(safe-area-inset-top, 0px)) 40px 16px;
   background: rgba(243, 238, 228, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -697,7 +699,7 @@ body,
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 14px 44px 38px;
+  padding: 14px 44px calc(38px + env(safe-area-inset-bottom, 0px));
 }
 .feed-sheet-header {
   display: grid;
@@ -941,7 +943,7 @@ body,
     margin-top: 6px;
   }
   .feed-topbar {
-    padding: 14px 20px;
+    padding: calc(14px + env(safe-area-inset-top, 0px)) 20px 12px;
     gap: 12px;
     flex-wrap: wrap;
   }

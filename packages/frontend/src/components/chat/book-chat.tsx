@@ -33,10 +33,41 @@ export const BookChat: React.FC<Props> = ({
   const navigate = useNavigate()
   const {messages, sendMessage, status, stop} = useChat({chat: getBookChat(bookId)})
 
+  // The mobile sheet is a fixed bottom panel, so the iOS keyboard opens over
+  // it: dvh tracks the layout viewport, not the visual one. Follow the visual
+  // viewport while the keyboard is up and let go when it settles.
+  const sheetRef = React.useRef<HTMLDivElement>(null)
+  const sheetOpen = open && !isDesktop
+  useEffect(() => {
+    const el = sheetRef.current
+    const viewport = window.visualViewport
+    if (!el || !sheetOpen || !viewport) return
+    const apply = () => {
+      const keyboard = window.innerHeight - viewport.height - viewport.offsetTop
+      if (keyboard > 24) {
+        el.style.height = `${viewport.height}px`
+        el.style.bottom = `${Math.max(0, keyboard)}px`
+      } else {
+        el.style.height = ''
+        el.style.bottom = ''
+      }
+    }
+    viewport.addEventListener('resize', apply)
+    viewport.addEventListener('scroll', apply)
+    apply()
+    return () => {
+      viewport.removeEventListener('resize', apply)
+      viewport.removeEventListener('scroll', apply)
+      el.style.height = ''
+      el.style.bottom = ''
+    }
+  }, [sheetOpen])
+
   return (
     <PortalBody>
       {open ? (
         <div
+          ref={!isDesktop ? sheetRef : undefined}
           className={clsx(
             'fixed z-40 flex flex-col overflow-hidden bg-white shadow-2xl ring-1 ring-gray-200',
             isDesktop
