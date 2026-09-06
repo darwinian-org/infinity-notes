@@ -80,6 +80,13 @@ export interface ReleaseIdentityFields {
   pointer_before_etag: string;
   /** The Worker-digested upload plan; `plan_sha256` is its digest. */
   upload_plan: UploadPlanPayload;
+  /**
+   * Present only for an editorial-correction release, so the immutable chain records that
+   * this release claimed a proven diff rather than a derived milestone, and exactly which
+   * pages it changed. Without it a correction is indistinguishable from an ordinary
+   * release after the fact.
+   */
+  correction?: {class: "editorial-correction"; changed: string[]; proven_against_pointer_sha256: string};
 }
 
 export interface ValidateOptions {

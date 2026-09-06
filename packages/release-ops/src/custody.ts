@@ -23,11 +23,37 @@ export class CustodyError extends Error {
 }
 
 /** The intake dossier emitted at awaiting-production-approval. */
+/**
+ * The only pages an editorial correction may change. Welcome and About carry no decoder
+ * signature — the rubric scores concepts and threads — so correcting them changes nothing
+ * a reviewer signed. Adding a path here would let an unreviewed change reach production
+ * under a milestone the book never derived; the class exists precisely to make that
+ * impossible, so this set is asserted by test.
+ */
+export const EDITORIAL_CORRECTION_PATHS: ReadonlySet<string> = new Set([
+  "notes/About.md",
+  "notes/Welcome.md",
+]);
+
+/**
+ * A correction claims a proven diff instead of a milestone. It never raises the book's
+ * publication claim: a book that could not derive release-eligible before the correction
+ * still cannot after it.
+ */
+export interface EditorialCorrection {
+  class: "editorial-correction";
+  /** The served paths this release changes, proven against the pointer below. */
+  changed: string[];
+  proven_against_pointer_sha256: string;
+}
+
 export interface Dossier {
   milestone: string;
   /** The packet digest, or for a preservation release the recorded tree digest. */
   packet_sha256: string;
   release_source: {kind: "walgit" | "walgit-preservation"; sha: string; slug: string};
+  /** Present only for an editorial-correction release; see EDITORIAL_CORRECTION_PATHS. */
+  correction?: EditorialCorrection;
 }
 
 const RELEASE_SOURCE_KINDS = new Set(["walgit", "walgit-preservation"]);
@@ -37,12 +63,36 @@ export interface MaterializedPacket {
   jobRoot: string;
   packetSha256: string;
   files: PacketFile[];
+  /** Present only for an editorial-correction release, so the chain records the class. */
+  correction?: EditorialCorrection;
 }
 
 type FetchPacket = (input: {baseUrl: string; slug: string; sha: string; tokenSource: unknown; destination: string}) => Promise<unknown>;
 
+function validateCorrection(correction: EditorialCorrection): void {
+  if (correction.class !== "editorial-correction") {
+    throw new CustodyError("correction-invalid", `unknown correction class ${String(correction.class)}`);
+  }
+  if (!Array.isArray(correction.changed) || correction.changed.length === 0) {
+    throw new CustodyError("correction-invalid", "an editorial correction must name the paths it changes");
+  }
+  const outside = correction.changed.filter((path) => !EDITORIAL_CORRECTION_PATHS.has(path));
+  if (outside.length > 0) {
+    throw new CustodyError(
+      "correction-out-of-scope",
+      `an editorial correction may only change ${[...EDITORIAL_CORRECTION_PATHS].sort().join(", ")}; found ${outside.sort().join(", ")}`,
+    );
+  }
+  if (!SHA256.test(correction.proven_against_pointer_sha256 ?? "")) {
+    throw new CustodyError("correction-invalid", "an editorial correction must name the live pointer its diff was proven against");
+  }
+}
+
 function validateDossier(dossier: Dossier): void {
-  if (dossier.milestone !== "release-eligible") {
+  if (dossier.correction !== undefined) {
+    // A correction stands on its proven scope, not on a milestone it cannot claim.
+    validateCorrection(dossier.correction);
+  } else if (dossier.milestone !== "release-eligible") {
     throw new CustodyError("dossier-not-eligible", `dossier milestone must be release-eligible, found ${String(dossier.milestone)}`);
   }
   if (!SHA256.test(dossier.packet_sha256)) throw new CustodyError("dossier-invalid", "packet_sha256 must be a sha256");
@@ -78,13 +128,13 @@ export async function materializeApprovedPacket({
         throw new CustodyError("preservation-drift", `fetched tree ${verified.treeSha256} is not the recorded tree ${dossier.packet_sha256}`);
       }
       synthesizeImageManifest(checkout);
-      return {checkout, jobRoot, packetSha256: verified.treeSha256, files: packetInventory(checkout).files};
+      return {checkout, jobRoot, packetSha256: verified.treeSha256, files: packetInventory(checkout).files, ...(dossier.correction ? {correction: dossier.correction} : {})};
     }
     const {files, packetSha256} = packetInventory(checkout);
     if (packetSha256 !== dossier.packet_sha256) {
       throw new CustodyError("packet-drift", `fetched packet ${packetSha256} is not the gated packet ${dossier.packet_sha256}`);
     }
-    return {checkout, jobRoot, packetSha256, files};
+    return {checkout, jobRoot, packetSha256, files, ...(dossier.correction ? {correction: dossier.correction} : {})};
   } catch (error) {
     rmSync(jobRoot, {recursive: true, force: true});
     throw error;
@@ -235,6 +285,7 @@ export function planFromCustody({
     manifest_sha256: plan.manifestSha256,
     pointer_before_etag: plan.pointerBeforeEtag,
     upload_plan: immutable as unknown as UploadPlanPayload,
+    ...(dossier.correction ? {correction: dossier.correction} : {}),
   };
   return {plan, entries, identity};
 }
