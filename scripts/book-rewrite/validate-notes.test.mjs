@@ -129,6 +129,8 @@ function fixture() {
   write(join(book, "notes", "Welcome.md"), `${frontmatter({ title: "Welcome", chapters: [] })}
 # Example Book
 
+*Example Author*
+
 These notes contain 2 concept notes and 1 argument thread.
 
 ## Reading Paths
@@ -1281,4 +1283,25 @@ test("warns when private source Markdown exists under notes/source", () => {
   const report = reportFor(f);
   assert.equal(report.status, "passed");
   assert.ok(codes(report.warnings).includes("source-publishing-risk"));
+});
+
+test("the entry page must name the book's author, so a rendering vintage cannot silently drop it", () => {
+  const f = fixture();
+  const welcomePath = join(f.book, "notes", "Welcome.md");
+  // 112 of 146 published books lost their byline to an older generator, and nothing
+  // caught it. The gate is what stops that recurring.
+  write(welcomePath, readFileSync(welcomePath, "utf8").replace("\n*Example Author*\n", ""));
+  run(f);
+  assert.ok(codes(reportFor(f).errors).includes("welcome-missing-byline"));
+});
+
+test("a Welcome page whose byline is not the line under the title is still refused", () => {
+  const f = fixture();
+  const welcomePath = join(f.book, "notes", "Welcome.md");
+  // An italic line elsewhere in the page is not a byline.
+  write(welcomePath, readFileSync(welcomePath, "utf8")
+    .replace("\n*Example Author*\n", "")
+    .replace("## Reading Paths", "*Example Author*\n\n## Reading Paths"));
+  run(f);
+  assert.ok(codes(reportFor(f).errors).includes("welcome-missing-byline"));
 });

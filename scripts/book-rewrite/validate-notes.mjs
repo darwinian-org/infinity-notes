@@ -453,6 +453,25 @@ export function validateBook({
       ));
     }
   }
+  // The entry page names the book's author on the line under the title. A rendering
+  // vintage dropped it from 112 of 146 published books and nothing caught it, so the
+  // structure is a gate rather than a convention.
+  if (welcome) {
+    const lines = welcome.content.split(/\r?\n/);
+    const titleIndex = lines.findIndex((line) => /^#\s+\S/.test(line));
+    const following = titleIndex === -1
+      ? []
+      : lines.slice(titleIndex + 1).filter((line) => line.trim().length > 0);
+    const byline = following[0] ?? "";
+    if (!/^\*[^*\s].*\*$/.test(byline.trim()) && !/^_[^_\s].*_$/.test(byline.trim())) {
+      errors.push(issue(
+        "welcome-missing-byline",
+        "Welcome.md must name the book's author in italics on the line under the title",
+        { note: welcome.path },
+      ));
+    }
+  }
+
   for (const note of notes) {
     if (!note.navigation && !note.directoryType) {
       errors.push(issue(

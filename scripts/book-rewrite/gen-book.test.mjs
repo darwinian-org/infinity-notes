@@ -667,3 +667,40 @@ test("reports committed output separately when backup cleanup fails", () => {
     "old notes",
   );
 });
+
+test("a book that names no contributor renders exactly as it does today", () => {
+  const f = fixture();
+  const before = run(f.configPath);
+  assert.equal(before.status, 0, before.stderr);
+  const welcome = readFileSync(join(f.bookDir, "notes", "Welcome.md"), "utf8");
+  const about = readFileSync(join(f.bookDir, "notes", "About.md"), "utf8");
+
+  // The credit is additive. Every book in the corpus declares no contributors, so none of
+  // their rendered bytes may move — the deterministic-render gate would fail every one.
+  assert.doesNotMatch(welcome, /Notes by/);
+  assert.doesNotMatch(about, /## Contributors/);
+  // The author's byline is still the only line under the title.
+  assert.match(welcome, /^# Book\n\n\*Author\*\n/m);
+});
+
+test("a declared contributor is credited beneath the book's author, never in place of it", () => {
+  const f = fixture();
+  const config = JSON.parse(readFileSync(f.configPath, "utf8"));
+  config.meta.contributors = [
+    {name: "Jane Doe", role: "notes"},
+    {name: "Sam Lee", role: "notes"},
+  ];
+  writeFileSync(f.configPath, `${JSON.stringify(config, null, 2)}\n`);
+
+  const result = run(f.configPath);
+  assert.equal(result.status, 0, result.stderr);
+  const welcome = readFileSync(join(f.bookDir, "notes", "Welcome.md"), "utf8");
+  const about = readFileSync(join(f.bookDir, "notes", "About.md"), "utf8");
+
+  // Author first, then who wrote the notes: two distinct lines, in that order, so the
+  // book's author can never be read as the note writer.
+  assert.match(welcome, /^# Book\n\n\*Author\*\n\n\*Notes by Jane Doe and Sam Lee\*\n/m);
+  // The snippet still names the book's author, not the contributor.
+  assert.match(welcome, /^snippet: "Entry point to Book by Author"$/m);
+  assert.match(about, /## Contributors\n\n- Jane Doe — notes\n- Sam Lee — notes/);
+});

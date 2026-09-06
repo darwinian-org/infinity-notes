@@ -422,10 +422,24 @@ ${thread.children.map((child) => `- [[${child}]]`).join("\n")}
   return markdown;
 }
 
+/** "A", "A and B", "A, B, and C" — a credit reads as a sentence, not a field. */
+function nameList(names) {
+  if (names.length <= 1) return names.join("");
+  if (names.length === 2) return `${names[0]} and ${names[1]}`;
+  return `${names.slice(0, -1).join(", ")}, and ${names[names.length - 1]}`;
+}
+
 function renderWelcome(config) {
   // The author belongs on the entry page. meta.authors is validated as a
   // non-empty array before generation, so this needs no fallback.
   const byline = config.meta.authors.join(", ");
+  // Whoever wrote the notes is credited beneath the book's author, never in place of
+  // them, and only when the book declares it — a book that names no contributor renders
+  // exactly as it did before, which the deterministic-render gate depends on.
+  const contributors = config.meta.contributors ?? [];
+  const credit = contributors.length > 0
+    ? `\n*Notes by ${nameList(contributors.map((contributor) => contributor.name))}*\n`
+    : "";
   let markdown = `---
 title: "Welcome"
 snippet: "Entry point to ${escapeYaml(config.meta.title)} by ${escapeYaml(byline)}"
@@ -434,7 +448,7 @@ snippet: "Entry point to ${escapeYaml(config.meta.title)} by ${escapeYaml(byline
 # ${config.meta.title}
 
 *${byline}*
-
+${credit}
 ${config.welcome.summary.join("\n\n")}
 
 ## Reading Paths
@@ -481,6 +495,17 @@ ${[...threads.values()]
     .sort((left, right) => left.name.localeCompare(right.name))
     .map((thread) => `- [[${thread.name}]]${thread.parent ? ` — supports [[${thread.parent}]]` : " — root"}`)
     .join("\n")}
+${renderContributors(config)}`;
+}
+
+/** Named only when the book declares them, so an uncredited book's About is unchanged. */
+function renderContributors(config) {
+  const contributors = config.meta.contributors ?? [];
+  if (contributors.length === 0) return "";
+  return `
+## Contributors
+
+${contributors.map((contributor) => `- ${contributor.name} — ${contributor.role}`).join("\n")}
 `;
 }
 
