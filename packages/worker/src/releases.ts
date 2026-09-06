@@ -236,8 +236,10 @@ export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
   const prefixes = [view.basePrefix, ...view.layers.map((layer) => layer.prefix)]
   const books = new Map<string, BookMeta>()
 
-  for (const [index, prefix] of prefixes.entries()) {
-    const catalog = await catalogAtPrefix(env, prefix)
+  // Prefix reads are independent R2 round-trips; layer order (newest last)
+  // still wins per book id once they resolve.
+  const catalogs = await Promise.all(prefixes.map((prefix) => catalogAtPrefix(env, prefix)))
+  for (const [index, catalog] of catalogs.entries()) {
     if (!catalog) {
       if (index === 0) continue
       throw new Error('active release catalog is missing')

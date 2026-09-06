@@ -331,6 +331,59 @@ describe('index-aware read path', () => {
     })
   })
 
+  it('reads every prefix catalog in parallel with newest-layer precedence', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedPointer(bucket, {}, [
+      layer('wave-one', 'a'),
+      layer('wave-two', 'b'),
+      layer('wave-three', 'c'),
+    ])
+    await bucket.put('infinity-notes/books/_catalog.json', JSON.stringify({
+      books: [
+        {id: 'shared', title: 'Base Shared', authors: [], description: '', noteCount: 0},
+        {id: 'base-only', title: 'Base Only', authors: [], description: '', noteCount: 0},
+      ],
+    }))
+    await bucket.put('infinity-notes/releases/wave-one/books/_catalog.json', JSON.stringify({
+      books: [{id: 'shared', title: 'Wave One Shared', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put('infinity-notes/releases/wave-two/books/_catalog.json', JSON.stringify({
+      books: [{id: 'wave-two-only', title: 'Wave Two Only', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put('infinity-notes/releases/wave-three/books/_catalog.json', JSON.stringify({
+      books: [{id: 'shared', title: 'Wave Three Shared', authors: [], description: '', noteCount: 0}],
+    }))
+    const env = envFor(bucket)
+
+    await expect(mergedCatalog(env)).resolves.toEqual({
+      books: [
+        {id: 'base-only', title: 'Base Only', authors: [], description: '', noteCount: 0},
+        {id: 'shared', title: 'Wave Three Shared', authors: [], description: '', noteCount: 0},
+        {id: 'wave-two-only', title: 'Wave Two Only', authors: [], description: '', noteCount: 0},
+      ],
+    })
+    expect(perPrefixCatalogReads(bucket)).toEqual([
+      'infinity-notes/books/_catalog.json',
+      'infinity-notes/releases/wave-one/books/_catalog.json',
+      'infinity-notes/releases/wave-two/books/_catalog.json',
+      'infinity-notes/releases/wave-three/books/_catalog.json',
+    ])
+  })
+
+  it('still rejects a missing non-base layer catalog when walking in parallel', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedPointer(bucket, {}, [layer('wave-one', 'a'), layer('wave-two', 'b')])
+    await bucket.put('infinity-notes/books/_catalog.json', JSON.stringify({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put('infinity-notes/releases/wave-two/books/_catalog.json', JSON.stringify({
+      books: [{id: 'layer-book', title: 'Layer Book', authors: [], description: '', noteCount: 0}],
+    }))
+    const env = envFor(bucket)
+
+    await expect(mergedCatalog(env)).rejects.toThrow('active release catalog is missing')
+  })
+
   it('rejects a malformed merged catalog artifact on the newest layer', async () => {
     const bucket = new FakeR2Bucket()
     await seedPointer(bucket, {}, [layer('wave-one', 'a')])
