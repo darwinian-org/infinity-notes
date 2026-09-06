@@ -1,0 +1,14 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.com.darwinian.ohmybeliefs"],
+        "components": [
+          { "/": "/books/*" },
+          { "/": "/" }
+        ]
+      }
+    ]
+  },
+  "webcredentials": { "apps": ["TEAMID.com.darwinian.ohmybeliefs"] }
+}
