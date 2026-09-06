@@ -739,8 +739,10 @@ test('walgit contributor onboarding requires edge-only tokens and a trusted hop'
     ['non-admin edge-hop principal', /edge-hop[^.]*write\s*=\s*true[^.]*admin\s*=\s*false/isu],
     ['trusted forwarder allowlist', /trusted_forwarders\s*=\s*\[\s*["']edge-hop["']\s*\]/iu],
     ['exact edge binding', /exact[^.]*principal[^.]*slug[^.]*edge ACL/iu],
-    ['active token slot', /WALGIT_EDGE_CONTRIBUTOR_ACTIVE_TOKEN/u],
-    ['next token slot', /WALGIT_EDGE_CONTRIBUTOR_NEXT_TOKEN/u],
+    ['contributor roster variable', /WALGIT_EDGE_CONTRIBUTORS/u],
+    ['per-entry active token', /"active_token"/u],
+    ['per-entry rotation slot', /`next_token`[^.]*rotation slot/iu],
+    ['per-entry revocation', /remove their entry[^.]*401/isu],
     ['hop token slot', /WALGIT_EDGE_HOP_TOKEN/u],
     ['direct-host rejection', /contributor[^.]*token[^.]*401[^.]*direct/iu],
     ['owner-only policy installation', /as `me`[^.]*policy[^.]*validate[^.]*dry-run[^.]*PUT/isu],
@@ -766,6 +768,9 @@ test('walgit contributor onboarding requires edge-only tokens and a trusted hop'
   assert.doesNotMatch(onboarding, /walgit-production\.up\.railway\.app/iu);
   assert.doesNotMatch(minting, /\bnginx\b/iu);
   assert.doesNotMatch(minting, /WALGIT_TOKEN_<PRINCIPAL>|WALGIT_EDGE_CONTRIBUTOR_TOKEN(?!_)/u);
+  // The roster replaced the four single-contributor variables; a runbook still naming
+  // them would walk an operator into a deploy the edge refuses to start under.
+  assert.doesNotMatch(minting, /WALGIT_EDGE_CONTRIBUTOR_(?:ACTIVE_TOKEN|NEXT_TOKEN|PRINCIPAL|SLUG)/u);
 });
 
 test('canonical publication guidance makes Walgit the only future write lane and freezes legacy gaps', () => {
