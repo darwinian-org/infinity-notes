@@ -1098,8 +1098,8 @@ Performed while this document was derived; each item is verifiable from the arti
 | Item | Outcome |
 | --- | --- |
 | Documentation committed | `188a9be` (I368/I369 records + the contributor manual), `47e376d` (I349 opening set) |
-| **Control-plane archive** | `~/backups/bookops-runtime/bookops-runtime_2026-09-05T2153Z.tar.gz`, 49,942,810 bytes, 13,239 files, `sha256 b8ca3d7ac700f6b7…`; manifest beside it; `corpus-audit/` excluded; source cache excluded |
-| **Restore rehearsal** | 13,239 files restored; **13,238 byte-identical, 1 differing** (a file this session rewrote after the snapshot); 0 missing, 0 extra; **150 event chains, 347 events, 0 chain problems**; 3,372 JSON records parse |
+| **Control-plane archive** | Final: `~/backups/bookops-runtime/bookops-runtime_2026-09-06T0012Z.tar.gz`, 49,944,421 bytes, 13,241 files, `sha256 1eb17d3db301ecfd…`, taken from a quiescent tree; manifest beside it; `corpus-audit/` excluded; source cache excluded (a separate confidentiality decision, D.4.2). Earlier snapshots retained |
+| **Restore rehearsal** | **verdict `restorable`**: 13,241 files restored, **13,241 byte-identical**, 0 differing, 0 missing, 0 extra; **150 event chains, 347 events, 0 chain problems**; 3,374 JSON records parse. Rehearsal record beside the archive |
 | **Licence and community shell** | `02d37d6`: Apache-2.0 at root and in 7 published packages, `NOTICE`, `license` on all 10 manifests (2 relicensed from MIT while no outside contribution exists), `CONTRIBUTING.md`, `GOVERNANCE.md`, `CORPUS_RIGHTS.md`; the release-files gate extended and taken RED → GREEN |
 | **Manifest-drift rule** | `fd9837c`, test-first: a pending intent under an approved scope is accepted; an intent claiming approval the scope lacks is refused, naming the overclaim; booklib 343 → 344 green |
 | **Relocatable source binding** | `7cb6114`, test-first: the finalized rerun bound the absolute path, so verification from any other location failed on the string alone; now compared as the book-relative `book-build/source-private` tail |
@@ -1108,5 +1108,7 @@ Performed while this document was derived; each item is verifiable from the arti
 | **Source library** | 637 files, **635 dataless with no iCloud metadata**; `brctl` reports "Client zone not found"; all 20 PD materialisation attempts failed. Recorded in `source-library/materialisation-status.json` |
 | **I351 match list** | `source-library/preserved-matches.json`: **53 high, 2 review** (Rothschild vol. 2 only; Conversations with God book 1 only), **5 none** (three `age-of-thinking` editions, `mastra-guidebook`, `what-is-power` — its only candidate was a different Han title) |
 
-Test baselines at the close of the day: booklib **344**, walgit-publish **191**,
-book-rewrite **211**, release-files **1**, skill contract **21** — all green, zero failures.
+Full test sweep at the close of the day, all green, zero failures: booklib **344**,
+book-rewrite **211**, walgit-publish **191**, release-files **1**, skill contract **21**,
+bookops **151**, release-ops **123**, worker **127**, frontend **157**, note-processor
+**30**, markdown **39** — **1,405 cases**.
