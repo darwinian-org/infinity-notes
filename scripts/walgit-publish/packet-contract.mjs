@@ -13,6 +13,36 @@ const ROOT_ENTRIES = new Set([
   "rights",
 ]);
 const FORBIDDEN_PREFIXES = ["book-build/source-private", "notes/source"];
+// The identity a packet carries. language and coverImage are source fields the builder
+// reads and production serves; contributors credits whoever wrote the notes, beside — never
+// in place of — the book's authors. noteCount is named separately so carrying it earns a
+// message that says who owns it rather than "unknown field".
+const META_FIELDS = new Set([
+  "authors",
+  "contributors",
+  "coverImage",
+  "description",
+  "id",
+  "language",
+  "title",
+]);
+const BUILDER_OWNED_META_FIELDS = new Set(["noteCount"]);
+const CONTRIBUTOR_FIELDS = new Set(["name", "role"]);
+
+/** The platform's cover rule: inside the book's own assets tree, no traversal, no URL. */
+function isCoverImagePath(value) {
+  if (typeof value !== "string" || !value.startsWith("assets/") || value.includes("\\")) return false;
+  return value.split("/").every((segment) => {
+    let decoded;
+    try {
+      decoded = decodeURIComponent(segment);
+    } catch {
+      return false;
+    }
+    return decoded.length > 0 && decoded !== "." && decoded !== ".."
+      && !decoded.includes("/") && !decoded.includes("\\");
+  });
+}
 const BOOK_BUILD_ENTRIES = new Set([
   "book-config.json",
   "book-profile.json",
@@ -177,10 +207,39 @@ export function validatePacketTree({root, slug, mode}) {
     }
   }
   const meta = readJson(packetRoot, "meta.json");
-  const metaFields = new Set(["id", "title", "authors", "description"]);
-  const unknownMetaField = Object.keys(meta).find((field) => !metaFields.has(field));
+  const unknownMetaField = Object.keys(meta).find((field) => !META_FIELDS.has(field));
   if (unknownMetaField !== undefined) {
+    if (BUILDER_OWNED_META_FIELDS.has(unknownMetaField)) {
+      throw new Error(
+        `meta ${unknownMetaField} is recomputed by the builder and must not be carried in a packet`,
+      );
+    }
     throw new Error(`unknown meta field: ${unknownMetaField}`);
+  }
+  if (Object.hasOwn(meta, "language") && !nonBlank(meta.language)) {
+    throw new Error("meta.language must be a non-blank language tag when present");
+  }
+  if (Object.hasOwn(meta, "coverImage")) {
+    if (!isCoverImagePath(meta.coverImage)) {
+      throw new Error(`meta.coverImage must be a safe assets/ path: ${String(meta.coverImage)}`);
+    }
+    if (!existsSync(join(packetRoot, meta.coverImage))) {
+      throw new Error(`meta.coverImage ${meta.coverImage} is not present in the packet`);
+    }
+  }
+  if (Object.hasOwn(meta, "contributors")) {
+    if (!Array.isArray(meta.contributors) || meta.contributors.length === 0) {
+      throw new Error("meta.contributors must be a non-empty list when present");
+    }
+    for (const contributor of meta.contributors) {
+      if (
+        contributor === null || typeof contributor !== "object" || Array.isArray(contributor)
+        || !nonBlank(contributor.name) || !nonBlank(contributor.role)
+        || Object.keys(contributor).some((field) => !CONTRIBUTOR_FIELDS.has(field))
+      ) {
+        throw new Error("each meta.contributors entry must name a contributor and their role");
+      }
+    }
   }
   if (meta.id !== slug) throw new Error(`meta.id must equal packet slug ${slug}`);
   if (!nonBlank(meta.title) || !nonBlank(meta.description)) {
@@ -188,6 +247,14 @@ export function validatePacketTree({root, slug, mode}) {
   }
   if (!Array.isArray(meta.authors) || meta.authors.length === 0 || !meta.authors.every(nonBlank)) {
     throw new Error("meta.authors must contain at least one named author");
+  }
+  const authorNames = new Set(meta.authors.map((author) => author.trim().toLowerCase()));
+  for (const contributor of meta.contributors ?? []) {
+    if (authorNames.has(String(contributor.name).trim().toLowerCase())) {
+      throw new Error(
+        `meta.contributors must not carry a book author's name: ${contributor.name}`,
+      );
+    }
   }
   for (const relative of ["notes/Welcome.md", "notes/About.md"]) {
     if (!existsSync(join(packetRoot, relative))) throw new Error(`packet is missing ${relative}`);

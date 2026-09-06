@@ -333,3 +333,33 @@ test("a staged packet, rebound source, and regenerated quote audit preserve the 
     rmSync(f.root, {recursive: true, force: true});
   }
 });
+
+test("staging carries the served identity fields and the contributor credit into the packet", () => {
+  const f = fixture();
+  try {
+    const metaPath = join(f.book, "meta.json");
+    const meta = JSON.parse(readFileSync(metaPath, "utf8"));
+    writeJson(metaPath, {
+      ...meta,
+      language: "en",
+      contributors: [{name: "Jane Doe", role: "notes"}],
+      // The builder recomputes this from the notes it finds; staging must drop it.
+      noteCount: 99,
+    });
+
+    const result = stageOperatorPacket(options(f, {apply: true}));
+    assert.equal(result.status, "complete");
+    const staged = JSON.parse(readFileSync(join(f.out, "meta.json"), "utf8"));
+
+    assert.equal(staged.language, "en", "language is a source field the builder reads");
+    assert.deepEqual(staged.contributors, [{name: "Jane Doe", role: "notes"}]);
+    assert.ok(!Object.hasOwn(staged, "noteCount"), "the builder's note count must not be staged");
+    assert.deepEqual(
+      Object.keys(staged),
+      [...Object.keys(staged)].sort(),
+      "staged identity fields are written in stable key order",
+    );
+  } finally {
+    rmSync(f.root, {recursive: true, force: true});
+  }
+});

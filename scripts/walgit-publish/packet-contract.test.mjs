@@ -118,11 +118,11 @@ test("validatePacketTree rejects unknown packet identity fields", async () => {
       title: "Book X",
       authors: ["Author X"],
       description: "A synthetic contributor packet.",
-      noteCount: 3,
+      shelf: "politics",
     });
     assert.throws(
       () => validatePacketTree({root: packet.root, slug: packet.slug, mode: "contributor"}),
-      /unknown meta field.*noteCount/i,
+      /unknown meta field.*shelf/i,
     );
   } finally {
     rmSync(packet.root, {recursive: true, force: true});
@@ -470,5 +470,152 @@ test("assertNoContributorAuthority separates a reviewer's authority from an auth
     );
   } finally {
     rmSync(bare.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree admits the served identity fields and refuses the count the builder owns", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+
+  // language and coverImage are source fields the builder reads and production serves; every
+  // reconciled packet carries them, so the contract must admit them.
+  const served = minimumContributorPacket();
+  try {
+    const imageManifest = {schema_version: 1, files: []};
+    writeJson(served.root, "image-manifest.json", imageManifest);
+    writeJson(served.root, "book-build/image-manifest.json", imageManifest);
+    mkdirSync(join(served.root, "assets"), {recursive: true});
+    writeFileSync(join(served.root, "assets", "cover.jpg"), "jpeg\n");
+    writeJson(served.root, "meta.json", {
+      id: served.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic operator packet.",
+      language: "en",
+      coverImage: "assets/cover.jpg",
+    });
+    assert.doesNotThrow(
+      () => validatePacketTree({root: served.root, slug: served.slug, mode: "operator"}),
+      "language and coverImage are served identity fields and must be admitted",
+    );
+  } finally {
+    rmSync(served.root, {recursive: true, force: true});
+  }
+
+  // noteCount is recomputed by the indexer from the notes it finds. A packet that carries
+  // one is asserting a count it does not own.
+  const counted = minimumContributorPacket();
+  try {
+    writeJson(counted.root, "meta.json", {
+      id: counted.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic contributor packet.",
+      noteCount: 12,
+    });
+    assert.throws(
+      () => validatePacketTree({root: counted.root, slug: counted.slug, mode: "contributor"}),
+      /noteCount.*builder/i,
+      "a packet must not carry the note count the builder recomputes",
+    );
+  } finally {
+    rmSync(counted.root, {recursive: true, force: true});
+  }
+
+  // A declared cover must exist in the packet: a dangling reference renders as a broken image.
+  const dangling = minimumContributorPacket();
+  try {
+    const imageManifest = {schema_version: 1, files: []};
+    writeJson(dangling.root, "image-manifest.json", imageManifest);
+    writeJson(dangling.root, "book-build/image-manifest.json", imageManifest);
+    writeJson(dangling.root, "meta.json", {
+      id: dangling.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic operator packet.",
+      coverImage: "assets/cover.jpg",
+    });
+    assert.throws(
+      () => validatePacketTree({root: dangling.root, slug: dangling.slug, mode: "operator"}),
+      /coverImage.*assets\/cover\.jpg/i,
+      "a declared cover whose asset is absent must be refused",
+    );
+  } finally {
+    rmSync(dangling.root, {recursive: true, force: true});
+  }
+
+  // An unsafe cover path must never reach a client-side asset resolver.
+  const unsafe = minimumContributorPacket();
+  try {
+    writeJson(unsafe.root, "meta.json", {
+      id: unsafe.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic contributor packet.",
+      coverImage: "../secrets/cover.jpg",
+    });
+    assert.throws(
+      () => validatePacketTree({root: unsafe.root, slug: unsafe.slug, mode: "contributor"}),
+      /coverImage/i,
+      "a cover path outside assets/ must be refused",
+    );
+  } finally {
+    rmSync(unsafe.root, {recursive: true, force: true});
+  }
+});
+
+test("validatePacketTree admits a contributor credit and never lets it impersonate the book's author", async () => {
+  const {validatePacketTree} = await import("./packet-contract.mjs");
+
+  const credited = minimumContributorPacket();
+  try {
+    writeJson(credited.root, "meta.json", {
+      id: credited.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic contributor packet.",
+      contributors: [{name: "Jane Doe", role: "notes"}],
+    });
+    assert.doesNotThrow(
+      () => validatePacketTree({root: credited.root, slug: credited.slug, mode: "contributor"}),
+      "a contributor may declare who wrote the notes",
+    );
+  } finally {
+    rmSync(credited.root, {recursive: true, force: true});
+  }
+
+  const impersonating = minimumContributorPacket();
+  try {
+    writeJson(impersonating.root, "meta.json", {
+      id: impersonating.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic contributor packet.",
+      contributors: [{name: "Author X", role: "notes"}],
+    });
+    assert.throws(
+      () => validatePacketTree({root: impersonating.root, slug: impersonating.slug, mode: "contributor"}),
+      /contributor.*author/i,
+      "a contributor credit must never carry a book author's name",
+    );
+  } finally {
+    rmSync(impersonating.root, {recursive: true, force: true});
+  }
+
+  const malformed = minimumContributorPacket();
+  try {
+    writeJson(malformed.root, "meta.json", {
+      id: malformed.slug,
+      title: "Book X",
+      authors: ["Author X"],
+      description: "A synthetic contributor packet.",
+      contributors: ["Jane Doe"],
+    });
+    assert.throws(
+      () => validatePacketTree({root: malformed.root, slug: malformed.slug, mode: "contributor"}),
+      /contributors/i,
+      "each contributor must be a named object with a role",
+    );
+  } finally {
+    rmSync(malformed.root, {recursive: true, force: true});
   }
 });

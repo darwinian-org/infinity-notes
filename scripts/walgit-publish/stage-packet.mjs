@@ -417,10 +417,18 @@ function rebindStagedHashes(stage, sourceManifest, imageManifest) {
 function stageTree({book, slug, stage, grantDocument}) {
   const identities = new Map();
   const meta = readJson(join(book, "meta.json"), "meta.json");
+  // The packet carries the book's identity as the builder reads it and production serves
+  // it, in stable key order. noteCount is deliberately absent: the indexer recomputes it
+  // from the notes it finds, so a packet that carried one would be asserting a count it
+  // does not own.
+  const optional = (field) => (Object.hasOwn(meta, field) ? {[field]: meta[field]} : {});
   writeJson(join(stage, "meta.json"), {
     authors: meta.authors,
+    ...optional("contributors"),
+    ...optional("coverImage"),
     description: meta.description,
     id: meta.id,
+    ...optional("language"),
     title: meta.title,
   });
   copyNotes(book, stage, identities);
