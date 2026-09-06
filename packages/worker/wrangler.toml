@@ -13,7 +13,7 @@ ACTIVE_RELEASE_POINTER_KEY = "infinity-notes/active-release.json"
 RELEASES_ROOT = "infinity-notes/releases"
 CHAT_API_BASE_URL = "https://api.z.ai/api/anthropic/v1"
 CHAT_MODEL = "glm-4.7"
-ALLOWED_ORIGINS = "https://ohmybeliefs.com,https://www.ohmybeliefs.com,https://infinity-notes-96c.pages.dev,*.infinity-notes-96c.pages.dev"
+ALLOWED_ORIGINS = "https://ohmybeliefs.com,https://www.ohmybeliefs.com,https://infinity-notes-96c.pages.dev,*.infinity-notes-96c.pages.dev,tauri://localhost,https://tauri.localhost"
 
 [[ratelimits]]
 name = "CHAT_RATE_LIMITER"
@@ -39,7 +39,7 @@ ACTIVE_RELEASE_POINTER_KEY = "infinity-notes/staging/active-release.json"
 RELEASES_ROOT = "infinity-notes/releases/staging"
 CHAT_API_BASE_URL = "https://api.z.ai/api/anthropic/v1"
 CHAT_MODEL = "glm-4.7"
-ALLOWED_ORIGINS = "https://infinity-notes-96c.pages.dev,*.infinity-notes-96c.pages.dev"
+ALLOWED_ORIGINS = "https://infinity-notes-96c.pages.dev,*.infinity-notes-96c.pages.dev,tauri://localhost,https://tauri.localhost"
 
 [[env.staging.ratelimits]]
 name = "CHAT_RATE_LIMITER"

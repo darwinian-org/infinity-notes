@@ -496,6 +496,22 @@ describe('worker API', () => {
     expect(denied.headers.get('access-control-allow-origin')).toBeNull()
   })
 
+  it('should allow the Tauri app WebView origins the iOS shell serves from', async () => {
+    const bucket = new FakeR2Bucket()
+    await bucket.put('books/_catalog.json', JSON.stringify({books: []}))
+    const env = {
+      ALLOWED_ORIGINS:
+        'https://ohmybeliefs.com,tauri://localhost,https://tauri.localhost',
+    }
+
+    for (const origin of ['tauri://localhost', 'https://tauri.localhost']) {
+      const response = await request('/api/books', bucket, {
+        headers: {Origin: origin},
+      }, env)
+      expect(response.headers.get('access-control-allow-origin')).toBe(origin)
+    }
+  })
+
   it('should use R2_PREFIX for all rebuild and read operations', async () => {
     const bucket = new FakeR2Bucket()
     await bucket.put(
