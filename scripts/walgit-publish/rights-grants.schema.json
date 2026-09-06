@@ -78,6 +78,41 @@
             "null"
           ],
           "format": "date-time"
+        },
+        "copyright_status": {
+          "enum": [
+            "in_copyright",
+            "public_domain_work",
+            "public_domain_edition",
+            "open_licence"
+          ]
+        },
+        "licence": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "identifier",
+            "evidence_reference"
+          ],
+          "properties": {
+            "identifier": {
+              "type": "string",
+              "minLength": 1
+            },
+            "url": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "evidence_reference": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
         }
       }
     }

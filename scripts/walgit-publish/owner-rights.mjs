@@ -7,7 +7,38 @@ const BINDING_FIELDS = [
   "granted_at",
 ];
 const ROOT_FIELDS = new Set(["schema_version", "kind", "book_id", "grants"]);
-const GRANT_FIELDS = new Set(BINDING_FIELDS);
+const GRANT_FIELDS = new Set([...BINDING_FIELDS, "copyright_status", "licence"]);
+/**
+ * The copyright standing of the exact edition a candidate names. The distinction is per
+ * edition, not per work: a translation or an editor's apparatus can be in copyright while
+ * the underlying work is not, which is why quoting Mill's CC0 Standard Ebooks text needs
+ * no grant while quoting Cleary's Sun Tzu does.
+ */
+export const COPYRIGHT_STATUSES = [
+  "in_copyright",
+  "public_domain_work",
+  "public_domain_edition",
+  "open_licence",
+];
+const COPYRIGHT_STATUS_SET = new Set(COPYRIGHT_STATUSES);
+// Scopes an edition's own standing can satisfy without an owner grant. private_processing
+// is always recorded because it states which copy was handled; derived_diagram_publication
+// is always the project's own act and never travels with the edition.
+const EDITION_SATISFIED_SCOPES = new Set(["quotation_publication", "source_visual_publication"]);
+const EDITION_FREE_STATUSES = new Set(["public_domain_edition", "open_licence"]);
+
+/**
+ * Whether publishing under `scope` needs an approved owner grant. An unstated status is
+ * treated as in copyright, so silence is never a permission.
+ */
+export function requiresApprovedGrant({scope, copyrightStatus}) {
+  if (!SCOPES.has(scope)) throw new Error(`unknown grant scope: ${String(scope)}`);
+  if (copyrightStatus === undefined || copyrightStatus === null) return true;
+  if (!COPYRIGHT_STATUS_SET.has(copyrightStatus)) {
+    throw new Error(`unknown copyright status: ${String(copyrightStatus)}`);
+  }
+  return !(EDITION_FREE_STATUSES.has(copyrightStatus) && EDITION_SATISFIED_SCOPES.has(scope));
+}
 export const OWNER_GRANT_SCOPES = [
   "private_processing",
   "quotation_publication",
@@ -54,6 +85,21 @@ export function validateGrantMirror({document, slug}) {
       )
     ) {
       throw new Error("approved grant requires a non-blank basis and valid granted_at");
+    }
+    if (Object.hasOwn(grant, "copyright_status") && !COPYRIGHT_STATUS_SET.has(grant.copyright_status)) {
+      throw new Error(`grant ${grant.grant_id} has an unknown copyright_status: ${String(grant.copyright_status)}`);
+    }
+    if (Object.hasOwn(grant, "licence") && grant.licence !== null) {
+      const licence = grant.licence;
+      const licenceFields = new Set(["identifier", "url", "evidence_reference"]);
+      if (
+        typeof licence !== "object" || Array.isArray(licence)
+        || Object.keys(licence).some((field) => !licenceFields.has(field))
+        || typeof licence.identifier !== "string" || !licence.identifier.trim()
+        || typeof licence.evidence_reference !== "string" || !licence.evidence_reference.trim()
+      ) {
+        throw new Error(`grant ${grant.grant_id} licence must name an identifier and the evidence it rests on`);
+      }
     }
     const identity = `${grant.source_candidate_id}\0${grant.scope}`;
     if (seen.has(identity)) throw new Error(`duplicate grant binding: ${identity}`);
