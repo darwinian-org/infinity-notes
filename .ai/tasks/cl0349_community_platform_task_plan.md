@@ -16,30 +16,35 @@
 
 Three findings, each measured, reorder the sequence the architecture assumed.
 
-### 0.1 `render-notes` destroys the decoder acceptance on every re-render — a live defect
+### 0.1 A re-render invalidates decoder acceptance — by design, and it prices every wave
 
-`render-notes.mjs:325` writes a freshly generated mechanical report over
-`book-build/validation-report.json` as part of its commit. The generated report carries
-`status, errors, warnings, note_metrics, link_counts, image_counts, source_coverage` — and
-**not** `decoder_acceptance`, which `scripts/bookops-campaign/decoder-accept.py` writes
-separately after human review.
+`render-notes.mjs` writes a freshly generated mechanical report over
+`book-build/validation-report.json`, so the `decoder_acceptance` block that
+`scripts/bookops-campaign/decoder-accept.py` writes after human review does not survive a
+re-render. Proven in a temporary copy of `a-history-of-religious-ideas` (79 accepted
+notes): `BEFORE: acceptance: true` → `AFTER: acceptance: false`.
 
-Proven in a temporary copy of `a-history-of-religious-ideas` (79 accepted notes):
+**This is intentional, not a defect.** `render-notes.test.mjs` has asserted it since
+commit `3f28feb` ("eliminate evidence fabrication"): *"a fresh render must drop prior
+decoder acceptance so stale evidence cannot survive."* Re-rendering can change any note, so
+prior acceptance is presumptively invalid and must be re-earned rather than inherited.
+An earlier draft of this plan called it a live defect and proposed preserving the block;
+that was wrong, and the correction is recorded here rather than silently dropped.
 
-```
-BEFORE: acceptance: true | notes: 79
-render-notes exit: 0 | Rendered and validated 28 concepts and 51 threads.
-AFTER:  acceptance: false | fields: status,errors,warnings,note_metrics,link_counts,image_counts,source_coverage
-```
+The consequence for this plan is a cost, not a bug fix: **every editorial wave must
+re-accept afterwards.** For a book that holds `decoder-rubric-scores.json`, that is
+mechanical — `decoder-accept.py` re-reads the scores and refreshes the note hashes. For a
+book without scores there is nothing to re-accept from. Measured:
 
-Every wave in Part D Phase 3 is a re-render campaign. Shipping any of them before this is
-fixed would silently destroy the human review evidence for every book it touched, and the
-evidence is not reconstructible without re-reviewing (~450 scored dimensions per book).
-**This is task W-1 and nothing else starts before it.**
+| | Books | Holds rubric scores |
+| --- | --- | --- |
+| Derive `release-eligible` | 28 | 27 |
+| Blocked | 58 | 1 (`the-communist-manifesto`) |
 
-One book is a proven casualty: `the-communist-manifesto` holds 71 rubric scores whose note
-hashes all still match its current notes, but no acceptance block. It is mechanically
-recoverable (W-2).
+So a wave that re-renders the 28 currently-good books must re-accept 27 of them
+mechanically, and one (`bayesians-versus-frequentists`, which has an acceptance block but
+no scores) would need human review to return to where it is now. That is the real price of
+Waves 1–3 and it belongs in their tasks.
 
 ### 0.2 Only 28 of 86 packet-tier books derive `release-eligible`
 
@@ -53,8 +58,10 @@ Measured by running `derive-milestone --release` over all 86
 | `decoder-accepted`, blocked at `private-authoring-complete` | 1 |
 
 And the correlation is exact: **the 28 that derive release-eligible are precisely the 28
-whose local workspace is byte-identical to production.** The reason is not that
-re-rendering broke them. It is that decoder review arrived with the plib-canon campaign:
+whose local workspace is byte-identical to production** — the books the byline migration
+did not re-render, and so the only ones whose acceptance survived. For the other 58 the
+re-render dropped an acceptance that, for all but one of them, had never existed: decoder
+review arrived with the plib-canon campaign, and
 only 28 books have `decoder-rubric-scores.json` at all, and 55 have neither rubric scores
 nor an acceptance block. Those 55 predate the gate. They are live because they were
 published through the retired wave path, and I369 placed them on the rail with an
@@ -89,8 +96,8 @@ in the I349 page and Part A §A.4. This plan adds the criterion that governs eve
 
 Five principles, each chosen against the measured state above.
 
-1. **Defects before features.** W-1 and W-2 precede everything, because every later wave
-   amplifies W-1.
+1. **Re-acceptance before waves.** W-1 and W-2 precede the editorial waves, because every
+   wave re-renders and a re-render invalidates acceptance by design.
 2. **`default` preserves the corpus.** Every schema and contract change is additive behind
    a default that reproduces today's behaviour exactly. The acceptance test for each is a
    full sweep of `derive-milestone` over `examples/` showing no book's milestone moved.
@@ -190,23 +197,21 @@ size · depends on**. Sizes: **S** one session, **M** a few, **L** its own gated
 
 ### Phase W — Defects that block every wave
 
-- [ ] **W-1 · The decoder acceptance survives a re-render** · `render-notes.mjs` merges the
-  generated mechanical report into the existing `validation-report.json`, preserving every
-  field it does not itself produce (`decoder_acceptance` and any future human-written
-  block), rather than replacing the file · *test-first:* `render-notes.test.mjs` — a
-  fixture whose report carries a `decoder_acceptance` block is re-rendered and the block is
-  still present, with the mechanical fields refreshed; a second case asserts a *stale*
-  acceptance (note hash no longer matching) is preserved rather than silently repaired, so
-  the decoder gate still fails loudly · *acceptance:* the §0.1 experiment re-run shows
-  `AFTER: acceptance: true`; booklib suite green · files: `scripts/booklib/render-notes.mjs`,
-  `render-notes.test.mjs` · **S** · —
-- [ ] **W-2 · Restore `the-communist-manifesto`'s acceptance** · re-run
-  `decoder-accept.py the-communist-manifesto`, which reads its 71 rubric scores (all note
-  hashes currently match) and rewrites the acceptance block with refreshed hashes · *test:*
-  none (operational); *acceptance:* `derive-milestone --release` moves the book off
-  `decoder-accepted`; the restored block is compared field-by-field with the recovery copy
-  at `recovery/the-communist-manifesto/…/validation-report.json` (71 notes) and any
-  difference is explained in the task record · files: none in repo · **S** · W-1
+- [ ] **W-1 · Re-acceptance is a named step of every wave** · a `bookops`-side helper that,
+  for a set of books, re-runs `decoder-accept.py` after a render and reports which books
+  could not be re-accepted for want of `decoder-rubric-scores.json` · *test-first:* a
+  fixture book with scores is re-accepted and derives `decoder-accepted` again after a
+  re-render; a fixture book without scores is reported as needing human review, not
+  silently skipped · *acceptance:* run over the 28 currently-release-eligible books shows
+  27 re-acceptable and names `bayesians-versus-frequentists` as the exception · files:
+  `scripts/bookops-campaign/decoder-accept.py` (wrapped, not rewritten), a new
+  `scripts/booklib/reaccept.mjs` + test · **M** · —
+- [ ] **W-2 · Restore `the-communist-manifesto`'s acceptance** · re-run `decoder-accept.py`,
+  which reads its 71 rubric scores (all note hashes currently match) and rewrites the
+  acceptance block · *acceptance:* `derive-milestone --release` moves the book off
+  `decoder-accepted`; the restored block is compared with the recovery copy at
+  `recovery/the-communist-manifesto/…/validation-report.json` (71 notes) and any difference
+  is explained in the task record · files: none in repo · **S** · W-1
 - [ ] **W-3 · Corpus regression harness** · a read-only script that derives every
   workspace's milestone and diffs against the recorded baseline · *test-first:*
   its own unit test over a two-book fixture (one moving, one not) · *acceptance:* run
@@ -378,7 +383,7 @@ D-21). Phase C is independent of Phase B entirely.
 
 | Risk | Mitigation |
 | --- | --- |
-| W-1's merge preserves a *stale* acceptance and hides a real gate failure | the second test asserts a stale acceptance is preserved, not repaired, so `decoder-accepted` still fails loudly |
+| A wave re-renders and forgets to re-accept, silently dropping books below `decoder-accepted` | W-1 makes re-acceptance a named step with a report; W-3 catches any book whose milestone moved |
 | The editorial-correction class widens over time | its precondition is a proven subset of two named files; a test asserts a concept-page diff is refused |
 | A-7 moves a book's milestone unintentionally | W-3 runs after every schema change; any movement is a failure unless the task says otherwise |
 | The allowlist (A-1) admits an approval it should not | run against every `approved\|accepted\|passed` occurrence in all 86 workspaces before merge |
