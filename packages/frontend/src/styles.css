@@ -101,6 +101,17 @@ body,
   border-bottom: 1px solid var(--line);
 }
 .feed-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+}
+.feed-brand svg {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 auto;
+}
+.feed-brand-name {
   font-family: var(--mono);
   font-size: 12px;
   letter-spacing: 0.2em;
@@ -177,6 +188,9 @@ body,
   padding: 56px 40px 40px;
   max-width: 1320px;
   margin: 0 auto;
+}
+.feed-hero-cover {
+  flex: 0 0 auto;
 }
 .feed-hero-quote {
   font-family: var(--serif);
@@ -284,6 +298,12 @@ body,
   overflow-x: auto;
   overflow-y: visible;
   padding: 14px 40px 22px;
+  /* Padding alone does not hold the first cover off the viewport edge: with
+     scroll-snap-align: start, the browser snaps the first card to the
+     snapport origin and scrolls the padding away (scrollLeft == padding-left
+     on load). scroll-padding moves the snapport past the inset so the first
+     card snaps at scrollLeft 0 with its padding visible. */
+  scroll-padding-inline: 40px;
   scroll-snap-type: x proximity;
   scrollbar-width: none;
   cursor: grab;
@@ -819,36 +839,95 @@ body,
 }
 
 @media (max-width: 860px) {
+  /* The hero collapses into one card: compact cover on the left, condensed
+     promotional copy on the right — the drawer header's proven grid. */
   .feed-hero {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 28px 20px 24px;
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 18px;
+    align-items: start;
+    padding: 22px 20px 24px;
+    background: var(--paper-deep, var(--paper));
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    margin: 14px 20px 6px;
+    max-width: none;
+  }
+  .feed-hero-cover {
+    order: -1;
   }
   .feed-hero-quote {
-    font-size: 40px;
+    font-size: 22px;
+    line-height: 1.18;
+    margin-top: 10px;
+  }
+  .feed-hero-meta {
+    font-size: 10px;
+    margin-top: 10px;
+  }
+  .feed-hero-reason {
+    margin-top: 10px;
+    font-size: 12px;
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .feed-hero-actions {
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .feed-hero-actions .feed-btn {
+    padding: 10px 14px;
+    font-size: 10px;
   }
   /* Override the hero cover's JS-set inline dimensions and font sizes so it
-     doesn't dominate the viewport. !important is the simplest way to beat
-     inline styles without refactoring the cover component. */
+     sits inside the card. !important is the simplest way to beat inline
+     styles without refactoring the cover component. */
   .feed-hero .feed-cover-card,
   .feed-hero .feed-cover {
-    width: 168px !important;
+    width: 112px !important;
   }
   .feed-hero .feed-cover-face {
-    width: 168px !important;
-    height: 244px !important;
+    width: 112px !important;
+    height: 162px !important;
   }
   .feed-hero .feed-cover-title {
-    font-size: 26px !important;
+    font-size: 17px !important;
   }
   .feed-hero .feed-cover-author {
-    font-size: 14px !important;
+    font-size: 9px !important;
+  }
+  .feed-hero .feed-edition-pills {
+    margin-top: 6px;
   }
   .feed-topbar {
     padding: 14px 20px;
-    gap: 14px;
+    gap: 12px;
+    flex-wrap: wrap;
   }
+  /* Phones keep the identity: logo + name on one row, search full-width
+     beneath it. The Surprise jump yields its seat. */
   .feed-brand {
+    display: inline-flex;
+  }
+  .feed-brand svg {
+    width: 18px;
+    height: 18px;
+  }
+  .feed-brand-name {
+    font-size: 11px;
+    letter-spacing: 0.16em;
+  }
+  .feed-topbar-search {
+    flex-basis: 100%;
+    order: 3;
+  }
+  .feed-searchbox {
+    width: 100%;
+    padding: 8px 14px;
+  }
+  .feed-btn-surprise {
     display: none;
   }
   .feed-row-head,
@@ -856,16 +935,34 @@ body,
     padding-left: 20px;
     padding-right: 20px;
   }
+  .feed-row-scroll {
+    scroll-padding-inline: 20px;
+    /* Compact phone shelf: smaller rectangles with a hairline between cards. */
+    gap: 3px;
+  }
 }
 
 @media (max-width: 500px) {
   .feed-hero {
-    padding: 22px 18px 22px;
-    gap: 24px;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 14px;
+    margin: 12px 18px 4px;
+    padding: 16px 14px 18px;
+  }
+  .feed-hero .feed-cover-card,
+  .feed-hero .feed-cover {
+    width: 96px !important;
+  }
+  .feed-hero .feed-cover-face {
+    width: 96px !important;
+    height: 138px !important;
+  }
+  .feed-hero .feed-cover-title {
+    font-size: 15px !important;
   }
   .feed-hero-quote {
-    font-size: 32px;
-    line-height: 1.08;
+    font-size: 19px;
+    line-height: 1.2;
   }
   .feed-kicker {
     font-size: 10px;
@@ -875,6 +972,9 @@ body,
   .feed-row-scroll {
     padding-left: 18px;
     padding-right: 18px;
+  }
+  .feed-row-scroll {
+    scroll-padding-inline: 18px;
   }
   .feed-row-head {
     display: grid;

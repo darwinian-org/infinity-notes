@@ -20,3 +20,23 @@ describe('mobile shelf header styles', () => {
     )
   })
 })
+
+describe('shelf row scrollport', () => {
+  it('keeps the first cover inset by matching scroll-padding to the row padding', () => {
+    // Without scroll-padding-inline, scroll-snap-align: start snaps the
+    // first card to the snapport origin and scrolls the padding away.
+    expect(styles).toMatch(
+      /\.feed-row-scroll\s*\{[^}]*scroll-padding-inline:\s*40px;/s,
+    )
+
+    const tablet = styles.match(/@media\s*\(max-width:\s*860px\)/)?.index
+    expect(tablet).toBeTypeOf('number')
+    const tabletStyles = styles.slice(tablet)
+    expect(tabletStyles).toMatch(/\.feed-row-scroll\s*\{[^}]*scroll-padding-inline:\s*20px;/s)
+    expect(tabletStyles).toMatch(/\.feed-row-scroll\s*\{[^}]*gap:\s*3px;/s)
+
+    const phone = styles.match(/@media\s*\(max-width:\s*500px\)/)?.index
+    expect(phone).toBeTypeOf('number')
+    expect(styles.slice(phone)).toMatch(/\.feed-row-scroll\s*\{[^}]*scroll-padding-inline:\s*18px;/s)
+  })
+})

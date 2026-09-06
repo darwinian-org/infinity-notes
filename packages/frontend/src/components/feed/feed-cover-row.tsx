@@ -1,7 +1,7 @@
 // ABOUTME: Typographic book cover and horizontally-scrollable themed row (drag + arrows).
 // ABOUTME: Suppresses click-after-drag so dragging a row never accidentally opens a book.
 
-import {useCallback, useRef, useState} from 'react'
+import {useCallback, useEffect, useRef, useState} from 'react'
 import type {
   EnrichedBook,
   PresentationBook,
@@ -10,6 +10,28 @@ import {assetUrl} from '../../helpers/asset-url'
 
 export const coverFaceColor = (hue: number): string =>
   `oklch(0.5 0.135 ${hue})`
+
+// The shelf's compact phone variant matches the CSS mobile boundary (860px):
+// smaller covers so a row reads as a strip of spines, not one dominant card.
+const COMPACT_SHELF_QUERY = '(max-width: 860px)'
+const COMPACT_COVER_WIDTH = 108
+const COMPACT_COVER_HEIGHT = 156
+
+const useCompactShelf = (): boolean => {
+  const canQuery = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+  const [compact, setCompact] = useState(() =>
+    canQuery ? window.matchMedia(COMPACT_SHELF_QUERY).matches : false,
+  )
+  useEffect(() => {
+    if (!canQuery) return
+    const query = window.matchMedia(COMPACT_SHELF_QUERY)
+    const onChange = () => setCompact(query.matches)
+    setCompact(query.matches)
+    query.addEventListener('change', onChange)
+    return () => query.removeEventListener('change', onChange)
+  }, [canQuery])
+  return compact
+}
 
 interface CoverProps {
   book: PresentationBook
@@ -25,26 +47,31 @@ export const BookCover: React.FC<CoverProps> = ({
   book,
   hue,
   clusterShort,
-  width = 172,
-  height = 250,
+  width,
+  height,
   onOpen,
   onSelectEdition,
 }) => {
-  const titleSize = Math.round(width * 0.155)
-  const authorSize = Math.round(width * 0.083)
+  // Explicit dimensions (the hero's cover) always win; the shelf's default
+  // size collapses on phone widths.
+  const compact = useCompactShelf()
+  const resolvedWidth = width ?? (compact ? COMPACT_COVER_WIDTH : 172)
+  const resolvedHeight = height ?? (compact ? COMPACT_COVER_HEIGHT : 250)
+  const titleSize = Math.round(resolvedWidth * 0.155)
+  const authorSize = Math.round(resolvedWidth * 0.083)
   const [coverFailed, setCoverFailed] = useState(false)
   const showCoverImage = Boolean(book.coverImage) && !coverFailed
   return (
-    <div className="feed-cover-card" style={{width}}>
+    <div className="feed-cover-card" style={{width: resolvedWidth}}>
       <button
         className="feed-cover"
-        style={{width}}
+        style={{width: resolvedWidth}}
         onClick={() => onOpen(book)}
         aria-label={`Open ${book.title}`}
       >
         <div
           className="feed-cover-face"
-          style={{width, height, background: coverFaceColor(hue)}}
+          style={{width: resolvedWidth, height: resolvedHeight, background: coverFaceColor(hue)}}
         >
           {showCoverImage ? (
             <>
@@ -53,8 +80,8 @@ export const BookCover: React.FC<CoverProps> = ({
                 src={assetUrl(book.id, book.coverImage!)}
                 alt={`Cover of ${book.title}`}
                 loading="lazy"
-                width={width}
-                height={height}
+                width={resolvedWidth}
+                height={resolvedHeight}
                 onError={() => setCoverFailed(true)}
               />
               <div className="feed-cover-image-lockup">

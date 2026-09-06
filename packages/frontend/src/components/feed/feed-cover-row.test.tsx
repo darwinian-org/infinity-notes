@@ -35,6 +35,26 @@ const renderCover = (coverImage?: string) => {
 }
 
 describe('BookCover', () => {
+  it('collapses to the compact phone cover when the viewport is phone-width', () => {
+    vi.spyOn(window, 'matchMedia').mockImplementation((query: string) =>
+      ({
+        matches: query === '(max-width: 860px)',
+        media: query,
+        onchange: null,
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        addListener: () => {},
+        removeListener: () => {},
+        dispatchEvent: () => true,
+      }) as MediaQueryList,
+    )
+    renderCover('assets/cover.jpg')
+
+    const img = screen.getByRole('img', {name: 'Cover of Sapiens'})
+    expect(img).toHaveAttribute('width', '108')
+    expect(img).toHaveAttribute('height', '156')
+  })
+
   it('uses the book asset route for a declared cover image', () => {
     renderCover('assets/cover.jpg')
 

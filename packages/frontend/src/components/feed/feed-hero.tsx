@@ -22,7 +22,7 @@ export const FeedHero: React.FC<Props> = ({
 }) => {
   return (
     <section className="feed-hero" aria-label="Perspective of the day">
-      <div>
+      <div className="feed-hero-copy">
         <div className="feed-kicker" style={{color: 'var(--accent)'}}>
           Perspective of the day
         </div>
@@ -51,7 +51,7 @@ export const FeedHero: React.FC<Props> = ({
           </Link>
         </div>
       </div>
-      <div style={{flex: '0 0 auto'}}>
+      <div className="feed-hero-cover">
         <BookCover
           book={book}
           hue={hue}

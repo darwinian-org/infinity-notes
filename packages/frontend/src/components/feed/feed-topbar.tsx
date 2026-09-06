@@ -1,5 +1,7 @@
-// ABOUTME: Sticky top bar — brand mark, full-width search, and the Surprise jump.
+// ABOUTME: Sticky top bar — logo and brand, full-width search, and the Surprise jump.
 // ABOUTME: Pure presentation; the parent owns query state and randomness.
+
+import {ConstellationLogo} from '../constellation-logo'
 
 interface Props {
   query: string
@@ -10,7 +12,10 @@ interface Props {
 export const FeedTopBar: React.FC<Props> = ({query, onQuery, onSurprise}) => {
   return (
     <div className="feed-topbar">
-      <span className="feed-brand">Oh&nbsp;My&nbsp;Beliefs</span>
+      <span className="feed-brand">
+        <ConstellationLogo />
+        <span className="feed-brand-name">Oh&nbsp;My&nbsp;Beliefs</span>
+      </span>
       <div className="feed-topbar-search">
         <div className="feed-searchbox">
           <svg
