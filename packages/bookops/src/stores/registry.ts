@@ -89,6 +89,25 @@ export function listLocalPresentations(runtimeRoot: string): string[] {
     .sort((left, right) => (left < right ? -1 : left > right ? 1 : 0));
 }
 
+/**
+ * Records how a book reached production. Separate from `status`, which is about whether
+ * the book is being worked on: a retired book can still have been grandfathered, and a
+ * paused one can still have derived its milestone.
+ */
+export function setLocalPresentationPublicationBasis(
+  runtimeRoot: string,
+  presentationId: string,
+  basis: "unpublished" | "derived" | "grandfathered" | "editorial-correction",
+  reason: string,
+): void {
+  const path = localPath(runtimeRoot, presentationId);
+  if (!existsSync(path)) {
+    throw contractViolation(`cannot set the publication basis of an unregistered presentation: ${presentationId}`);
+  }
+  const record = readValidatedRecord<Record<string, unknown>>(path, LOCAL_REGISTRY);
+  atomicReplaceRecord(path, {...record, publication_basis: basis, status_reason: reason});
+}
+
 export function setLocalPresentationStatus(
   runtimeRoot: string,
   presentationId: string,

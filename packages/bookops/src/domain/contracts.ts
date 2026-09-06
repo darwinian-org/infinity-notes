@@ -166,6 +166,15 @@ export const LOCAL_REGISTRY: RecordContract = {
     registered_at: {type: "iso8601"},
     status: {type: "enum", values: ["active", "paused", "retired"]},
     status_reason: {type: "nonblank"},
+    // How the book reached production, which the milestone alone cannot say: a book
+    // placed on the rail by an asserted dossier makes a weaker claim than one that
+    // derived release-eligible, and the difference is otherwise knowable only by
+    // re-deriving every workspace. Optional so records written before it stay valid.
+    publication_basis: {
+      type: "enum",
+      values: ["unpublished", "derived", "grandfathered", "editorial-correction"],
+      nullable: true,
+    },
   },
 };
 
