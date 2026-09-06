@@ -4,7 +4,9 @@ import { cpSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   EDITORIAL_CORRECTION_PATHS,
+  assertCorrectionProven,
   materializeApprovedPacket,
+  proveEditorialCorrection,
 } from "../src/custody.ts";
 import { packetInventory } from "../../../scripts/walgit-publish/packet-inventory.mjs";
 import { SHA, SLUG, makePacket } from "./helpers/packet.ts";
@@ -99,5 +101,87 @@ describe("the immutable chain records the class", () => {
       changed: ["notes/Welcome.md"],
       proven_against_pointer_sha256: POINTER,
     });
+  });
+});
+
+describe("the correction is proven against live bytes, not asserted", () => {
+  const built = (overrides: Record<string, string> = {}) => Object.entries({
+    "notes/Welcome.md": "# Welcome\n\n*Karl Marx*\n",
+    "notes/About.md": "# About\n",
+    "notes/concepts/Capital.md": "# Capital\n",
+    "meta.json": '{"id":"x"}',
+    ...overrides,
+  }).map(([path, text]) => ({path, bytes: Buffer.from(text)}));
+
+  const live = (overrides: Record<string, string> = {}) => built({
+    "notes/Welcome.md": "# Welcome\n",
+    ...overrides,
+  });
+
+  it("computes the changed set from the bytes rather than trusting the claim", () => {
+    const correction = proveEditorialCorrection({
+      built: built(), live: live(), pointerSha256: POINTER,
+    });
+    expect(correction).toEqual({
+      class: "editorial-correction",
+      changed: ["notes/Welcome.md"],
+      proven_against_pointer_sha256: POINTER,
+    });
+  });
+
+  it("refuses when the real diff reaches a page outside the class", () => {
+    expect(() => proveEditorialCorrection({
+      built: built({"notes/concepts/Capital.md": "# Capital\n\nRewritten.\n"}),
+      live: live(),
+      pointerSha256: POINTER,
+    })).toThrow(/notes\/concepts\/Capital\.md/);
+  });
+
+  it("counts a file the release would add or drop as a change, not as silence", () => {
+    const added = built({"notes/concepts/Surplus.md": "# Surplus\n"});
+    expect(() => proveEditorialCorrection({built: added, live: live(), pointerSha256: POINTER}))
+      .toThrow(/notes\/concepts\/Surplus\.md/);
+
+    const dropped = built();
+    expect(() => proveEditorialCorrection({
+      built: dropped,
+      live: live({"notes/concepts/Surplus.md": "# Surplus\n"}),
+      pointerSha256: POINTER,
+    })).toThrow(/notes\/concepts\/Surplus\.md/);
+  });
+
+  it("treats a byte change that parses to the same JSON as a change, because the layer stores bytes", () => {
+    expect(() => proveEditorialCorrection({
+      built: built({"meta.json": '{ "id": "x" }'}),
+      live: live(),
+      pointerSha256: POINTER,
+    })).toThrow(/meta\.json/);
+  });
+
+  it("refuses when nothing changed, so a correction cannot be a bare milestone waiver", () => {
+    expect(() => proveEditorialCorrection({built: built(), live: built(), pointerSha256: POINTER}))
+      .toThrow(/changes nothing/);
+  });
+
+  it("refuses a claim narrower than the proof, so a release cannot understate what it ships", () => {
+    const proven = proveEditorialCorrection({
+      built: built({"notes/About.md": "# About\n\nRewritten.\n"}),
+      live: live(),
+      pointerSha256: POINTER,
+    });
+    expect(proven.changed).toEqual(["notes/About.md", "notes/Welcome.md"]);
+    expect(() => assertCorrectionProven(
+      {class: "editorial-correction", changed: ["notes/Welcome.md"], proven_against_pointer_sha256: POINTER},
+      proven,
+    )).toThrow(/notes\/About\.md/);
+    expect(() => assertCorrectionProven(proven, proven)).not.toThrow();
+  });
+
+  it("refuses a claim proven against a different pointer than the one live now", () => {
+    const proven = proveEditorialCorrection({built: built(), live: live(), pointerSha256: POINTER});
+    expect(() => assertCorrectionProven(
+      {...proven, proven_against_pointer_sha256: "d".repeat(64)},
+      proven,
+    )).toThrow(/pointer/);
   });
 });

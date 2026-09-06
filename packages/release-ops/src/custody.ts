@@ -6,6 +6,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {buildBookReleaseInventory, buildReleasePlan, mergedCatalogContent, type ReleaseUploadPlan} from "../../../scripts/book-rewrite/release-wave.mjs";
 import { fetchAndMaterializePacket } from "../../../scripts/walgit-publish/git-client.mjs";
+import { classifyObjects } from "../../../scripts/walgit-publish/parity-audit.mjs";
 import { synthesizeImageManifest, verifyPreservedTree } from "../../../scripts/walgit-publish/preservation-release.mjs";
 import { packetInventory, type PacketFile } from "../../../scripts/walgit-publish/packet-inventory.mjs";
 import { inventoryEntry, planSha256For, type InventoryEntry } from "./artifact-builder.ts";
@@ -68,6 +69,75 @@ export interface MaterializedPacket {
 }
 
 type FetchPacket = (input: {baseUrl: string; slug: string; sha: string; tokenSource: unknown; destination: string}) => Promise<unknown>;
+
+export interface ReleaseObject {
+  path: string;
+  bytes: Buffer;
+}
+
+/**
+ * Computes what a release would actually change against the bytes serving now, and returns
+ * the correction only if every changed path is one this class may touch. The claim is never
+ * the input: a release that would rewrite a concept page cannot describe itself as a
+ * correction, however it fills in its dossier.
+ */
+export function proveEditorialCorrection({built, live, pointerSha256}: {
+  built: ReleaseObject[];
+  live: ReleaseObject[];
+  pointerSha256: string;
+}): EditorialCorrection {
+  // Anything but byte-identical is a change: the layer stores bytes, so a file that only
+  // parses to the same JSON still ships different bytes, and one added or dropped still
+  // changes what a reader is served.
+  const changed = classifyObjects(built, live)
+    .filter((object) => object.class !== "identical")
+    .map((object) => object.path)
+    .sort();
+  if (changed.length === 0) {
+    throw new CustodyError("correction-empty", "a release that changes nothing is not an editorial correction");
+  }
+  const outside = changed.filter((path) => !EDITORIAL_CORRECTION_PATHS.has(path));
+  if (outside.length > 0) {
+    throw new CustodyError(
+      "correction-out-of-scope",
+      `this release changes ${outside.join(", ")}, which no editorial correction may touch`,
+    );
+  }
+  const correction: EditorialCorrection = {
+    class: "editorial-correction",
+    changed,
+    proven_against_pointer_sha256: pointerSha256,
+  };
+  validateCorrection(correction);
+  return correction;
+}
+
+/**
+ * Holds a dossier's claim to the proof. A claim narrower than the proof would let a release
+ * understate what it ships; one proven against a pointer that has since moved would be
+ * proven against bytes no longer serving.
+ */
+export function assertCorrectionProven(claimed: EditorialCorrection, proven: EditorialCorrection): void {
+  validateCorrection(claimed);
+  if (claimed.proven_against_pointer_sha256 !== proven.proven_against_pointer_sha256) {
+    throw new CustodyError(
+      "correction-unproven",
+      `the correction was proven against pointer ${claimed.proven_against_pointer_sha256}, but ${proven.proven_against_pointer_sha256} is live`,
+    );
+  }
+  const claimedPaths = [...claimed.changed].sort();
+  const provenPaths = [...proven.changed].sort();
+  if (claimedPaths.join("\u0000") !== provenPaths.join("\u0000")) {
+    const missing = provenPaths.filter((path) => !claimedPaths.includes(path));
+    const extra = claimedPaths.filter((path) => !provenPaths.includes(path));
+    throw new CustodyError(
+      "correction-unproven",
+      `the correction claims ${claimedPaths.join(", ") || "nothing"} but changes ${provenPaths.join(", ") || "nothing"}`
+      + `${missing.length > 0 ? `; unclaimed: ${missing.join(", ")}` : ""}`
+      + `${extra.length > 0 ? `; claimed but unchanged: ${extra.join(", ")}` : ""}`,
+    );
+  }
+}
 
 function validateCorrection(correction: EditorialCorrection): void {
   if (correction.class !== "editorial-correction") {
