@@ -210,6 +210,38 @@ const catalogAtPrefix = async (env: Env, prefix: string): Promise<BookMeta[] | n
   return (catalog as CatalogRecord).books
 }
 
+// A worker-owned cache of the walk's result, outside every immutable release
+// prefix. Keyed to the active pointer's etag, so any activation invalidates
+// it; a malformed or stale body is ignored and rebuilt from the walk. This is
+// strictly a fallback for releases published before the newest layer carried
+// `_merged_catalog.json` — the publisher artifact stays authoritative.
+const MERGED_CATALOG_CACHE_KEY = 'infinity-notes/cache/merged-catalog.json'
+
+type MergedCatalogCache = {etag: string; books: BookMeta[]}
+
+const cachedMergedCatalog = async (env: Env, etag: string): Promise<CatalogRecord | null> => {
+  let cached: MergedCatalogCache | null = null
+  try {
+    cached = await readJson<MergedCatalogCache>(env.NOTES_BUCKET, MERGED_CATALOG_CACHE_KEY)
+  } catch {
+    return null
+  }
+  if (!cached || cached.etag !== etag || !Array.isArray(cached.books)) return null
+  return {books: cached.books}
+}
+
+const persistMergedCatalog = async (env: Env, etag: string | null, merged: CatalogRecord): Promise<void> => {
+  if (etag === null) return
+  try {
+    await env.NOTES_BUCKET.put(
+      MERGED_CATALOG_CACHE_KEY,
+      JSON.stringify({etag, books: merged.books} satisfies MergedCatalogCache),
+    )
+  } catch {
+    // Best-effort: a failed cache write only costs the next cold reader the walk.
+  }
+}
+
 export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
   const {etag, view} = await activeView(env)
   if (etag !== null && catalogMemo && catalogMemo.etag === etag && memoFresh(catalogMemo.at)) {
@@ -236,6 +268,14 @@ export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
     }
   }
 
+  if (etag !== null) {
+    const cached = await cachedMergedCatalog(env, etag)
+    if (cached) {
+      catalogMemo = {etag, catalog: cached, at: Date.now()}
+      return cached
+    }
+  }
+
   const prefixes = [view.basePrefix, ...view.layers.map((layer) => layer.prefix)]
   const books = new Map<string, BookMeta>()
 
@@ -252,5 +292,6 @@ export const mergedCatalog = async (env: Env): Promise<CatalogRecord> => {
 
   const merged = {books: [...books.values()].sort((a, b) => a.title.localeCompare(b.title))}
   if (etag !== null) catalogMemo = {etag, catalog: merged, at: Date.now()}
+  await persistMergedCatalog(env, etag, merged)
   return merged
 }

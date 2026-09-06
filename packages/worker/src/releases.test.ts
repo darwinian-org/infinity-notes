@@ -405,6 +405,73 @@ describe('index-aware read path', () => {
     await expect(mergedCatalog(env)).rejects.toThrow('active release catalog is missing')
   })
 
+  it('serves a cold reader from the etag-keyed walk cache without re-walking', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedPointer(bucket, {}, [layer('wave-one', 'a')])
+    await bucket.put('infinity-notes/books/_catalog.json', JSON.stringify({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put('infinity-notes/releases/wave-one/books/_catalog.json', JSON.stringify({
+      books: [{id: 'layer-book', title: 'Layer Book', authors: [], description: '', noteCount: 0}],
+    }))
+    const env = envFor(bucket)
+
+    const first = await mergedCatalog(env)
+    expect(bucket.objects.has('infinity-notes/cache/merged-catalog.json')).toBe(true)
+
+    // A fresh isolate (memo dropped) must not pay the per-prefix walk again.
+    clearRuntimeCaches()
+    await expect(mergedCatalog(env)).resolves.toEqual(first)
+    expect(perPrefixCatalogReads(bucket)).toEqual([
+      'infinity-notes/books/_catalog.json',
+      'infinity-notes/releases/wave-one/books/_catalog.json',
+    ])
+  })
+
+  it('invalidates the walk cache when the pointer etag moves', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedPointer(bucket, {}, [layer('wave-one', 'a')])
+    await bucket.put('infinity-notes/books/_catalog.json', JSON.stringify({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put('infinity-notes/releases/wave-one/books/_catalog.json', JSON.stringify({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    }))
+    const env = envFor(bucket)
+    await mergedCatalog(env)
+
+    // Re-putting the pointer yields a new etag, as an activation would.
+    await seedPointer(bucket, {}, [layer('wave-one', 'a'), layer('wave-two', 'b')])
+    await bucket.put('infinity-notes/releases/wave-two/books/_catalog.json', JSON.stringify({
+      books: [{id: 'layer-book', title: 'Layer Book', authors: [], description: '', noteCount: 0}],
+    }))
+    clearRuntimeCaches()
+
+    await expect(mergedCatalog(env)).resolves.toEqual({
+      books: [
+        {id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0},
+        {id: 'layer-book', title: 'Layer Book', authors: [], description: '', noteCount: 0},
+      ],
+    })
+  })
+
+  it('ignores a malformed walk cache and rebuilds from the walk', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedPointer(bucket, {}, [layer('wave-one', 'a')])
+    await bucket.put('infinity-notes/books/_catalog.json', JSON.stringify({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    }))
+    await bucket.put('infinity-notes/releases/wave-one/books/_catalog.json', JSON.stringify({
+      books: [],
+    }))
+    await bucket.put('infinity-notes/cache/merged-catalog.json', 'not-json{')
+    const env = envFor(bucket)
+
+    await expect(mergedCatalog(env)).resolves.toEqual({
+      books: [{id: 'base-book', title: 'Base Book', authors: [], description: '', noteCount: 0}],
+    })
+  })
+
   it('rejects a malformed merged catalog artifact on the newest layer', async () => {
     const bucket = new FakeR2Bucket()
     await seedPointer(bucket, {}, [layer('wave-one', 'a')])
@@ -557,8 +624,9 @@ describe('runtime memoization', () => {
     await mergedCatalog(env)
 
     expect(pointerReads(bucket)).toBe(pointers + 1)
-    // The newest-layer merged-catalog probe joins the two per-prefix reads.
-    expect(catalogLikeReads(bucket)).toBe(catalogs + 3)
+    // The newest-layer artifact probe runs, then the etag-keyed walk cache
+    // answers without any per-prefix read.
+    expect(catalogLikeReads(bucket)).toBe(catalogs + 1)
   })
 
   it('resolves pointer-less envs without consulting the memo', async () => {
