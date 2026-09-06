@@ -16,6 +16,9 @@ import {validateGrantMirror, validateOwnerGrantBinding} from "./owner-rights.mjs
 const SLUG = /^[a-z0-9][a-z0-9-]{0,127}$/u;
 const SHA256 = /^[0-9a-f]{64}$/u;
 const SHA1 = /^[0-9a-f]{40}$/u;
+// The owner's principals. An observation under either would let a contributor's bytes
+// borrow the authority the separation exists to withhold.
+const RESERVED_OBSERVATION_PRINCIPALS = new Set(["me", "edge-hop"]);
 const HANDOFF_BOUND_PATHS = [
   "book-build/book-config.json",
   "book-build/book-profile.json",
@@ -217,6 +220,50 @@ export function appendOperatorStagingEvent({
     eventId,
     payload,
     payloadType: "walgit-operator-packet-staged",
+    recordedAt: now().toISOString(),
+    runtimeRoot,
+    slug,
+  });
+  return {eventId, status: result.status === "appended" ? "appended" : "existing"};
+}
+
+/**
+ * Records that the publish job fetched a non-owner principal's bytes at an exact Walgit
+ * commit. It asserts observation, never authority: it is what lets a contributor packet be
+ * bound to a sha so a later force-push cannot silently replace what was published, and it
+ * can never stand in for the owner staging event that vouches for a packet.
+ */
+export function appendContributorObservationEvent({
+  runtimeRoot,
+  slug,
+  principal,
+  walgitSha,
+  packetSha256,
+  sourceCorpusSha256,
+  now = () => new Date(),
+}) {
+  if (typeof principal !== "string" || !principal.trim() || RESERVED_OBSERVATION_PRINCIPALS.has(principal)) {
+    throw new Error(`contributor observation requires a contributor principal, not ${String(principal)}`);
+  }
+  if (!SHA1.test(walgitSha ?? "")) {
+    throw new Error("contributor observation requires a full lowercase Git commit SHA");
+  }
+  if (!SHA256.test(packetSha256 ?? "") || !SHA256.test(sourceCorpusSha256 ?? "")) {
+    throw new Error("contributor observation requires packet and source SHA-256 digests");
+  }
+  const identity = {
+    kind: "walgit/contributor-packet-observed",
+    packet_sha256: packetSha256,
+    presentation_id: slug,
+    principal,
+    source_corpus_sha256: sourceCorpusSha256,
+    walgit_sha: walgitSha,
+  };
+  const eventId = sha256(canonicalJson(identity));
+  const result = appendBookOpsEvent({
+    eventId,
+    payload: {schema_version: 1, ...identity},
+    payloadType: "walgit-contributor-packet-observed",
     recordedAt: now().toISOString(),
     runtimeRoot,
     slug,

@@ -15,6 +15,7 @@ import test from "node:test";
 
 import {
   appendBookOpsEvent,
+  appendContributorObservationEvent,
   appendOperatorStagingEvent,
   assertOperatorAuthority,
   listActiveWalgitBlockers,
@@ -316,4 +317,71 @@ test("recordServedCaptureRegistration registers a storage-sourced preservation c
   assert.equal(event.payload.preservation_record_sha256, "b".repeat(64));
   assert.deepEqual(event.payload.source, {kind: "published-storage", prefix: input.prefix, pointer_sha256: "c".repeat(64)});
   assert.throws(() => recordServedCaptureRegistration({...input, pointerSha256: "nope"}), /pointer/u);
+});
+
+test("a contributor packet is observed, never vouched for, and the record binds the principal to the exact sha", () => {
+  const f = fixture();
+  try {
+    const observed = appendContributorObservationEvent({
+      now: () => new Date("2026-09-06T08:00:00.000Z"),
+      packetSha256: "d".repeat(64),
+      principal: "jane",
+      runtimeRoot: f.runtimeRoot,
+      slug: f.slug,
+      sourceCorpusSha256: "e".repeat(64),
+      walgitSha: f.sha,
+    });
+    assert.equal(observed.status, "appended");
+
+    // Content-addressed and idempotent: re-fetching the same packet at the same sha
+    // observes the same fact, and must not fork the book's chain.
+    const again = appendContributorObservationEvent({
+      now: () => new Date("2026-09-06T09:00:00.000Z"),
+      packetSha256: "d".repeat(64),
+      principal: "jane",
+      runtimeRoot: f.runtimeRoot,
+      slug: f.slug,
+      sourceCorpusSha256: "e".repeat(64),
+      walgitSha: f.sha,
+    });
+    assert.equal(again.status, "existing");
+    assert.equal(again.eventId, observed.eventId);
+
+    const events = listBookOpsEvents(f.runtimeRoot, f.slug)
+      .filter((event) => event.payload_type === "walgit-contributor-packet-observed");
+    assert.equal(events.length, 1);
+    assert.equal(events[0].payload.principal, "jane");
+    assert.equal(events[0].payload.walgit_sha, f.sha);
+
+    // The owner's principals are not contributors. An observation under `me` would let a
+    // contributor's bytes borrow the owner's authority, which is the whole point of the
+    // separation.
+    for (const principal of ["me", "edge-hop"]) {
+      assert.throws(
+        () => appendContributorObservationEvent({
+          packetSha256: "d".repeat(64),
+          principal,
+          runtimeRoot: f.runtimeRoot,
+          slug: f.slug,
+          sourceCorpusSha256: "e".repeat(64),
+          walgitSha: f.sha,
+        }),
+        /contributor observation/i,
+      );
+    }
+
+    // An observation is not a staging event: it must never satisfy owner evidence.
+    assert.throws(
+      () => assertOperatorPacketOwnerEvidence({
+        packetRoot: f.packetRoot,
+        packetSha256: "d".repeat(64),
+        rightsRoot: f.rightsRoot,
+        runtimeRoot: f.runtimeRoot,
+        slug: f.slug,
+      }),
+      /./,
+    );
+  } finally {
+    rmSync(f.root, {recursive: true, force: true});
+  }
 });
