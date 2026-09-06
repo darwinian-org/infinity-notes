@@ -3,7 +3,7 @@
 
 # I349: Community platform — task plan
 
-**Status**: G2 draft; three findings require an owner decision (§3) before Phase 3 can be scheduled
+**Status**: G2 draft; D-21 and D-22 decided (option A each, 2026-09-06); implementation under way
 **Created**: 2026-09-05
 **Issue**: I349 · G1 passed 2026-09-05
 **Architecture**: `../analyses/cl0349_community_platform_target_architecture.md` (Parts A–D)
@@ -152,6 +152,10 @@ is below `release-eligible`?
 release-eligibility on its own schedule. (A) is the only option that lets the correction
 ship without either weakening or overstating the gate.
 
+**Decided 2026-09-06: (A).** The allowed file set is a literal, tested constant, and the
+test that a concept-page diff is refused is written before the feature, so the class cannot
+widen by accident.
+
 ### D-22 — Whether the 55 never-reviewed books are recorded as such
 
 **Situation.** 55 live books have no decoder review evidence. Nothing in the system says so;
@@ -168,6 +172,9 @@ records. *Pros:* nothing to build. *Cons:* the number is knowable only by re-der
 books, which is how this plan found it.
 
 **Recommendation: (A).**
+
+**Decided 2026-09-06: (A).** `publication_basis` is owner-only registry state and is never
+projected to a reader-facing surface.
 
 ---
 
@@ -222,7 +229,7 @@ size · depends on**. Sizes: **S** one session, **M** a few, **L** its own gated
 
 No production object is touched; everything is verified by tests plus W-3.
 
-- [ ] **A-1 · Authority-path allowlist (D-3)** · replace the regex detector in
+- [x] **A-1 · Authority-path allowlist (D-3)** — done `b88781a`: · replace the regex detector in
   `packet-contract.mjs` with the explicit `AUTHORITY_KEYS` allowlist from the architecture
   (Part B §B.4.1) · *test-first:* `packet-contract.test.mjs` — an accepted
   `editorial_form_review.disposition` passes; an `independent_review_outcome.status:
