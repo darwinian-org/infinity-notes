@@ -75,14 +75,44 @@ function validateLogicalSourcePaths(files) {
   }
 }
 
+// Reviewer authority, not editorial classification. An author may classify their own
+// material — a claim's editorial form, for instance — but may not carry a reviewer's
+// approval of it. Authority is either one of the fields a reviewer signs, or any object
+// that names a reviewer and records an approved status, so a forged approval under an
+// invented key is caught too. A machine validator that records an outcome without a
+// status is not a reviewer's decision and stays allowed.
+const AUTHORITY_FIELDS = new Set([
+  "acceptance",
+  "aggregate_review",
+  "approval_status",
+  "decoder_acceptance",
+  "editorial_approval",
+  "independent_approval",
+  "independent_render_review",
+  "independent_review_outcome",
+  "review_outcome",
+  "reviewer_separation_exception",
+  "semantic_distinctness_review",
+]);
+const APPROVED_VALUES = new Set(["accepted", "approved", "passed"]);
+
+const isApprovedValue = (value) =>
+  typeof value === "string" && APPROVED_VALUES.has(value.toLowerCase());
+
+const namesReviewer = (value) =>
+  (typeof value === "string" && value.trim().length > 0)
+  || (Boolean(value) && typeof value === "object" && !Array.isArray(value)
+    && typeof value.identity === "string" && value.identity.trim().length > 0);
+
 function hasApprovedHumanField(value, path = []) {
   if (Array.isArray(value)) {
     return value.some((entry, index) => hasApprovedHumanField(entry, [...path, String(index)]));
   }
   if (value === null || typeof value !== "object") {
-    return path.some((part) => /review|approval|acceptance/iu.test(part))
-      && typeof value === "string"
-      && new Set(["accepted", "approved", "passed"]).has(value.toLowerCase());
+    return path.some((part) => AUTHORITY_FIELDS.has(part)) && isApprovedValue(value);
+  }
+  if ((namesReviewer(value.reviewer) || namesReviewer(value.approved_by)) && isApprovedValue(value.status)) {
+    return true;
   }
   return Object.entries(value)
     .some(([key, entry]) => hasApprovedHumanField(entry, [...path, key]));

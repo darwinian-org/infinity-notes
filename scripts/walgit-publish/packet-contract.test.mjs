@@ -402,3 +402,73 @@ test("validatePacketTree binds the source manifest presentation to the slug", as
     rmSync(packet.root, {recursive: true, force: true});
   }
 });
+
+test("assertNoContributorAuthority separates a reviewer's authority from an author's editorial classification", async () => {
+  const {assertNoContributorAuthority} = await import("./packet-contract.mjs");
+
+  // The claim ledger's schema requires editorial_form_review.disposition to be one of
+  // accepted|merged|rejected|deferred, and stageGapAccepted requires it to match the
+  // claim's disposition. It is the author classifying their own claim's shape — it names
+  // no reviewer — so a contributor must be able to carry it.
+  const classification = minimumContributorPacket();
+  try {
+    writeJson(classification.root, "book-build/claim-ledger.json", {
+      schema_version: 1,
+      claims: [{
+        claim_id: "claim-1",
+        editorial_form_review: {
+          candidate_shape: "claim",
+          disposition: "accepted",
+          rationale: "A single normative proposition, not a topic label.",
+        },
+      }],
+    });
+    assert.doesNotThrow(
+      () => assertNoContributorAuthority({root: classification.root}),
+      "an accepted editorial_form_review disposition names no reviewer and must be allowed",
+    );
+  } finally {
+    rmSync(classification.root, {recursive: true, force: true});
+  }
+
+  // A reviewer's approval of that same claim is authority and stays refused.
+  const authority = minimumContributorPacket();
+  try {
+    writeJson(authority.root, "book-build/claim-ledger.json", {
+      schema_version: 1,
+      claims: [{
+        claim_id: "claim-1",
+        independent_review_outcome: {
+          status: "approved",
+          method: "human_editorial_review",
+          reviewer: {identity: "Contributor", role: "independent human editorial reviewer"},
+          reviewed_at: "2026-08-31T00:00:00.000Z",
+          rationale: "Self-approved.",
+        },
+      }],
+    });
+    assert.throws(
+      () => assertNoContributorAuthority({root: authority.root}),
+      /contributor.*approved.*human review/i,
+      "an independent review outcome is a reviewer's decision and must be refused",
+    );
+  } finally {
+    rmSync(authority.root, {recursive: true, force: true});
+  }
+
+  // A bare approval flag carries no reviewer object but is still a reviewer's decision.
+  const bare = minimumContributorPacket();
+  try {
+    writeJson(bare.root, "book-build/thread-skeleton.json", {
+      schema_version: 1,
+      threads: [{thread_id: "T00", approval_status: "approved"}],
+    });
+    assert.throws(
+      () => assertNoContributorAuthority({root: bare.root}),
+      /contributor.*approved.*human review/i,
+      "a bare approval_status must be refused",
+    );
+  } finally {
+    rmSync(bare.root, {recursive: true, force: true});
+  }
+});
