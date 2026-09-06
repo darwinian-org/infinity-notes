@@ -5,7 +5,7 @@ let booksPromise: Promise<BookMeta[]> | undefined
 const previewsCache: Record<string, NotePreview[]> = {}
 const notesCache: Record<string, Record<string, Note>> = {}
 
-const getCachedBooks = (): Promise<BookMeta[]> => {
+export const getCachedBooks = (): Promise<BookMeta[]> => {
   if (!booksPromise) {
     booksPromise = fetchBooks().catch((error) => {
       booksPromise = undefined

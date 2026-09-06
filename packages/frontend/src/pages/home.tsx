@@ -2,7 +2,7 @@
 // ABOUTME: Wires hero, themed rows, search results, the detail drawer, and serendipity flows.
 
 import {useCallback, useEffect, useMemo, useState} from 'react'
-import {fetchBooks} from '../api/client'
+import {getCachedBooks} from '../api/cache'
 import {
   EDITORIAL_ROTATION,
   enrichBooks,
@@ -47,7 +47,7 @@ export const HomePage: React.FC = () => {
   const [trail, setTrail] = useState<EnrichedBook[]>([])
 
   useEffect(() => {
-    fetchBooks()
+    getCachedBooks()
       .then((raw) => setRawBooks(enrichBooks(raw)))
       .finally(() => setLoading(false))
   }, [])
