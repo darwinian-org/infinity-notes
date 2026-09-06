@@ -178,6 +178,28 @@ export const LOCAL_REGISTRY: RecordContract = {
   },
 };
 
+/**
+ * A book that exists as a pushed packet rather than a local workspace. Until it is adopted
+ * it has no workspace_root and so cannot be a local registry record, which is why
+ * the-little-prince — live, release-eligible, and pushed through the contributor lane —
+ * appears in no registry at all today.
+ */
+export const WALGIT_REGISTRY: RecordContract = {
+  kind: "registry/book/walgit",
+  schemaVersion: 1,
+  fields: {
+    presentation_id: {type: "nonblank"},
+    repository: {type: "nonblank"},
+    principal: {type: "nonblank"},
+    walgit_sha: {type: "nonblank"},
+    packet_sha256: {type: "sha256"},
+    observed_at: {type: "iso8601"},
+    status: {type: "enum", values: ["observed", "adopted", "refused", "retired"]},
+    status_reason: {type: "nonblank"},
+    adopted_workspace_root: {type: "relative-path", nullable: true},
+  },
+};
+
 export const EXTERNAL_REGISTRY: RecordContract = {
   kind: "registry/external",
   schemaVersion: 1,

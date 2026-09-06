@@ -10,7 +10,7 @@ import {
   readValidatedRecord,
 } from "../filesystem/durable-fs.ts";
 import { contractViolation } from "../domain/errors.ts";
-import { EXTERNAL_REGISTRY, LOCAL_REGISTRY } from "../domain/contracts.ts";
+import { EXTERNAL_REGISTRY, LOCAL_REGISTRY, WALGIT_REGISTRY } from "../domain/contracts.ts";
 import { runtimeChild } from "../filesystem/paths.ts";
 
 const PROHIBITED_KEY = /(?:reviewer|secret|token|password|credential|api[_-]?key|authorization)/i;
@@ -43,6 +43,54 @@ function localPath(runtimeRoot: string, presentationId: string): string {
 
 function externalPath(runtimeRoot: string, presentationId: string): string {
   return runtimeChild(runtimeRoot, "registry", "external", `${presentationId}.json`);
+}
+
+function walgitPath(runtimeRoot: string, presentationId: string): string {
+  return runtimeChild(runtimeRoot, "registry", "walgit", `${presentationId}.json`);
+}
+
+export function recordWalgitPresentation(
+  runtimeRoot: string,
+  record: Record<string, unknown>,
+): void {
+  assertNoProhibitedContent(record, "walgit registry record");
+  exclusiveCreateRecord(walgitPath(runtimeRoot, String(record.presentation_id)), {
+    schema_version: 1,
+    kind: WALGIT_REGISTRY.kind,
+    ...record,
+  });
+}
+
+export function showWalgitPresentation(runtimeRoot: string, presentationId: string): Record<string, unknown> | null {
+  const path = walgitPath(runtimeRoot, presentationId);
+  return existsSync(path) ? readValidatedRecord<Record<string, unknown>>(path, WALGIT_REGISTRY) : null;
+}
+
+export function listWalgitPresentations(runtimeRoot: string): string[] {
+  const directory = runtimeChild(runtimeRoot, "registry", "walgit");
+  if (!existsSync(directory)) return [];
+  return readdirSync(directory).filter((name) => name.endsWith(".json")).map((name) => name.slice(0, -5)).sort();
+}
+
+/** Adoption is a status change that names the workspace the packet became. */
+export function setWalgitPresentationStatus(
+  runtimeRoot: string,
+  presentationId: string,
+  status: "observed" | "adopted" | "refused" | "retired",
+  reason: string,
+  adoptedWorkspaceRoot: string | null = null,
+): void {
+  const path = walgitPath(runtimeRoot, presentationId);
+  if (!existsSync(path)) {
+    throw contractViolation(`cannot change status of an unobserved walgit presentation: ${presentationId}`);
+  }
+  const record = readValidatedRecord<Record<string, unknown>>(path, WALGIT_REGISTRY);
+  atomicReplaceRecord(path, {
+    ...record,
+    status,
+    status_reason: reason,
+    adopted_workspace_root: adoptedWorkspaceRoot ?? record.adopted_workspace_root ?? null,
+  });
 }
 
 export function registerLocalPresentation(
