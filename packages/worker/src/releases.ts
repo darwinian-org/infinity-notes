@@ -182,13 +182,16 @@ export const prefixForBook = async (env: Env, bookId: string): Promise<string> =
   const indexed = view.bookIndex?.get(bookId)
   // Trusted, no fallback: a shape-valid entry pointing at a prefix lacking the book 404s until the next activation — verifying it would cost the probe this design eliminates.
   if (indexed) return indexed
-  for (const layer of [...view.layers].reverse()) {
+  // Layer probes are independent R2 round-trips; resolving them together keeps
+  // the newest-first winner while a deep layer no longer waits on every newer one.
+  const newestFirst = [...view.layers].reverse()
+  const probes = await Promise.all(newestFirst.map(async (layer) => {
     const layerEnv = withR2Prefix(env, layer.prefix)
-    if (await getObject(layerEnv.NOTES_BUCKET, r2Key(layerEnv, bookId, 'meta.json'))) {
-      return layer.prefix
-    }
-  }
-  return view.basePrefix
+    return await getObject(layerEnv.NOTES_BUCKET, r2Key(layerEnv, bookId, 'meta.json'))
+      ? layer.prefix
+      : null
+  }))
+  return probes.find((prefix) => prefix !== null) ?? view.basePrefix
 }
 
 export const contentEnvForBook = async (env: Env, bookId: string): Promise<Env> =>

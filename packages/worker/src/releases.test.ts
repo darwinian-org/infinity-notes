@@ -207,6 +207,27 @@ describe('index-aware read path', () => {
     ])
   })
 
+  it('probes every layer in parallel when the pointer carries no index, newest layer winning', async () => {
+    const bucket = new FakeR2Bucket()
+    await seedPointer(bucket, {}, [
+      layer('wave-one', 'a'),
+      layer('wave-two', 'b'),
+      layer('wave-three', 'c'),
+    ])
+    await bucket.put('infinity-notes/releases/wave-one/books/beta/meta.json', JSON.stringify({id: 'beta'}))
+    await bucket.put('infinity-notes/releases/wave-three/books/beta/meta.json', JSON.stringify({id: 'beta'}))
+    const env = envFor(bucket)
+
+    await expect(prefixForBook(env, 'beta')).resolves.toBe(
+      'infinity-notes/releases/wave-three/books',
+    )
+    expect(metaProbes(bucket)).toEqual([
+      'infinity-notes/releases/wave-three/books/beta/meta.json',
+      'infinity-notes/releases/wave-two/books/beta/meta.json',
+      'infinity-notes/releases/wave-one/books/beta/meta.json',
+    ])
+  })
+
   it('falls back to the walk for books missing from a partial index', async () => {
     const bucket = new FakeR2Bucket()
     await seedPointer(bucket, {
