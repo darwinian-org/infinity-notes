@@ -189,7 +189,14 @@ const expectedCatalogEntries = plan.expectedInventory.filter((entry) => entry?.k
 if (expectedCatalogEntries.length !== 1) {
   throw new Error('release plan must bind exactly one layer catalog')
 }
-const expected = plan.expectedInventory.filter((entry) => entry?.key !== catalogKey)
+// The merged catalog folds in the live remote catalog observed at planning
+// time, so it is proven by the plan's own digest rather than local inputs.
+const mergedKey = `${targetPrefix}/_merged_catalog.json`
+const expectedMergedEntries = plan.expectedInventory.filter((entry) => entry?.key === mergedKey)
+if (expectedMergedEntries.length > 1) {
+  throw new Error('release plan binds duplicate merged catalogs')
+}
+const expected = plan.expectedInventory.filter((entry) => entry?.key !== catalogKey && entry?.key !== mergedKey)
 const normalize = (entries) => JSON.stringify([...entries].sort((left, right) => left.key.localeCompare(right.key)))
 if (normalize(expected) !== normalize(actual)) {
   throw new Error('release plan inventory does not match current local inputs')

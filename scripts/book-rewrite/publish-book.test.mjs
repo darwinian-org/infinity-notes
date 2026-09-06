@@ -49,6 +49,7 @@ const immutablePlanFor = (
       activePointer: releasePointer,
       activePointerEtag: "pointer-etag-v1",
       activeCatalogIds: [],
+      activeCatalogBooks: [],
       targetInventory: [],
     },
   );
