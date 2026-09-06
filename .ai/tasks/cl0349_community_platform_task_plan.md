@@ -176,6 +176,46 @@ books, which is how this plan found it.
 **Decided 2026-09-06: (A).** `publication_basis` is owner-only registry state and is never
 projected to a reader-facing surface.
 
+### D-23 — Maintenance window for the edge deploy and I364's store move
+
+**Decided 2026-09-06 (delegated to the operator).** One **90-minute window**, low-traffic,
+with a hard go/no-go at the 45-minute mark.
+
+Sized from measurement, not estimate: the Walgit store is **3,396 objects, 163.7 MB**, the
+largest 7.1 MB. Server-side S3 copy of that set is minutes; the cost is verification, which
+hashes every object twice — once at the source, once at the destination — plus the ref
+inventory. Budget: 10 min baseline inventory and write pause, 15 min copy, 25 min
+verification (coverage, lengths, content SHA-256, refs), 10 min config and credential
+switch, 20 min post-switch proof (store identity, authenticated clone, one bounded canary
+push, policy denials, reader independence, the edge's live hostile-path matrix), 10 min
+resume and slack.
+
+**Go/no-go at 45 minutes:** if verification has not completed, roll back to the retained
+copy rather than proceeding — repointing config is seconds, and a half-verified store is
+the one state worth avoiding. Readers are unaffected throughout: the store serves Git, not
+the site, and the release pointer is untouched.
+
+### D-24 — Deleting shadowed R2 layers after compaction
+
+**Approved 2026-09-06, conditional on losing nothing important.** The condition is
+mechanical, not asserted:
+
+1. Nothing is deletable until a compaction has run and been live-verified — **today there
+   is nothing to delete**, and no compaction exists yet (B-7 depends on B-6).
+2. A layer is deletable only if every object it holds is byte-identical to an object in the
+   consolidated layer the pointer now serves, proven by digest, object by object.
+3. `_private/releases/**` — the six-record chains — are **never** deletable. They are the
+   audit trail, they are small (19.7 MB against 222.9 MB of layers), and they are what makes
+   any release reconstructible.
+4. A seven-day soak after the shrunk pointer is live-verified, with a parity audit
+   `reproducible` for every book at its start and end.
+5. The deletion tool refuses any key not proven redundant by (2), and lists what it will
+   delete before it deletes anything.
+
+Storage at stake: 222.9 MB of layers against a 134.5 MB base prefix. The saving is real but
+modest, so the sequencing is deliberately unhurried — the condition is the point, not the
+bytes.
+
 ---
 
 ## 4. Testing strategy
@@ -219,7 +259,7 @@ size · depends on**. Sizes: **S** one session, **M** a few, **L** its own gated
   `decoder-accepted`; the restored block is compared with the recovery copy at
   `recovery/the-communist-manifesto/…/validation-report.json` (71 notes) and any difference
   is explained in the task record · files: none in repo · **S** · W-1
-- [ ] **W-3 · Corpus regression harness** · a read-only script that derives every
+- [x] **W-3 · Corpus regression harness** — done `9aac8ae`: · a read-only script that derives every
   workspace's milestone and diffs against the recorded baseline · *test-first:*
   its own unit test over a two-book fixture (one moving, one not) · *acceptance:* run
   against `examples/` reproduces `packet-tier-milestones.json` exactly · files:
@@ -237,34 +277,34 @@ No production object is touched; everything is verified by tests plus W-3.
   *acceptance:* the allowlist is run against every `approved|accepted|passed` occurrence in
   all 86 workspaces and the only hits are true authority fields (report retained) · files:
   `scripts/walgit-publish/packet-contract.mjs` + test · **S** · —
-- [ ] **A-2 · Widened `meta.json` contract (D-19)** · closed schema admitting `language`,
+- [x] **A-2 · Widened `meta.json` contract (D-19)** — done `f9fef96`: · closed schema admitting `language`,
   `coverImage`, `contributors`; `stage-packet` keeps them · *test-first:*
   `packet-contract.test.mjs` — a packet with `language`/`coverImage` is accepted; an
   unknown field is still rejected; `noteCount` in a packet is rejected ·
   *acceptance:* the 85 reconciled packets pass `validatePacketTree` with no byte change
   (conformance report) · files: `packet-contract.mjs`, `stage-packet.mjs` + tests · **S** · —
-- [ ] **A-3 · Contributor credit (D-20)** · `meta.contributors` rendered as a second byline
+- [x] **A-3 · Contributor credit (D-20)** — done `0713cf4`: · `meta.contributors` rendered as a second byline
   and an About section; the byline gate validates both lines; lint refuses a contributor
   name equal to any author · *test-first:* `gen-book.test.mjs` (two byline lines; About
   section), `validate-notes.test.mjs` (gate refuses a Welcome missing either line),
   `packet-contract.test.mjs` (author-name collision refused) · *acceptance:* W-3 shows no
   milestone moved · files: `gen-book.mjs`, `validate-notes.mjs`, `packet-contract.mjs`,
   `note-processor/src/types.ts` + tests · **M** · A-2, W-1
-- [ ] **A-4 · Rights vocabulary (D-11)** · `copyright_status` and `licence` on candidates
+- [x] **A-4 · Rights vocabulary (D-11)** — done `a7430cf`: · `copyright_status` and `licence` on candidates
   and grants; the public-domain rules of Part B §B.7.2 · *test-first:*
   `owner-rights.test.mjs` — a `public_domain_edition` publishes quotations without a
   `quotation_publication` grant; a `public_domain_work` still requires one; an unknown
   status is refused · *acceptance:* the 21 pre-1930 books classified **by edition**, with
   `on-liberty` re-recorded as `public_domain_edition` carrying its CC0 evidence · files:
   `rights-grants.schema.json`, `owner-rights.mjs`, `packet-contract.mjs` + tests · **M** · —
-- [ ] **A-5 · Contributor provenance event (D-1)** · `walgit/contributor-packet-observed`;
+- [x] **A-5 · Contributor provenance event (D-1)** — done `7e44980`: · `walgit/contributor-packet-observed`;
   `assertOperatorPacketOwnerEvidence` gains a provenance class · *test-first:*
   `bookops-events.test.mjs` — append is content-addressed and idempotent; `me` and
   `edge-hop` are refused as principal; the owner path is unchanged ·
   *acceptance:* the P4-a gate walk re-run shows owner-authority passing for a
   contributor-shaped packet under the contributor class · files: `bookops-events.mjs`,
   `publish-from-walgit.mjs` + tests · **M** · A-1
-- [ ] **A-6 · `registry/book/walgit` (D-7)** · the new record kind and the adoption bridge
+- [x] **A-6 · `registry/book/walgit` (D-7)** — done `96ea999`: · the new record kind and the adoption bridge
   `bookops migrate adopt --from-walgit` · *test-first:* `packages/bookops` contract tests
   for the kind; an adoption test over a fixture packet · *acceptance:* a fixture packet
   registers, adopts, and appears in `fleet` · files: `contracts.ts`, `migrations/adopt.ts`,
@@ -275,14 +315,14 @@ No production object is touched; everything is verified by tests plus W-3.
   unknown type refused; missing type refused at `gap-accepted`; a `treatise` profile passes;
   `default` behaves exactly as today · *acceptance:* W-3 shows **no book's milestone moved**
   · files: `ledger-schema.json`, `validate-ledgers.mjs`, `gate-catalog.ts` + tests · **M** · W-3
-- [ ] **A-8 · Publication basis on the registry (D-22)** · `publication_basis` recorded and
+- [x] **A-8 · Publication basis on the registry (D-22)** — done `3dbdc92`: · `publication_basis` recorded and
   reported by `fleet` · *test-first:* contract test for the field; a `fleet` projection test
   · *acceptance:* the 86 packet-tier books are classified and the counts match §0.2 ·
   files: `contracts.ts`, `views/*.ts`, registry writer + tests · **S** · D-22
 
 ### Phase B — Production surfaces
 
-- [ ] **B-1 · Editorial-correction release class (D-21A)** · preconditions proven by the
+- [x] **B-1 · Editorial-correction release class (D-21A)** — done `db679ee`: · preconditions proven by the
   tool; the release records the class and the proven diff · *test-first:*
   `packages/release-ops` — a correction whose diff touches only Welcome/About is accepted; a
   diff touching a concept page is refused; the milestone is not raised · *acceptance:* one
