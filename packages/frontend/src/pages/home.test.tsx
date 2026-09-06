@@ -289,7 +289,10 @@ describe('HomePage', () => {
     expect(shelfTitles.sort()).toEqual(expectedPresentationTitles)
   })
 
-  it('keeps an unknown future book out of the curated shelf rows', async () => {
+  it('shows an uncurated book on its own shelf rather than hiding it', async () => {
+    // A contributor's book arrives before anyone has assigned it a cluster. Hiding it
+    // until an owner curates it makes the contribution invisible on the day it ships;
+    // the shelf names its state instead.
     mockedFetchBooks.mockResolvedValue([
       sapiens,
       {
@@ -301,12 +304,29 @@ describe('HomePage', () => {
       },
     ])
     renderHome()
-    await screen.findByRole('heading', {name: /How Did We Get Here\?/i})
+    const shelf = await screen.findByRole('heading', {name: /Other Perspectives/i})
+    expect(shelf).toBeInTheDocument()
     expect(
-      screen.queryByRole('heading', {name: /Other Perspectives/i}),
-    ).not.toBeInTheDocument()
+      screen.getByRole('button', {name: 'Open A Future Perspective'}),
+    ).toBeInTheDocument()
+  })
+
+  it('keeps an uncurated book out of every curated shelf row', async () => {
+    mockedFetchBooks.mockResolvedValue([
+      sapiens,
+      {
+        id: 'future-book',
+        title: 'A Future Perspective',
+        authors: ['Future Author'],
+        description: 'Awaiting editorial curation.',
+        noteCount: 1,
+      },
+    ])
+    renderHome()
+    const curated = await screen.findByRole('heading', {name: /How Did We Get Here\?/i})
+    const row = curated.closest('section') ?? curated.parentElement!
     expect(
-      screen.queryByRole('button', {name: 'Open A Future Perspective'}),
+      within(row).queryByRole('button', {name: 'Open A Future Perspective'}),
     ).not.toBeInTheDocument()
   })
 

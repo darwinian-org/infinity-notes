@@ -5,6 +5,7 @@ import {useCallback, useEffect, useMemo, useState} from 'react'
 import {getCachedBooks} from '../api/cache'
 import {
   EDITORIAL_ROTATION,
+  UNCATEGORIZED_CLUSTER_ID,
   enrichBooks,
   getCluster,
   type EnrichedBook,
@@ -32,6 +33,8 @@ const ROW_ORDER: ReadonlyArray<string> = [
   'value',
   'coordination',
   'future-building',
+  // A book no one has curated yet still belongs on the shelf; the row names its state.
+  UNCATEGORIZED_CLUSTER_ID,
 ]
 
 const hueOf = (book: EnrichedBook): number =>
