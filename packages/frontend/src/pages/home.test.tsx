@@ -8,6 +8,7 @@ import {MemoryRouter} from 'react-router-dom'
 import {afterEach, describe, expect, it, vi} from 'vitest'
 import {HomePage} from './home'
 import {fetchBooks} from '../api/client'
+import {clearCaches} from '../api/cache'
 
 vi.mock('../api/client', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../api/client')>()
@@ -202,6 +203,9 @@ const renderHome = () =>
 describe('HomePage', () => {
   afterEach(() => {
     vi.clearAllMocks()
+    // The shelf now shares the app's single-flight cache; drop it so each
+    // case observes its own mocked catalog.
+    clearCaches()
   })
 
   it('shows the brand mark and search input', async () => {
