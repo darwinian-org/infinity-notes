@@ -43,6 +43,14 @@ export function bookTypeOf(bookProfile) {
   return bookProfile?.book_type ?? "default";
 }
 
+// A record name becomes a note filename and a URL segment, and the note_coverage filter
+// compares a note's basename to the concept name, so a separator silently defeats it too.
+const UNRENDERABLE = /[\u0000-\u001f\u007f<>"|?#*:\\/]/u;
+
+export function isRenderableName(name) {
+  return typeof name === "string" && name.length > 0 && name === name.trim() && !UNRENDERABLE.test(name);
+}
+
 const REQUIRED_FILES = {
   sourceManifest: "source-manifest.json",
   sourceUnitMap: "source-unit-map.json",
@@ -542,6 +550,11 @@ export function stageGapAccepted({ bookProfile, coverageLedger }, { manifestIds 
   for (const id of coverageIds) {
     if (!manifestIds.includes(id)) errors.push(`coverage-ledger.json: unknown source unit ${id}`);
   }
+  for (const name of new Set(coverage.flatMap((unit) => unit?.concepts ?? []))) {
+    if (!isRenderableName(name)) {
+      errors.push(`coverage-ledger.json: concept '${name}' cannot be rendered as a note name`);
+    }
+  }
   for (const unit of coverage) {
     for (const field of ["concepts", "claim_ids", "reasoning", "qualifications", "objections", "examples", "evidence", "note_coverage", "exclusions", "gaps"]) {
       if (!Array.isArray(unit?.[field])) errors.push(`coverage-ledger.json: ${unit?.source_unit_id} ${field} must be an array`);
@@ -647,7 +660,7 @@ function validThreadException(profile, expectedHashes, leadIdentity, release, er
   return true;
 }
 
-function validateGraph({ threadSkeleton, acceptedClaims, profile, expectedHashes, release, errors }) {
+function validateGraph({ threadSkeleton, acceptedClaims, conceptNames, profile, expectedHashes, release, errors }) {
   requireSchemaOne(threadSkeleton, "thread-skeleton.json", errors);
   const threads = Array.isArray(threadSkeleton?.threads) ? threadSkeleton.threads : [];
   const threadIds = threads.map((thread) => thread?.thread_id);
@@ -655,6 +668,14 @@ function validateGraph({ threadSkeleton, acceptedClaims, profile, expectedHashes
   const graphClaimIds = threads.map((thread) => thread?.claim_id);
   for (const duplicate of duplicateValues(threadIds)) errors.push(`thread-skeleton.json: duplicate thread ID ${duplicate}`);
   for (const duplicate of duplicateValues(threadNames)) errors.push(`thread-skeleton.json: duplicate thread name ${duplicate}`);
+  for (const name of threadNames) {
+    if (!isRenderableName(name)) {
+      errors.push(`thread-skeleton.json: thread '${name}' cannot be rendered as a note name`);
+    } else if (conceptNames.has(name)) {
+      // Sibling note paths are keyed by name, so a collision makes one page unreachable.
+      errors.push(`thread-skeleton.json: thread name '${name}' is already a concept name`);
+    }
+  }
   for (const duplicate of duplicateValues(graphClaimIds)) errors.push(`thread-skeleton.json: duplicate claim ID ${duplicate}`);
   const acceptedIds = acceptedClaims.map((claim) => claim.claim_id);
   for (const id of acceptedIds) if (!graphClaimIds.includes(id)) errors.push(`thread-skeleton.json: missing accepted claim ID ${id}`);
@@ -1335,6 +1356,7 @@ export function stageGraphApproved(context, { mapped, coverage, release }) {
   const graph = validateGraph({
     threadSkeleton: values.threadSkeleton,
     acceptedClaims: claim.acceptedClaims,
+    conceptNames: new Set(coverage.flatMap((unit) => unit?.concepts ?? [])),
     profile: values.bookProfile,
     expectedHashes,
     release,

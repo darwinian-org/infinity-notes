@@ -1409,3 +1409,44 @@ test("a book declares its type on the profile, and the type is a closed vocabula
     assert.match(derived.firstBlocker.errors.join("\n"), /book-profile\.json/);
   });
 });
+
+test("record names stay renderable and thread names never collide with concept names", (t) => {
+  // Names become note filenames and URL segments, and the note_coverage filter compares a
+  // note's basename to the concept name. Both norms hold in every live book today; nothing
+  // in the ledger contract held them there.
+  const cases = [
+    ["a concept name carrying a path separator", (f) => {
+      const coverage = f.read("coverage-ledger.json");
+      coverage.units[0].concepts[0] = "Map/Territory";
+      f.write("coverage-ledger.json", coverage);
+    }, /coverage-ledger\.json: concept 'Map\/Territory' cannot be rendered as a note name/i],
+    ["a concept name carrying a reserved character", (f) => {
+      const coverage = f.read("coverage-ledger.json");
+      coverage.units[0].concepts[0] = "Models: A Primer";
+      f.write("coverage-ledger.json", coverage);
+    }, /coverage-ledger\.json: concept 'Models: A Primer' cannot be rendered as a note name/i],
+    ["a thread name carrying a path separator", (f) => {
+      const skeleton = f.read("thread-skeleton.json");
+      skeleton.threads[1].thread_name = "Models/Correctable";
+      f.write("thread-skeleton.json", skeleton);
+    }, /thread-skeleton\.json: thread 'Models\/Correctable' cannot be rendered as a note name/i],
+    ["a thread name equal to a concept name", (f) => {
+      const coverage = f.read("coverage-ledger.json");
+      const concept = coverage.units[0].concepts[0];
+      const skeleton = f.read("thread-skeleton.json");
+      skeleton.threads[1].thread_name = concept;
+      f.write("thread-skeleton.json", skeleton);
+    }, /thread-skeleton\.json: thread name '.+' is already a concept name/i],
+  ];
+  for (const [label, mutate, expected] of cases) rejectMutation(t, label, mutate, expected);
+
+  t.test("an unrenderable concept name blocks the book at gap-accepted, where the repair is cheap", () => {
+    const f = fixture();
+    t.after(() => rmSync(f.root, { recursive: true, force: true }));
+    const coverage = f.read("coverage-ledger.json");
+    coverage.units[0].concepts[0] = "Map/Territory";
+    f.write("coverage-ledger.json", coverage);
+    const derived = deriveMilestone({ book: f.book, release: true });
+    assert.equal(derived.firstBlocker.milestone, "gap-accepted");
+  });
+});
