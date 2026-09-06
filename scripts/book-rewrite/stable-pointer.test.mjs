@@ -43,7 +43,7 @@ const planFor = (root, activePointer) =>
       books: [{ id: "fixture", directory: root }],
       source_provenance: { kind: "walgit", slug: "fixture", sha: "c".repeat(40), packet_sha256: "d".repeat(64) },
     },
-    { activePointer, activePointerEtag: "pointer-etag-v1", activeCatalogIds: [], targetInventory: [] },
+    { activePointer, activePointerEtag: "pointer-etag-v1", activeCatalogIds: [], activeCatalogBooks: [], targetInventory: [] },
   );
 
 test("stablePointer strips book_index and preserves the order of every other key", () => {
