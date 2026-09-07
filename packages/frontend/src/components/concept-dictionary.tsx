@@ -56,10 +56,10 @@ export const ConceptDictionary: React.FC<Props> = ({bookId, concepts, onClickBac
   return (
     <div
       className={clsx(
-        'rounded-md px-6 py-5',
+        'rounded-md px-6 py-4 mb-1',
         hasVolumeMetadata
           ? 'border border-slate-200 bg-gradient-to-br from-slate-50 via-white to-amber-50/60'
-          : 'bg-gray-100',
+          : 'border border-gray-200 bg-gray-50',
       )}
     >
       <button

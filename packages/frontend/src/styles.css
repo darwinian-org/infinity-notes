@@ -1175,7 +1175,10 @@ body,
   position: relative;
   z-index: 10;
   min-height: 100%;
-  padding-bottom: 1.25rem;
+  /* No bottom padding of its own: the scroll container's padding plus the
+     shell's safe-area inset already clear the home indicator, and stacking
+     all three painted nearly a hundred points of dead white at every note's
+     end on notched phones. */
   background: #ffffff;
 }
 
